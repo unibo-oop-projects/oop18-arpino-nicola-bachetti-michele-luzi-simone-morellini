@@ -1,7 +1,7 @@
 package theMilkWay;
 
-import controller.mainControllerImpl;
-import core.gameModelImpl;
+import controller.MainControllerImpl;
+import core.GameModelImpl;
 import javafx.application.Application;
 import javafx.event.Event;
 import javafx.event.EventHandler;
@@ -9,12 +9,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
-import wiew.mainView;
-import wiew.mainViewImpl;
+import view.MainView;
+import view.MainViewImpl;
 
 public class TheMilkWay extends Application {
 	
-	private gameModelImpl gameEngine = new gameModelImpl();
 	
 	public static void main ( String [] args ) {
 		launch ( args ) ;
@@ -25,9 +24,9 @@ public class TheMilkWay extends Application {
 		// TODO Auto-generated method stub
 		
 		
-		final mainControllerImpl controller = new mainControllerImpl();
-		final mainViewImpl view = new mainViewImpl(primaryStage);
-		controller.startGame();
+		final MainControllerImpl controller = new MainControllerImpl();
+		final MainViewImpl view = new MainViewImpl(primaryStage);
+		controller.startGame(view);
 	}	
 
 }

@@ -1,14 +1,9 @@
 package core;
 
-public interface gameModel {
+public interface GameModel {
 	
 	/**
 	 * Interface for the game model, defines how entities are stored and deleted.
 	 */
-	void input();
-	
-	void update(long elapsed);
-	
-	void render();
 	
 }
