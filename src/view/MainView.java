@@ -2,7 +2,7 @@ package view;
 
 import javafx.stage.Stage;
 
-public interface MainView extends Runnable{
+public interface MainView {
 	
 	void display(Stage anyStage);
 	
