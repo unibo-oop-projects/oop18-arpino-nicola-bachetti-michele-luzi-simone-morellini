@@ -1,4 +1,4 @@
-package core;
+package tmw.core;
 
 public class GameModelImpl implements GameModel {
 

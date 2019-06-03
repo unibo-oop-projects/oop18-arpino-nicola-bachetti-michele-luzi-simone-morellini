@@ -1,6 +1,6 @@
-package controller;
+package tmw.controller;
 
-import view.MainView;
+import tmw.view.MainView;
 
 public interface MainController {
 

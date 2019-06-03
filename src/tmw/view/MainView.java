@@ -1,4 +1,4 @@
-package view;
+package tmw.view;
 
 import javafx.stage.Stage;
 

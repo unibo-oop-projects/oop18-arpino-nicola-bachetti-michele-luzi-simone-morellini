@@ -1,9 +1,9 @@
-package controller;
+package tmw.controller;
 
-import core.GameModel;
-import core.GameModelImpl;
 import javafx.animation.AnimationTimer;
-import view.MainView;
+import tmw.core.GameModel;
+import tmw.core.GameModelImpl;
+import tmw.view.MainView;
 
 public class MainControllerImpl implements MainController {
 
