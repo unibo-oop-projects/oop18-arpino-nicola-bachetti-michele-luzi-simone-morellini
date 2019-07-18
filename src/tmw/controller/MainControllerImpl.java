@@ -1,6 +1,7 @@
 package tmw.controller;
 
 import javafx.animation.AnimationTimer;
+import tmw.core.AudioMasterImpl;
 import tmw.core.GameModel;
 import tmw.core.GameModelImpl;
 import tmw.view.MainView;
@@ -34,7 +35,8 @@ public class MainControllerImpl implements MainController {
 				}
 			}
 		}.start();
-
+		
+		new AudioMasterImpl();
 	}
 
 }

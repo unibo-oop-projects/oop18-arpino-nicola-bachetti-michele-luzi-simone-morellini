@@ -20,7 +20,7 @@ public class GameSceneSelectorImpl implements GameSceneSelector{
 
 	//by now simply changes with a "test" scene.
 	
-	private MainViewImpl mainView;
+	private final MainViewImpl mainView;
 	private Group newRoot = new Group();
 	private Scene test = new Scene(newRoot);
 	
@@ -32,7 +32,6 @@ public class GameSceneSelectorImpl implements GameSceneSelector{
 	
 	@Override
 	public void changeScene(GameStatesList state) {
-		
 		mainView.getStage().setScene(test);
 	};
 	

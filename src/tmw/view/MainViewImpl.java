@@ -6,6 +6,7 @@ import javafx.scene.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 import javafx.stage.*;
 import tmw.common.GameStatesList;
 import tmw.controller.GameSceneSelectorImpl;
@@ -51,7 +52,7 @@ public class MainViewImpl implements MainView{
 	@Override
 	public void render() {
 		this.i++;
-		//gc.setFill(Color.WHITE);
+		gc.setFill(Color.WHITE);
 		gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
 		gc.drawImage(icon, i/2, i/2);
 
