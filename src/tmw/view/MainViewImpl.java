@@ -6,9 +6,15 @@ import javafx.scene.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.*;
 import tmw.common.GameStatesList;
+import tmw.controller.GameSceneSelector;
 import tmw.controller.GameSceneSelectorImpl;
 
 public class MainViewImpl implements MainView{
@@ -24,7 +30,8 @@ public class MainViewImpl implements MainView{
 	private GraphicsContext gc;
 	private int i = 0;
 	
-	private GameSceneSelectorImpl selector = new GameSceneSelectorImpl(this);
+	private GameSceneSelector selector = new GameSceneSelectorImpl(this);
+	private Camera camera = new CameraImpl();
 	
 	
 	public MainViewImpl(Stage anyStage) {
@@ -34,7 +41,6 @@ public class MainViewImpl implements MainView{
 		root.getChildren().add(canvas);
 		gc = canvas.getGraphicsContext2D();
 		gc.drawImage(icon, 0, 0);
-		this.mainStage.show();
 		this.display(mainStage);
 		mainStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
 			@Override
