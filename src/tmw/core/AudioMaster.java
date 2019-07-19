@@ -5,11 +5,17 @@ package tmw.core;
  * to play music/tunes according to situations.
  * 
  * @author  Nicola Arpino
- * @version 1.0
+ * @version 1.1
  */
 
 public interface AudioMaster {
 	
 	void initialize();
+	
+	void setVoulme(double value);
+	
+	void stopPlaying();
+	
+	void pauseAll();
 	
 }
