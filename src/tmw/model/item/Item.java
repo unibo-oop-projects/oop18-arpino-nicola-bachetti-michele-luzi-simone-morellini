@@ -1,0 +1,25 @@
+package tmw.model.item;
+
+/**
+ * Interface to represent the items obtainable in the map.
+ * The different existing types will extend this interface.
+ * 
+ * @author luzzo
+ */
+public interface Item {
+
+	/**
+     * @return the name of the item
+     */
+    String getName();
+    
+    /**
+     * @return the description of the item
+     */
+    String getDescription();
+    
+    /**
+     * @return whether the item is a TemporaryItem
+     */
+    boolean isTemporary();
+}
