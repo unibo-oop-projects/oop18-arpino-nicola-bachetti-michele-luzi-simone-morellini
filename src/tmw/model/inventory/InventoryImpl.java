@@ -22,7 +22,7 @@ public class InventoryImpl implements Inventory {
 	
 	@Override
 	public boolean isFull() {
-		return items.size()>MAX_SLOT;
+		return items.size()>=MAX_SLOT;
 	}
 	
 	@Override
@@ -32,7 +32,12 @@ public class InventoryImpl implements Inventory {
 
 	@Override
 	public void removeItem(Item item) {
-		items.remove(item);
+		for (int i=0; i<items.size(); i++) {
+			if (items.get(i).getName().equals(item.getName())) {
+				items.remove(i);
+				return;
+			}
+		}
 	}
 
 	@Override
