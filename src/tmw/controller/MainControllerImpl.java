@@ -1,6 +1,7 @@
 package tmw.controller;
 
 import javafx.animation.AnimationTimer;
+import tmw.common.AudioSfx;
 import tmw.core.AudioMasterImpl;
 import tmw.core.GameModel;
 import tmw.core.GameModelImpl;
@@ -11,15 +12,17 @@ public class MainControllerImpl implements MainController {
 	private MainView view;
 	private Long lastNanoTime = new Long(System.nanoTime());
 	private GameModel model = new GameModelImpl();
-	private int i = 0;
 
 	@Override
 	public void startGame(MainView view) {
 		this.view = view;
+		
+		Thread audio = new Thread(new AudioMasterImpl());
+		audio.start();
+		
 		new AnimationTimer() {
 			public void handle(long currentNanoTime) {
 
-				i++;
 				// calculate time since last update.
 				double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
 				// input();
@@ -29,14 +32,8 @@ public class MainControllerImpl implements MainController {
 				lastNanoTime = currentNanoTime;
 				
 				System.out.println(elapsedTime);
-				
-				if(i>100) {
-					view.switchScene();
-				}
 			}
 		}.start();
-		
-		new AudioMasterImpl();
 	}
 
 }
