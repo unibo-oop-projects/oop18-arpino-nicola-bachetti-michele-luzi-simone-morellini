@@ -26,7 +26,6 @@ public class TheMilkWay extends Application {
 		BorderPane root = (BorderPane)FXMLLoader.load(getClass().getResource("/view/MenuView.fxml"));
 		Scene scene = new Scene(root);
 		primaryStage.setScene(scene);
-		primaryStage.show();
 	}
 
 }
