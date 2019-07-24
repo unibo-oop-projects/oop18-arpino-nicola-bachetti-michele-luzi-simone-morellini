@@ -13,7 +13,18 @@ public enum GameStatesList {
 	/**
      *  Tutorial state
      */
-	TUTORIAL(TUTORIAL_TRACK);
+
+	TUTORIAL(TUTORIAL_TRACK),
+	
+	/**
+	 * Option state
+	 */
+	OPTION(MAINMENU_TRACK),
+	
+	/**
+	 * Level state
+	 */
+	LEVEL(MAINMENU_TRACK);
 	
 	private final AudioTracks trak;
 	

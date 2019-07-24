@@ -1,5 +1,6 @@
 package tmw.model;
 
+
 import javafx.geometry.*;
 import tmw.common.V2d;
 
@@ -20,5 +21,5 @@ public interface GameObject {
 	public Point2D getCurrentPos();
 	
 	public V2d getCurrentVel();
-
 }
+

@@ -6,6 +6,7 @@ import javafx.scene.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
@@ -16,6 +17,7 @@ import javafx.stage.*;
 import tmw.common.GameStatesList;
 import tmw.controller.GameStateSelector;
 import tmw.controller.GameStateSelectorImpl;
+
 
 public class MainViewImpl implements MainView{
 	
@@ -33,7 +35,8 @@ public class MainViewImpl implements MainView{
 	private Camera camera = new CameraImpl();
 	
 	
-	public MainViewImpl(Stage anyStage) {
+
+	public MainViewImpl(final Stage anyStage) {
 		this.mainStage = anyStage;
 		mainStage.setScene(myscene);
 		mainStage.setTitle("TheMilkWay");
@@ -63,15 +66,12 @@ public class MainViewImpl implements MainView{
 
 	}
 
+
+
 	@Override
-	public void switchScene() {
-	
-		//switch and then
-		this.display(mainStage);
+	public Stage getStage() {
+		return this.mainStage;
 	}
-	
-	public Stage getStage() {	
-		return mainStage;	
-	}
+
 
 }

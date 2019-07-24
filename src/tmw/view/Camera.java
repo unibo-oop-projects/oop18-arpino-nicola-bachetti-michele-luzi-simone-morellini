@@ -4,7 +4,6 @@ import tmw.model.GameObject;
 
 import javafx.geometry.Point2D;
 
-
 /**
  * This is the camera interface. It has to show
  * a restricted portion of a game-level/game world.
@@ -29,5 +28,7 @@ public interface Camera {
 	 * 
 	 * @param pos position to move in
 	 */
+
 	public void move (Point2D pos);
+
 }

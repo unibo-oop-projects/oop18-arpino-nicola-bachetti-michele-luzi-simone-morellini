@@ -1,15 +1,18 @@
 package tmw.controller;
 
-import javafx.scene.Group;
-import javafx.scene.Parent;
+
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
+import javafx.scene.layout.BorderPane;
 import tmw.common.GameStatesList;
-import tmw.model.GameModel;
-import tmw.model.GameModelImpl;
 import tmw.view.MainView;
-import tmw.view.MainViewImpl;
+import tmw.view.menu.MenuView;
+import tmw.view.menu.OptionView;
+import tmw.view.menu.SelectLevelView;
+
 import static tmw.common.GameStatesList.*;
+
+import java.io.IOException;
 
 public class GameStateSelectorImpl implements GameStateSelector{
 	
@@ -21,26 +24,70 @@ public class GameStateSelectorImpl implements GameStateSelector{
 	 */
 	
 	private static final GameStatesList DEFAULT_STATE = MAINMENU;
-	private final MainView mainView;
-	private final GameModel mainModel;
-	private final GameStatesList CurrentGameState;
+
+	//private final MainView mainView;
+	//private final GameModel mainModel;
+	private GameStatesList CurrentGameState;
+	private Scene scene;
+	private final StageController stageController;
 	
 	/**
 	 * 
 	 * @param view mainView reference
 	 * @param model mainModel reference
 	 */
-	public GameStateSelectorImpl(final MainView view, final GameModel model) {
+
+	public GameStateSelectorImpl(final MainView view/*, final GameModel model*/) {
 		
-		this.mainView = view;
-		this.mainModel = model;
+		//this.mainView = view;
+		//this.mainModel = model;
 		this.CurrentGameState = DEFAULT_STATE;
+		stageController = new StageControllerImpl(view.getStage());
 	}
 	
 	@Override
 	public void changeScene(final GameStatesList state) {
 		
-		//model.changeLevelInto(state)	
+
+		switch (state) {
+		case MAINMENU:{
+			 try {
+				MenuView menuView = new MenuView();
+				this.scene = menuView.getScene();
+			} catch (IOException e) {
+				e.printStackTrace(); // da rivedere 
+			}
+			this.CurrentGameState = GameStatesList.MAINMENU;
+		}
+			break;
+
+		case TUTORIAL:{
+			
+			this.CurrentGameState = GameStatesList.TUTORIAL;
+		}
+		
+		case OPTION:{
+			try {
+				OptionView option = new OptionView();
+				this.scene = option.getScene();
+			} catch (IOException e) {
+				e.printStackTrace(); // da rivedere 
+			}
+			this.CurrentGameState = GameStatesList.OPTION;
+		}
+		case LEVEL:{
+			try {
+				SelectLevelView level = new SelectLevelView();
+				this.scene = level.getScene();
+			} catch (IOException e) {
+				e.printStackTrace(); // da rivedere 
+			}
+		}
+		default:
+			break;
+		}
+		//model.changeLevelInto(state);
+		stageController.setScene(scene);
 	}
 
 	@Override

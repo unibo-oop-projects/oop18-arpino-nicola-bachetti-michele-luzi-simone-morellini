@@ -4,9 +4,10 @@ import javafx.stage.Stage;
 
 public interface MainView {
 	
-	void display(Stage anyStage);
+
+	void display(final Stage anyStage);
 	
 	void render();
-	
-	void switchScene();
+
+	Stage getStage();
 }

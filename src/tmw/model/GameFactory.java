@@ -1,8 +1,10 @@
 package tmw.model;
 
+
 import javafx.geometry.Point2D;
 
 import tmw.common.*;
+
 
 public class GameFactory {
 	
@@ -15,6 +17,7 @@ public class GameFactory {
 		return instance;
 	}
 	
+
 	public GameObject createMilk(Point2D pos, V2d vel) {
 		return new GameObjectImpl(GameObject.Type.MILK, pos, vel);
 	}
@@ -25,6 +28,7 @@ public class GameFactory {
 	
 	public GameObject createBoss(Point2D pos, double radius, V2d vel) {
 		return new GameObjectImpl(GameObject.Type.BOSS, pos, vel);
+
 	}
 	
 	//DA FINIRE CON IL RESTO DELL'ENUM
