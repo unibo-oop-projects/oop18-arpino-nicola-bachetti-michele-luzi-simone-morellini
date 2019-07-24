@@ -4,7 +4,7 @@ import tmw.common.*;
 
 public class GameObject {
 	
-	public static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET }
+	public static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET, BOSS }
 	
 	private final Type type;
 	private P2d pos;

@@ -22,5 +22,9 @@ public class GameFactory {
 		return new GameObject(GameObject.Type.STELLE, pos, vel, new CircleHitBox(new P2d(pos.getX(), pos.getY()), radius));
 	}
 	
+	public GameObject createBoss(P2d pos, double radius, V2d vel) {
+		return new GameObject(GameObject.Type.BOSS, pos, vel, new CircleHitBox(new P2d(pos.getX(), pos.getY()), radius));
+	}
+	
 	//DA FINIRE CON IL RESTO DELL'ENUM
 }
