@@ -1,5 +1,7 @@
 package tmw.common;
 
+import javafx.geometry.*;
+
 public class V2d implements java.io.Serializable {
 	
 	/**
@@ -13,7 +15,7 @@ public class V2d implements java.io.Serializable {
         this.y=y;
     }
 
-    public V2d(P2d to, P2d from){
+    public V2d(Point2D to, Point2D from){
         this.x=to.getX()-from.getX();
         this.y=to.getY()-from.getY();
     }

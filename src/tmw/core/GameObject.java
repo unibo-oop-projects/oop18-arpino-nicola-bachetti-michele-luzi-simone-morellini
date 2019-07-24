@@ -1,72 +1,24 @@
 package tmw.core;
 
-import tmw.common.*;
+import javafx.geometry.*;
+import tmw.common.V2d;
 
-public class GameObject {
+public interface GameObject {
 	
 	public static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET, BOSS }
 	
-	private final Type type;
-	private P2d pos;
-	private V2d vel;
-	private HitBox hitbox; //Classe innestate per evitare di dover aggiornare i dati della hitbox
+	public Type getType();
 	
-	//Componente input
-	//Componente grafica
-	//Componente fisica????
+	public void setPos(Point2D position);
 	
-	public GameObject(Type type, P2d pos, V2d vel, HitBox hitbox /*aggiungere le componenti mancanti*/) {
-		// TODO Auto-generated constructor stub
-		this.type = type;
-		this.pos = pos;
-		this.vel = vel;
-		//altri componenti
-	}
+	//Potrebbe servire un metodo add per le position e altro simile
 	
-	public Type getType(){
-		return type;
-	}
+	public void setVel(V2d vel);
 	
-	public void setPos(P2d pos){
-		this.pos = pos;
-	}
+	public Rectangle2D getBoundary();
+	
+	public Point2D getCurrentPos();
+	
+	public V2d getCurrentVel();
 
-	public void setVel(V2d vel){
-		this.vel = vel;
-	}
-	
-	/*								DA VEDERE L'UTILITA'
-	public void flipVelOnY(){
-		this.vel = new V2d(vel.x, -vel.y);
-	}
-
-	public void flipVelOnX(){
-		this.vel = new V2d(-vel.x, vel.y);
-	}
-	*/
-	public HitBox getHitBox(){
-		return this.hitbox;
-	}
-	
-	public P2d getCurrentPos(){
-		return pos;
-	}
-	
-	public V2d getCurrentVel(){
-		return vel;
-	}
-	
-	/*
-	public void updateInput(InputController c){
-		input.update(this, c);
-	}
-
-	public void updatePhysics(int dt, World w){
-		phys.update(dt, this, w);
-	}
-	
-	public void updateGraphics(Graphics g){
-		graph.update(this, g);
-	}
-	*/
 }

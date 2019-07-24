@@ -1,6 +1,6 @@
 package tmw.view;
 
-import tmw.common.P2d;
+import javafx.geometry.Point2D;
 import tmw.common.V2d;
 import tmw.core.GameObject;
 
@@ -23,7 +23,7 @@ public class CameraImpl implements Camera {
 	private int actualWidth = 0;
 	private int actualHeight = 0;
 	
-	private P2d position = new P2d(0, 0);
+	private Point2D position = new Point2D(0, 0);
 	private V2d velocity = new V2d(0, 0);
 	
 	public CameraImpl () {
@@ -35,7 +35,7 @@ public class CameraImpl implements Camera {
 		this.position = obj.getCurrentPos();
 	}
 	
-	public void move (P2d pos) {
+	public void move (Point2D pos) {
 		this.position = pos;
 	}
 	

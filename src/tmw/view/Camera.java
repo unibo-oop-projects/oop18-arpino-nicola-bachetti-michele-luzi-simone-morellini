@@ -1,6 +1,6 @@
 package tmw.view;
 
-import tmw.common.P2d;
+import javafx.geometry.Point2D;
 import tmw.core.GameObject;
 
 /**
@@ -27,5 +27,5 @@ public interface Camera {
 	 * 
 	 * @param pos position to move in
 	 */
-	public void move (P2d pos);
+	public void move (Point2D pos);
 }

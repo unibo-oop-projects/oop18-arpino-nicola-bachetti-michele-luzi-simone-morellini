@@ -1,7 +1,8 @@
 package tmw.core;
 
+import javafx.geometry.Point2D;
+
 import tmw.common.*;
-import tmw.core.*;
 
 public class GameFactory {
 	
@@ -14,16 +15,16 @@ public class GameFactory {
 		return instance;
 	}
 	
-	public GameObject createMilk(P2d pos, double radius, V2d vel) {
-		return new GameObject(GameObject.Type.MILK, pos, vel, new CircleHitBox(new P2d(pos.getX(), pos.getY()), radius));
+	public GameObject createMilk(Point2D pos, V2d vel) {
+		return new GameObjectImpl(GameObject.Type.MILK, pos, vel);
 	}
 	
-	public GameObject createStelle(P2d pos, double radius, V2d vel) {
-		return new GameObject(GameObject.Type.STELLE, pos, vel, new CircleHitBox(new P2d(pos.getX(), pos.getY()), radius));
+	public GameObject createStelle(Point2D pos, double radius, V2d vel) {
+		return new GameObjectImpl(GameObject.Type.STELLE, pos, vel);
 	}
 	
-	public GameObject createBoss(P2d pos, double radius, V2d vel) {
-		return new GameObject(GameObject.Type.BOSS, pos, vel, new CircleHitBox(new P2d(pos.getX(), pos.getY()), radius));
+	public GameObject createBoss(Point2D pos, double radius, V2d vel) {
+		return new GameObjectImpl(GameObject.Type.BOSS, pos, vel);
 	}
 	
 	//DA FINIRE CON IL RESTO DELL'ENUM
