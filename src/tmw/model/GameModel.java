@@ -1,4 +1,4 @@
-package tmw.core;
+package tmw.model;
 
 public interface GameModel {
 

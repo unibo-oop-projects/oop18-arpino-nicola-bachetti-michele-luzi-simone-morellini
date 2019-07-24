@@ -1,7 +1,7 @@
-package tmw.core;
+package tmw.model;
 
 import tmw.common.*;
-import tmw.core.*;
+import tmw.model.*;
 
 public class GameFactory {
 	

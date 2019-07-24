@@ -1,4 +1,4 @@
-package tmw.core;
+package tmw.model.audio;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -10,8 +10,6 @@ import java.util.Optional;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import tmw.common.AudioSfx;
-import tmw.common.AudioTracks;
 import tmw.common.GameStatesList;
 
 /**

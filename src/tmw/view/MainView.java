@@ -7,6 +7,6 @@ public interface MainView {
 	void display(Stage anyStage);
 	
 	void render();
-
+	
 	void switchScene();
 }
