@@ -27,9 +27,10 @@ public class PowerUpImpl extends AbstractItem implements TemporaryItem{
 		
 		switch (type) {
 		case WHITE_SUGAR:
-			//character.
+			//character.setFrequencyBullet(character.getFrequencyBullet+character.getFrequencyBullet*type.getMultiplier);
 			break;
 		case SUGAR_CANE:
+			//character.setSpeed(character.getSpeed+character.getSpeed*type.getMultiplier);
 			break;
 		}
 		
@@ -42,10 +43,10 @@ public class PowerUpImpl extends AbstractItem implements TemporaryItem{
 		
 		switch (type) {
 		case WHITE_SUGAR:
-			//character.setFrequencyBullet(character.getFrequencyBullet+character.getFrequencyBullet*type.getMultiplier);
+			//character.setFrequencyBullet(character.DEFAULT_FREQUENCY_BULLET);
 			break;
 		case SUGAR_CANE:
-			//character.setSpeed(character.getSpeed+character.getSpeed*type.getMultiplier);
+			//character.setSpeed(character.DEFAULT_SPEED);
 			break;
 		}
 		
