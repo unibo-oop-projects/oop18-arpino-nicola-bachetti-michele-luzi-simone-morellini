@@ -1,7 +1,4 @@
-package tmw.core;
-
-import tmw.common.AudioSfx;
-import tmw.common.AudioTracks;
+package tmw.model.audio;
 
 /**
  * This class is the audioEngine that allows to play music/tunes according to situations.

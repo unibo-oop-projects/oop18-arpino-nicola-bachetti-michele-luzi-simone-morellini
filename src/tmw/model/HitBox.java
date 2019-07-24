@@ -1,4 +1,4 @@
-package tmw.core;
+package tmw.model;
 
 import tmw.common.P2d;
 

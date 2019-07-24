@@ -1,7 +1,7 @@
 package tmw.view;
 
 import tmw.common.P2d;
-import tmw.core.GameObject;
+import tmw.model.GameObject;
 
 /**
  * This is the camera interface. It has to show
