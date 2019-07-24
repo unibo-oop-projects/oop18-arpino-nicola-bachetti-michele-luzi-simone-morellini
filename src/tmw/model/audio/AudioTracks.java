@@ -1,4 +1,4 @@
-package tmw.common;
+package tmw.model.audio;
 
 public enum AudioTracks {
 	

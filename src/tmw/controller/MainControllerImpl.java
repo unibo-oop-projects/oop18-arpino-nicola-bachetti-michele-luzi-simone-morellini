@@ -1,10 +1,10 @@
 package tmw.controller;
 
 import javafx.animation.AnimationTimer;
-import tmw.common.AudioSfx;
-import tmw.core.AudioMasterImpl;
-import tmw.core.GameModel;
-import tmw.core.GameModelImpl;
+import tmw.model.GameModel;
+import tmw.model.GameModelImpl;
+import tmw.model.audio.AudioMasterImpl;
+import tmw.model.audio.AudioSfx;
 import tmw.view.MainView;
 
 public class MainControllerImpl implements MainController {

@@ -1,4 +1,4 @@
-package tmw.core;
+package tmw.model;
 
 public class GameModelImpl implements GameModel {
 
@@ -11,5 +11,5 @@ public class GameModelImpl implements GameModel {
 		// TODO Auto-generated method stub
 
 	}
-
+	
 }
