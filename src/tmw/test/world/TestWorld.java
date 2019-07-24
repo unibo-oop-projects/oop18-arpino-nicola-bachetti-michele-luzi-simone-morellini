@@ -1,0 +1,31 @@
+package tmw.test.world;
+
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+import org.junit.Test;
+
+import javafx.geometry.Rectangle2D;
+import tmw.common.P2d;
+import tmw.common.V2d;
+import tmw.model.GameObject;
+import tmw.model.GameObject.Type;
+import tmw.model.world.GameWorld;
+import tmw.model.world.GameWorldImpl;
+
+
+public class TestWorld {
+	
+	@Test
+	public void testObjPresence() {
+		GameWorld w = new GameWorldImpl(new Rectangle2D(0, 0, 800, 600));
+		
+		assertTrue(w.getObjects().isEmpty());
+		w.insertObj(new GameObject(Type.MILK, new P2d(0, 0), new V2d(0, 0), null));
+		assertTrue(!w.getObjects().isEmpty());
+		assertTrue(new P2d(0, 0).getX() == w.getObjects().get(0).getCurrentPos().getX());
+	}
+	
+}
