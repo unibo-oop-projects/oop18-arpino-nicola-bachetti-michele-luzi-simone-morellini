@@ -14,8 +14,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.*;
 import tmw.common.GameStatesList;
-import tmw.controller.GameSceneSelector;
-import tmw.controller.GameSceneSelectorImpl;
+import tmw.controller.GameStateSelector;
+import tmw.controller.GameStateSelectorImpl;
 
 public class MainViewImpl implements MainView{
 	
@@ -30,7 +30,6 @@ public class MainViewImpl implements MainView{
 	private GraphicsContext gc;
 	private int i = 0;
 	
-	private GameSceneSelector selector = new GameSceneSelectorImpl(this);
 	private Camera camera = new CameraImpl();
 	
 	
@@ -66,7 +65,8 @@ public class MainViewImpl implements MainView{
 
 	@Override
 	public void switchScene() {
-		selector.changeScene(GameStatesList.MAINMENU);
+	
+		//switch and then
 		this.display(mainStage);
 	}
 	

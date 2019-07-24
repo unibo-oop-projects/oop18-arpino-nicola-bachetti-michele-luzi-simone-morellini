@@ -1,6 +1,9 @@
 package theMilkWay;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import tmw.controller.MainControllerImpl;
 import tmw.view.MainViewImpl;
@@ -18,6 +21,12 @@ public class TheMilkWay extends Application {
 		final MainControllerImpl controller = new MainControllerImpl();
 		final MainViewImpl view = new MainViewImpl(primaryStage);
 		controller.startGame(view);
+
+		//anche BorderPane root = (BorderPane)FXMLLoader.load((new File("res/view/MenuView.fxml").toURI().toURL()));
+		BorderPane root = (BorderPane)FXMLLoader.load(getClass().getResource("/view/MenuView.fxml"));
+		Scene scene = new Scene(root);
+		primaryStage.setScene(scene);
+		primaryStage.show();
 	}
 
 }
