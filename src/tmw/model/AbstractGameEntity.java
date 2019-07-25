@@ -10,6 +10,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	private V2d vel;
 	private final Dimension2D dimension;
 	private int hp;
+	protected int timeToShoot;
 	
 	//Componente input
 	//Componente grafica
@@ -74,7 +75,6 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	public boolean intersect(GameEntity entity) {
 		return this.getBoundary().intersects(entity.getBoundary());
 	}
-	
 	
 	public abstract void shoot();
 	

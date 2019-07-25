@@ -8,26 +8,45 @@ import tmw.model.AbstractGameEntity;
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	
 	private final static int DEFAULT_HP_MILK = 100;
+	private final static int TIME_TO_SHOOT = 60;
 	private final static double DIMENSION_PROPORTION = 0.04;
 
 	public MilkEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
 		super(Type.MILK, pos, vel, DEFAULT_HP_MILK, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION));
-		
-		// TODO Auto-generated constructor stub
+		this.timeToShoot = TIME_TO_SHOOT;
+	}
+	
+	public synchronized Point2D getCentralPoint() {
+		final Point2D upperLeftCorner = new Point2D(this.getBoundary().getMinX(), this.getBoundary().getMinY());
+		final Point2D lowerLeftCorner = new Point2D(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
+		return upperLeftCorner.midpoint(lowerLeftCorner);
+	}
+	
+	public boolean ShootReady() {
+		return this.timeToShoot < 0;
 	}
 
 	@Override
 	public void shoot() {
 		// TODO Auto-generated method stub
-		
+		if(this.ShootReady()) {
+			this.timeToShoot = TIME_TO_SHOOT;
+		}
 	}
 	
 	@Override
 	public boolean thisIsTheEnd() {
 		// TODO Auto-generated method stub
 		return this.isAlive();
+	}
+
+	@Override
+	public void update(final Point2D newPosition, int timeForReload) {
+		// TODO Auto-generated method stub
+		this.setPos(newPosition);
+		this.timeToShoot -= timeForReload;
 	}
 
 }

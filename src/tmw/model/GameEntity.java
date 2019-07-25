@@ -19,8 +19,6 @@ public interface GameEntity {
 	
 	public void setPos(Point2D position);
 	
-	//Potrebbe servire un metodo add per le position e altro simile
-	
 	public void setVel(V2d vel);
 	
 	public void takeDamage(int damage);
