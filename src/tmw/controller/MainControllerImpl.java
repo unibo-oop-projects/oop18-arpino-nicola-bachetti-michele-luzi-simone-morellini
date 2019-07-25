@@ -22,12 +22,16 @@ public class MainControllerImpl implements MainController {
 		
 		new AnimationTimer() {
 			public void handle(long currentNanoTime) {
+				
+				//THIS SHOULD BE REMOVED??
 
 				// calculate time since last update.
 				double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
 				// input();
 				// model.update(elapsedTime);
-				view.render();
+				
+				//SHOULD CALL THE APPROPIATE CONTROLLER.RENDER METHOD
+				//view.render();
 				
 				lastNanoTime = currentNanoTime;
 				

@@ -2,48 +2,37 @@ package tmw.view;
 
 import javafx.application.Platform;
 import javafx.event.EventHandler;
+import javafx.geometry.Dimension2D;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.*;
-import tmw.common.GameStatesList;
-import tmw.controller.GameStateSelector;
-import tmw.controller.GameStateSelectorImpl;
 
 
-public class MainViewImpl implements MainView{
+public class MainViewImpl implements MainView{ 
 	
-	//IN TESTING 
-	
-	private Stage mainStage;
-	
-	private final Image icon = new Image("pandistelle_down.png");
-	private Group root = new Group();
-	private Scene myscene = new Scene(root);
-	private Canvas canvas = new Canvas(800, 600);
-	private GraphicsContext gc;
-	private int i = 0;
-	
-	private Camera camera = new CameraImpl();
+	private final Stage mainStage;
+	private final Group root;
+	private final Scene scene;
+	private final Canvas canvas;
+	private final GraphicsContext gc;
+	private final Camera camera;
+	private final Dimension2D gameRes;
 	
 	
-
-	public MainViewImpl(final Stage anyStage) {
+	public MainViewImpl(final Stage anyStage, Dimension2D gameViewRes) {
+		
+		//upper components to be initialized 
+		this.root = new Group();
+		this.camera = new ParallelCamera();
+		this.scene = new Scene(root);
 		this.mainStage = anyStage;
-		mainStage.setScene(myscene);
-		mainStage.setTitle("TheMilkWay");
-		root.getChildren().add(canvas);
-		gc = canvas.getGraphicsContext2D();
-		gc.drawImage(icon, 0, 0);
-		this.display(mainStage);
+		this.gameRes = gameViewRes;
+		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
+	    this.gc = canvas.getGraphicsContext2D();
+	    
 		mainStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
 			@Override
 			public void handle(WindowEvent event) {
@@ -58,20 +47,14 @@ public class MainViewImpl implements MainView{
 	}
 
 	@Override
-	public void render() {
-		this.i++;
-		gc.setFill(Color.WHITE);
-		gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
-		gc.drawImage(icon, i/2, i/2);
-
-	}
-
-
-
-	@Override
 	public Stage getStage() {
 		return this.mainStage;
 	}
 
+	@Override
+	public void render(Image objImage, Rectangle2D box) {
+		
+		return;
+	}
 
 }

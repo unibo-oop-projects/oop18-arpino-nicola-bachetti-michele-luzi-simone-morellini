@@ -2,6 +2,7 @@ package theMilkWay;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
@@ -26,7 +27,7 @@ public class TheMilkWay extends Application {
 
 //		final MainControllerImpl controller = new MainControllerImpl();
 		
-		final MainViewImpl view = new MainViewImpl(primaryStage);
+		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
 //		final GameControllerImpl controller = new GameControllerImpl(view);
 //		controller.init();
 

@@ -17,6 +17,7 @@ public class TestAudio {
 	@Test
 	public void testAudioCommands() {
 		
+		//this because javafx thread must start and initialize toolkit
 		final JFXPanel fxPanel = new JFXPanel();
 		
 		AudioMaster audio = new AudioMasterImpl();
