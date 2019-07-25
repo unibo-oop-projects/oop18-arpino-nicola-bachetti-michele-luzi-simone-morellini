@@ -13,13 +13,7 @@ import javafx.stage.Stage;
  *
  */
 public interface MainView {
-	
-	/**
-	 * Can show-up the stage
-	 * 
-	 * @param anyStage
-	 */
-	void display(final Stage anyStage);
+
 	
 	/**
 	 * Renders an object in a box that has a dimension and a position

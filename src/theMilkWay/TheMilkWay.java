@@ -25,24 +25,12 @@ public class TheMilkWay extends Application {
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
-		// TODO Auto-generated method stub
 
-
-//		final MainControllerImpl controller = new MainControllerImpl();
 		
 		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
-//		final GameControllerImpl controller = new GameControllerImpl(view);
-//		controller.init();
-
-		//anche BorderPane root = (BorderPane)FXMLLoader.load((new File("res/view/MenuView.fxml").toURI().toURL()));
-
-//		BorderPane root = (BorderPane)FXMLLoader.load(getClass().getResource("/view/MenuView.fxml"));
-//		Scene scene = new Scene(root);
-//		primaryStage.setScene(scene);
-		GameStateSelectorImpl stateSelector = new GameStateSelectorImpl(view);
-		MainController controller = new MainControllerImpl(view, stateSelector);
-		MenuControllerImpl menu = new MenuControllerImpl(stateSelector, controller);
-		//primaryStage.show();
+		final GameStateSelectorImpl stateSelector = new GameStateSelectorImpl(view);
+		final MainController controller = new MainControllerImpl(view, stateSelector);
+		final MenuControllerImpl menu = new MenuControllerImpl(stateSelector, controller);
 
 	}
 

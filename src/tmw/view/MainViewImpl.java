@@ -32,7 +32,7 @@ public class MainViewImpl implements MainView{
 		this.gameRes = gameViewRes;
 		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
 	    this.gc = canvas.getGraphicsContext2D();
-	    
+	    mainStage.show();
 		mainStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
 			@Override
 			public void handle(WindowEvent event) {
@@ -41,10 +41,6 @@ public class MainViewImpl implements MainView{
 		});
 	}
 
-	@Override
-	public void display(Stage anyStage) {
-		anyStage.show();
-	}
 
 	@Override
 	public Stage getStage() {
