@@ -9,7 +9,6 @@ public class GameObjectImpl implements GameObject  {
 	private Point2D pos;
 	private V2d vel;
 	private Dimension2D dimension;
-	//Classe innestate per evitare di dover aggiornare i dati della hitbox
 	
 	//Componente input
 	//Componente grafica
