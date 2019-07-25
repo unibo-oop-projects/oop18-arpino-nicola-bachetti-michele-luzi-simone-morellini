@@ -9,12 +9,12 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	
 	private final static int DEFAULT_HP_MILK = 100;
 	private final static int TIME_TO_SHOOT = 60;
-	private final static double DIMENSION_PROPORTION = 0.04;
+	private final static double DIMENSION_PROPORTION_MILK = 0.04;
 
 	public MilkEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
 		super(Type.MILK, pos, vel, DEFAULT_HP_MILK, 
-				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION, 
-								fieldSize.getHeight() * DIMENSION_PROPORTION));
+				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK, 
+								fieldSize.getHeight() * DIMENSION_PROPORTION_MILK));
 		this.timeToShoot = TIME_TO_SHOOT;
 	}
 	
@@ -47,6 +47,14 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		// TODO Auto-generated method stub
 		this.setPos(newPosition);
 		this.timeToShoot -= timeForReload;
+	}
+
+	@Override
+	public void heal(int amount) {
+		// TODO Auto-generated method stub
+		this.hp+=amount;
+		if(this.hp > DEFAULT_HP_MILK) 
+			this.hp = DEFAULT_HP_MILK;
 	}
 
 }

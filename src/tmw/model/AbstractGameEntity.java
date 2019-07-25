@@ -9,7 +9,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	private Point2D pos;
 	private V2d vel;
 	private final Dimension2D dimension;
-	private int hp;
+	protected int hp;
 	protected int timeToShoot;
 	
 	//Componente input
