@@ -1,5 +1,7 @@
 package tmw.model.audio;
 
+import javafx.scene.media.MediaPlayer;
+
 /**
  * This class is the audioEngine that allows to play music/tunes according to situations.
  * Is based on JavaFx media core, so uses both Media and AudioClip. Basically it provides
@@ -7,7 +9,7 @@ package tmw.model.audio;
  * notifications.
  * 
  * @author  Nicola Arpino
- * @version 1.2
+ * @version 1.3
  */
 
 public interface AudioMaster {
@@ -52,4 +54,28 @@ public interface AudioMaster {
 	 * @param track track to be played
 	 */
 	void playBackMusic(AudioTracks track);
+	
+	/**
+	 * Check if audioMaster is playing 
+	 * 
+	 * @return response
+	 */
+	boolean isPlaying();
+	
+	/**
+	 * Just mutes the audio
+	 */
+	void mutePlayer();
+	
+	/**
+	 * Removes mute
+	 */
+	void unMute();
+	
+	/**
+	 * Gets the mediaPlayer 
+	 * 
+	 * @return player
+	 */
+	MediaPlayer getPlayer();
 }
