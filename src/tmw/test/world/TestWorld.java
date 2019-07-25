@@ -9,7 +9,6 @@ import org.junit.Test;
 
 import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
-import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.GameObject;
 import tmw.model.GameObject.Type;
@@ -25,9 +24,11 @@ public class TestWorld {
 		GameWorld w = new GameWorldImpl(new Rectangle2D(0, 0, 800, 600));
 		
 		assertTrue(w.getObjects().isEmpty());
-		w.insertObj(new GameObjectImpl(Type.MILK, new Point2D(0, 0), new V2d(0, 0)));
+		GameObject obj = new GameObjectImpl(Type.MILK, new Point2D(0, 0), new V2d(0, 0));
+		w.insertObj(obj);
 		assertTrue(!w.getObjects().isEmpty());
-		assertTrue(new P2d(0, 0).getX() == w.getObjects().get(0).getCurrentPos().getX());
+		assertTrue(new Point2D(0, 0).distance(obj.getCurrentPos()) == 0 );
+		assertTrue(w.getWorldArea().contains(obj.getCurrentPos()));
 	}
 	
 }
