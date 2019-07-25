@@ -11,8 +11,7 @@ import tmw.common.V2d;
  * 
  * @version 1.0
  */
-public interface GameObject {
-	
+public interface GameEntity {
 	
 	public static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET, BOSS }
 	
@@ -24,10 +23,18 @@ public interface GameObject {
 	
 	public void setVel(V2d vel);
 	
+	public void takeDamage(int damage);
+	
+	public boolean isAlive();
+	
 	public Rectangle2D getBoundary();
 	
 	public Point2D getCurrentPos();
 	
+	public Dimension2D getDimension();
+	
 	public V2d getCurrentVel();
+	
+	public boolean intersect(GameEntity entity);
 
 }

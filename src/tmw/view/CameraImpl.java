@@ -2,7 +2,7 @@ package tmw.view;
 
 import javafx.geometry.Point2D;
 import tmw.common.V2d;
-import tmw.model.GameObject;
+import tmw.model.GameEntity;
 
 /**
  * This is the camera class. It has to show
@@ -30,7 +30,7 @@ public class CameraImpl implements Camera {
 		
 	}
 	
-	public void matchToObject(GameObject obj) {
+	public void matchToObject(GameEntity obj) {
 		this.velocity = obj.getCurrentVel();
 		this.position = obj.getCurrentPos();
 	}

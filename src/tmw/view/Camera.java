@@ -1,6 +1,6 @@
 package tmw.view;
 
-import tmw.model.GameObject;
+import tmw.model.GameEntity;
 
 import javafx.geometry.Point2D;
 
@@ -21,7 +21,7 @@ public interface Camera {
 	 * 
 	 * @param obj the link object
 	 */
-	public void matchToObject(GameObject obj);
+	public void matchToObject(GameEntity obj);
 	
 	
 	/**
