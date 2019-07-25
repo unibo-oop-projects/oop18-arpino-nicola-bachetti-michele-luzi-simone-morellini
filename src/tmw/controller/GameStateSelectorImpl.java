@@ -1,9 +1,8 @@
 package tmw.controller;
 
 
-import javafx.fxml.FXMLLoader;
+
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 import tmw.common.GameStatesList;
 import tmw.view.MainView;
 import tmw.view.menu.MenuView;
@@ -41,7 +40,7 @@ public class GameStateSelectorImpl implements GameStateSelector{
 		
 		//this.mainView = view;
 		//this.mainModel = model;
-		this.CurrentGameState = DEFAULT_STATE;
+		this.CurrentGameState = MAINMENU;
 		stageController = new StageControllerImpl(view.getStage());
 	}
 	
@@ -82,6 +81,15 @@ public class GameStateSelectorImpl implements GameStateSelector{
 			} catch (IOException e) {
 				e.printStackTrace(); // da rivedere 
 			}
+		}
+		case LEVEL1:{
+			//finding the right view about level1
+		}
+		case LEVEL2:{
+			//finding the right view about level1
+		}
+		case LEVELBOSS:{
+			//finding the right view about level1
 		}
 		default:
 			break;

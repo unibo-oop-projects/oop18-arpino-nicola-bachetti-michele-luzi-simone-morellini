@@ -22,9 +22,18 @@ public enum GameStatesList {
 	OPTION(MAINMENU_TRACK),
 	
 	/**
-	 * Level state
+	 * Level chose state
 	 */
-	LEVEL(MAINMENU_TRACK);
+	LEVEL(MAINMENU_TRACK),
+	
+	
+	LEVEL1(MAINMENU_TRACK),
+	
+	
+	LEVEL2(MAINMENU_TRACK),
+	
+	
+	LEVELBOSS(MAINMENU_TRACK);
 	
 	private final AudioTracks trak;
 	
