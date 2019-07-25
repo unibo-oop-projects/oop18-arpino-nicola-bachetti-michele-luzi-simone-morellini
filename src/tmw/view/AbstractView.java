@@ -7,8 +7,8 @@ import javafx.scene.Scene;
 public abstract class AbstractView {
 	
 	private Scene scene;
-	private static final int MIN_WIDHT = 250;
-	private static final int MIN_HEIGHT = 350;
+	private static final int MIN_WIDHT = 450;
+	private static final int MIN_HEIGHT = 450;
 	/*
 	private static final int PREF_WIDHT = 380;
 	private static final int PREF_HEIGHT = 400;

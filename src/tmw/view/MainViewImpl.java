@@ -23,7 +23,7 @@ public class MainViewImpl implements MainView{
 	
 	private Stage mainStage;
 	
-	private final Image icon = new Image("pandistelle_down.png");
+	private final Image icon = new Image("/images/pandistelle_down.png");
 	private Group root = new Group();
 	private Scene myscene = new Scene(root);
 	private Canvas canvas = new Canvas(800, 600);
