@@ -101,6 +101,11 @@ public class GameStateSelectorImpl implements GameStateSelector{
 	@Override
 	public GameStatesList getCurrentGameState() {
 		return this.CurrentGameState;
+	}
+
+	@Override
+	public Scene getScene() {
+		return this.scene;
 	};
 	
 }

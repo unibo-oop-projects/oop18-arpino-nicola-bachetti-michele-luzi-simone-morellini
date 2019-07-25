@@ -1,7 +1,6 @@
 package tmw.controller;
 
 import java.util.Optional;
-
 import tmw.common.GameStatesList;
 import tmw.view.MainView;
 
@@ -41,6 +40,18 @@ public class MainControllerImpl implements MainController {
 			optionalGame.get().stopGame();
 			optionalGame = Optional.empty();
 		}
+	}
+
+	@Override
+	public void gotoGame() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void gotoNextLevel() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

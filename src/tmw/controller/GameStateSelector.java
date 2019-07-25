@@ -1,5 +1,6 @@
 package tmw.controller;
 
+import javafx.scene.Scene;
 import tmw.common.GameStatesList;
 
 /**
@@ -29,4 +30,6 @@ public interface GameStateSelector {
 	 * @return currentState
 	 */
 	public GameStatesList getCurrentGameState();
+	
+	public Scene getScene();
 }

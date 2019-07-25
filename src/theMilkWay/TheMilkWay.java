@@ -10,7 +10,10 @@ import tmw.common.GameStatesList;
 import tmw.controller.GameControllerImpl;
 import tmw.controller.GameStateSelector;
 import tmw.controller.GameStateSelectorImpl;
+import tmw.controller.MainController;
 import tmw.controller.MainControllerImpl;
+import tmw.controller.MenuController;
+import tmw.controller.MenuControllerImpl;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {
@@ -36,7 +39,8 @@ public class TheMilkWay extends Application {
 //		Scene scene = new Scene(root);
 //		primaryStage.setScene(scene);
 		GameStateSelectorImpl stateSelector = new GameStateSelectorImpl(view);
-		stateSelector.changeScene(GameStatesList.MAINMENU);
+		MainController controller = new MainControllerImpl(view, stateSelector);
+		MenuControllerImpl menu = new MenuControllerImpl(stateSelector, controller);
 		//primaryStage.show();
 
 	}

@@ -10,6 +10,10 @@ public interface MainController {
 	
 	void gotoGameOver();
 	
+	void gotoGame();
+	
+	void gotoNextLevel();
+	
 	
 	
 
