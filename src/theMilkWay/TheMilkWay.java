@@ -32,6 +32,11 @@ public class TheMilkWay extends Application {
 		final MainController controller = new MainControllerImpl(view, stateSelector);
 		final MenuControllerImpl menu = new MenuControllerImpl(stateSelector, controller);
 
+		BorderPane root = (BorderPane)FXMLLoader.load(getClass().getResource("/view/MenuView.fxml"));
+		Scene scene = new Scene(root);
+		primaryStage.setScene(scene);
+		primaryStage.setMinHeight(450);
+		primaryStage.setMinWidth(450);
 	}
 
 }
