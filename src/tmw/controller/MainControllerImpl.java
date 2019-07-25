@@ -1,39 +1,57 @@
 package tmw.controller;
 
-import javafx.animation.AnimationTimer;
-import tmw.model.GameModel;
-import tmw.model.GameModelImpl;
-import tmw.model.audio.AudioMasterImpl;
-import tmw.model.audio.AudioSfx;
+import java.util.Optional;
+import tmw.common.GameStatesList;
 import tmw.view.MainView;
 
 public class MainControllerImpl implements MainController {
-
-	private MainView view;
-	private Long lastNanoTime = new Long(System.nanoTime());
-	private GameModel model = new GameModelImpl();
+	
+	private final MainView view;
+	private final GameStateSelector selector ;
+	private Optional<GameControllerImpl> optionalGame = Optional.empty();
+	
+	public MainControllerImpl(MainView view, GameStateSelector selector) {
+		this.view = view;
+		this.selector = selector;
+	}
 
 	@Override
-	public void startGame(MainView view) {
-		this.view = view;
+	public void gotoLevel() {
+		selector.changeScene(GameStatesList.LEVEL);
 		
-		Thread audio = new Thread(new AudioMasterImpl());
-		audio.start();
-		
-		new AnimationTimer() {
-			public void handle(long currentNanoTime) {
+	}
 
-				// calculate time since last update.
-				double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
-				// input();
-				// model.update(elapsedTime);
-				view.render();
-				
-				lastNanoTime = currentNanoTime;
-				
-				System.out.println(elapsedTime);
-			}
-		}.start();
+	@Override
+	public void gotoMenu() {
+		stopGame();
+		selector.changeScene(GameStatesList.MAINMENU);
+		
+	}
+
+	@Override
+	public void gotoGameOver() {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	private void stopGame() {
+		if (optionalGame.isPresent()) {
+			optionalGame.get().stopGame();
+			optionalGame = Optional.empty();
+		}
+	}
+
+	@Override
+	public void gotoGame() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void gotoNextLevel() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

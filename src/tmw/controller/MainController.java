@@ -1,9 +1,20 @@
 package tmw.controller;
 
-import tmw.view.MainView;
+
 
 public interface MainController {
 
-	void startGame(MainView view);
+	void gotoLevel();
+	
+	void gotoMenu();
+	
+	void gotoGameOver();
+	
+	void gotoGame();
+	
+	void gotoNextLevel();
+	
+	
+	
 
 }
