@@ -4,8 +4,6 @@ package tmw.controller;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import tmw.common.GameStatesList;
-import tmw.view.MainView;
 import tmw.view.menu.MenuView;
 
 public class MenuControllerImpl implements MenuController{

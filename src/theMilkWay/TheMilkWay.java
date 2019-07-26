@@ -1,19 +1,11 @@
 package theMilkWay;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Dimension2D;
-import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-
-import tmw.common.GameStatesList;
-import tmw.controller.GameControllerImpl;
-import tmw.controller.GameStateSelector;
 import tmw.controller.GameStateSelectorImpl;
 import tmw.controller.MainController;
 import tmw.controller.MainControllerImpl;
-import tmw.controller.MenuController;
 import tmw.controller.MenuControllerImpl;
 import tmw.controller.StageController;
 import tmw.controller.StageControllerImpl;
