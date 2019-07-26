@@ -1,0 +1,119 @@
+package tmw.test.camera;
+
+import java.io.File;
+
+import org.junit.platform.commons.util.BlacklistedExceptions;
+
+import com.sun.xml.internal.ws.api.streaming.XMLStreamReaderFactory.Default;
+
+import javafx.application.Platform;
+import javafx.event.EventHandler;
+import javafx.geometry.Dimension2D;
+import javafx.geometry.Point2D;
+import javafx.geometry.Pos;
+import javafx.scene.Camera;
+import javafx.scene.Group;
+import javafx.scene.ParallelCamera;
+import javafx.scene.Scene;
+import javafx.scene.SubScene;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
+import tmw.common.V2d;
+import tmw.controller.camera.CameraController;
+import tmw.model.GameObject;
+import tmw.model.GameObject.Type;
+import tmw.model.GameObjectImpl;
+
+/**
+ * This class is a simple wiew in which there is a camera.
+ * It's goal is to check, by starting this view in the game,
+ * if the camera follows an object moving.
+ * 
+ * @author Nicola Arpino
+ * @version 1.0
+ */
+public class TestViewCamera {
+
+	private final Stage mainStage;
+	private final Group root;
+	private final Scene scene;
+	private final Canvas canvas;
+	private final GraphicsContext gc;
+	private final Camera camera;
+	private final Dimension2D gameRes;
+	private final CameraController cameraController;
+	private final SubScene sub;
+	private final StackPane stack;
+	
+	private int i = 0;
+	
+	/**
+	 * Public constructor 
+	 * 
+	 * @param anyStage stage of the javafx application
+	 * @param gameViewRes game resolution
+	 */
+	
+	public TestViewCamera(final Stage anyStage, Dimension2D gameViewRes) {
+		this.gameRes = gameViewRes;
+		this.root = new Group();
+		this.camera = new ParallelCamera();
+		this.stack = new StackPane();
+		this.scene = new Scene(stack, gameViewRes.getWidth(), gameRes.getHeight());
+		this.sub = new SubScene(root, 100, 100);
+		//this.sub.setCamera(camera);
+		this.sub.setFill(Color.BLACK);
+		this.mainStage = anyStage;
+		this.cameraController = new CameraController(camera);
+		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
+	    this.gc = canvas.getGraphicsContext2D();
+	    this.stack.getChildren().addAll(sub,canvas);
+	    this.sub.setLayoutX(this.scene.getX());
+	    this.sub.setLayoutY(this.scene.getY());
+	    this.scene.setCamera(camera);
+	    mainStage.setScene(scene);
+	    mainStage.show();
+	    
+	    //call the test method
+	    this.testFollowing();
+	    
+		mainStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+			@Override
+			public void handle(WindowEvent event) {
+				Platform.exit();	
+			}
+		});
+	}
+	
+	/**
+	 * This is the test method. It moves an object and
+	 * according to his position, moves also camera.
+	 * 
+	 */
+	public void testFollowing() {
+		
+		GameObject obj = new GameObjectImpl(Type.STELLE, new Point2D(i, i), new V2d(0, 0));
+		this.scene.setFill(Color.BLUE);
+			
+		scene.setOnKeyPressed(e -> {
+		    if (e.getCode() == KeyCode.SPACE) {
+		    	obj.setPos(new Point2D(i, i));
+				this.gc.drawImage(new Image("pandistelle_down.png"), i, i);
+				this.cameraController.followEntiy(new Point2D(obj.getCurrentPos().getX() - gameRes.getWidth()/2, obj.getCurrentPos().getY() - gameRes.getHeight()/2));
+				System.out.println("CAMERA POS" + this.cameraController.getCamPosition().toString());
+				System.out.println("PLAYER POS" + obj.getCurrentPos().toString());
+				//this.sub.setTranslateX(this.cameraController.getCamPosition().getX());
+				//this.sub.setTranslateY(this.cameraController.getCamPosition().getY());
+				this.gc.restore();
+				i++;
+		    }
+		});
+	}
+}

@@ -15,6 +15,7 @@ import tmw.model.GameObject;
  */
 public class CameraController {
 	
+	
 	private final Camera camera;
 	private double posX;
 	private double posY;
@@ -27,17 +28,15 @@ public class CameraController {
 	
 	/**
 	 * This method should be called each time
-	 * obj changes it's position. In this way 
-	 * camera follows the obj
+	 * obj changes it's position.
 	 * 
-	 * @param obj obj to follow
+	 * @param pos pos to reach
 	 */
-	public void followEntiy(final GameObject obj) {
-		final Point2D objPos = obj.getCurrentPos();
-		this.camera.setTranslateX(objPos.getX());
-		this.camera.setTranslateY(objPos.getY());
-		this.posX = objPos.getX();
-		this.posY = objPos.getY();
+	public void followEntiy(final Point2D pos) {
+		this.camera.setTranslateX(pos.getX());
+		this.camera.setTranslateY(pos.getY());
+		this.posX = pos.getX();
+		this.posY = pos.getY();
 	}
 	
 	/**

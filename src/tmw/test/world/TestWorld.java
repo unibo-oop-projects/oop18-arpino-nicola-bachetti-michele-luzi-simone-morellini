@@ -23,6 +23,7 @@ public class TestWorld {
 	public void testObjPresence() {
 		GameWorld w = new GameWorldImpl(new Rectangle2D(0, 0, 800, 600));
 		
+		//initially no object should exist
 		assertTrue(w.getObjects().isEmpty());
 		GameObject obj = new GameObjectImpl(Type.MILK, new Point2D(0, 0), new V2d(0, 0));
 		w.insertObj(obj);

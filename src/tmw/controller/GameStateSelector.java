@@ -6,7 +6,7 @@ import tmw.common.GameStatesList;
 /**
  * Interface for a gameSelector. This class knows 
  * gameStates ( such as menu or level one ) and allows to 
- * select the proper one by switching scene in the PrimaryStage and
+ * select the proper one by switching scene in the mainWiew and
  * changing the current GameWorld.
  * 
  * @author  Nicola Arpino
