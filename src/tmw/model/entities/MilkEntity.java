@@ -9,6 +9,4 @@ public interface MilkEntity {
 	public void update(final Point2D newPosition, int timeForReload);
 	
 	public void heal(int amount);
-	
-	public void shoot();
 }

@@ -4,6 +4,7 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
+import tmw.model.GameEntity;
 
 public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity {
 	
@@ -23,23 +24,31 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 	public BulletEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
 		this(pos, vel, fieldSize, DEFAULT_DAMAGE);
 	}
+	
+	@Override
+	public boolean intersect(GameEntity entity) {
+		// TODO Auto-generated method stub
+		if(super.intersect(entity)) {
+			this.takeDamage(this.hp);
+			return true;
+		}
+		
+		return false;
+	}
 
 	@Override
-	public void update() {
+	public void update(final Point2D newPosition) {
 		// TODO Auto-generated method stub
-
+		this.setPos(newPosition);
 	}
 
 	@Override
 	public int getDamage() {
 		// TODO Auto-generated method stub
-		return 0;
+		return this.damage;
 	}
 
 	@Override
-	public void shoot() {
-		// TODO Auto-generated method stub
-
-	}
+	public void shoot() { }
 
 }
