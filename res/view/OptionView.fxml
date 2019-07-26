@@ -42,7 +42,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <CheckBox fx:id="muteCheckBox" mnemonicParsing="false" text="Mute" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <CheckBox fx:id="muteCheckBox" mnemonicParsing="false" text="Mute" textFill="WHITE" onAction="#muteVolume" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <font>
                   <Font size="18.0" />
                </font>
@@ -58,7 +58,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Slider>
-            <CheckBox fx:id="FullscreenCheckBox" mnemonicParsing="false" text="Fullscreen" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <CheckBox fx:id="fullScreenCheckBox" mnemonicParsing="false" text="Fullscreen" textFill="WHITE" onAction="#fullScreen" GridPane.columnIndex="1" GridPane.rowIndex="4">
                <font>
                   <Font size="18.0" />
                </font>
@@ -69,7 +69,7 @@
                   <Insets />
                </GridPane.margin>
             </CheckBox>
-            <Button fx:id="saveButton" minWidth="100.0" mnemonicParsing="false" text="Save" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <Button fx:id="saveButton" minWidth="100.0" mnemonicParsing="false" text="Save" GridPane.columnIndex="1" onAction="#save" GridPane.rowIndex="5">
                <font>
                   <Font size="20.0" />
                </font>
@@ -80,7 +80,7 @@
                   <Insets left="20.0" />
                </GridPane.margin>
             </Button>
-            <Button fx:id="backButton" alignment="BOTTOM_RIGHT" contentDisplay="TOP" mnemonicParsing="false" text="Back" GridPane.columnIndex="3" GridPane.rowIndex="6">
+            <Button fx:id="backButton" alignment="BOTTOM_RIGHT" contentDisplay="TOP" mnemonicParsing="false" text="Back" onAction="#goBack" GridPane.columnIndex="3" GridPane.rowIndex="6">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>

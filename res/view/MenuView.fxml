@@ -46,7 +46,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button fx:id="playButton" minWidth="140.0" mnemonicParsing="false" text="Play" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Button fx:id="playButton" minWidth="140.0" mnemonicParsing="false" text="Play" onAction="#toLevelMenu" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -54,7 +54,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="optionButton" minWidth="140.0" mnemonicParsing="false" text="Option" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Button fx:id="optionButton" minWidth="140.0" mnemonicParsing="false" text="Option" onAction="#toOption" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -62,7 +62,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="exitButton" minWidth="140.0" mnemonicParsing="false" text="Exit" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Button fx:id="exitButton" minWidth="140.0" mnemonicParsing="false" text="Exit" onAction="#quit" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>

@@ -20,7 +20,7 @@ import tmw.common.GameStatesList;
  * @version 1.3
  */
 
-public class AudioMasterImpl implements AudioMaster, Observer, Runnable{
+public class AudioMasterImpl implements AudioMaster, Observer{
 	
 	private static double MINVOLUME = 0.02;
 	private static double MAXVOLUME = 2.00;

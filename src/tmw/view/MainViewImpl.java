@@ -53,4 +53,10 @@ public class MainViewImpl implements MainView{
 		return;
 	}
 
+
+	@Override
+	public void exit() {
+		Platform.exit();
+	}
+
 }

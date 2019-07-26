@@ -15,6 +15,8 @@ import tmw.controller.MainController;
 import tmw.controller.MainControllerImpl;
 import tmw.controller.MenuController;
 import tmw.controller.MenuControllerImpl;
+import tmw.controller.StageController;
+import tmw.controller.StageControllerImpl;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {
@@ -28,15 +30,17 @@ public class TheMilkWay extends Application {
 
 		
 		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
+		final StageController stageController = new StageControllerImpl(primaryStage);
 		final GameStateSelectorImpl stateSelector = new GameStateSelectorImpl(view);
 		final MainController controller = new MainControllerImpl(view, stateSelector);
-		final MenuControllerImpl menu = new MenuControllerImpl(stateSelector, controller);
+		final MenuControllerImpl menu = new MenuControllerImpl(stageController, controller);
+		menu.start();
 
-		BorderPane root = (BorderPane)FXMLLoader.load(getClass().getResource("/view/MenuView.fxml"));
-		Scene scene = new Scene(root);
-		primaryStage.setScene(scene);
-		primaryStage.setMinHeight(450);
-		primaryStage.setMinWidth(450);
+//		BorderPane root = (BorderPane)FXMLLoader.load(getClass().getResource("/view/MenuView.fxml"));
+//		Scene scene = new Scene(root);
+//		primaryStage.setScene(scene);
+//		primaryStage.setMinHeight(450);
+//		primaryStage.setMinWidth(450);
 	}
 
 }

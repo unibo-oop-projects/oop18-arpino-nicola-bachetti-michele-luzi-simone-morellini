@@ -1,38 +1,51 @@
 package tmw.controller;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.JButton;
 
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import tmw.common.GameStatesList;
 import tmw.view.MainView;
+import tmw.view.menu.MenuView;
 
 public class MenuControllerImpl implements MenuController{
 	
-	private final GameStateSelector selector;
+	private final StageController stageController;
 	private final MainController controller;
 	private Scene scene;
 	@FXML
-	private JButton PlayButton;
+	private Button playButton;
+	@FXML
+	private Button optionButton;
+	@FXML
+	private Button exitButton;
 
-	public MenuControllerImpl(GameStateSelectorImpl selector, MainController controller) {
-		this.selector = selector;
-		this.scene = selector.getScene();
+	public MenuControllerImpl(StageController stage , MainController controller) {
+		this.stageController = stage;
+		this.scene = stageController.getScene();
 		this.controller = controller;
-		selector.changeScene(GameStatesList.MAINMENU);
+	}
+
+	@Override
+	public void start() {
+		this.stageController.setScene(new MenuView(this).getScene());
+	}
+
+	@Override
+	public void toLevelMenu() {
+		//new LevelControllerImpl(stageController,Controller).start();
+		
+	}
+
+	@Override
+	public void toOption() {
+		new OptionControllerImpl(stageController,controller).start();
+		
+	}
+
+	@Override
+	public void quit() {
+		this.controller.exit();
 	}
 	
-	void pressPlay() {
-		PlayButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				controller.gotoLevel();
-				
-			}
-		});
-	}
 }

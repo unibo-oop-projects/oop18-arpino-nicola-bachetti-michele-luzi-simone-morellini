@@ -50,12 +50,12 @@ public class GameStateSelectorImpl implements GameStateSelector{
 
 		switch (state) {
 		case MAINMENU:{
-			 try {
-				MenuView menuView = new MenuView();
-				this.scene = menuView.getScene();
-			} catch (IOException e) {
-				e.printStackTrace(); // da rivedere 
-			}
+//			 try {
+//				MenuView menuView = new MenuView();
+//				this.scene = menuView.getScene();
+//			} catch (IOException e) {
+//				e.printStackTrace(); // da rivedere 
+//			}
 			this.CurrentGameState = GameStatesList.MAINMENU;
 		}
 			break;
@@ -66,21 +66,21 @@ public class GameStateSelectorImpl implements GameStateSelector{
 		}
 		
 		case OPTION:{
-			try {
-				OptionView option = new OptionView();
-				this.scene = option.getScene();
-			} catch (IOException e) {
-				e.printStackTrace(); // da rivedere 
-			}
+//			try {
+//				OptionView option = new OptionView();
+//				this.scene = option.getScene();
+//			} catch (IOException e) {
+//				e.printStackTrace(); // da rivedere 
+//			}
 			this.CurrentGameState = GameStatesList.OPTION;
 		}
 		case LEVEL:{
-			try {
-				SelectLevelView level = new SelectLevelView();
-				this.scene = level.getScene();
-			} catch (IOException e) {
-				e.printStackTrace(); // da rivedere 
-			}
+//			try {
+//				SelectLevelView level = new SelectLevelView();
+//				this.scene = level.getScene();
+//			} catch (IOException e) {
+//				e.printStackTrace(); // da rivedere 
+//			}
 		}
 		case LEVEL1:{
 			//finding the right view about level1
