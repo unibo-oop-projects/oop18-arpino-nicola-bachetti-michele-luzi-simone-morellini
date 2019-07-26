@@ -2,7 +2,6 @@ package tmw.controller.camera;
 
 import javafx.geometry.Point2D;
 import javafx.scene.Camera;
-import tmw.model.GameObject;
 
 /**
  * Simple controller for a camera. Camera is intended to be
@@ -28,7 +27,7 @@ public class CameraController {
 	
 	/**
 	 * This method should be called each time
-	 * obj changes it's position.
+	 * the position of a entity changes.
 	 * 
 	 * @param pos pos to reach
 	 */
