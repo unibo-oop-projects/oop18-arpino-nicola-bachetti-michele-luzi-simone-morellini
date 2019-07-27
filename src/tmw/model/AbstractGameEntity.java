@@ -76,8 +76,6 @@ public abstract class AbstractGameEntity implements GameEntity  {
 		return this.getBoundary().intersects(entity.getBoundary());
 	}
 	
-	public abstract void shoot();
-	
 	/*								DA VEDERE L'UTILITA'
 	public void flipVelOnY(){
 		this.vel = new V2d(vel.x, -vel.y);
