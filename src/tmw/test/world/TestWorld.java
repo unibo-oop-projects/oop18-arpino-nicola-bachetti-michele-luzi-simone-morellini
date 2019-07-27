@@ -30,6 +30,9 @@ public class TestWorld {
 		assertTrue(!w.getObjects().isEmpty());
 		assertTrue(new Point2D(0, 0).distance(obj.getCurrentPos()) == 0 );
 		assertTrue(w.getWorldArea().contains(obj.getCurrentPos()));
+		
+		//move obj
+		//assert that is outside
 	}
 	
 }

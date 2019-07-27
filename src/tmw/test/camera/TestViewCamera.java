@@ -51,8 +51,10 @@ public class TestViewCamera {
 	private final Camera camera;
 	private final Dimension2D gameRes;
 	private final CameraController cameraController;
-	//private final SubScene subScene;
 	private final StackPane stack;
+	
+	//used to center player on the screen
+	private final Dimension2D deltaPosition = new Dimension2D(16, 16);
 	
 	//HUD
 	private final BorderPane hud;
@@ -71,14 +73,12 @@ public class TestViewCamera {
 		this.root = new Group();
 		this.camera = new ParallelCamera();
 		this.stack = new StackPane();
-		this.scene = new Scene(stack, gameViewRes.getWidth()-100, gameRes.getHeight()-100);
-//		this.subScene = new SubScene(root, gameViewRes.getWidth(), gameRes.getHeight());
-//		this.subScene.setFill(Color.BISQUE);
+		this.scene = new Scene(stack, gameViewRes.getWidth(), gameRes.getHeight());
 		this.mainStage = anyStage;
 		this.cameraController = new CameraController(camera);
 		
 		//canvas
-		this.canvas = new Canvas(this.gameRes.getWidth()-100, this.gameRes.getHeight()-100);
+		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
 	    this.gc = canvas.getGraphicsContext2D();
 	    
 	    //hud
@@ -88,8 +88,7 @@ public class TestViewCamera {
 	    this.hud.setBottom(bottomHud);
 	    
 	    //stack
-	    this.stack.getChildren().addAll(hud,canvas);
-	    
+	    this.stack.getChildren().addAll(hud,canvas); 
 	    this.scene.setCamera(camera);
 	    mainStage.setScene(scene);
 	    mainStage.show();
@@ -114,12 +113,14 @@ public class TestViewCamera {
 		
 		GameObject obj = new GameObjectImpl(Type.STELLE, new Point2D(i, i), new V2d(0, 0));
 		this.scene.setFill(Color.BLACK);
-			
+		Image back = new Image("background/simple.jpg");
+		this.gc.drawImage(back,0,0);
+		
 		scene.setOnKeyPressed(e -> {
 		    if (e.getCode() == KeyCode.SPACE) {
 		    	obj.setPos(new Point2D(i, i));
 				this.gc.drawImage(new Image("pandistelle_down.png"), i, i);
-				this.cameraController.followEntiy(new Point2D(obj.getCurrentPos().getX() - gameRes.getWidth()/2, obj.getCurrentPos().getY() - gameRes.getHeight()/2));
+				this.cameraController.followEntiy(new Point2D(obj.getCurrentPos().getX() - (gameRes.getWidth())/2 + deltaPosition.getWidth(), obj.getCurrentPos().getY() - gameRes.getHeight()/2 + deltaPosition.getHeight()));
 				
 				System.out.println("CAMERA POS" + this.cameraController.getCamPosition().toString());
 				System.out.println("PLAYER POS" + obj.getCurrentPos().toString());
@@ -127,8 +128,6 @@ public class TestViewCamera {
 				//hud follows camera
 				this.hud.setTranslateX(this.cameraController.getCamPosition().getX());
 				this.hud.setTranslateY(this.cameraController.getCamPosition().getY());
-				
-				this.gc.restore();
 				i++;
 		    }
 		});
