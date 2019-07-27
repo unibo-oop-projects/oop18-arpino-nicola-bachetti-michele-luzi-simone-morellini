@@ -9,8 +9,8 @@ import tmw.view.MainView;
 public class GameControllerImpl implements GameController{
 
 	private MainView view;
-	private Long lastNanoTime;
 	private GameModel model;
+	private Long lastNanoTime;
 	private final Thread audio;
 	private AnimationTimer animationTimer = new AnimationTimer() {
 		

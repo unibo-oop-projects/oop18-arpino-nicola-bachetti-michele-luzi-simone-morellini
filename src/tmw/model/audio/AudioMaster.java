@@ -12,7 +12,7 @@ import javafx.scene.media.MediaPlayer;
  * @version 1.3
  */
 
-public interface AudioMaster {
+public interface AudioMaster extends Runnable{
 	
 	/**
 	 * Initialize default audioMaster

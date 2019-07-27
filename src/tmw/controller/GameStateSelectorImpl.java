@@ -1,17 +1,9 @@
 package tmw.controller;
 
-
-
 import javafx.scene.Scene;
 import tmw.common.GameStatesList;
 import tmw.view.MainView;
-import tmw.view.menu.MenuView;
-import tmw.view.menu.OptionView;
-import tmw.view.menu.SelectLevelView;
-
 import static tmw.common.GameStatesList.*;
-
-import java.io.IOException;
 
 public class GameStateSelectorImpl implements GameStateSelector{
 	
@@ -21,8 +13,7 @@ public class GameStateSelectorImpl implements GameStateSelector{
 	 * @author  Nicola Arpino
 	 * @version 1.1
 	 */
-	
-	private static final GameStatesList DEFAULT_STATE = MAINMENU;
+
 
 	//private final MainView mainView;
 	//private final GameModel mainModel;
@@ -50,12 +41,14 @@ public class GameStateSelectorImpl implements GameStateSelector{
 
 		switch (state) {
 		case MAINMENU:{
-			 try {
-				MenuView menuView = new MenuView();
-				this.scene = menuView.getScene();
-			} catch (IOException e) {
-				e.printStackTrace(); // da rivedere 
-			}
+
+//			 try {
+//				MenuView menuView = new MenuView();
+//				this.scene = menuView.getScene();
+//			} catch (IOException e) {
+//				e.printStackTrace(); // da rivedere 
+//			}
+
 			this.CurrentGameState = GameStatesList.MAINMENU;
 		}
 			break;
@@ -66,21 +59,22 @@ public class GameStateSelectorImpl implements GameStateSelector{
 		}
 		
 		case OPTION:{
-			try {
-				OptionView option = new OptionView();
-				this.scene = option.getScene();
-			} catch (IOException e) {
-				e.printStackTrace(); // da rivedere 
-			}
+//			try {
+//				OptionView option = new OptionView();
+//				this.scene = option.getScene();
+//			} catch (IOException e) {
+//				e.printStackTrace(); // da rivedere 
+//			}
 			this.CurrentGameState = GameStatesList.OPTION;
 		}
 		case LEVEL:{
-			try {
-				SelectLevelView level = new SelectLevelView();
-				this.scene = level.getScene();
-			} catch (IOException e) {
-				e.printStackTrace(); // da rivedere 
-			}
+//			try {
+//				SelectLevelView level = new SelectLevelView();
+//				this.scene = level.getScene();
+//			} catch (IOException e) {
+//				e.printStackTrace(); // da rivedere 
+//			}
+
 		}
 		case LEVEL1:{
 			//finding the right view about level1

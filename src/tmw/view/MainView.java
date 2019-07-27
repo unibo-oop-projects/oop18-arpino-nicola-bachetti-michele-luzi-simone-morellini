@@ -30,4 +30,7 @@ public interface MainView {
 	 * @return current stage
 	 */
 	Stage getStage();
+	
+	
+	void exit();
 }

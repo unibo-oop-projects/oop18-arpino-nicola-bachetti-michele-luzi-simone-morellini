@@ -1,5 +1,6 @@
 package tmw.controller;
 
+import tmw.model.audio.AudioMaster;
 
 
 public interface MainController {
@@ -13,6 +14,10 @@ public interface MainController {
 	void gotoGame();
 	
 	void gotoNextLevel();
+	
+	void exit();
+	
+	AudioMaster getAudio();
 	
 	
 	

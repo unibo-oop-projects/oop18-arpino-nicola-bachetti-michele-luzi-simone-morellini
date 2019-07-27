@@ -21,9 +21,9 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraController;
-import tmw.model.GameObject;
-import tmw.model.GameObject.Type;
-import tmw.model.GameObjectImpl;
+import tmw.model.GameEntity;
+import tmw.model.GameFactory;
+import tmw.model.GameModelImpl;
 
 /**
  * This class is a simple wiew in which there is a camera.
@@ -102,7 +102,7 @@ public class TestViewCamera {
 	 */
 	public void testFollowing() {
 		
-		GameObject obj = new GameObjectImpl(Type.STELLE, new Point2D(i, i), new V2d(0, 0));
+		GameEntity obj = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0),this.gameRes);
 		this.scene.setFill(Color.BLACK);
 		Image back = new Image("background/simple.jpg");
 		this.gc.drawImage(back,0,0);

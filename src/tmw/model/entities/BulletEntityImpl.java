@@ -1,0 +1,54 @@
+package tmw.model.entities;
+
+import javafx.geometry.Dimension2D;
+import javafx.geometry.Point2D;
+import tmw.common.V2d;
+import tmw.model.AbstractGameEntity;
+import tmw.model.GameEntity;
+
+public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity {
+	
+	private final static int DEFAULT_LIFE_BULLET = 1;
+	private final static double DIMENSION_PROPORTIONS_BULLET = 0.003;
+	private final static int DEFAULT_DAMAGE = 20;
+	
+	private final int damage;
+
+	public BulletEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
+		super(Type.BULLET, pos, vel, DEFAULT_LIFE_BULLET, 
+				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET, 
+								fieldSize.getHeight() * DIMENSION_PROPORTIONS_BULLET));
+		this.damage = damage;
+	}
+	
+	public BulletEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
+		this(pos, vel, fieldSize, DEFAULT_DAMAGE);
+	}
+	
+	@Override
+	public boolean intersect(GameEntity entity) {
+		// TODO Auto-generated method stub
+		if(super.intersect(entity)) {
+			this.takeDamage(this.hp);
+			return true;
+		}
+		
+		return false;
+	}
+
+	@Override
+	public void update(final Point2D newPosition) {
+		// TODO Auto-generated method stub
+		this.setPos(newPosition);
+	}
+
+	@Override
+	public int getDamage() {
+		// TODO Auto-generated method stub
+		return this.damage;
+	}
+
+	@Override
+	public void shoot() { }
+
+}

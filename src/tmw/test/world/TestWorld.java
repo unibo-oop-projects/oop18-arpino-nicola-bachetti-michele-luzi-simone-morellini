@@ -1,18 +1,19 @@
 package tmw.test.world;
 
 import static org.junit.Assert.assertNotEquals;
+
 import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.Test;
 
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
 import tmw.common.V2d;
-import tmw.model.GameObject;
-import tmw.model.GameObject.Type;
-import tmw.model.GameObjectImpl;
+import tmw.model.GameEntity;
+import tmw.model.GameFactory;
 import tmw.model.world.GameWorld;
 import tmw.model.world.GameWorldImpl;
 
@@ -25,7 +26,7 @@ public class TestWorld {
 		
 		//initially no object should exist
 		assertTrue(w.getObjects().isEmpty());
-		GameObject obj = new GameObjectImpl(Type.MILK, new Point2D(0, 0), new V2d(0, 0));
+		GameEntity obj = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600));
 		w.insertObj(obj);
 		assertTrue(!w.getObjects().isEmpty());
 		assertTrue(new Point2D(0, 0).distance(obj.getCurrentPos()) == 0 );
