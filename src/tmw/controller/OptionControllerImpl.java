@@ -13,7 +13,6 @@ public class OptionControllerImpl implements OptionController{
 	private final MainController controller;
 	private static final double MAXVALUESLIDER = 100;
 	private static final double MAXVALUEMODEL = 2;
-	private Scene scene;
 	@FXML
 	private Button saveButton;
 	@FXML
@@ -28,7 +27,6 @@ public class OptionControllerImpl implements OptionController{
 	public OptionControllerImpl(StageController stageController, MainController controller) {
 		this.stageController = stageController;
 		this.controller = controller;
-		this.scene = this.stageController.getScene();
 	}
 	
 	@Override

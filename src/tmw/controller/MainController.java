@@ -2,6 +2,7 @@ package tmw.controller;
 
 import tmw.model.audio.AudioMaster;
 
+
 public interface MainController {
 
 	void gotoLevel();

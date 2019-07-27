@@ -18,6 +18,11 @@ public class MenuControllerImpl implements MenuController{
 	@FXML
 	private Button exitButton;
 
+	/**
+	 * 
+	 * @param stage the stage controller
+	 * @param controller the main controller
+	 */
 	public MenuControllerImpl(StageController stage , MainController controller) {
 		this.stageController = stage;
 		this.scene = stageController.getScene();
