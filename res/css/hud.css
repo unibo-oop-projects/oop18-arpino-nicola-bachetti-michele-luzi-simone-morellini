@@ -1,0 +1,30 @@
+#grid {
+	-fx-background-color: transparent;
+}
+
+#item1 {
+	-fx-image: url("/images/pandistelle_down.png");
+}
+
+#item2 {
+	-fx-background-image: url("/images/pandistelle_down.png");
+	-fx-background-size: contain;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+
+.progress-bar {
+	-fx-background-radius: 10, 10, 10, 10;
+	-fx-box-border: black;
+}
+
+.progress-bar .track{
+    -fx-background-color: gray;
+    -fx-background-radius: 6, 6, 6, 6;
+}
+ 
+.progress-bar .bar { 
+    -fx-background-radius: 4, 4, 4, 4;
+    -fx-background-color: white;
+}
+
