@@ -57,15 +57,13 @@ public class OptionControllerImpl implements OptionController{
 	@Override
 	public void save() {
 		muteVolume();
-		//setVolume();
+		setVolume();
 		
 	}
 
 	@Override
 	public void setVolume() {
-		double value1 = volumeSlider.getValue();
-		double value = (value1*MAXVALUEMODEL)/MAXVALUESLIDER;
-		controller.getAudio().setVoulme(value);
+		controller.getAudio().setVoulme(volumeSlider.getValue());
 	}
 
 }

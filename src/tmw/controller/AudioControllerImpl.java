@@ -1,6 +1,5 @@
 package tmw.controller;
 
-import tmw.model.audio.AudioMaster;
 import tmw.model.audio.AudioMasterImpl;
 
 public class AudioControllerImpl implements AudioController{
@@ -9,7 +8,6 @@ public class AudioControllerImpl implements AudioController{
 	
 	public AudioControllerImpl() {
 		audioMaster = new AudioMasterImpl();
-		audioMaster.setVoulme(0.5);
 	}
 
 	@Override
