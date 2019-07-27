@@ -4,15 +4,25 @@ import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
 import tmw.view.AbstractView;
+import tmw.view.FxmlFiles;
 
+/**
+ * class of the scene where the level is selected
+ * 
+ * @author luzzo
+ */
 public class SelectLevelView extends AbstractView{
 
-	private static final String SELECT_LEVEL_VIEW = "/view/SelectLevelView.fxml";
+	private static final String SELECT_LEVEL_VIEW = FxmlFiles.SELECT_LEVEL.getFxmlPath();
 	private final FXMLLoader loader;
 	
-	public SelectLevelView(/*final SelectLevelController selectLevelController*/) throws IOException {
+	public SelectLevelView(/*final SelectLevelController selectLevelController*/) {
 		this.loader = new FXMLLoader(getClass().getResource(SELECT_LEVEL_VIEW));
 		//this.loader.setController(selectLevelController);
-		super.init(this.loader.load());
+		try {
+			super.init(this.loader.load());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 }

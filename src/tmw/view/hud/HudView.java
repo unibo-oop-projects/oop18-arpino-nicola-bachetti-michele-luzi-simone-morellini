@@ -1,0 +1,32 @@
+package tmw.view.hud;
+
+import java.io.IOException;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.layout.GridPane;
+import tmw.view.FxmlFiles;
+
+/**
+ * class of the hud scene
+ * 
+ * @author luzzo
+ */
+public class HudView {
+
+	private static final String HUD_VIEW = FxmlFiles.HUD.getFxmlPath();
+	private final FXMLLoader loader;
+	
+	public HudView(/*final HudController hudController*/) {
+		this.loader= new FXMLLoader(getClass().getResource(HUD_VIEW));
+		//this.loader.setController(hudConytroller);
+	}
+	
+	public GridPane getHud() {
+		try {
+			return this.loader.load();
+		} catch (IOException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+}

@@ -3,19 +3,27 @@ package tmw.view.menu;
 import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.layout.BorderPane;
 import tmw.view.AbstractView;
+import tmw.view.FxmlFiles;
 
+/**
+ * class of the menu scene
+ * 
+ * @author luzzo
+ */
 public class MenuView extends AbstractView {
 	
-	private static final String MENU_VIEW = "/view/MenuView.fxml";
+	private static final String MENU_VIEW = FxmlFiles.MENU.getFxmlPath();
 	private final FXMLLoader loader;
 
-	public MenuView(/*final OptionController optionController*/) throws IOException {
+	public MenuView(/*final OptionController optionController*/) {
 		this.loader = new FXMLLoader(getClass().getResource(MENU_VIEW));
 		//this.loader.setController(optionController);
-		super.init(this.loader.load());
+		try {
+			super.init(this.loader.load());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 
 }
