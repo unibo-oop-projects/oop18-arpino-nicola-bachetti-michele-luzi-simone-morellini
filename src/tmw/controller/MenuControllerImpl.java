@@ -20,11 +20,11 @@ public class MenuControllerImpl implements MenuController{
 
 	/**
 	 * 
-	 * @param stage the stage controller
+	 * @param stateSelector the stage controller
 	 * @param controller the main controller
 	 */
-	public MenuControllerImpl(StageController stage , MainController controller) {
-		this.stageController = stage;
+	public MenuControllerImpl(StageController stateSelector , MainController controller) {
+		this.stageController = stateSelector;
 		this.scene = stageController.getScene();
 		this.controller = controller;
 	}
