@@ -1,5 +1,7 @@
 package tmw.test.camera;
 
+import java.io.File;
+
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
@@ -110,7 +112,7 @@ public class TestViewCamera {
 		scene.setOnKeyPressed(e -> {
 		    if (e.getCode() == KeyCode.SPACE) {
 		    	obj.setPos(new Point2D(i, i));
-				this.gc.drawImage(new Image("pandistelle_down.png"), i, i);
+				this.gc.drawImage(new Image("images" + File.separator + "pandistelle_down.png"), i, i);
 				this.cameraController.followEntiy(new Point2D(obj.getCurrentPos().getX() - (gameRes.getWidth())/2 + deltaPosition.getWidth(), obj.getCurrentPos().getY() - gameRes.getHeight()/2 + deltaPosition.getHeight()));
 				
 				//Camera positon should be at half of gameRes - (16,16), obj should be at 0,0
