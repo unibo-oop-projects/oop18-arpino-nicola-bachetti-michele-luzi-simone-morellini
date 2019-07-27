@@ -1,8 +1,9 @@
 package tmw.controller.camera;
 
 import javafx.geometry.Point2D;
+
 import javafx.scene.Camera;
-import tmw.model.GameObject;
+import tmw.model.GameEntity;
 
 /**
  * Simple controller for a camera. Camera is intended to be
@@ -32,7 +33,7 @@ public class CameraController {
 	 * 
 	 * @param obj obj to follow
 	 */
-	public void followEntiy(final GameObject obj) {
+	public void followEntiy(final GameEntity obj) {
 		final Point2D objPos = obj.getCurrentPos();
 		this.camera.setTranslateX(objPos.getX());
 		this.camera.setTranslateY(objPos.getY());

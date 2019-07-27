@@ -1,6 +1,7 @@
 package tmw.view;
 
 import javafx.application.Platform;
+
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;

@@ -1,13 +1,14 @@
 package tmw.model.world;
 
 import java.util.ArrayList;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
-import tmw.model.GameObject;
+import tmw.model.GameEntity;
 
 /**
  * 
@@ -19,7 +20,7 @@ public class GameWorldImpl implements GameWorld{
 	private static int DEFAULTX = 800;
 	private static int DEFAULTY = 600;
 	private final Rectangle2D worldArea;
-	private final Map<GameObject, Point2D> wolrdObjects = new HashMap<GameObject, Point2D>();
+	private final Map<GameEntity, Point2D> wolrdObjects = new HashMap<GameEntity, Point2D>();
 	//private final Player player;
 	
 	public GameWorldImpl(final Rectangle2D area) {
@@ -32,23 +33,23 @@ public class GameWorldImpl implements GameWorld{
 	}
 
 	@Override
-	public void insertObj(GameObject obj) {
+	public void insertObj(GameEntity obj) {
 		this.wolrdObjects.put(obj, null);
 	}
 
 	@Override
-	public void removeObj(GameObject obj) {
+	public void removeObj(GameEntity obj) {
 		this.wolrdObjects.remove(obj, null);
 	}
 
 	@Override
-	public Point2D getObjPosition(GameObject obj) {
+	public Point2D getObjPosition(GameEntity obj) {
 		return this.wolrdObjects.get(obj);
 	}
 
 	@Override
-	public List<GameObject> getObjects() {
-		List<GameObject> outlist = new ArrayList<GameObject>(wolrdObjects.keySet());
+	public List<GameEntity> getObjects() {
+		List<GameEntity> outlist = new ArrayList<GameEntity>(wolrdObjects.keySet());
 		return Collections.unmodifiableList(outlist);
 	}
 }

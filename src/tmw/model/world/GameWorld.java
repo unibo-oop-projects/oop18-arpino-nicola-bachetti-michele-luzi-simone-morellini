@@ -17,13 +17,13 @@ public interface GameWorld {
 	
 	Rectangle2D getWorldArea();
 	
-	void insertObj(GameObject obj);
+	void insertObj(GameEntity obj);
 	
-	void removeObj(GameObject obj);
+	void removeObj(GameEntity obj);
 	
-	Point2D getObjPosition(GameObject obj);
+	Point2D getObjPosition(GameEntity obj);
 	
-	List<GameObject> getObjects();
+	List<GameEntity> getObjects();
 	
 	//void createPlayer(Player character);
 	
