@@ -1,6 +1,5 @@
 package tmw.model.audio;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Observable;
@@ -11,7 +10,6 @@ import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaPlayer.Status;
-import tmw.common.GameStatesList;
 
 /**
  * AudioMaster implementation class.

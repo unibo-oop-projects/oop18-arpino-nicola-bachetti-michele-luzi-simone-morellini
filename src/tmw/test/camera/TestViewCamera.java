@@ -1,29 +1,21 @@
 package tmw.test.camera;
 
-import java.io.File;
-
-import org.junit.platform.commons.util.BlacklistedExceptions;
-
-import com.sun.xml.internal.ws.api.streaming.XMLStreamReaderFactory.Default;
-
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import javafx.geometry.Pos;
 import javafx.scene.Camera;
 import javafx.scene.Group;
 import javafx.scene.ParallelCamera;
 import javafx.scene.Scene;
-import javafx.scene.SubScene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
@@ -62,7 +54,7 @@ public class TestViewCamera {
 	private int i = 0;
 	
 	/**
-	 * Public constructor 
+	 * Public constructor
 	 * 
 	 * @param anyStage stage of the javafx application
 	 * @param gameViewRes game resolution
@@ -77,17 +69,16 @@ public class TestViewCamera {
 		this.mainStage = anyStage;
 		this.cameraController = new CameraController(camera);
 		
-		//canvas
+		//canvas on which render the game
 		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
 	    this.gc = canvas.getGraphicsContext2D();
 	    
-	    //hud
+	    //HUD, it's an overlay panel which should display game info
 	    this.hud = new BorderPane(root);
-	    Rectangle bottomHud = new Rectangle(100, 10);
-	    bottomHud.setFill(Color.CHARTREUSE);
+	    Label bottomHud = new Label("THIS IS HUD BITCH");
 	    this.hud.setBottom(bottomHud);
 	    
-	    //stack
+	    //Stack panel, represents the whole scene made by multiple levels
 	    this.stack.getChildren().addAll(hud,canvas); 
 	    this.scene.setCamera(camera);
 	    mainStage.setScene(scene);
@@ -122,14 +113,23 @@ public class TestViewCamera {
 				this.gc.drawImage(new Image("pandistelle_down.png"), i, i);
 				this.cameraController.followEntiy(new Point2D(obj.getCurrentPos().getX() - (gameRes.getWidth())/2 + deltaPosition.getWidth(), obj.getCurrentPos().getY() - gameRes.getHeight()/2 + deltaPosition.getHeight()));
 				
+				//Camera positon should be at half of gameRes - (16,16), obj should be at 0,0
 				System.out.println("CAMERA POS" + this.cameraController.getCamPosition().toString());
 				System.out.println("PLAYER POS" + obj.getCurrentPos().toString());
 				
-				//hud follows camera
+				//HUD follows camera
 				this.hud.setTranslateX(this.cameraController.getCamPosition().getX());
 				this.hud.setTranslateY(this.cameraController.getCamPosition().getY());
 				i++;
 		    }
+		    
+		    if (e.getCode() == KeyCode.ENTER) {
+				
+				this.camera.setScaleX(0.5);
+				this.camera.setScaleY(0.5);
+				this.camera.setLayoutX(((1 - 0.5) * 0.5 * gameRes.getWidth()));
+		        this.camera.setLayoutY(((1 - 0.5) * 0.5 * gameRes.getHeight()));
+			}
 		});
 	}
 }
