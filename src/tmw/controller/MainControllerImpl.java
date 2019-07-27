@@ -11,13 +11,12 @@ public class MainControllerImpl implements MainController {
 	private final MainView view;
 	private final GameStateSelector selector ;
 	private Optional<GameControllerImpl> optionalGame = Optional.empty();
-	private static AudioMaster audioMaster;
+	private final AudioController audio;
 	
 	public MainControllerImpl(MainView view, GameStateSelector selector) {
 		this.view = view;
 		this.selector = selector;
-		audioMaster  = new AudioMasterImpl();
-		audioMaster.setVoulme(0.5);
+		audio = new AudioControllerImpl();
 	}
 
 	@Override
@@ -66,7 +65,7 @@ public class MainControllerImpl implements MainController {
 
 	@Override
 	public AudioMaster getAudio() {
-		return audioMaster;
+		return audio.getAudio();
 	}
 
 }
