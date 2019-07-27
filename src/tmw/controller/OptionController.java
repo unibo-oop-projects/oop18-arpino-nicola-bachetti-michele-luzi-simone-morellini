@@ -6,10 +6,13 @@ public interface OptionController {
 	
 	void muteVolume();
 	
+	void setVolume();
+	
 	void fullScreen();
 	
 	void goBack();
 	
 	void save();
+	
 
 }

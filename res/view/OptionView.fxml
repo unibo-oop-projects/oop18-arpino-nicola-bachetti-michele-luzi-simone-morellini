@@ -42,7 +42,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <CheckBox fx:id="muteCheckBox" mnemonicParsing="false" text="Mute" textFill="WHITE" onAction="#muteVolume" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <CheckBox fx:id="muteCheckBox" mnemonicParsing="false" text="Mute" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <font>
                   <Font size="18.0" />
                </font>
@@ -53,7 +53,7 @@
                   <Insets />
                </GridPane.margin>
             </CheckBox>
-            <Slider maxWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Slider id="volumeSlider" maxWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>

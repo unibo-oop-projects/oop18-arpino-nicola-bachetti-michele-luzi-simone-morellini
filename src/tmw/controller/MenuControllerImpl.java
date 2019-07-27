@@ -31,7 +31,7 @@ public class MenuControllerImpl implements MenuController{
 
 	@Override
 	public void toLevelMenu() {
-		//new LevelControllerImpl(stageController,Controller).start();
+		new SelectLevelControllerImpl(stageController,controller).start();
 		
 	}
 
