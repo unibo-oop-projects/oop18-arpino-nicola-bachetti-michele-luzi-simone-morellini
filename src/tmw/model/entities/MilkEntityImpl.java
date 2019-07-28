@@ -5,7 +5,7 @@ import javafx.geometry.Point2D;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
-public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
+public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity, ShooterEntity{
 	
 	private final static int DEFAULT_HP_MILK = 100;
 	private final static int TIME_TO_SHOOT = 60;
@@ -24,14 +24,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		return upperLeftCorner.midpoint(lowerLeftCorner);
 	}
 	
-	public boolean ShootReady() {
-		return this.timeToShoot < 0;
-	}
-
 	@Override
 	public void shoot() {
 		// TODO Auto-generated method stub
-		if(this.ShootReady()) {
+		if(this.readyToShoot()) {
 			this.timeToShoot = TIME_TO_SHOOT;
 		}
 	}
@@ -55,6 +51,12 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		this.hp+=amount;
 		if(this.hp > DEFAULT_HP_MILK) 
 			this.hp = DEFAULT_HP_MILK;
+	}
+
+	@Override
+	public boolean readyToShoot() {
+		// TODO Auto-generated method stub
+		return this.timeToShoot < 0;
 	}
 
 }
