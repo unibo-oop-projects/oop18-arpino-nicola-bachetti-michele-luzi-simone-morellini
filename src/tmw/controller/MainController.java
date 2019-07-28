@@ -1,5 +1,7 @@
 package tmw.controller;
 
+import tmw.view.MainView;
+
 public interface MainController {
 	
 	void init();
@@ -17,5 +19,7 @@ public interface MainController {
 	void exit();
 	
 	AudioController getAudioController();
+	
+	MainView getView();
 	
 }

@@ -3,7 +3,10 @@ package theMilkWay;
 import javafx.application.Application;
 import javafx.geometry.Dimension2D;
 import javafx.stage.Stage;
+import tmw.controller.GameController;
+import tmw.controller.GameControllerImpl;
 import tmw.controller.MainControllerImpl;
+import tmw.test.camera.TestViewCamera;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {
@@ -19,6 +22,8 @@ public class TheMilkWay extends Application {
 		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
 		new MainControllerImpl(view).init();
 
+//		final GameControllerImpl game = new GameControllerImpl(view);
+//		game.startGame();
 
 		
 //		///NICOTEST CAMERA///

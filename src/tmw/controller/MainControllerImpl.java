@@ -71,5 +71,10 @@ public class MainControllerImpl implements MainController {
 		return this.audioController;
 	}
 
+	@Override
+	public MainView getView() {
+		return this.view;
+	}
+
 
 }
