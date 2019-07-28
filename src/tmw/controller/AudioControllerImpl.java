@@ -3,6 +3,7 @@ package tmw.controller;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import tmw.model.audio.AudioMasterImpl;
+import tmw.model.audio.AudioTracks;
 
 public class AudioControllerImpl implements AudioController{
 	
@@ -41,6 +42,12 @@ public class AudioControllerImpl implements AudioController{
 	@Override
 	public void setVolume(double value) {
 		audioMaster.setVoulme(value);
+	}
+
+	@Override
+	public void setBackgroudMusic(AudioTracks track) {
+		audioMaster.playBackMusic(track);
+		
 	}
 	
 

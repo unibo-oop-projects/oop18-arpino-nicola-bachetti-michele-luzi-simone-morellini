@@ -23,7 +23,7 @@ public class AudioMasterImpl implements AudioMaster, Observer{
 	private static double MINVOLUME = 0.00;
 	private static double MAXVOLUME = 1.00;
 	private boolean init = false;
-	private static Optional<MediaPlayer> player;
+	private static Optional<MediaPlayer> player = Optional.empty();
 	private Optional<Double> currentVolume;
 	private Media defaultTune = new Media(getClass().getClassLoader().getResource("audio/menu.mp3").toExternalForm());
 	private List<AudioClip> currentSFX = new ArrayList<AudioClip>();
@@ -106,6 +106,7 @@ public class AudioMasterImpl implements AudioMaster, Observer{
 
 	@Override
 	public void playBackMusic(AudioTracks track) {
+		stopPlaying();
 		player = Optional.of(new MediaPlayer(new Media(track.getPath())));
 		player.get().play();
 	}

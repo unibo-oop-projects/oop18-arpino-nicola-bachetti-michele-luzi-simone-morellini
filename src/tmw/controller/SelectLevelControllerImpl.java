@@ -2,6 +2,7 @@ package tmw.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import tmw.model.audio.AudioTracks;
 import tmw.view.menu.SelectLevelView;
 
 public class SelectLevelControllerImpl implements SelectLevelController{
@@ -27,6 +28,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void start() {
 		this.stageController.setScene(new SelectLevelView(this).getScene() );
+		this.controller.getAudioController().setBackgroudMusic(AudioTracks.LEVEL_TRACK);
 	}
 
 	@Override
@@ -56,6 +58,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
+		this.controller.getAudioController().setBackgroudMusic(AudioTracks.MAINMENU_TRACK);
 		
 	}
 

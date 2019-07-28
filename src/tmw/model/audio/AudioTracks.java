@@ -9,7 +9,9 @@ public enum AudioTracks {
      */
     MAINMENU_TRACK("menu.mp3"),
 	
-	TUTORIAL_TRACK("");
+	TUTORIAL_TRACK(""),
+	
+	LEVEL_TRACK("shark.mp3");
 	
 	private final String name;
 	
