@@ -53,7 +53,7 @@
                   <Insets />
                </GridPane.margin>
             </CheckBox>
-            <Slider fx:id="volumeSlider" blockIncrement="0.01" max="1.0" maxWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Slider fx:id="volumeSlider" blockIncrement="0.01" max="1.0" maxWidth="200.0" value="0.5" GridPane.columnIndex="1" GridPane.rowIndex="3">
 
                <cursor>
                   <Cursor fx:constant="HAND" />

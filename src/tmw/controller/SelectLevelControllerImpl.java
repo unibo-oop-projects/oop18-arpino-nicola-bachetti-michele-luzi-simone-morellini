@@ -1,7 +1,6 @@
 package tmw.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import tmw.view.menu.SelectLevelView;
 
@@ -9,7 +8,6 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	
 	private final StageController stageController;
 	private final MainController controller;
-	private final Scene scene;
 	@FXML
 	private Button TutorialButton;
 	@FXML
@@ -24,7 +22,6 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	public SelectLevelControllerImpl(StageController stage, MainController controller) {
 		this.stageController = stage;
 		this.controller = controller;
-		this.scene = stageController.getScene();
 	}
 
 	@Override

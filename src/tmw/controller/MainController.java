@@ -1,9 +1,8 @@
 package tmw.controller;
 
-import tmw.model.audio.AudioMaster;
-
-
 public interface MainController {
+	
+	void init();
 
 	void gotoLevel();
 	
@@ -17,9 +16,6 @@ public interface MainController {
 	
 	void exit();
 	
-	AudioMaster getAudio();
+	AudioController getAudioController();
 	
-	
-	
-
 }

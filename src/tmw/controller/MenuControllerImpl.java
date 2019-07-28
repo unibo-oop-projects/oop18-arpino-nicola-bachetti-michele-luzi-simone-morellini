@@ -1,8 +1,6 @@
 package tmw.controller;
 
-
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import tmw.view.menu.MenuView;
 
@@ -10,7 +8,6 @@ public class MenuControllerImpl implements MenuController{
 	
 	private final StageController stageController;
 	private final MainController controller;
-	private Scene scene;
 	@FXML
 	private Button playButton;
 	@FXML
@@ -25,7 +22,6 @@ public class MenuControllerImpl implements MenuController{
 	 */
 	public MenuControllerImpl(StageController stateSelector , MainController controller) {
 		this.stageController = stateSelector;
-		this.scene = stageController.getScene();
 		this.controller = controller;
 	}
 

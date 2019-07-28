@@ -1,34 +1,37 @@
 package tmw.controller;
 
 import java.util.Optional;
-import tmw.common.GameStatesList;
-import tmw.model.audio.AudioMaster;
-import tmw.model.audio.AudioMasterImpl;
 import tmw.view.MainView;
 
 public class MainControllerImpl implements MainController {
 	
 	private final MainView view;
-	private final GameStateSelector selector ;
 	private Optional<GameControllerImpl> optionalGame = Optional.empty();
-	private final AudioController audio;
+	private final AudioController audioController;
+	final StageController stageController;
+	final MenuControllerImpl menu;
 	
-	public MainControllerImpl(MainView view, GameStateSelector selector) {
+	public MainControllerImpl(MainView view) {
 		this.view = view;
-		this.selector = selector;
-		audio = new AudioControllerImpl();
+		audioController = new AudioControllerImpl();
+		stageController = new StageControllerImpl(this.view.getStage());
+		menu = new MenuControllerImpl(stageController, this);
 	}
-
+	
+	@Override
+	public void init() {
+		menu.start();
+		
+	}
+	
 	@Override
 	public void gotoLevel() {
-		selector.changeScene(GameStatesList.LEVEL);
 		
 	}
 
 	@Override
 	public void gotoMenu() {
 		stopGame();
-		selector.changeScene(GameStatesList.MAINMENU);
 		
 	}
 
@@ -64,8 +67,9 @@ public class MainControllerImpl implements MainController {
 	}
 
 	@Override
-	public AudioMaster getAudio() {
-		return audio.getAudio();
+	public AudioController getAudioController() {
+		return this.audioController;
 	}
+
 
 }

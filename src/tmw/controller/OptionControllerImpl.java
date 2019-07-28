@@ -1,7 +1,6 @@
 package tmw.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
@@ -11,8 +10,6 @@ public class OptionControllerImpl implements OptionController{
 
 	private final StageController stageController;
 	private final MainController controller;
-	private static final double MAXVALUESLIDER = 100;
-	private static final double MAXVALUEMODEL = 2;
 	@FXML
 	private Button saveButton;
 	@FXML
@@ -37,11 +34,7 @@ public class OptionControllerImpl implements OptionController{
 
 	@Override
 	public void muteVolume() {
-		if(muteCheckBox.isSelected()) {
-			controller.getAudio().mutePlayer();
-		}else {
-			controller.getAudio().unMute();
-		}
+		controller.getAudioController().muteVolume(muteCheckBox, volumeSlider);
 	}
 
 	@Override
@@ -63,7 +56,7 @@ public class OptionControllerImpl implements OptionController{
 
 	@Override
 	public void setVolume() {
-		controller.getAudio().setVoulme(volumeSlider.getValue());
+		controller.getAudioController().setVolume(volumeSlider.getValue());
 	}
 
 }

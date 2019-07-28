@@ -1,9 +1,15 @@
 package tmw.controller;
 
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Slider;
 import tmw.model.audio.AudioMasterImpl;
 
 public interface AudioController {
 	
 	AudioMasterImpl getAudio();
+	
+	void muteVolume(CheckBox box, Slider Slider);
+	
+	void setVolume(double value);
 
 }
