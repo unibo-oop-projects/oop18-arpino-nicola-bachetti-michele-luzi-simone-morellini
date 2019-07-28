@@ -1,7 +1,6 @@
 package tmw.test.world;
 
 import static org.junit.Assert.assertNotEquals;
-
 import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -17,6 +16,12 @@ import tmw.model.GameFactory;
 import tmw.model.world.GameWorld;
 import tmw.model.world.GameWorldImpl;
 
+/**
+ * This class is the test class for the gameWorld
+ * 
+ * @author Nicola Arpino
+ * @version 1.0
+ */
 
 public class TestWorld {
 	
