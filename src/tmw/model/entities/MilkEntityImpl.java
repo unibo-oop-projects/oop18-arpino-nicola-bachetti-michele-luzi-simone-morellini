@@ -5,17 +5,23 @@ import javafx.geometry.Point2D;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
-public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity, ShooterEntity{
+public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	
 	private final static int DEFAULT_HP_MILK = 100;
 	private final static int TIME_TO_SHOOT = 60;
 	private final static double DIMENSION_PROPORTION_MILK = 0.04;
+	private final static int DEFAULT_RELOAD_TIME = 2;
+	
+	private int timeToShoot;
+	private int reloadTime;
 
 	public MilkEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
 		super(Type.MILK, pos, vel, DEFAULT_HP_MILK, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_MILK));
+		
 		this.timeToShoot = TIME_TO_SHOOT;
+		this.reloadTime = DEFAULT_RELOAD_TIME;
 	}
 	
 	public synchronized Point2D getCentralPoint() {
@@ -39,10 +45,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity, Sh
 	}
 
 	@Override
-	public void update(final Point2D newPosition, int timeForReload) {
+	public void update(final Point2D newPosition) {
 		// TODO Auto-generated method stub
 		this.setPos(newPosition);
-		this.timeToShoot -= timeForReload;
+		this.timeToShoot -= this.reloadTime;
 	}
 
 	@Override
@@ -57,6 +63,18 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity, Sh
 	public boolean readyToShoot() {
 		// TODO Auto-generated method stub
 		return this.timeToShoot < 0;
+	}
+
+	@Override
+	public void setTimeForReload(int timeForReload) {
+		// TODO Auto-generated method stub
+		this.reloadTime = timeForReload;
+	}
+
+	@Override
+	public void setDefaultTimeForReload() {
+		// TODO Auto-generated method stub
+		this.reloadTime = DEFAULT_RELOAD_TIME;
 	}
 
 }

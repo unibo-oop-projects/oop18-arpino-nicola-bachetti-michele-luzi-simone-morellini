@@ -29,7 +29,7 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 	public boolean intersect(GameEntity entity) {
 		// TODO Auto-generated method stub
 		if(super.intersect(entity)) {
-			this.takeDamage(this.hp);
+			this.destroy();
 			return true;
 		}
 		
