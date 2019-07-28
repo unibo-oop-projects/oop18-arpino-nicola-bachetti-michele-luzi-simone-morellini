@@ -13,26 +13,28 @@ import tmw.common.V2d;
  */
 public interface GameEntity {
 	
-	public static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET, BOSS }
+	static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET, BOSS }
 	
-	public Type getType();
+	Type getType();
 	
-	public void setPos(Point2D position);
+	void setPos(Point2D position);
 	
-	public void setVel(V2d vel);
+	void setVel(V2d vel);
 	
-	public void takeDamage(int damage);
+	void takeDamage(int damage);
 	
-	public boolean isAlive();
+	boolean isAlive();
 	
-	public Rectangle2D getBoundary();
+	Rectangle2D getBoundary();
 	
-	public Point2D getCurrentPos();
+	Point2D getCurrentPos();
 	
-	public Dimension2D getDimension();
+	Dimension2D getDimension();
 	
-	public V2d getCurrentVel();
+	V2d getCurrentVel();
 	
-	public boolean intersect(GameEntity entity);
+	boolean intersect(GameEntity entity);
+	
+	void destroy();
 
 }

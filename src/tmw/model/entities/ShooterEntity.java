@@ -2,8 +2,8 @@ package tmw.model.entities;
 
 public interface ShooterEntity {
 	
-	public boolean readyToShoot();
+	boolean readyToShoot();
 	
-	public void shoot();
+	void shoot();
 
 }

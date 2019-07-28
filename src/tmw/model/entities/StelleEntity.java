@@ -5,11 +5,12 @@ import javafx.geometry.Point2D;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
-public class StelleEntity extends AbstractGameEntity implements MovingEnemyEntity, ShooterEntity {
+public class StelleEntity extends AbstractGameEntity implements Enemy, MovingEntity, ShooterEntity {
 	
 	private final static int DEFAULT_HP_STELLE = 40;
 	private final static int TIME_TO_SHOOT = 60;
 	private final static double DIMENSION_PROPORTION_STELLE= 0.04;
+	private final static int SCORE = 20; 
 	
 	private int timeToShoot = TIME_TO_SHOOT;
 
@@ -38,6 +39,12 @@ public class StelleEntity extends AbstractGameEntity implements MovingEnemyEntit
 	@Override
 	public boolean readyToShoot() {
 		return this.timeToShoot < 0;
+	}
+
+	@Override
+	public int getScore() {
+		// TODO Auto-generated method stub
+		return SCORE;
 	}
 
 }
