@@ -73,7 +73,6 @@ public class TestViewCamera {
 		this.stack = new StackPane();
 		this.scene = new Scene(stack, gameViewRes.getWidth(), gameRes.getHeight());
 		this.mainStage = anyStage;
-		this.cameraController = new CameraController(camera);
 		
 		//canvas on which render the game
 		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
@@ -81,6 +80,7 @@ public class TestViewCamera {
 	    
 	    //HUD, it's an overlay panel which should display game info
 	    this.hud = new HudView().getHud();
+	    this.cameraController = new CameraController(camera,hud);
 	    
 	    //Stack panel, represents the whole scene made by multiple levels
 	    this.stack.getChildren().addAll(canvas,hud); 
