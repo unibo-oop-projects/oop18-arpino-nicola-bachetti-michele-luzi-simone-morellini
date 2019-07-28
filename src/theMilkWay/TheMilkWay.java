@@ -19,17 +19,11 @@ public class TheMilkWay extends Application {
 	public void start(Stage primaryStage) throws Exception {
 
 		
+		//devAle 
 		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
 		new MainControllerImpl(view).init();
 
-//		final GameControllerImpl game = new GameControllerImpl(view);
-//		game.startGame();
 
-//		final GameStateSelectorImpl stateSelector = new GameStateSelectorImpl(view);
-//		StageController stageController = new StageControllerImpl(primaryStage);
-//		final MainController controller = new MainControllerImpl(view, stateSelector);
-//		final MenuControllerImpl menu = new MenuControllerImpl(stageController, controller);
-//		menu.start();
 
 
 		
