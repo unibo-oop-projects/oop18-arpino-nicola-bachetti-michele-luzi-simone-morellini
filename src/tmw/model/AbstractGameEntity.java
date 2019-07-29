@@ -80,6 +80,9 @@ public abstract class AbstractGameEntity implements GameEntity  {
 		this.hp = 0;
 	}
 	
+	@Override
+	public abstract void update(Point2D newPostion);
+	
 	/*								DA VEDERE L'UTILITA'
 	public void flipVelOnY(){
 		this.vel = new V2d(vel.x, -vel.y);
