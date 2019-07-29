@@ -12,8 +12,16 @@ import tmw.model.item.consumable.*;
 import tmw.model.item.equipment.*;
 import tmw.model.item.powerup.*;
 
+/**
+ * class to test the operation of the different item and inventory
+ * 
+ * @author luzzo
+ */
 public class TestItem {
 	
+	/**
+	 * method to test consumables ConsumableItemType and ConsumableItemImpl
+	 */
 	@Test
 	public void testConsumable() {
 		ConsumableItem cons = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK);
@@ -26,6 +34,9 @@ public class TestItem {
 		assertNotEquals(ConsumableItemType.SKIMMED_MILK.getName(), cons.getName());
 	}
 	
+	/**
+	 * method to test EquipmentType and EquipmentImpl
+	 */
 	@Test
 	public void testEquipment() {
 		TemporaryItem equip = new EquipmentImpl(EquipmentType.CHOCOLATE);
@@ -37,6 +48,9 @@ public class TestItem {
 		assertTrue(equip instanceof TemporaryItem);
 	}
 	
+	/**
+	 * method to test PowerUpType and PowerUpImpl
+	 */
 	@Test
 	public void testPowerUP() {
 		TemporaryItem pu = new PowerUpImpl(PowerUpType.SUGAR_CANE);
@@ -47,6 +61,9 @@ public class TestItem {
 		assertTrue(pu instanceof Item);
 	}
 	
+	/**
+	 * method to test the features and functions of the inventory
+	 */
 	@Test
 	public void testInventory() {
 		Inventory inv = new InventoryImpl();

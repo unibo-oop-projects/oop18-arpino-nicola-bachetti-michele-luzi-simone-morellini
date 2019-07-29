@@ -17,6 +17,11 @@ public interface Item {
      * @return the description of the item
      */
     String getDescription();
+
+    /**
+     * @return the points to be added to the score given by the collection of the item
+     */
+    int getPoints();
     
     /**
      * @return whether the item is a TemporaryItem

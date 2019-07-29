@@ -1,12 +1,12 @@
 package tmw.model.entities;
 
-import javafx.geometry.Point2D;
+public interface MilkEntity extends MovingEntity, ShooterEntity{
 
-public interface MilkEntity {
-
-	public boolean thisIsTheEnd();
+	boolean thisIsTheEnd();
 	
-	public void update(final Point2D newPosition, int timeForReload);
+	void heal(int amount);
 	
-	public void heal(int amount);
+	void setTimeForReload(int timeForReload);
+	
+	void setDefaultTimeForReload();
 }
