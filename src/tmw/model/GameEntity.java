@@ -36,5 +36,7 @@ public interface GameEntity {
 	boolean intersect(GameEntity entity);
 	
 	void destroy();
+	
+	void update(Point2D newPosition);
 
 }

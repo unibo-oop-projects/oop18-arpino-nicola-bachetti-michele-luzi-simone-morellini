@@ -1,6 +1,8 @@
 package tmw.model.entities;
 
-public interface MilkEntity extends MovingEntity, ShooterEntity{
+import tmw.model.GameEntity;
+
+public interface MilkEntity extends GameEntity, ShooterEntity{
 
 	boolean thisIsTheEnd();
 	
