@@ -17,9 +17,9 @@ public interface GameWorld {
 	
 	Rectangle2D getWorldArea();
 	
-	void insertObj(GameEntity obj);
+	void insertObj(GameEntity obj, Point2D pos);
 	
-	void removeObj(GameEntity obj);
+	void removeObj(GameEntity obj, Point2D pos);
 	
 	Point2D getObjPosition(GameEntity obj);
 	

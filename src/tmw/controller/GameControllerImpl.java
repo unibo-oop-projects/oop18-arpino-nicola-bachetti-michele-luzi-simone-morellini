@@ -41,7 +41,6 @@ public class GameControllerImpl implements GameController{
 	public void init() {
 		audio.start();
 		
-		
 	}
 
 	@Override

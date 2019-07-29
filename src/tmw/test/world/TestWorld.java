@@ -32,7 +32,7 @@ public class TestWorld {
 		//initially no object should exist
 		assertTrue(w.getObjects().isEmpty());
 		GameEntity obj = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600));
-		w.insertObj(obj);
+		w.insertObj(obj, obj.getCurrentPos());
 		assertTrue(!w.getObjects().isEmpty());
 		assertTrue(new Point2D(0, 0).distance(obj.getCurrentPos()) == 0 );
 		assertTrue(w.getWorldArea().contains(obj.getCurrentPos()));

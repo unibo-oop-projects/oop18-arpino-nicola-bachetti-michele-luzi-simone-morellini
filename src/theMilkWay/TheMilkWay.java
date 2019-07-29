@@ -22,16 +22,16 @@ public class TheMilkWay extends Application {
 	public void start(Stage primaryStage) throws Exception {
 
 		
-		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
-		final GameStateSelectorImpl stateSelector = new GameStateSelectorImpl(view);
-		StageController stageController = new StageControllerImpl(primaryStage);
-		final MainController controller = new MainControllerImpl(view, stateSelector);
-		final MenuControllerImpl menu = new MenuControllerImpl(stageController, controller);
-		menu.start();
+//		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
+//		final GameStateSelectorImpl stateSelector = new GameStateSelectorImpl(view);
+//		StageController stageController = new StageControllerImpl(primaryStage);
+//		final MainController controller = new MainControllerImpl(view, stateSelector);
+//		final MenuControllerImpl menu = new MenuControllerImpl(stageController, controller);
+//		menu.start();
 
 		
 //		///NICOTEST CAMERA///
-//		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));
+		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));
 
 	}
 

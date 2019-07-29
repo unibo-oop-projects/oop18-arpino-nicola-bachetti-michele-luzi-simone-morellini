@@ -33,13 +33,13 @@ public class GameWorldImpl implements GameWorld{
 	}
 
 	@Override
-	public void insertObj(GameEntity obj) {
-		this.wolrdObjects.put(obj, null);
+	public void insertObj(GameEntity obj, Point2D pos) {
+		this.wolrdObjects.put(obj, pos);
 	}
 
 	@Override
-	public void removeObj(GameEntity obj) {
-		this.wolrdObjects.remove(obj, null);
+	public void removeObj(GameEntity obj, Point2D pos) {
+		this.wolrdObjects.remove(obj, pos);
 	}
 
 	@Override

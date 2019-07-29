@@ -6,6 +6,7 @@ import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Group;
 import javafx.scene.ParallelCamera;
@@ -29,6 +30,8 @@ import tmw.controller.camera.CameraController;
 import tmw.model.GameEntity;
 import tmw.model.GameFactory;
 import tmw.model.GameModelImpl;
+import tmw.model.world.GameWorld;
+import tmw.model.world.GameWorldImpl;
 import tmw.view.hud.HudView;
 
 /**
@@ -42,7 +45,6 @@ import tmw.view.hud.HudView;
 public class TestViewCamera {
 
 	private final Stage mainStage;
-	private final Group root;
 	private final Scene scene;
 	private final Canvas canvas;
 	private final GraphicsContext gc;
@@ -50,9 +52,8 @@ public class TestViewCamera {
 	private final Dimension2D gameRes;
 	private final CameraController cameraController;
 	private final StackPane stack;
+	private final GameWorld world;
 	
-	//used to center player on the screen
-	private final Dimension2D deltaPosition = new Dimension2D(16, 16);
 	
 	//HUD
 	private final GridPane hud;
@@ -65,22 +66,27 @@ public class TestViewCamera {
 	 * @param anyStage stage of the javafx application
 	 * @param gameViewRes game resolution
 	 */
-	
 	public TestViewCamera(final Stage anyStage, Dimension2D gameViewRes) {
 		this.gameRes = gameViewRes;
-		this.root = new Group();
 		this.camera = new ParallelCamera();
 		this.stack = new StackPane();
 		this.scene = new Scene(stack, gameViewRes.getWidth(), gameRes.getHeight());
 		this.mainStage = anyStage;
 		
+		Image back = new Image("background/simple.jpg");
+		this.world = new GameWorldImpl(new Rectangle2D(0, 0, back.getWidth(), back.getHeight()));
+		
 		//canvas on which render the game
 		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
 	    this.gc = canvas.getGraphicsContext2D();
+	    this.gc.drawImage(back,0,0);
+	    
+	    stack.prefWidthProperty().bind(scene.widthProperty());
+        stack.prefHeightProperty().bind(scene.heightProperty());
 	    
 	    //HUD, it's an overlay panel which should display game info
 	    this.hud = new HudView().getHud();
-	    this.cameraController = new CameraController(camera,hud);
+	    this.cameraController = new CameraController(camera,hud,gameViewRes,world);
 	    
 	    //Stack panel, represents the whole scene made by multiple levels
 	    this.stack.getChildren().addAll(canvas,hud); 
@@ -97,6 +103,7 @@ public class TestViewCamera {
 				Platform.exit();	
 			}
 		});
+		
 	}
 	
 	/**
@@ -107,39 +114,49 @@ public class TestViewCamera {
 	public void testFollowing() {
 		
 		GameEntity obj = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0),this.gameRes);
+		world.insertObj(obj, new Point2D(i, i));
 		this.scene.setFill(Color.BLACK);
-		Image back = new Image("background/simple.jpg");
-		this.gc.drawImage(back,0,0);
-		this.camera.setClip(new Rectangle(this.gameRes.getWidth(), this.gameRes.getHeight()));
+		
+		
+		//PRESS "SPACE" button to check if camera works correctly.
+		//
+		//Notes:
+		//This test does not use the final player implementation because at this
+		//moment is not yet implemented. Player is seen as a simple image drown on screen.
 		
 		scene.setOnKeyPressed(e -> {
 		    if (e.getCode() == KeyCode.SPACE) {
+		    	
+		    	i++;
+		    	//move the player
 		    	obj.setPos(new Point2D(i, i));
-				this.gc.drawImage(new Image("images" + File.separator + "pandistelle_down.png"), i, i);
-				this.cameraController.followEntiy(new Point2D(obj.getCurrentPos().getX() - (gameRes.getWidth())/2 + deltaPosition.getWidth(), obj.getCurrentPos().getY() - gameRes.getHeight()/2 + deltaPosition.getHeight()));
-
-				//Camera position should be at half of gameRes - (16,16), obj should be at 0,0
+		    	world.removeObj(obj, world.getObjPosition(obj));
+		    	world.insertObj(obj, obj.getCurrentPos());
+				this.gc.drawImage(new Image("images" + File.separator + "pandistelle_down.png"), world.getObjPosition(obj).getX(), world.getObjPosition(obj).getY());
+				
+				//This method moves both camera and hud in order to follow player's position
+				this.cameraController.followEntiy(new Point2D(world.getObjPosition(obj).getX() , world.getObjPosition(obj).getY()));
+				
+				//Camera position should be the same of player
 				System.out.println("CAMERA POS" + this.cameraController.getCamPosition().toString());
 				System.out.println("PLAYER POS" + obj.getCurrentPos().toString());
 				
-				//HUD follows camera
-				this.hud.setTranslateX(this.cameraController.getCamPosition().getX());
-				this.hud.setTranslateY(this.cameraController.getCamPosition().getY());
-				i++;
 		    }
 		    
+		    //PRESS "ENTER" button to check if camera zooms on player.
+		   
 		    if (e.getCode() == KeyCode.ENTER) {
 		    	
-		    	double scaleFactor = 0.8;
-		    	
-		    	this.hud.setScaleX(scaleFactor);
-		    	this.hud.setScaleY(scaleFactor);
-		    	this.camera.setScaleX(scaleFactor);
-		    	this.camera.setScaleY(scaleFactor);
-				this.camera.setLayoutX(((1 - scaleFactor) * 0.5 * gameRes.getWidth()));
-		        this.camera.setLayoutY(((1 - scaleFactor) * 0.5 * gameRes.getHeight()));
-				
+		    	//A value which represents 150% of zoom
+		    	final double scaleFactor = 0.5;
+		    	this.cameraController.zoomOnPlayer(scaleFactor);	    			
 			}
+		});
+		
+		
+		mainStage.maximizedProperty().addListener( l ->{
+			
+//			this.canvas.setHeight(this.scene.getWindow().getHeight());
 		});
 	}
 }
