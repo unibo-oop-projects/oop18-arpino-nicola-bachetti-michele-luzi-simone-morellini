@@ -28,3 +28,18 @@
     -fx-background-color: white;
 }
 
+Pane {
+	-fx-border-color: black;
+	-fx-border-width: 2.2 2.2 2.2 0;
+}
+
+#pane1 {
+	-fx-border-radius: 10 0 0 10;
+	-fx-background-radius: 10 0 0 10;
+	-fx-border-width: 2.2 2.2 2.2 2.2;
+}
+
+#pane5 {
+	-fx-border-radius: 0 10 10 0;
+	-fx-background-radius: 0 10 10 0;
+}

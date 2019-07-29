@@ -4,6 +4,11 @@ import javafx.geometry.Dimension2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 
+/**
+ * abstract class to implements the features and methods common to all the scenes of the menu
+ * 
+ * @author luzzo
+ */
 public abstract class AbstractView {
 	
 	private Scene scene;
@@ -14,14 +19,23 @@ public abstract class AbstractView {
 	private static final int PREF_HEIGHT = 500;
 	*/
 	
+	/**
+	 * @param root The parent containing all the nodes of the fxml file
+	 */
 	public void init(Parent root) {
 		this.scene= new Scene(root);
 	}
 	
+	/**
+	 * @return the scene generated with the root previously received
+	 */
 	public Scene getScene() {
 		return this.scene;
 	}
 
+	/**
+	 * @return the minimum windows size
+	 */
 	public Dimension2D getMinSize() {
 		return new Dimension2D(MIN_WIDHT, MIN_HEIGHT);
 	}

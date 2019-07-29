@@ -15,7 +15,7 @@ public class PowerUpImpl extends AbstractItem implements TemporaryItem{
 	
 	//TODO param
 	public PowerUpImpl(PowerUpType type /*,ModelCharacter character*/) {
-		super(type.getName(), type.getDescription());
+		super(type.getName(), type.getDescription(), type.getPoints());
 		this.type=type;
 		
 		

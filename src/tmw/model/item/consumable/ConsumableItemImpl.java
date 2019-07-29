@@ -14,7 +14,7 @@ public class ConsumableItemImpl extends AbstractItem implements ConsumableItem {
 	
 	//TODO param
 	public ConsumableItemImpl(ConsumableItemType type /*,ModelCharacter character*/) {
-		super(type.getName(), type.getDescription());
+		super(type.getName(), type.getDescription(), type.getPoints());
 		this.type=type;
 		//this.character=character;
 		
