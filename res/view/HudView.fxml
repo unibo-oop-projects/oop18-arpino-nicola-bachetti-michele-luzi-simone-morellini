@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.Image?>
@@ -10,9 +11,10 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<GridPane fx:id="grid" prefHeight="500.0" prefWidth="750.0" stylesheets="@../css/hud.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<GridPane fx:id="grid" prefHeight="600.0" prefWidth="900.0" stylesheets="@../css/hudStyle.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <rowConstraints>
       <RowConstraints maxHeight="60.8" minHeight="10.0" percentHeight="10.0" prefHeight="30.0" />
       <RowConstraints maxHeight="60.8" minHeight="10.0" percentHeight="25.0" prefHeight="21.60001220703125" />
@@ -24,10 +26,11 @@
       <ColumnConstraints minWidth="10.0" percentWidth="5.0" prefWidth="100.0" />
       <ColumnConstraints minWidth="10.0" percentWidth="22.0" prefWidth="100.0" />
       <ColumnConstraints maxWidth="200.0" minWidth="10.0" percentWidth="46.0" prefWidth="95.20001220703125" />
-      <ColumnConstraints maxWidth="104.79998779296875" minWidth="0.0" percentWidth="27.0" prefWidth="104.79998779296875" />
+      <ColumnConstraints maxWidth="104.79998779296875" minWidth="0.0" percentWidth="22.0" prefWidth="104.79998779296875" />
+      <ColumnConstraints maxWidth="104.79998779296875" minWidth="10.0" percentWidth="5.0" prefWidth="104.79998779296875" />
    </columnConstraints>
    <children>
-      <GridPane gridLinesVisible="true" GridPane.columnIndex="2" GridPane.rowIndex="3">
+      <GridPane GridPane.columnIndex="2" GridPane.rowIndex="3">
         <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -39,39 +42,50 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <ImageView fx:id="item1" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+            <Pane fx:id="item2" GridPane.columnIndex="1">
                <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin></ImageView>
-            <ImageView fx:id="item3" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-               <image>
-                  <Image url="@../images/pandistelle_down.png" />
-               </image>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </ImageView>
-            <ImageView fx:id="item4" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-               <image>
-                  <Image url="@../images/pandistelle_down.png" />
-               </image>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </ImageView>
-            <ImageView fx:id="item5" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-               <image>
-                  <Image url="@../images/pandistelle_down.png" />
-               </image>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </ImageView>
-            <Pane fx:id="item2" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                  <Insets />
                </GridPane.margin>
             </Pane>
+            <StackPane prefHeight="150.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+               <children>
+                  <Pane fx:id="pane3" prefHeight="200.0" prefWidth="200.0" />
+                  <ImageView fx:id="item3" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/pandistelle_down.png" />
+                     </image>
+                     <viewport>
+                        <Rectangle2D />
+                     </viewport>
+                  </ImageView>
+               </children>
+            </StackPane>
+            <StackPane prefHeight="150.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+               <children>
+                  <Pane fx:id="pane4" prefHeight="200.0" prefWidth="200.0" />
+                  <ImageView fx:id="item4" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/pandistelle_down.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </StackPane>
+            <StackPane prefHeight="150.0" prefWidth="200.0" GridPane.columnIndex="4">
+               <children>
+                  <Pane fx:id="pane5" prefHeight="200.0" prefWidth="200.0" />
+                  <ImageView fx:id="item5" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/pandistelle_down.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </StackPane>
+            <StackPane prefHeight="150.0" prefWidth="200.0">
+               <children>
+                  <Pane fx:id="pane1" prefHeight="200.0" prefWidth="200.0" />
+                  <ImageView fx:id="item1" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </StackPane>
          </children>
       </GridPane>
       <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
@@ -86,6 +100,20 @@
                   <Insets top="15.0" />
                </HBox.margin>
             </ProgressBar>
+         </children>
+      </HBox>
+      <HBox nodeOrientation="RIGHT_TO_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="1">
+         <children>
+            <Label fx:id="pointsLabel" text="000">
+               <font>
+                  <Font size="40.0" />
+               </font>
+            </Label>
+            <Label text="Score: " textFill="RED">
+               <font>
+                  <Font size="40.0" />
+               </font>
+            </Label>
          </children>
       </HBox>
    </children>

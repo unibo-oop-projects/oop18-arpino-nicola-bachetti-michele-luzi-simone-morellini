@@ -15,7 +15,7 @@ public class EquipmentImpl extends AbstractItem implements TemporaryItem{
 
 	//TODO param
 	public EquipmentImpl(EquipmentType type /*,ModelCharacter character*/) {
-		super(type.getName(), type.getDescription());
+		super(type.getName(), type.getDescription(), type.getPoints());
 		this.type=type;
 		//this.character=character;
 		

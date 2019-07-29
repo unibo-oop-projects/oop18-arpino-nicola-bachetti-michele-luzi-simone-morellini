@@ -1,7 +1,7 @@
 package tmw.view;
 
 /**
- * list of the files fxml
+ * list of fxml files used in the game
  * 
  * @author luzzo
  */
@@ -25,7 +25,17 @@ public enum FxmlFiles {
 	/**
 	 * hud scene
 	 */
-	HUD("HudView.fxml");
+	HUD("HudView.fxml"),
+	
+	/**
+	 * end level scene
+	 */
+	END_LEVEL("EndLevelView.fxml"),
+	
+	/**
+	 * credit scene
+	 */
+	CREDIT("CreditView.fxml");
 	
 	/**
 	 * it doesn't matter which operating system the application is launched on,

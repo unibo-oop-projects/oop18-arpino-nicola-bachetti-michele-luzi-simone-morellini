@@ -37,17 +37,17 @@
     -fx-background-color: linear-gradient(deepskyblue 0%, royalblue 50%, #3661de 51%, royalblue 100%)
 }
 
-#backButton {
+#BackButton {
 	-fx-font-size: 16pt;
 }
 
-#backButton:hover {
+#BackButton:hover {
 	-fx-font-size: 16pt;
 	-fx-font-weight: normal;
 	-fx-pref-width: 104;
 }
 
-#backButton:pressed {
+#BackButton:pressed {
 	-fx-font-weight: normal;
 	-fx-font-size: 16pt;
 }
