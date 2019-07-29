@@ -1,5 +1,6 @@
 package tmw.controller;
 
+import tmw.common.GameStatesList;
 import tmw.view.MainView;
 
 public interface MainController {
@@ -25,5 +26,7 @@ public interface MainController {
 	void setAudioSettings(final AudioSettings settings);
 	
 	AudioSettings getAdioSettings();
+	
+	GameStatesList getLevel();
 	
 }

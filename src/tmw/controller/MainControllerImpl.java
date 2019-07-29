@@ -1,6 +1,8 @@
 package tmw.controller;
 
 import java.util.Optional;
+
+import tmw.common.GameStatesList;
 import tmw.view.MainView;
 
 public class MainControllerImpl implements MainController {
@@ -62,6 +64,12 @@ public class MainControllerImpl implements MainController {
 	public AudioSettings getAdioSettings() {
 		return this.audioSettings;
 	}
+
+	@Override
+	public GameStatesList getLevel() {
+		return GameStatesList.LEVELBOSS;
+	}
+	
 
 
 }
