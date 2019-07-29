@@ -1,6 +1,8 @@
 package tmw.model.entities;
 
-public interface Enemy {
+import tmw.model.GameEntity;
+
+public interface Enemy extends GameEntity {
 
 	int getScore();
 	
