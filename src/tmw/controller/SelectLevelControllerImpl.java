@@ -9,7 +9,6 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	
 	private final StageController stageController;
 	private final MainController controller;
-	private final GameController gameController;
 	@FXML
 	private Button TutorialButton;
 	@FXML
@@ -24,13 +23,13 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	public SelectLevelControllerImpl(StageController stage, MainController controller) {
 		this.stageController = stage;
 		this.controller = controller;
-		this.gameController = new GameControllerImpl(controller.getView());
 	}
 
 	@Override
 	public void start() {
 		this.stageController.setScene(new SelectLevelView(this).getScene());
-		this.controller.getAudioController().setBackgroudMusic(AudioTracks.LEVEL_TRACK);
+		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVEL_TRACK);
+		
 	}
 
 	@Override
@@ -60,8 +59,17 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
-		this.controller.getAudioController().setBackgroudMusic(AudioTracks.MAINMENU_TRACK);
+		setAudioSettings(controller.getAdioSettings(), AudioTracks.MAINMENU_TRACK);
 		
+	}
+	
+	private void setAudioSettings(AudioSettings settings, AudioTracks track) {
+		final AudioController audio = this.controller.getAudioController();
+		audio.setBackgroudMusic(track);
+		audio.setVolume(settings.getVolume());
+		if(settings.isMute()) {
+			audio.muteVolume(true);
+		}
 	}
 
 }
