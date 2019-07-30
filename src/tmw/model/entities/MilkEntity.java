@@ -1,8 +1,9 @@
 package tmw.model.entities;
 
 import javafx.geometry.Point2D;
+import tmw.model.GameEntity;
 
-public interface MilkEntity {
+public interface MilkEntity extends GameEntity{
 
 	public boolean thisIsTheEnd();
 	

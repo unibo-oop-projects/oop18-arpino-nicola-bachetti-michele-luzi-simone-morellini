@@ -26,12 +26,12 @@ import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.V2d;
-import tmw.controller.camera.CameraController;
+import tmw.controller.camera.CameraControllerImpl;
 import tmw.model.GameEntity;
 import tmw.model.GameFactory;
 import tmw.model.GameModelImpl;
 import tmw.model.world.GameWorld;
-import tmw.model.world.GameWorldImpl;
+import tmw.model.world.LevelOne;
 import tmw.view.hud.HudView;
 
 /**
@@ -40,7 +40,7 @@ import tmw.view.hud.HudView;
  * if the camera follows an object moving.
  * 
  * @author Nicola Arpino
- * @version 1.0
+ * @version 1.1
  */
 public class TestViewCamera {
 
@@ -50,9 +50,10 @@ public class TestViewCamera {
 	private final GraphicsContext gc;
 	private final Camera camera;
 	private final Dimension2D gameRes;
-	private final CameraController cameraController;
+	private final CameraControllerImpl cameraController;
 	private final StackPane stack;
 	private final GameWorld world;
+	private GameEntity player;
 	
 	
 	//HUD
@@ -74,7 +75,10 @@ public class TestViewCamera {
 		this.mainStage = anyStage;
 		
 		Image back = new Image("background/simple.jpg");
-		this.world = new GameWorldImpl(new Rectangle2D(0, 0, back.getWidth(), back.getHeight()));
+		
+		this.player = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0),this.gameRes);
+		this.world = new LevelOne(new Rectangle(back.getWidth(), back.getHeight()));
+		world.insertPlayer(player);
 		
 		//canvas on which render the game
 		this.canvas = new Canvas(this.gameRes.getWidth(), this.gameRes.getHeight());
@@ -86,7 +90,7 @@ public class TestViewCamera {
 	    
 	    //HUD, it's an overlay panel which should display game info
 	    this.hud = new HudView().getHud();
-	    this.cameraController = new CameraController(camera,hud,gameViewRes,world);
+	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes,world);
 	    
 	    //Stack panel, represents the whole scene made by multiple levels
 	    this.stack.getChildren().addAll(canvas,hud); 
@@ -113,8 +117,6 @@ public class TestViewCamera {
 	 */
 	public void testFollowing() {
 		
-		GameEntity obj = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0),this.gameRes);
-		world.insertObj(obj, new Point2D(i, i));
 		this.scene.setFill(Color.BLACK);
 		
 		
@@ -129,17 +131,15 @@ public class TestViewCamera {
 		    	
 		    	i++;
 		    	//move the player
-		    	obj.setPos(new Point2D(i, i));
-		    	world.removeObj(obj, world.getObjPosition(obj));
-		    	world.insertObj(obj, obj.getCurrentPos());
-				this.gc.drawImage(new Image("images" + File.separator + "pandistelle_down.png"), world.getObjPosition(obj).getX(), world.getObjPosition(obj).getY());
+		    	player.setPos(new Point2D(i, i));
+				this.gc.drawImage(new Image("images" + File.separator + "pandistelle_down.png"), player.getCurrentPos().getX(), player.getCurrentPos().getY());
 				
 				//This method moves both camera and hud in order to follow player's position
-				this.cameraController.followEntiy(new Point2D(world.getObjPosition(obj).getX() , world.getObjPosition(obj).getY()));
+				this.cameraController.followEntiy(new Point2D(player.getCurrentPos().getX() , player.getCurrentPos().getY()));
 				
 				//Camera position should be the same of player
 				System.out.println("CAMERA POS" + this.cameraController.getCamPosition().toString());
-				System.out.println("PLAYER POS" + obj.getCurrentPos().toString());
+				System.out.println("PLAYER POS" + player.getCurrentPos().toString());
 				
 		    }
 		    

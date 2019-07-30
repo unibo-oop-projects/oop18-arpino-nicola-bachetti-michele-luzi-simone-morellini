@@ -53,7 +53,6 @@ public class GameControllerImpl implements GameController{
 	public void startGame() {
 		animationTimer.start();
 		
-	}
-	
+	}	
 	
 }
