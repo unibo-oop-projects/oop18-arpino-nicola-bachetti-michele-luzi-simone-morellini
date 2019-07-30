@@ -10,9 +10,17 @@ public interface MilkEntity extends GameEntity, ShooterEntity{
 	
 	int getTimeForReload();
 	
+	int getMaxHp();
+	
+	int getDefaultDamage();
+	
+	int getDamage();
+	
+	void setDamage(int newDamage);
+	
 	void setTimeForReload(int timeForReload);
 	
 	void setDefaultTimeForReload();
 	
-	
+	void setDefaultDamage();
 }

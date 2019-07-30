@@ -19,8 +19,6 @@ import tmw.test.camera.TestViewCamera;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {
-	
-	private BulletEntity b = new BulletEntityImpl(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600));
 
 	public static void main(String[] args) {
 		launch(args);
@@ -28,6 +26,7 @@ public class TheMilkWay extends Application {
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
+
 
 		/*
 		//devAle 
@@ -50,9 +49,9 @@ public class TheMilkWay extends Application {
 		*/
 
 		
-//		///NICOTEST CAMERA///
-//		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));
-
+		/*devNicola
+		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));
+		*/
 	}
 
 }

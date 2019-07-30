@@ -40,7 +40,6 @@ public class GameControllerImpl implements GameController{
 	@Override
 	public void init() {
 		
-		
 	}
 
 	@Override
@@ -57,7 +56,6 @@ public class GameControllerImpl implements GameController{
 		init();
 		animationTimer.start();
 		
-	}
-	
+	}	
 	
 }
