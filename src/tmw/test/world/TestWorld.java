@@ -4,17 +4,14 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-
 import org.junit.Test;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import javafx.geometry.Rectangle2D;
+import javafx.scene.shape.Rectangle;
 import tmw.common.V2d;
-import tmw.model.GameEntity;
 import tmw.model.GameFactory;
 import tmw.model.world.GameWorld;
-import tmw.model.world.GameWorldImpl;
+import tmw.model.world.LevelOne;
 
 /**
  * This class is the test class for the gameWorld
@@ -25,20 +22,48 @@ import tmw.model.world.GameWorldImpl;
 
 public class TestWorld {
 	
+	//UTILS
+	
+	/**
+	 *	Utilities to initialize test.
+	 *
+	 * @return
+	 */
+	private GameWorld init() {
+		return new LevelOne(new Rectangle(800, 600));
+	}
+	
+	//TESTS
+	
+	/**
+	 * Initially world should be empty.
+	 */
 	@Test
-	public void testObjPresence() {
-		GameWorld w = new GameWorldImpl(new Rectangle2D(0, 0, 800, 600));
+	public void testInitialConditions() {
+		GameWorld w = init();
 		
-		//initially no object should exist
-		assertTrue(w.getObjects().isEmpty());
-		GameEntity obj = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600));
-		w.insertObj(obj);
-		assertTrue(!w.getObjects().isEmpty());
-		assertTrue(new Point2D(0, 0).distance(obj.getCurrentPos()) == 0 );
-		assertTrue(w.getWorldArea().contains(obj.getCurrentPos()));
+		assertTrue(w.getEnemies().isEmpty());
+		assertTrue(!w.getPlayer().isPresent());
+		assertTrue(!w.getPlayerPosition().isPresent());
+		assertTrue(w.getObstacles().isEmpty());
+		assertTrue(w.getItems().isEmpty());
+	}
+	
+	@Test
+	public void testPlayer() {
+		GameWorld w = init();
 		
-		//move obj
-		//assert that is outside
+		w.insertPlayer(GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
+		
+		assertTrue(w.getPlayer().isPresent());
+		assertTrue(w.getPlayerPosition().isPresent());
+		
+		assertTrue(w.getWorldArea().contains(w.getPlayerPosition().get()));
+		
+		w.getPlayer().get().setPos(new Point2D(100000, 100000));
+		
+		assertFalse(w.getWorldArea().contains(w.getPlayer().get().getCurrentPos()));
+		
 	}
 	
 }
