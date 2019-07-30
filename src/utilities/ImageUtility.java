@@ -43,6 +43,12 @@ public class ImageUtility {
 			new Image(""),
 			new Image(""));
 	
+	private final static List<Image> BOSS_IMAGES = Arrays.asList(
+			new Image(""),
+			new Image(""),
+			new Image(""),
+			new Image(""));
+	
 	private ImageUtility() {}
 	
 	/**
@@ -90,5 +96,13 @@ public class ImageUtility {
 		return GOCCIOLE_IMAGES;
 	}
 
+	/**
+	 * Get the Images for the Boss
+	 * 
+	 * @return the List of Image for the Boss
+	 */
+	public static List<Image> getBossImages() {
+		return BOSS_IMAGES; 
+	}
 	
 }
