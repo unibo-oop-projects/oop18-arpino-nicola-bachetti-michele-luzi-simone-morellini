@@ -13,7 +13,7 @@ import tmw.common.V2d;
  */
 public interface GameEntity {
 	
-	static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET, BOSS }
+	static enum Type { MILK, STELLA, ABBRACCIO, COOKIE, GOCCIOLA, BULLET, BOSS }
 	
 	Type getType();
 	

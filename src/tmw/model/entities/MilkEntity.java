@@ -8,6 +8,8 @@ public interface MilkEntity extends GameEntity, ShooterEntity{
 	
 	void heal(int amount);
 	
+	int getDefaultTimeForReload();
+	
 	int getTimeForReload();
 	
 	int getMaxHp();

@@ -103,4 +103,9 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		return this.damage;
 	}
 
+	@Override
+	public int getDefaultTimeForReload() {
+		return DEFAULT_RELOAD_TIME;
+	}
+
 }

@@ -15,7 +15,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements StelleEntity
 	private int timeToShoot = TIME_TO_SHOOT;
 
 	public StelleEntityImpl(Point2D pos, V2d vel, Dimension2D fieldSize) {
-		super(Type.STELLE, pos, vel, DEFAULT_HP_STELLE, 
+		super(Type.STELLA, pos, vel, DEFAULT_HP_STELLE, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_STELLE));
 		// TODO Auto-generated constructor stub
