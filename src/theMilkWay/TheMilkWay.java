@@ -48,7 +48,6 @@ public class TheMilkWay extends Application {
 		primaryStage.show();
 		*/
 
-		
 		/*devNicola
 		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));
 		*/

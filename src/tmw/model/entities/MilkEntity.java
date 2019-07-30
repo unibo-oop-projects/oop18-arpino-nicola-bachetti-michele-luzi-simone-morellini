@@ -14,5 +14,4 @@ public interface MilkEntity extends GameEntity, ShooterEntity{
 	
 	void setDefaultTimeForReload();
 	
-	
 }

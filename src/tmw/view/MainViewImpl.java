@@ -1,12 +1,9 @@
 package tmw.view;
 
-import java.io.File;
 
 import javafx.application.Platform;
-
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;

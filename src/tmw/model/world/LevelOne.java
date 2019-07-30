@@ -1,7 +1,11 @@
 package tmw.model.world;
 
 import javafx.beans.InvalidationListener;
+import javafx.geometry.Dimension2D;
+import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
+import tmw.common.V2d;
+import tmw.model.GameFactory;
 
 /**
  * This class represents the first Level of the game.
@@ -14,7 +18,16 @@ public class LevelOne extends AbstractWorld{
 
 	public LevelOne(Rectangle area) {
 		super(area);
-		// TODO Auto-generated constructor stub
+	}
+	
+	
+	/**
+	 * This method populates the world by adding specific
+	 * entities in specific locations. 
+	 */
+	public void populateWorld() {
+		
+		this.insertEnemy(GameFactory.getInstance().createDefaultBullet(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
 	}
 
 	@Override
