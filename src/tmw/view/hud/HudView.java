@@ -7,7 +7,7 @@ import javafx.scene.layout.GridPane;
 import tmw.view.FxmlFiles;
 
 /**
- * class of the hud scene
+ * Class of the hud scene
  * 
  * @author luzzo
  */

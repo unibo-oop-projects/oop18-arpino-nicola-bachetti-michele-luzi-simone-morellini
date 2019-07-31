@@ -1,4 +1,4 @@
-package tmw.view;
+package tmw.view.menu;
 
 import javafx.geometry.Dimension2D;
 import javafx.scene.Parent;
@@ -9,7 +9,7 @@ import javafx.scene.Scene;
  * 
  * @author luzzo
  */
-public abstract class AbstractView {
+public abstract class AbstractMenuView {
 	
 	private Scene scene;
 	private static final int MIN_WIDHT = 450;

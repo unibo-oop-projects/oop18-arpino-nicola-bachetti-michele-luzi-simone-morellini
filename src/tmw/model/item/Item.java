@@ -2,7 +2,7 @@ package tmw.model.item;
 
 /**
  * Interface to represent the items obtainable in the map.
- * The different existing types will extend this interface.
+ * The different existing types, if necessary, will extend this interface.
  * 
  * @author luzzo
  */
@@ -27,4 +27,9 @@ public interface Item {
      * @return whether the item is a TemporaryItem
      */
     boolean isTemporary();
+    
+    /**
+     * method to use the item
+     */
+    void useItem();
 }

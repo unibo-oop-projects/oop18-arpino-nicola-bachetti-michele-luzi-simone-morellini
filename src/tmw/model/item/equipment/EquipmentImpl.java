@@ -1,48 +1,53 @@
 package tmw.model.item.equipment;
 
+import tmw.model.entities.MilkEntity;
 import tmw.model.item.AbstractItem;
 import tmw.model.item.TemporaryItem;
 
 /**
- * Implementation of {@link tmw.model.item.equipment.Equipment}
+ * A type of item that, when used, increases the damage inflicted by the character of a percentage for a specific period of time.
+ * <p>
+ * Implementation of {@link tmw.model.item.TemporaryItem}
+ * <br>
+ * Extension of {@link tmw.model.item.AbstractItem}
  * 
  * @author luzzo
  */
 public class EquipmentImpl extends AbstractItem implements TemporaryItem{
 	
-	//private final ModelCharacter character;
 	private final EquipmentType type;
 
-	//TODO param
-	public EquipmentImpl(EquipmentType type /*,ModelCharacter character*/) {
-		super(type.getName(), type.getDescription(), type.getPoints());
+	/**
+	 * @param type The type of the equipment where all his information is contained
+	 * @param milk The model of the milk character
+	 */
+	public EquipmentImpl(EquipmentType type, MilkEntity milk) {
+		super(type.getName(), type.getDescription(), type.getPoints(), milk);
 		this.type=type;
-		//this.character=character;
-		
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public void run() {
-		
-		//character.setDamage((int) (character.getDamage()+character.getDamage()*type.getMultiplier()));
-		
-		// TODO Auto-generated method stub
-		
+		this.milk.setDamage((int) (this.milk.getDefaultDamage()*type.getMultiplier()));
 	}
 
 	@Override
 	public void stop() {
-		
-		//character.setDamage(character.DEFAULT_DAMAGE);
-		
-		// TODO Auto-generated method stub
-		
+		this.milk.setDefaultDamage();
 	}
 
 	@Override
 	public int getDuration() {
 		return type.getDuration();
+	}
+
+	@Override
+	public void useItem() {
+		
+		//new ControllerTime(this);
+		
+		// TODO Auto-generated method stub
+		
 	}
 
 }

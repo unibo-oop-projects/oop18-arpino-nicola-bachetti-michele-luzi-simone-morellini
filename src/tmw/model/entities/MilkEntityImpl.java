@@ -11,9 +11,11 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	private final static int TIME_TO_SHOOT = 60;
 	private final static double DIMENSION_PROPORTION_MILK = 0.04;
 	private final static int DEFAULT_RELOAD_TIME = 2;
+	private final static int DEFAULT_DAMAGE = 20;
 	
 	private int timeToShoot;
 	private int reloadTime;
+	private int damage;
 
 	public MilkEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
 		super(Type.MILK, pos, vel, DEFAULT_HP_MILK, 
@@ -22,6 +24,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		
 		this.timeToShoot = TIME_TO_SHOOT;
 		this.reloadTime = DEFAULT_RELOAD_TIME;
+		this.damage = DEFAULT_DAMAGE;
 	}
 	
 	public synchronized Point2D getCentralPoint() {
@@ -77,4 +80,39 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		this.reloadTime = DEFAULT_RELOAD_TIME;
 	}
 
+	@Override
+    public int getTimeForReload() {
+        return this.reloadTime;
+    }
+	
+	@Override
+    public void setDefaultDamage() {
+        this.damage = DEFAULT_DAMAGE;
+    }
+	
+	@Override
+    public void setDamage(int newDamage) {
+        this.damage = newDamage;
+    }
+	
+	@Override
+    public int getDefaultDamage() {
+        return DEFAULT_DAMAGE;
+    }
+	
+	@Override
+    public int getMaxHp() {
+        return DEFAULT_HP_MILK;
+    }
+	
+	@Override
+    public int getDamage() {
+        // TODO Auto-generated method stub
+        return this.damage;
+    }
+	
+	@Override
+    public int getDefaultTimeForReload() {
+        return DEFAULT_RELOAD_TIME;
+    }
 }

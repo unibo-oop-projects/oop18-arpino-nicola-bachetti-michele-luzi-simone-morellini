@@ -1,11 +1,12 @@
 package tmw.model.inventory;
 
 import java.util.List;
+import java.util.Optional;
 
 import tmw.model.item.Item;
 
 /**
- * Interface to manage the items that the character carries
+ * Interface to represent the character's inventory where the items he collects on the map are placed
  * 
  * @author luzzo
  */
@@ -24,16 +25,26 @@ public interface Inventory {
     void addItem(Item item);
 
     /**
-     * This method remove the passed item from the Inventory.
+     * This method remove an item from the Inventory.
      * 
-     * @param item the item to remove.
+     * @param the index of the item to be removed.
      */
-    void removeItem(Item item);
+    void removeItem(int index);
+    
+    /**
+     * This method return the item in a specific position of the inventory.
+     * It will be called when the user decides to use that item.
+     * If there is no item in this position an Optional.empty will be returned
+     * 
+     * @param index The index of the item
+     * @return an optional of the item
+     */
+    Optional<Item> getItem(int index);
 
     /**
      * Returns a list of the inventory's items.
      * 
      * @return the List of items in the inventory.
      */
-    List<Item> getAll();
+    List<Optional<Item>> getAll();
 }

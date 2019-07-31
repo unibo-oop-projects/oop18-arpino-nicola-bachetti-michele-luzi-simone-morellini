@@ -1,36 +1,34 @@
 package tmw.model.item.consumable;
 
+import tmw.model.entities.MilkEntity;
 import tmw.model.item.AbstractItem;
 
 /**
- * Implementation of {@link tmw.model.item.consumable.ConsumableItem}
+ * A type of item that, when used, restore a percentage of the character's life.
+ * <p>
+ * Extension of {@link tmw.model.item.AbstractItem}
  * 
  * @author luzzo
  */
-public class ConsumableItemImpl extends AbstractItem implements ConsumableItem {
+public class ConsumableItemImpl extends AbstractItem{
 
-	//private final ModelCharacter character;
 	private final ConsumableItemType type;
 	
-	//TODO param
-	public ConsumableItemImpl(ConsumableItemType type /*,ModelCharacter character*/) {
-		super(type.getName(), type.getDescription(), type.getPoints());
+	/**
+	 * @param type The type of the consumable where all his information is contained
+	 * @param milk The model of the milk character
+	 */
+	public ConsumableItemImpl(ConsumableItemType type, MilkEntity milk) {
+		super(type.getName(), type.getDescription(), type.getPoints(), milk);
 		this.type=type;
-		//this.character=character;
-		
-		// TODO Auto-generated constructor stub
 	}
 
+	/**
+	 * Method to increase character's life when he uses a consumable
+	 */
 	@Override
-	public void setMultiplier() {
-		
-		/*
-		 * int increase = (int) charachter.getLife()+character.MAX_LIFE*type.getMultiplier();
-		 * character.setLife(character.MAX_LIFE < increase ? character.MAX_LIFE : increase);
-		 */
-		
-		// TODO Auto-generated method stub
-		
+	public void useItem() {
+		this.milk.heal((int) (this.milk.getMaxHp()*type.getMultiplier()));
 	}
 
 }
