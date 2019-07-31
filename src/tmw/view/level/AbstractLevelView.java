@@ -2,18 +2,15 @@ package tmw.view.level;
 
 import javafx.geometry.Dimension2D;
 import javafx.scene.Camera;
-import javafx.scene.Group;
 import javafx.scene.ParallelCamera;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import tmw.controller.camera.CameraController;
-import tmw.controller.camera.CameraControllerImpl;
-import tmw.model.GameEntity;
-import tmw.model.world.GameWorld;
+import javafx.scene.paint.Color;
 import tmw.view.hud.HudView;
 
 /**
@@ -31,7 +28,6 @@ public abstract class AbstractLevelView implements GameLevelView {
 	private final GraphicsContext gc;
 	private final Camera camera;
 	private final Dimension2D gameWorldArea;
-	private final CameraControllerImpl cameraController;
 	private final StackPane stack;
 	private GridPane hud;
 	
@@ -42,16 +38,14 @@ public abstract class AbstractLevelView implements GameLevelView {
 		this.scene = new Scene(stack, this.gameWorldArea.getWidth(), this.gameWorldArea.getHeight());
 		this.canvas = new Canvas(gameWorldArea.getWidth(), gameWorldArea.getHeight());
 		this.gc = this.canvas.getGraphicsContext2D();
-		
 	    this.hud = new HudView().getHud();
-	    this.cameraController = new CameraControllerImpl(camera,hud,gameWorldArea);
-	    
 	    this.stack.getChildren().addAll(canvas,hud); 
-	    this.scene.setCamera(camera);	
+	    this.scene.setCamera(camera);
+	    
 	}
 	
-	protected void setBackground(Image img) {
-		this.gc.drawImage(img, this.gameWorldArea.getWidth(), this.gameWorldArea.getHeight());
+	public void setBackground(Image img) {
+		this.gc.drawImage(img,0,0);
 	}
 	
 	@Override
@@ -60,7 +54,12 @@ public abstract class AbstractLevelView implements GameLevelView {
 	}
 
 	@Override
-	public CameraController getCameraContoller() {
-		return this.cameraController;
-	}
+		public Camera getCamera() {
+			return this.camera;
+		}
+	
+	@Override
+		public Parent getHud() {
+			return this.hud;
+		}
 }

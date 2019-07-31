@@ -1,13 +1,10 @@
 package tmw.controller.camera;
 
 import java.util.Optional;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
-import javafx.scene.layout.Pane;
-import tmw.model.world.GameWorld;
+import javafx.scene.Parent;
 
 /**
  * Simple controller for a camera. Camera is intended to be
@@ -21,7 +18,7 @@ import tmw.model.world.GameWorld;
 public class CameraControllerImpl implements CameraController {
 	
 	private final Camera camera;
-	private final Optional<Pane> hud;
+	private final Optional<Parent> hud;
 	private double posX;
 	private double posY;
 	private Dimension2D spriteOffset = new Dimension2D(16, 16);
@@ -34,7 +31,7 @@ public class CameraControllerImpl implements CameraController {
 	 * @param camera camera to control
 	 * @param hud pane which represents an hud
 	 */
-	public CameraControllerImpl(final Camera camera, final Pane hud, final Dimension2D res) {
+	public CameraControllerImpl(final Camera camera, final Parent hud, final Dimension2D res) {
 		this.camera = camera;
 		this.hud = Optional.ofNullable(hud);
 		this.resolution = res;

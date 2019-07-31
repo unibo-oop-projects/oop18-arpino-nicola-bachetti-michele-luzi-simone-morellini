@@ -1,11 +1,7 @@
 package tmw.model.world;
 
 import javafx.beans.InvalidationListener;
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
-import tmw.common.V2d;
-import tmw.model.GameFactory;
 
 /**
  * This class represents the first Level of the game.
@@ -18,6 +14,7 @@ public class LevelOne extends AbstractWorld{
 
 	public LevelOne(Rectangle area) {
 		super(area);
+		this.populateWorld();
 	}
 	
 	
@@ -27,8 +24,9 @@ public class LevelOne extends AbstractWorld{
 	 */
 	public void populateWorld() {
 		
-		this.insertEnemy(GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
-		
+		//TODO
+		//Many insert methods called on world
+		//TODO
 	}
 
 	@Override
@@ -38,8 +36,6 @@ public class LevelOne extends AbstractWorld{
 
 	@Override
 	public void removeListener(InvalidationListener listener) {
-		// TODO Auto-generated method stub
-		
-	}
 
+	}
 }

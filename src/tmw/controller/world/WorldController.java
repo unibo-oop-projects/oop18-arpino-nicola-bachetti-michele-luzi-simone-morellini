@@ -1,12 +1,7 @@
 package tmw.controller.world;
 
-import java.util.Observable;
-import java.util.Observer;
-
 import javafx.scene.Scene;
-import tmw.controller.camera.CameraController;
 import tmw.model.world.GameWorld;
-import tmw.view.level.GameLevelView;
 
 /**
  * This controller manages the world and it's view counterpart.
@@ -16,33 +11,32 @@ import tmw.view.level.GameLevelView;
  * @author Nicola Arpino
  * @version 1.0
  */
-public class WorldController implements Observer{
-	
-	
-	private GameWorld world;
-	private GameLevelView levelView;
-	
-	public WorldController(final GameWorld world, final GameLevelView levelView) {
-		this.world = world;
-		this.levelView = levelView;
-	}
-	
-	public GameWorld getGameWorld() {
-		return this.world;
-	}
-	
-	public Scene getScene() {
-		return this.levelView.getLevelScene();
-	}
-	
-	public CameraController getCameraController() {
-		return this.levelView.getCameraContoller();
-	}
-	
+public interface WorldController {
 
-	@Override
-	public void update(Observable o, Object arg) {
-		// TODO Auto-generated method stub
-	}
-
+	/**
+	 * This method should be called to initialize 
+	 * controllers.
+	 */
+	void init();
+	
+	/**
+	 * Allows to create a player to
+	 * insert in world.
+	 */
+	void createPlayer();
+	
+	/**
+	 * Getter for gameWorld.
+	 * 
+	 * @return current world
+	 */
+	GameWorld getGameWorld();
+	
+	/**
+	 * Getter for level Scene.
+	 * 
+	 * @return level scene
+	 */
+	Scene getScene();
+	
 }

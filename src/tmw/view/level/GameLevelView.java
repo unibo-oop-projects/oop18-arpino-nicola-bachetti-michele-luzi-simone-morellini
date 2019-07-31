@@ -1,12 +1,15 @@
 package tmw.view.level;
 
+import javafx.scene.Camera;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import tmw.controller.camera.CameraController;
+import javafx.scene.layout.Pane;
 
 public interface GameLevelView {
 	
-	CameraController getCameraContoller();
+	Camera getCamera();
+	
+	Parent getHud();
 	
 	Scene getLevelScene();
 }
