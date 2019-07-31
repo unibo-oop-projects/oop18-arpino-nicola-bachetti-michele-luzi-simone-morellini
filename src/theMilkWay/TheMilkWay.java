@@ -28,7 +28,7 @@ public class TheMilkWay extends Application {
 	public void start(Stage primaryStage) throws Exception {
 
 		
-		utilities.ImageUtility.getAbbraccioImages().stream().forEach(x -> System.out.println(x.toString()));
+		//utilities.ImageUtility.getAbbraccioImages().stream().forEach(x -> System.out.println(x.toString()));
 		
 		
 		/*
@@ -52,9 +52,9 @@ public class TheMilkWay extends Application {
 		*/
 
 		
-		/*devNicola
+		
 		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));
-		*/
+		
 	}
 
 }

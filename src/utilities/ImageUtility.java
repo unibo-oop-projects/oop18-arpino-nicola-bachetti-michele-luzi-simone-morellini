@@ -13,47 +13,47 @@ import javafx.scene.image.Image;
 
 public class ImageUtility {
 	
-	private final static String s;
+	private final static String s = "texture/";
 	
 	private final static List<Image> MILK_IMAGES = Arrays.asList(
-			new Image("milk_down.png"),
-			new Image("milk_left.png"),
-			new Image("milk_up.png"),
-			new Image("milk_right.png"));
+			new Image(s+"milk_down.png"),
+			new Image(s+"milk_left.png"),
+			new Image(s+"milk_up.png"),
+			new Image(s+"milk_right.png"));
 	
 	private final static List<Image> ABBRACCIO_IMAGES = Arrays.asList(
-			new Image("abbraccio_down.png"),
-			new Image("abbraccio_left.png"),
-			new Image("abbraccio_up.png"),
-			new Image("abbraccio_right.png"));
+			new Image(s+"abbraccio_down.png"),
+			new Image(s+"abbraccio_left.png"),
+			new Image(s+"abbraccio_up.png"),
+			new Image(s+"abbraccio_right.png"));
 	
 	private final static List<Image> STELLA_IMAGES = Arrays.asList(
-			new Image("pandistelle_down.png"),
-			new Image("pandistelle_left.png"),
-			new Image("pandistelle_up.png"),
-			new Image("pandistelle_right.png"));
+			new Image(s+"pandistelle_down.png"),
+			new Image(s+"pandistelle_left.png"),
+			new Image(s+"pandistelle_up.png"),
+			new Image(s+"pandistelle_right.png"));
 	
 	private final static List<Image> COOKIE_IMAGES = Arrays.asList(
-			new Image("cookie_down.png"),
-			new Image("cookie_left.png"),
-			new Image("cookie_up.png"),
-			new Image("cookie_right.png"));
+			new Image(s+"cookie_down.png"),
+			new Image(s+"cookie_left.png"),
+			new Image(s+"cookie_up.png"),
+			new Image(s+"cookie_right.png"));
 	
 	private final static List<Image> GOCCIOLA_IMAGES = Arrays.asList(
-			new Image("gocciola_down.png"),
-			new Image("gocciola_left.png"),
-			new Image("gocciola_up.png"),
-			new Image("gocciola_right.png"));
-	
+			new Image(s+"gocciola_down.png"),
+			new Image(s+"gocciola_left.png"),
+			new Image(s+"gocciola_up.png"),
+			new Image(s+"gocciola_right.png"));
+	/*
 	private final static List<Image> BOSS_IMAGES = Arrays.asList(
 			new Image(""),
 			new Image(""),
 			new Image(""),
-			new Image(""));
+			new Image(""));*/
 	
-	private final static Image ZUCCHERO = new Image("zucchero.png");
+	private final static Image ZUCCHERO = new Image(s+"zucchero.png");
 	
-	private final static Image ZOLLETTA = new Image("zolletta.png");
+	private final static Image ZOLLETTA = new Image(s+"zolletta.png");
 	
 	
 	private ImageUtility() {}
@@ -120,14 +120,14 @@ public class ImageUtility {
 	public static List<Image> getGoccioleImages() {
 		return GOCCIOLA_IMAGES;
 	}
-
-	/**
-	 * Get the Images for the Boss
-	 * 
-	 * @return the List of Image for the Boss
-	 */
-	public static List<Image> getBossImages() {
-		return BOSS_IMAGES; 
-	}
+//
+//	/**
+//	 * Get the Images for the Boss
+//	 * 
+//	 * @return the List of Image for the Boss
+//	 */
+//	public static List<Image> getBossImages() {
+//		return null;//BOSS_IMAGES; 
+//	}
 	
 }

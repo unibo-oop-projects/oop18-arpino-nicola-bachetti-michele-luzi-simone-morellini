@@ -132,7 +132,7 @@ public class TestViewCamera {
 		    	i++;
 		    	//move the player
 		    	player.setPos(new Point2D(i, i));
-				this.gc.drawImage(new Image("images" + File.separator + "pandistelle_down.png"), player.getCurrentPos().getX(), player.getCurrentPos().getY());
+				this.gc.drawImage(utilities.ImageUtility.getZolletta(), player.getCurrentPos().getX(), player.getCurrentPos().getY());
 				
 				//This method moves both camera and hud in order to follow player's position
 				this.cameraController.followEntiy(new Point2D(player.getCurrentPos().getX() , player.getCurrentPos().getY()));
