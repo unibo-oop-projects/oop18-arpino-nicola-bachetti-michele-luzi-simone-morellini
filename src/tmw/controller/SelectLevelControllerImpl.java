@@ -64,7 +64,6 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
 		setAudioSettings(controller.getAdioSettings(), AudioTracks.MAINMENU_TRACK);
-		game.stop();
 		
 		
 	}
