@@ -2,6 +2,7 @@ package tmw.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import tmw.common.GameStatesList;
 import tmw.model.audio.AudioTracks;
 import tmw.view.menu.SelectLevelView;
 
@@ -9,6 +10,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	
 	private final StageController stageController;
 	private final MainController controller;
+	private GameController game;
 	@FXML
 	private Button TutorialButton;
 	@FXML
@@ -28,14 +30,16 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void start() {
 		this.stageController.setScene(new SelectLevelView(this).getScene());
-		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVEL_TRACK);
+		setAudioSettings(controller.getAdioSettings(), AudioTracks.SELECT_LEVEL_TRACK);
 		
 	}
 
 	@Override
 	public void toTutorial() {
 		//parte il tutorial 
-		
+		game = new GameControllerImpl(this.controller, this.stageController, GameStatesList.TUTORIAL);
+		game.start();
+		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVELS_TRACK);
 	}
 
 	@Override
@@ -60,6 +64,8 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
 		setAudioSettings(controller.getAdioSettings(), AudioTracks.MAINMENU_TRACK);
+		game.stop();
+		
 		
 	}
 	

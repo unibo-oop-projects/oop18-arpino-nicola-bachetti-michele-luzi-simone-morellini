@@ -35,7 +35,7 @@ public class MainControllerImpl implements MainController {
 
 	private void stopGame() {
 		if (optionalGame.isPresent()) {
-			optionalGame.get().stopGame();
+			optionalGame.get().stop();
 			optionalGame = Optional.empty();
 		}
 	}
