@@ -37,9 +37,9 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void toTutorial() {
 		//parte il tutorial 
-		game = new GameControllerImpl(this.controller, this.stageController, GameStatesList.TUTORIAL);
-		game.start();
-		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVELS_TRACK);
+//		game = new GameControllerImpl(this.controller, this.stageController, GameStatesList.TUTORIAL);
+//		game.start();
+//		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVELS_TRACK);
 	}
 
 	@Override
@@ -64,7 +64,6 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
 		setAudioSettings(controller.getAdioSettings(), AudioTracks.MAINMENU_TRACK);
-		game.stop();
 		
 		
 	}
