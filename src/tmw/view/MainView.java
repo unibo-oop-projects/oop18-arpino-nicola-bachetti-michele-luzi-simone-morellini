@@ -3,6 +3,7 @@ package tmw.view;
 import javafx.geometry.Rectangle2D;
 
 import javafx.scene.image.Image;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 /**
@@ -21,7 +22,7 @@ public interface MainView {
 	 * @param objImage image to render
 	 * @param box box to render in
 	 */
-	void render(Image objImage, Rectangle2D box);
+	void render(Image objImage, Rectangle box);
 
 	
 	/**

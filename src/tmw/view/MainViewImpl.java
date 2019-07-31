@@ -1,5 +1,7 @@
 package tmw.view;
 
+import java.io.File;
+
 import javafx.application.Platform;
 
 import javafx.event.EventHandler;
@@ -9,6 +11,7 @@ import javafx.scene.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.*;
 
 
@@ -25,7 +28,6 @@ public class MainViewImpl implements MainView{
 	
 	public MainViewImpl(final Stage anyStage, Dimension2D gameViewRes) {
 		
-		//upper components to be initialized 
 		this.root = new Group();
 		this.camera = new ParallelCamera();
 		this.scene = new Scene(root);
@@ -49,9 +51,9 @@ public class MainViewImpl implements MainView{
 	}
 
 	@Override
-	public void render(Image objImage, Rectangle2D box) {
+	public void render(Image objImage, Rectangle box) {
 		
-		return;
+		this.gc.drawImage(objImage, box.getX(), box.getY());
 	}
 
 
