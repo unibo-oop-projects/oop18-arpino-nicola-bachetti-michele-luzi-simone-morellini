@@ -1,7 +1,11 @@
 package tmw.model.item;
 
+import tmw.model.entities.MilkEntity;
+
 /**
- * Abstract class to implements the features and methods common to all types of item
+ * Abstract class to implements the features and methods common to all types of item.
+ * <p>
+ * Implementaion of {@link tmw.model.item.Item}
  * 
  * @author luzzo
  */
@@ -10,6 +14,7 @@ public abstract class AbstractItem implements Item{
 	private final String name;
 	private final String description;
 	private final int points;
+	protected final MilkEntity milk;
 	
 	/**
 	 * 
@@ -17,10 +22,11 @@ public abstract class AbstractItem implements Item{
 	 * @param description	Description of the item
 	 * @param points	Points that give the item
 	 */
-	public AbstractItem(final String name, final String description, final int points) {
+	public AbstractItem(final String name, final String description, final int points, final MilkEntity milk) {
 		this.name=name;
 		this.description=description;
 		this.points=points;
+		this.milk=milk;
 	}
 	
 	@Override

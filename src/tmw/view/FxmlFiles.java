@@ -1,7 +1,7 @@
 package tmw.view;
 
 /**
- * list of fxml files used in the game
+ * List of fxml files used in the game
  * 
  * @author luzzo
  */

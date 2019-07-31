@@ -22,7 +22,7 @@ public class TheMilkWay extends Application {
 		//devAle 
 		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
 		new MainControllerImpl(view).init();
-
+		
 		
 		/*devSimone
 		BorderPane m = new BorderPane();

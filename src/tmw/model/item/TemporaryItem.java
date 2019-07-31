@@ -1,7 +1,9 @@
 package tmw.model.item;
 
 /**
- * A type of item that, when used, improves a character's feature for a limited period of time
+ * Interface to represent a type of item that, when used, improves a character's feature for a limited period of time.
+ * <p>
+ * Extension of {@link tmw.model.item.Item} and {@link java.lang.Runnable}
  * 
  * @author luzzo
  */

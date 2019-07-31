@@ -1,7 +1,7 @@
 package tmw.model.item.powerup;
 
 /**
- * list of the different type of power-up
+ * List of the different type of power-up with their specific characteristics
  * 
  * @author luzzo
  */
@@ -10,12 +10,12 @@ public enum PowerUpType {
 	/**
 	 * increases the frequency of bullets of 50% for 30 seconds and gives 50 points
 	 */
-	WHITE_SUGAR("White sugar", "Increases the frequency of bullets", 0.5, 30, 50),
+	WHITE_SUGAR("White sugar", "Increases the frequency of bullets", 1.5, 30, 50),
 	
 	/**
-	 * increases the speed of the character and gives 50 points
+	 * increases the speed of the character of 50% for 30 seconds and gives 50 points
 	 */
-	SUGAR_CANE("Sugar cane", "Increases the speed of the character", 0.5, 30, 50);
+	SUGAR_CANE("Sugar cane", "Increases the speed of the character", 1.5, 30, 50);
 	
 	private String name;
 	private String description;

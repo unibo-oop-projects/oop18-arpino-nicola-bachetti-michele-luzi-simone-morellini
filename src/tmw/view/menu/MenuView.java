@@ -4,15 +4,16 @@ import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
 import tmw.controller.MenuController;
-import tmw.view.AbstractView;
 import tmw.view.FxmlFiles;
 
 /**
- * class of the menu scene
+ * Class of the menu scene
+ * <p>
+ * Extension of {@link tmw.view.menu.AbstractMenuView}
  * 
  * @author luzzo
  */
-public class MenuView extends AbstractView {
+public class MenuView extends AbstractMenuView {
 	
 	private static final String MENU_VIEW = FxmlFiles.MENU.getFxmlPath();
 	private final FXMLLoader loader;

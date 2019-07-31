@@ -1,7 +1,7 @@
 package tmw.model.item.consumable;
 
 /**
- * list of the different type of consumable
+ * List of the different type of consumable with their specific characteristics
  * 
  * @author luzzo
  */

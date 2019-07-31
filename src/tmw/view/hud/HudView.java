@@ -8,7 +8,7 @@ import tmw.controller.HudController;
 import tmw.view.FxmlFiles;
 
 /**
- * class of the hud scene
+ * Class of the hud scene
  * 
  * @author luzzo
  */

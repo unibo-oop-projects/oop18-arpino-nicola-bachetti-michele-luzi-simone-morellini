@@ -4,15 +4,16 @@ import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
 import tmw.controller.SelectLevelController;
-import tmw.view.AbstractView;
 import tmw.view.FxmlFiles;
 
 /**
- * class of the scene where the level is selected
+ * Class of the scene where the level is selected
+ * <p>
+ * Extension of {@link tmw.view.menu.AbstractMenuView}
  * 
  * @author luzzo
  */
-public class SelectLevelView extends AbstractView{
+public class SelectLevelView extends AbstractMenuView{
 
 	private static final String SELECT_LEVEL_VIEW = FxmlFiles.SELECT_LEVEL.getFxmlPath();
 	private final FXMLLoader loader;
