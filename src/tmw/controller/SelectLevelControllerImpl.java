@@ -1,11 +1,13 @@
 package tmw.controller;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Dimension2D;
 import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
 import tmw.controller.world.WorldController;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.LevelOne;
+import tmw.view.level.LevelOneView;
 import tmw.view.menu.SelectLevelView;
 
 public class SelectLevelControllerImpl implements SelectLevelController{
@@ -44,9 +46,9 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 
 	@Override
 	public void toLevelOne() {
-		//NICO ci ha messo lo zampino///
+		//TESTIING/////////////////
+		this.stageController.setScene(new WorldController(new LevelOne(new Rectangle(800, 600)),new LevelOneView(new Dimension2D(800, 600))).getScene());
 		
-		//this.stageController.setScene(new WorldController(new LevelOne(new Rectangle(800, 600))));
 	}
 
 	@Override

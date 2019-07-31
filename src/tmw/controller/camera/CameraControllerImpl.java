@@ -22,7 +22,6 @@ public class CameraControllerImpl implements CameraController {
 	
 	private final Camera camera;
 	private final Optional<Pane> hud;
-	private final GameWorld world;
 	private double posX;
 	private double posY;
 	private Dimension2D spriteOffset = new Dimension2D(16, 16);
@@ -35,11 +34,10 @@ public class CameraControllerImpl implements CameraController {
 	 * @param camera camera to control
 	 * @param hud pane which represents an hud
 	 */
-	public CameraControllerImpl(final Camera camera, final Pane hud, final Dimension2D res, final GameWorld world) {
+	public CameraControllerImpl(final Camera camera, final Pane hud, final Dimension2D res) {
 		this.camera = camera;
 		this.hud = Optional.ofNullable(hud);
 		this.resolution = res;
-		this.world = world;
 		this.posX = 0;
 		this.posY = 0;
 	}

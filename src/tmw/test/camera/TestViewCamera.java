@@ -89,7 +89,7 @@ public class TestViewCamera {
 	    
 	    //HUD, it's an overlay panel which should display game info
 	    this.hud = new HudView().getHud();
-	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes,world);
+	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes);
 	    
 	    //Stack panel, represents the whole scene made by multiple levels
 	    this.stack.getChildren().addAll(canvas,hud); 

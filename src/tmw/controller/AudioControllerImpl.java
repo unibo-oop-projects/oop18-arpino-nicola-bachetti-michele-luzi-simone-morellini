@@ -1,5 +1,7 @@
 package tmw.controller;
 
+import java.util.Observable;
+
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import tmw.model.audio.AudioMasterImpl;
@@ -49,6 +51,11 @@ public class AudioControllerImpl implements AudioController{
 		audioMaster.playBackMusic(track);
 		
 	}
-	
 
+	@Override
+	public void update(Observable o, Object arg) {
+		// TODO Auto-generated method stub
+		
+	}
+	
 }

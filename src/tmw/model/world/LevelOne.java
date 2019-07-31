@@ -27,12 +27,12 @@ public class LevelOne extends AbstractWorld{
 	 */
 	public void populateWorld() {
 		
-		this.insertEnemy(GameFactory.getInstance().createDefaultBullet(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
+		this.insertEnemy(GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
+		
 	}
 
 	@Override
 	public void addListener(InvalidationListener listener) {
-		// TODO Auto-generated method stub
 		
 	}
 

@@ -1,11 +1,13 @@
 package tmw.controller;
 
+import java.util.Observer;
+
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import tmw.model.audio.AudioMasterImpl;
 import tmw.model.audio.AudioTracks;
 
-public interface AudioController {
+public interface AudioController extends Observer {
 	
 	AudioMasterImpl getAudio();
 	
