@@ -1,0 +1,15 @@
+package tmw.view.level;
+
+import javafx.scene.Camera;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+
+public interface GameLevelView {
+	
+	Camera getCamera();
+	
+	Parent getHud();
+	
+	Scene getLevelScene();
+}

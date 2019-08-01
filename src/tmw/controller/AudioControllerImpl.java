@@ -1,5 +1,6 @@
 package tmw.controller;
 
+import java.util.Observable;
 import tmw.model.audio.AudioMasterImpl;
 import tmw.model.audio.AudioTracks;
 
@@ -43,8 +44,10 @@ public class AudioControllerImpl implements AudioController{
 		return DEFAULT_VALUE;
 	}
 
+	@Override
+	public void update(Observable o, Object arg) {
+		// TODO Auto-generated method stub
+		
+	}
 	
-	
-	
-
 }

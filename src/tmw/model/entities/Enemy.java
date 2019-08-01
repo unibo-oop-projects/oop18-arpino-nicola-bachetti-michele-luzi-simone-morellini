@@ -5,5 +5,5 @@ import tmw.model.GameEntity;
 public interface Enemy extends GameEntity {
 
 	int getScore();
-	
+
 }
