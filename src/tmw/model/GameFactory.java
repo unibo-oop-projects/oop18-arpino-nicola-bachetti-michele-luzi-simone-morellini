@@ -31,12 +31,12 @@ public class GameFactory {
 		return new  BulletEntityImpl(pos, vel, fieldSize, damage);
 	}
 	
-	
 	/*
 	public GameEntity createStelle(Point2D pos, double radius, V2d vel) {
-		return new AbstractGameEntity(GameEntity.Type.STELLE, pos, vel);
+		return new 
 	}
 	
+	/*
 	public GameEntity createBoss(Point2D pos, double radius, V2d vel) {
 		return new AbstractGameEntity(GameEntity.Type.BOSS, pos, vel);
 	}
