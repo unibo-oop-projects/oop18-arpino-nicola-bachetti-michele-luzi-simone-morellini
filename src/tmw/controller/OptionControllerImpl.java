@@ -10,7 +10,6 @@ public class OptionControllerImpl implements OptionController{
 
 	private final StageController stageController;
 	private final MainController controller;
-	private boolean isSaved = false;
 	//private double prevVolume = 0.0;
 	@FXML
 	private Button saveButton;
@@ -52,17 +51,13 @@ public class OptionControllerImpl implements OptionController{
 
 	@Override
 	public void goBack() {
-		if(isSaved) {
-			new MenuControllerImpl(stageController,controller).start();
-			controller.setAudioSettings(new AudioSettings(volumeSlider.getValue(), muteCheckBox.isSelected(), fullScreenCheckBox.isSelected(),volumeSlider.isDisable()));
-			this.isSaved = false;
-		}
-		
+		save();
+		new MenuControllerImpl(stageController,controller).start();
+		controller.setOptionsSettings(new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(), fullScreenCheckBox.isSelected(),volumeSlider.isDisable()));
 	}
 
 	@Override
 	public void save() {
-		this.isSaved = true;
 		muteVolume();
 		setVolume();
 		
@@ -74,7 +69,7 @@ public class OptionControllerImpl implements OptionController{
 	}
 
 	@Override
-	public void resetSettings(AudioSettings settings) {
+	public void resetSettings(OptionsSettings settings) {
 		volumeSlider.setValue(settings.getVolume());
 		muteCheckBox.setSelected(settings.isMute());
 		fullScreenCheckBox.setSelected(settings.isFullScreen());

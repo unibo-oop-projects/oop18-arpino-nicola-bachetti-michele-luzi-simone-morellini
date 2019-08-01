@@ -41,7 +41,7 @@ public class MenuControllerImpl implements MenuController{
 	public void toOption() {
 		final OptionController opC= new OptionControllerImpl(stageController,controller);
 		opC.start();
-		opC.resetSettings(controller.getAdioSettings());
+		opC.resetSettings(controller.getOptionsSettings());
 		
 		
 	}

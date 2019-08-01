@@ -38,7 +38,7 @@ public interface OptionController {
 	 */
 	void save();
 	
-	void resetSettings(final AudioSettings settings);
+	void resetSettings(final OptionsSettings settings);
 	
 
 }

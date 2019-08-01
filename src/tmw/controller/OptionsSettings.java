@@ -1,13 +1,13 @@
 package tmw.controller;
 
-public class AudioSettings {
+public class OptionsSettings {
 	
 	private double volume;
 	private boolean isMute = false;
 	private boolean isFullScreen = false;
 	private boolean isDisable = false;
 	
-	public AudioSettings(final double volume, final boolean isMute, final boolean isFullScreen, final boolean isDisable) {
+	public OptionsSettings(final double volume, final boolean isMute, final boolean isFullScreen, final boolean isDisable) {
 		this.volume = volume;
 		this.isMute = isMute;
 		this.isFullScreen = isFullScreen;

@@ -23,9 +23,9 @@ public interface MainController {
 	
 	MainView getView();
 	
-	void setAudioSettings(final AudioSettings settings);
+	void setOptionsSettings(final OptionsSettings settings);
 	
-	AudioSettings getAdioSettings();
+	OptionsSettings getOptionsSettings();
 	
 	GameStatesList getLevel();
 	

@@ -30,7 +30,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void start() {
 		this.stageController.setScene(new SelectLevelView(this).getScene());
-		setAudioSettings(controller.getAdioSettings(), AudioTracks.SELECT_LEVEL_TRACK);
+		setAudioSettings(controller.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
 		
 	}
 
@@ -39,7 +39,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		//parte il tutorial 
 		game = new GameControllerImpl(this.controller, this.stageController, GameStatesList.TUTORIAL);
 		game.start();
-		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVELS_TRACK);
+		setAudioSettings(controller.getOptionsSettings(), AudioTracks.LEVELS_TRACK);
 	}
 
 	@Override
@@ -63,12 +63,12 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
-		setAudioSettings(controller.getAdioSettings(), AudioTracks.MAINMENU_TRACK);
+		setAudioSettings(controller.getOptionsSettings(), AudioTracks.MAINMENU_TRACK);
 		
 		
 	}
 	
-	private void setAudioSettings(AudioSettings settings, AudioTracks track) {
+	private void setAudioSettings(OptionsSettings settings, AudioTracks track) {
 		final AudioController audio = this.controller.getAudioController();
 		audio.setBackgroudMusic(track);
 		audio.setVolume(settings.getVolume());
