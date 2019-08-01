@@ -17,9 +17,9 @@ public class HudView {
 	private static final String HUD_VIEW = FxmlFiles.HUD.getFxmlPath();
 	private final FXMLLoader loader;
 	
-	public HudView(final HudController controller) {
+	public HudView(/*final HudController controller*/) {
 		this.loader= new FXMLLoader(getClass().getResource(HUD_VIEW));
-		this.loader.setController(controller);
+//		this.loader.setController(controller);
 	}
 	
 	public GridPane getHud() {

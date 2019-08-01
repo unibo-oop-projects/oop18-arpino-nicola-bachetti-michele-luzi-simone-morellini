@@ -1,9 +1,14 @@
 package tmw.controller;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Dimension2D;
 import javafx.scene.control.Button;
 import tmw.common.GameStatesList;
+import javafx.scene.shape.Rectangle;
+import tmw.controller.world.WorldControllerImpl;
 import tmw.model.audio.AudioTracks;
+import tmw.model.world.LevelOne;
+import tmw.view.level.LevelOneView;
 import tmw.view.menu.SelectLevelView;
 
 public class SelectLevelControllerImpl implements SelectLevelController{
@@ -37,14 +42,16 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void toTutorial() {
 		//parte il tutorial 
-		game = new GameControllerImpl(this.controller, this.stageController, GameStatesList.TUTORIAL);
-		game.start();
-		setAudioSettings(controller.getOptionsSettings(), AudioTracks.LEVELS_TRACK);
+
+//		game = new GameControllerImpl(this.controller, this.stageController, GameStatesList.TUTORIAL);
+//		game.start();
+//		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVELS_TRACK);
 	}
 
 	@Override
 	public void toLevelOne() {
-		//parte il primo livello
+		//TESTIING/////////////////
+		this.stageController.setScene(new WorldControllerImpl(new LevelOne(new Rectangle(800, 600)),new LevelOneView(new Dimension2D(800, 600))).getScene());
 		
 	}
 
@@ -64,6 +71,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
 		setAudioSettings(controller.getOptionsSettings(), AudioTracks.MAINMENU_TRACK);
+
 		
 		
 	}
@@ -72,7 +80,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		final AudioController audio = this.controller.getAudioController();
 		audio.setBackgroudMusic(track);
 		audio.setVolume(settings.getVolume());
-		if(settings.isMute()) {
+		if(settings.isMute()){
 			audio.muteVolume(true);
 		}
 	}

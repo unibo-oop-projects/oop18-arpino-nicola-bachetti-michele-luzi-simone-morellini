@@ -1,9 +1,11 @@
 package tmw.controller;
 
+
+import java.util.Observer;
 import tmw.model.audio.AudioMasterImpl;
 import tmw.model.audio.AudioTracks;
 
-public interface AudioController {
+public interface AudioController extends Observer {
 	
 	AudioMasterImpl getAudio();
 	
