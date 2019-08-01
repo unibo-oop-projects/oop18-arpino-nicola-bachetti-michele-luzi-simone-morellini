@@ -20,8 +20,8 @@
       <ColumnConstraints minWidth="10.0" percentWidth="100.0" prefWidth="100.0" />
    </columnConstraints>
    <children>
-      <Button fx:id="nextButton" minWidth="150.0" mnemonicParsing="false" text="Next" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-      <Button fx:id="menuButton" minWidth="150.0" mnemonicParsing="false" text="Menù" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+      <Button fx:id="nextButton" minWidth="150.0" mnemonicParsing="false" text="Next" onAction="#next" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+      <Button fx:id="menuButton" minWidth="150.0" mnemonicParsing="false" text="Menù" onAction="#goToMenu" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="1">
          <children>
             <Label text="Final score: " textFill="WHITE">

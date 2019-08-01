@@ -20,32 +20,34 @@
       <RowConstraints minHeight="10.0" percentHeight="5.0" prefHeight="30.0" />
    </rowConstraints>
    <columnConstraints>
-      <ColumnConstraints minWidth="10.0" percentWidth="100.0" prefWidth="100.0" />
+      <ColumnConstraints minWidth="10.0" percentWidth="4.0" prefWidth="100.0" />
+      <ColumnConstraints minWidth="10.0" percentWidth="92.0" prefWidth="100.0" />
+      <ColumnConstraints minWidth="10.0" percentWidth="4.0" prefWidth="100.0" />
    </columnConstraints>
    <children>
-      <Label text="Credits:" textFill="RED" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+      <Label text="Credits:" textFill="RED" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <font>
             <Font size="50.0" />
          </font>
       </Label>
-      <Label text="Ahmed productions" textFill="WHITE" underline="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+      <Label text="Ahmed productions" textFill="WHITE" underline="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
          <font>
             <Font name="Bauhaus 93" size="45.0" />
          </font>
       </Label>
-      <Label text="Music from: 8 Bit Universe" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+      <Label text="Music from: 8 Bit Universe" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
          <font>
             <Font size="40.0" />
          </font>
       </Label>
-      <Label text="Special thanks to: Thor srl" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+      <Label text="Special thanks to: Thor srl" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
          <font>
             <Font size="40.0" />
          </font>
       </Label>
-      <Button fx:id="backButton" mnemonicParsing="false" text="Back" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="CENTER">
+      <Button fx:id="backButton" mnemonicParsing="false" text="Back" onAction="#goBack" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="CENTER">
          <GridPane.margin>
-            <Insets right="20.0" />
+            <Insets />
          </GridPane.margin>
       </Button>
    </children>

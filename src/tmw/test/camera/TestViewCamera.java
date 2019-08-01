@@ -54,6 +54,7 @@ public class TestViewCamera {
 	private final StackPane stack;
 	private final GameWorld world;
 	private GameEntity player;
+	private final Image back = new Image("background/simple.jpg");
 	
 	
 	//HUD
@@ -74,8 +75,6 @@ public class TestViewCamera {
 		this.scene = new Scene(stack, gameViewRes.getWidth(), gameRes.getHeight());
 		this.mainStage = anyStage;
 		
-		Image back = new Image("background/simple.jpg");
-		
 		this.player = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0),this.gameRes);
 		this.world = new LevelOne(new Rectangle(back.getWidth(), back.getHeight()));
 		world.insertPlayer(player);
@@ -90,7 +89,7 @@ public class TestViewCamera {
 	    
 	    //HUD, it's an overlay panel which should display game info
 	    this.hud = new HudView().getHud();
-	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes,world);
+	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes);
 	    
 	    //Stack panel, represents the whole scene made by multiple levels
 	    this.stack.getChildren().addAll(canvas,hud); 
@@ -129,6 +128,10 @@ public class TestViewCamera {
 		scene.setOnKeyPressed(e -> {
 		    if (e.getCode() == KeyCode.SPACE) {
 		    	
+		    	//clear
+		    	this.gc.clearRect(0, 0, gameRes.getWidth(), gameRes.getHeight());
+		    	this.gc.drawImage(back,0,0);
+		    	
 		    	i++;
 		    	//move the player
 		    	player.setPos(new Point2D(i, i));
@@ -156,7 +159,6 @@ public class TestViewCamera {
 		
 		mainStage.maximizedProperty().addListener( l ->{
 			
-//			this.canvas.setHeight(this.scene.getWindow().getHeight());
 		});
 	}
 }

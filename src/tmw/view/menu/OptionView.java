@@ -4,15 +4,16 @@ import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
 import tmw.controller.OptionController;
-import tmw.view.AbstractView;
 import tmw.view.FxmlFiles;
 
 /**
- * class of the option scene
+ * Class of the option scene
+ * <p>
+ * Extension of {@link tmw.view.menu.AbstractMenuView}
  * 
  * @author luzzo
  */
-public class OptionView extends AbstractView{
+public class OptionView extends AbstractMenuView{
 	
 	private static final String OPTION_VIEW = FxmlFiles.OPTION.getFxmlPath();
 	private final FXMLLoader loader;

@@ -1,6 +1,8 @@
 package tmw.controller;
 
 import java.util.Optional;
+
+import tmw.common.GameStatesList;
 import tmw.view.MainView;
 
 public class MainControllerImpl implements MainController {
@@ -8,57 +10,34 @@ public class MainControllerImpl implements MainController {
 	private final MainView view;
 	private Optional<GameControllerImpl> optionalGame = Optional.empty();
 	private final AudioController audioController;
-	final StageController stageController;
-	final MenuControllerImpl menu;
+	private final StageController stageController;
+	private final MenuControllerImpl menu;
+	private AudioSettings audioSettings;
 	
 	public MainControllerImpl(MainView view) {
 		this.view = view;
-		audioController = new AudioControllerImpl();
-		stageController = new StageControllerImpl(this.view.getStage());
-		menu = new MenuControllerImpl(stageController, this);
+		this.audioController = new AudioControllerImpl();
+		this.stageController = new StageControllerImpl(this.view.getStage());
+		this.menu = new MenuControllerImpl(this.stageController, this);
+		this.audioSettings = new AudioSettings(this.audioController.getDefaultVolume(), false, false, false);
 	}
 	
 	@Override
 	public void init() {
-		menu.start();
-		
-	}
-	
-	@Override
-	public void gotoLevel() {
-		
+		this.audioController.setVolume(audioSettings.getVolume());
+		this.menu.start();		
 	}
 
 	@Override
 	public void gotoMenu() {
 		stopGame();
-		
 	}
-
-	@Override
-	public void gotoGameOver() {
-		// TODO Auto-generated method stub
-		
-	}
-
 
 	private void stopGame() {
 		if (optionalGame.isPresent()) {
-			optionalGame.get().stopGame();
+			optionalGame.get().stop();
 			optionalGame = Optional.empty();
 		}
-	}
-
-	@Override
-	public void gotoGame() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void gotoNextLevel() {
-		// TODO Auto-generated method stub
-		
 	}
 
 	@Override
@@ -75,6 +54,22 @@ public class MainControllerImpl implements MainController {
 	public MainView getView() {
 		return this.view;
 	}
+
+	@Override
+	public void setAudioSettings(final AudioSettings settings) {
+		this.audioSettings = settings;
+	}
+
+	@Override
+	public AudioSettings getAdioSettings() {
+		return this.audioSettings;
+	}
+
+	@Override
+	public GameStatesList getLevel() {
+		return GameStatesList.LEVELBOSS;
+	}
+	
 
 
 }

@@ -10,6 +10,7 @@ public class OptionControllerImpl implements OptionController{
 
 	private final StageController stageController;
 	private final MainController controller;
+	//private double prevVolume = 0.0;
 	@FXML
 	private Button saveButton;
 	@FXML
@@ -34,7 +35,13 @@ public class OptionControllerImpl implements OptionController{
 
 	@Override
 	public void muteVolume() {
-		controller.getAudioController().muteVolume(muteCheckBox, volumeSlider);
+		if(muteCheckBox.isSelected()) {
+			volumeSlider.setDisable(true);
+			controller.getAudioController().muteVolume(true);
+		}else {
+			volumeSlider.setDisable(false);
+			controller.getAudioController().muteVolume(false);
+		}
 	}
 
 	@Override
@@ -45,6 +52,7 @@ public class OptionControllerImpl implements OptionController{
 	@Override
 	public void goBack() {
 		new MenuControllerImpl(stageController,controller).start();
+		controller.setAudioSettings(new AudioSettings(volumeSlider.getValue(), muteCheckBox.isSelected(), fullScreenCheckBox.isSelected(),volumeSlider.isDisable()));
 	}
 
 	@Override
@@ -58,5 +66,15 @@ public class OptionControllerImpl implements OptionController{
 	public void setVolume() {
 		controller.getAudioController().setVolume(volumeSlider.getValue());
 	}
+
+	@Override
+	public void resetSettings(AudioSettings settings) {
+		volumeSlider.setValue(settings.getVolume());
+		muteCheckBox.setSelected(settings.isMute());
+		fullScreenCheckBox.setSelected(settings.isFullScreen());
+		volumeSlider.setDisable(settings.isDisable());
+		
+	}
+
 
 }

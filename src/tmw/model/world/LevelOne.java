@@ -14,19 +14,24 @@ public class LevelOne extends AbstractWorld{
 
 	public LevelOne(Rectangle area) {
 		super(area);
-		// TODO Auto-generated constructor stub
+		this.populateWorld();
 	}
+	
 
 	@Override
 	public void addListener(InvalidationListener listener) {
-		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
 	public void removeListener(InvalidationListener listener) {
-		// TODO Auto-generated method stub
-		
+
 	}
 
+
+	@Override
+	public void populateWorld() {
+		
+		//TODO
+	}
 }

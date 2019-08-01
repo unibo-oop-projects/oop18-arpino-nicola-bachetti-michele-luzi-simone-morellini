@@ -22,7 +22,10 @@
 }
 
 .button:pressed {
-	-fx-background-color: linear-gradient(deepskyblue 0%, royalblue 50%, #3661de 51%, royalblue 100%)
+	-fx-background-color: linear-gradient(deepskyblue 0%, royalblue 50%, #3661de 51%, royalblue 100%);
+	-fx-font-size: 28pt;
+	-fx-font-weight: bold;
+	-fx-pref-width: 183
 }
 
 .button:hover {

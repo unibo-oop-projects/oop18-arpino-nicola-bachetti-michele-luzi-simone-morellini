@@ -23,7 +23,7 @@ public interface MainView {
 	 * @param box box to render in
 	 */
 	void render(Image objImage, Rectangle box);
-
+	
 	
 	/**
 	 * Getter for stage

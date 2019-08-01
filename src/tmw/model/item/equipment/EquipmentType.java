@@ -1,7 +1,7 @@
 package tmw.model.item.equipment;
 
 /**
- * list of the different type of equipment
+ * List of the different type of equipment with their specific characteristics
  * 
  * @author luzzo
  */

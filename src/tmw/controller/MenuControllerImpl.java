@@ -20,8 +20,8 @@ public class MenuControllerImpl implements MenuController{
 	 * @param stateSelector the stage controller
 	 * @param controller the main controller
 	 */
-	public MenuControllerImpl(StageController stateSelector , MainController controller) {
-		this.stageController = stateSelector;
+	public MenuControllerImpl(StageController stageController , MainController controller) {
+		this.stageController = stageController;
 		this.controller = controller;
 	}
 
@@ -33,12 +33,16 @@ public class MenuControllerImpl implements MenuController{
 	@Override
 	public void toLevelMenu() {
 		new SelectLevelControllerImpl(stageController,controller).start();
+//		new EndLevelControllerImpl(stageController, controller).start();
 		
 	}
 
 	@Override
 	public void toOption() {
-		new OptionControllerImpl(stageController,controller).start();
+		final OptionController opC= new OptionControllerImpl(stageController,controller);
+		opC.start();
+		opC.resetSettings(controller.getAdioSettings());
+		
 		
 	}
 

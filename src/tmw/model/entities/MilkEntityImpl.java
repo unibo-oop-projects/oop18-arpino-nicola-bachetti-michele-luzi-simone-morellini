@@ -74,30 +74,30 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	}
 
 	@Override
-	public int getTimeForReload() {
-		return this.reloadTime;
-	}
-
+    public int getTimeForReload() {
+        return this.reloadTime;
+    }
+	
 	@Override
-	public int getMaxHp() {
-		return DEFAULT_HP_MILK;
-	}
-
+    public void setDefaultDamage() {
+        this.damage = DEFAULT_DAMAGE;
+    }
+	
 	@Override
-	public int getDefaultDamage() {
-		return DEFAULT_DAMAGE;
-	}
-
+    public void setDamage(int newDamage) {
+        this.damage = newDamage;
+    }
+	
 	@Override
-	public void setDamage(int newDamage) {
-		this.damage = newDamage;
-	}
-
+    public int getDefaultDamage() {
+        return DEFAULT_DAMAGE;
+    }
+	
 	@Override
-	public void setDefaultDamage() {
-		this.damage = DEFAULT_DAMAGE;
-	}
-
+    public int getMaxHp() {
+        return DEFAULT_HP_MILK;
+    }
+	
 	@Override
 	public int getDamage() {
 		return this.damage;
@@ -107,5 +107,4 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	public int getDefaultTimeForReload() {
 		return DEFAULT_RELOAD_TIME;
 	}
-
 }

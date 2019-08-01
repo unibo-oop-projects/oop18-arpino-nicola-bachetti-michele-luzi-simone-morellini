@@ -9,9 +9,13 @@ public enum AudioTracks {
      */
     MAINMENU_TRACK("menu.mp3"),
 	
-	TUTORIAL_TRACK(""),
+	TUTORIAL_TRACK("Old Town Road.mp3"),
 	
-	LEVEL_TRACK("shark.mp3");
+	SELECT_LEVEL_TRACK("shark.mp3"),
+	
+	LEVELS_TRACK("Old Town Road.mp3"),
+	
+	BOSS_TRACK("");
 	
 	private final String name;
 	
