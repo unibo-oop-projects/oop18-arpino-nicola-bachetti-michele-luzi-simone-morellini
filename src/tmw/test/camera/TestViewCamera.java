@@ -47,7 +47,7 @@ public class TestViewCamera {
 	private final Stage mainStage;
 	private final Scene scene;
 	private final Canvas canvas;
-	private final GraphicsContext gc;
+	private GraphicsContext gc;
 	private final Camera camera;
 	private final Dimension2D gameRes;
 	private final CameraControllerImpl cameraController;
@@ -152,9 +152,19 @@ public class TestViewCamera {
 		    	
 		    	//A value which represents 150% of zoom
 		    	final double scaleFactor = 0.5;
-		    	this.cameraController.zoomOnPlayer(scaleFactor);	    			
-			}
-		});
+		    	//this.cameraController.zoomOnPlayer(scaleFactor);	  
+
+		    	//needs to pass to camera right resolution like this
+		    	this.hud.setScaleX(scaleFactor);
+		    	this.hud.setScaleY(scaleFactor);
+		    	this.hud.setLayoutX(((1 - scaleFactor) * 0.5 * mainStage.getWidth()));
+		    	this.hud.setLayoutY(((1 - scaleFactor) * 0.5 * mainStage.getHeight()));
+
+		    	this.camera.setScaleX(scaleFactor);
+		    	this.camera.setScaleY(scaleFactor);
+		    	this.camera.setLayoutX(((1 - scaleFactor) * 0.5 * mainStage.getWidth()));
+		    	this.camera.setLayoutY(((1 - scaleFactor) * 0.5 * mainStage.getHeight()));
+		    }});
 		
 		
 		mainStage.maximizedProperty().addListener( l ->{

@@ -10,7 +10,11 @@ import java.util.Optional;
 import javafx.beans.Observable;
 import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
+import tmw.controller.entities.EntityController;
 import tmw.model.GameEntity;
+import tmw.model.entities.BulletEntity;
+import tmw.model.entities.Enemy;
+import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
 
 /**
@@ -162,4 +166,19 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 		return Collections.unmodifiableList(this.obstacles);
 	}
 
+	@Override
+		public void populateWorld(List<EntityController> entities) {
+		entities.forEach((c)->{
+			
+			if(c.getEntity() instanceof Enemy) {
+				this.insertEnemy(c.getEntity());
+			}
+			
+			if(c.getEntity() instanceof MilkEntity) {
+				this.insertPlayer(c.getEntity());
+			}
+			
+			//What about bullets?
+		});
+		}
 }

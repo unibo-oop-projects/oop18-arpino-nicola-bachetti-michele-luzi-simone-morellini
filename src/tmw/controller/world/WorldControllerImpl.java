@@ -20,9 +20,15 @@ import tmw.view.level.GameLevelView;
  */
 public class WorldControllerImpl implements Observer, WorldController{
 	
+	//quando muoiono le entità, eliminare controller
+	//salvare la lista che è in room dando la possibilità di eliminare i controller
+	//e contestualmente anche i nemici nel mondo
+	//lista di bullet controller
+	
 	private GameWorld world;
 	private GameLevelView levelView;
 	private CameraController cameraController;
+	private WorldInitializer initializer;
 //	private PlayerController playerController;
 	
 	/**
@@ -38,7 +44,9 @@ public class WorldControllerImpl implements Observer, WorldController{
 	
 	@Override
 	public void init() {
-		this.world.populateWorld();
+		
+		//initialize level with entities
+		this.initializer.execute(getGameWorld());
 		this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud(), new Dimension2D(800, 600));
 		//instantiate HUD controller
 	}

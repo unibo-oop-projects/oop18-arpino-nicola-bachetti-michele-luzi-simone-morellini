@@ -1,9 +1,11 @@
 package tmw.model.world;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
+import tmw.controller.entities.EntityController;
 import tmw.model.*;
 import tmw.model.item.Item;
 
@@ -181,6 +183,8 @@ public interface GameWorld {
 	
 	/**
 	 * Allows to populate world with entities.
+	 * 
+	 * @param entities entities with their positions
 	 */
-	void populateWorld();
+	void populateWorld(List<EntityController> entities);
 }
