@@ -161,4 +161,5 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	public List<GameEntity> getObstacles() {
 		return Collections.unmodifiableList(this.obstacles);
 	}
+
 }

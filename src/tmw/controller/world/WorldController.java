@@ -20,8 +20,7 @@ public interface WorldController {
 	void init();
 	
 	/**
-	 * Allows to create a player to
-	 * insert in world.
+	 * Allows to create a player.
 	 */
 	void createPlayer();
 	

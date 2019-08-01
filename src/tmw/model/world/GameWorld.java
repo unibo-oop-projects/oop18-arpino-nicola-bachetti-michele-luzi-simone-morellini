@@ -179,4 +179,8 @@ public interface GameWorld {
 	 */
 	Optional<GameEntity> getPlayer();
 	
+	/**
+	 * Allows to populate world with entities.
+	 */
+	void populateWorld();
 }

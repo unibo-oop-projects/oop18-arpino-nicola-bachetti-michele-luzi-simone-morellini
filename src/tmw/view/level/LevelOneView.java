@@ -13,5 +13,4 @@ public class LevelOneView extends AbstractLevelView{
 		super.setBackground(background);
 
 	}
-
 }

@@ -10,13 +10,12 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import tmw.view.hud.HudView;
 
 /**
- * Represents the view component of a gameWorld. This class provides
- * methods common to all levels. It should be extended to create
- * different view component for each level.
+ * Represents the view component of a gameWorld that is not loaded
+ * through fxml classes. This class provides methods common to all levels. 
+ * It should be extended to create different view component for each level.
  * 
  * @author Nicola Arpino
  * @version 1.0

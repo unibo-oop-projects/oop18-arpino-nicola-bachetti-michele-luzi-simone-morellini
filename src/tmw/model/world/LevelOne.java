@@ -17,17 +17,6 @@ public class LevelOne extends AbstractWorld{
 		this.populateWorld();
 	}
 	
-	
-	/**
-	 * This method populates the world by adding specific
-	 * entities in specific locations. 
-	 */
-	public void populateWorld() {
-		
-		//TODO
-		//Many insert methods called on world
-		//TODO
-	}
 
 	@Override
 	public void addListener(InvalidationListener listener) {
@@ -37,5 +26,12 @@ public class LevelOne extends AbstractWorld{
 	@Override
 	public void removeListener(InvalidationListener listener) {
 
+	}
+
+
+	@Override
+	public void populateWorld() {
+		
+		//TODO
 	}
 }

@@ -1,10 +1,8 @@
 package tmw.view;
 
-
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
-import javafx.scene.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -18,7 +16,6 @@ public class MainViewImpl implements MainView{
 	private final Canvas canvas;
 	private final GraphicsContext gc;
 	private final Dimension2D gameRes;
-	
 	
 	public MainViewImpl(final Stage anyStage, Dimension2D gameViewRes) {
 		

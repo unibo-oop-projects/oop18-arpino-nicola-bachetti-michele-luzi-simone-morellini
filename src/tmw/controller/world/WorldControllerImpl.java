@@ -12,6 +12,12 @@ import tmw.model.GameFactory;
 import tmw.model.world.GameWorld;
 import tmw.view.level.GameLevelView;
 
+/**
+ * This class implements {@link WorldController}.
+ * 
+ * @author Nicola Arpino
+ * @version 1.0
+ */
 public class WorldControllerImpl implements Observer, WorldController{
 	
 	private GameWorld world;
@@ -32,6 +38,7 @@ public class WorldControllerImpl implements Observer, WorldController{
 	
 	@Override
 	public void init() {
+		this.world.populateWorld();
 		this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud(), new Dimension2D(800, 600));
 		//instantiate HUD controller
 	}
