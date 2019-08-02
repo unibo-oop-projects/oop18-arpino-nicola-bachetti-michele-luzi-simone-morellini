@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.GridPane;
-import tmw.controller.HudController;
 import tmw.view.FxmlFiles;
 
 /**
@@ -17,12 +16,8 @@ public class HudView {
 	private static final String HUD_VIEW = FxmlFiles.HUD.getFxmlPath();
 	private final FXMLLoader loader;
 	
-	/**
-	 * @param controller	controller of the hud
-	 */
-	public HudView(final HudController controller) {
+	public HudView() {
 		this.loader= new FXMLLoader(getClass().getResource(HUD_VIEW));
-		this.loader.setController(controller);
 	}
 	
 	/**
@@ -35,5 +30,12 @@ public class HudView {
 			e.printStackTrace();
 			return null;
 		}
+	}
+	
+	/**
+	 * @return the FXMLLoader which contains the fxml file of the hud
+	 */
+	public FXMLLoader getLoader() {
+		return this.loader;
 	}
 }

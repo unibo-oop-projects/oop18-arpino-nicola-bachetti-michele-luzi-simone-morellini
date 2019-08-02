@@ -1,5 +1,6 @@
 package tmw.view.menu;
 
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -12,6 +13,7 @@ import javafx.scene.Scene;
 public abstract class AbstractMenuView {
 	
 	private Scene scene;
+	protected FXMLLoader loader;
 	private static final int MIN_WIDHT = 450;
 	private static final int MIN_HEIGHT = 450;
 	/*
@@ -31,6 +33,13 @@ public abstract class AbstractMenuView {
 	 */
 	public Scene getScene() {
 		return this.scene;
+	}
+	
+	/**
+	 * @return the FXMLLoader which contains the fxml file of the view
+	 */
+	public FXMLLoader getLoader() {
+		return this.loader;
 	}
 
 	/**

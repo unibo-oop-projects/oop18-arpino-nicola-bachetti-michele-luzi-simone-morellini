@@ -93,7 +93,7 @@ public class TestViewCamera {
         stack.prefHeightProperty().bind(scene.heightProperty());
 	    
 	    //HUD, it's an overlay panel which should display game info
-	    this.hud = new HudView(new HudControllerImpl(new StageControllerImpl(anyStage), new MainControllerImpl(new MainViewImpl(anyStage, gameViewRes)))).getHud();
+	    this.hud = new HudView().getHud();
 	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes);
 	    
 	    //Stack panel, represents the whole scene made by multiple levels

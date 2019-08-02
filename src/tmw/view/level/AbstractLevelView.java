@@ -42,7 +42,7 @@ public abstract class AbstractLevelView implements GameLevelView {
 		this.scene = new Scene(stack, this.gameWorldArea.getWidth(), this.gameWorldArea.getHeight());
 		this.canvas = new Canvas(gameWorldArea.getWidth(), gameWorldArea.getHeight());
 		this.gc = this.canvas.getGraphicsContext2D();
-	    this.hud = new HudView(new HudControllerImpl(new StageControllerImpl(new Stage()), new MainControllerImpl(new MainViewImpl(new Stage(), gameWorldArea)))).getHud();
+	    this.hud = new HudView().getHud();
 	    this.stack.getChildren().addAll(canvas,hud); 
 	    this.scene.setCamera(camera);
 	    
