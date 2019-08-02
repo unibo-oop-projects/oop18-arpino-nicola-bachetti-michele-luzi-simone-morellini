@@ -12,9 +12,9 @@ import tmw.model.world.GameWorld;
 
 public class WorldInitializer {
 
-	private WorldPopulation populator;
+	private WorldDispenser populator;
 	
-	public WorldInitializer(WorldPopulation populator) {
+	public WorldInitializer(WorldDispenser populator) {
 		
 		this.populator = populator;
 	}

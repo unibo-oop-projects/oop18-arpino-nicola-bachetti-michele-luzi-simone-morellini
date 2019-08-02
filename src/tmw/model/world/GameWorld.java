@@ -1,7 +1,6 @@
 package tmw.model.world;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;

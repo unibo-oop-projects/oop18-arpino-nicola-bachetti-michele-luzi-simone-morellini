@@ -6,17 +6,18 @@ import tmw.controller.entities.EntityController;
 import tmw.model.world.GameWorld;
 
 /**
- * This class implements {@link WorldPopulation} so it's a specific 
+ * This class implements {@link WorldDispenser} so it's a specific 
  * strategy operation. Multiple gameRooms made up a gameLevel. 
  * Each room is different from another one tanks to ceateEntities method.
  * 
- * @author Nico
+ * @author Nicola Arpino
+ * @version 1.1
  *
  */
-public class Room implements WorldPopulation{
+public class Room implements WorldDispenser{
 
 	private List<EntityController> entities = new ArrayList<EntityController>();
-	//lista OSTACOLI
+//	private List<Obstacles> obstacles = new ArrayList<Obstacles>();
 	
 	/**
 	 * This method insert entities in world. Each room
@@ -25,6 +26,7 @@ public class Room implements WorldPopulation{
 	private void createEntities() {
 
 //		entities.add(new playerController(new player));
+//		And so on
 	}
 	
 	@Override
@@ -32,6 +34,11 @@ public class Room implements WorldPopulation{
 	
 		this.createEntities();
 		world.populateWorld(entities);
+	}
+	
+	@Override
+	public List<EntityController> getEntities() {
+		return this.entities;
 	}
 
 }

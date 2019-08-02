@@ -1,14 +1,21 @@
 package tmw.controller.world;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
+import java.util.Optional;
+
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
+import tmw.controller.entities.EntityController;
 import tmw.model.GameFactory;
+import tmw.model.entities.Enemy;
+import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
 import tmw.view.level.GameLevelView;
 
@@ -16,20 +23,16 @@ import tmw.view.level.GameLevelView;
  * This class implements {@link WorldController}.
  * 
  * @author Nicola Arpino
- * @version 1.0
+ * @version 1.1
  */
 public class WorldControllerImpl implements Observer, WorldController{
-	
-	//quando muoiono le entità, eliminare controller
-	//salvare la lista che è in room dando la possibilità di eliminare i controller
-	//e contestualmente anche i nemici nel mondo
-	//lista di bullet controller
 	
 	private GameWorld world;
 	private GameLevelView levelView;
 	private CameraController cameraController;
-	private WorldInitializer initializer;
-//	private PlayerController playerController;
+	private Optional<WorldInitializer> initializer = Optional.empty();
+	private List<EntityController> entitiesLoaded = new ArrayList<EntityController>();
+	//list of bullets
 	
 	/**
 	 * Public constructor
@@ -45,10 +48,11 @@ public class WorldControllerImpl implements Observer, WorldController{
 	@Override
 	public void init() {
 		
-		//initialize level with entities
-		this.initializer.execute(getGameWorld());
-		this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud(), new Dimension2D(800, 600));
-		//instantiate HUD controller
+		if(this.initializer.isPresent()) {
+			this.initializer.get().execute(getGameWorld());
+			this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud(), new Dimension2D(800, 600));
+			//instantiate HUD controller
+		}	
 	}
 	
 	@Override
@@ -71,4 +75,48 @@ public class WorldControllerImpl implements Observer, WorldController{
 		this.world.insertPlayer(GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
 	}
 
+	@Override
+	public void loadRoom(WorldDispenser room) {
+		
+		this.initializer = Optional.ofNullable(new WorldInitializer(room));
+		this.entitiesLoaded = room.getEntities();
+	}
+
+	@Override
+	public void updateEntities(double dt) {
+		entitiesLoaded.forEach(e->{
+			e.update(); //DIRE A BACO che update vuole dt
+		});
+	}
+
+	@Override
+	public void renderEntites() {
+		
+		entitiesLoaded.forEach(e->{
+			e.draw();
+		});
+	}
+
+	/**
+	 * Getter for entities loaded.
+	 * 
+	 * @return list of entities
+	 */
+	public List<EntityController> getEntitiesLoaded(){
+		return this.entitiesLoaded;
+	}
+	
+	/**
+	 * This method can 
+	 * 
+	 * @param en
+	 */
+	public void removeEntityController (EntityController en) {
+		if(this.entitiesLoaded.contains(en)) {
+			if(en.getEntity() instanceof Enemy) {
+				this.getGameWorld().removeEnemy(en.getEntity());
+				this.entitiesLoaded.remove(en);
+			}
+		}
+	}
 }

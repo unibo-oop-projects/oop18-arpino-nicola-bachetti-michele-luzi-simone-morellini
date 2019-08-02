@@ -1,11 +1,8 @@
 package tmw.model.world;
 
-import java.util.Map;
-
 import javafx.beans.InvalidationListener;
-import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
-import tmw.controller.entities.EntityController;
+
 
 /**
  * This class represents the first Level of the game.

@@ -9,7 +9,7 @@ import tmw.model.world.GameWorld;
  * world events by updating view.
  * 
  * @author Nicola Arpino
- * @version 1.0
+ * @version 1.1
  */
 public interface WorldController {
 
@@ -18,6 +18,13 @@ public interface WorldController {
 	 * controllers.
 	 */
 	void init();
+	
+	/**
+	 * Method to load a specific room.
+	 * 
+	 * @param room room to load
+	 */
+	void loadRoom(WorldDispenser room);
 	
 	/**
 	 * Allows to create a player.
@@ -37,5 +44,17 @@ public interface WorldController {
 	 * @return level scene
 	 */
 	Scene getScene();
+	
+	/**
+	 * Allows to update game entities.
+	 * 
+	 * @param dt time since last update
+	 */
+	void updateEntities(double dt);
+	
+	/**
+	 * Allows to render entities.
+	 */
+	void renderEntites();
 	
 }
