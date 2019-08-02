@@ -19,6 +19,9 @@ import tmw.controller.HudControllerImpl;
 import tmw.controller.MainControllerImpl;
 import tmw.controller.StageControllerImpl;
 import tmw.view.MainViewImpl;
+import tmw.controller.HudController;
+import tmw.controller.HudControllerImpl;
+import tmw.view.MainView;
 import tmw.view.hud.HudView;
 
 /**
@@ -35,17 +38,15 @@ public abstract class AbstractLevelView implements GameLevelView {
 	private final Canvas canvas;
 	private final GraphicsContext gc;
 	private final Camera camera;
-	private final Dimension2D gameWorldArea;
 	private final StackPane stack;
 	private GridPane hud;
 	private List<CharacterStates> commandList = new LinkedList<>();
 	
-	public AbstractLevelView(Dimension2D gameWorldArea) {
-		this.gameWorldArea = gameWorldArea;
+	public AbstractLevelView(MainView view) {
 		this.camera = new ParallelCamera();
 		this.stack = new StackPane();
-		this.scene = new Scene(stack, this.gameWorldArea.getWidth(), this.gameWorldArea.getHeight());
-		this.canvas = new Canvas(gameWorldArea.getWidth(), gameWorldArea.getHeight());
+		this.canvas = view.getCanvas();
+		this.scene = new Scene(stack, view.getGameResolution().getWidth(), view.getGameResolution().getHeight());
 		this.gc = this.canvas.getGraphicsContext2D();
 	    this.hud = new HudView().getHud();
 	    this.stack.getChildren().addAll(canvas,hud); 

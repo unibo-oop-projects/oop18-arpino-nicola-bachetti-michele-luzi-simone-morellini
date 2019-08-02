@@ -8,6 +8,7 @@ import tmw.common.V2d;
 import tmw.controller.MainControllerImpl;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.BulletEntityImpl;
+import tmw.test.camera.TestViewCamera;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {
@@ -25,7 +26,7 @@ public class TheMilkWay extends Application {
 		
 
 		//devAle 
-		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
+		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(1280, 720));
 		new MainControllerImpl(view).init();
 		
 		/*devSimone
@@ -45,7 +46,7 @@ public class TheMilkWay extends Application {
 
 		/*devNicola
 		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));*/
-		
+
 	}
 
 }

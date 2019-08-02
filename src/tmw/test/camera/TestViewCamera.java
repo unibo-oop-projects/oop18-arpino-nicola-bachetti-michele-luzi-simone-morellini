@@ -28,8 +28,6 @@ import javafx.stage.WindowEvent;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.HudControllerImpl;
-import tmw.controller.MainControllerImpl;
-import tmw.controller.StageControllerImpl;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.model.GameEntity;
 import tmw.model.GameFactory;
@@ -52,14 +50,14 @@ public class TestViewCamera {
 	private final Stage mainStage;
 	private final Scene scene;
 	private final Canvas canvas;
-	private final GraphicsContext gc;
+	private GraphicsContext gc;
 	private final Camera camera;
 	private final Dimension2D gameRes;
 	private final CameraControllerImpl cameraController;
 	private final StackPane stack;
 	private final GameWorld world;
 	private GameEntity player;
-	private final Image back = new Image("background/simple.jpg");
+	private Image back; 
 	
 	
 	//HUD
@@ -96,7 +94,7 @@ public class TestViewCamera {
 	    this.hud = new HudView().getHud();
 	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes);
 	    
-	    //Stack panel, represents the whole scene made by multiple levels
+	    //Stack panel, represents the whole scene made by multiple layers
 	    this.stack.getChildren().addAll(canvas,hud); 
 	    this.scene.setCamera(camera);
 	    mainStage.setScene(scene);
@@ -157,12 +155,23 @@ public class TestViewCamera {
 		    	
 		    	//A value which represents 150% of zoom
 		    	final double scaleFactor = 0.5;
-		    	this.cameraController.zoomOnPlayer(scaleFactor);	    			
-			}
-		});
+//		    	this.cameraController.zoomOnPlayer(scaleFactor);	  
+
+		    	//needs to pass to camera right resolution like this
+		    	this.hud.setScaleX(scaleFactor);
+		    	this.hud.setScaleY(scaleFactor);
+		    	this.hud.setLayoutX(((1 - scaleFactor) * 0.5 * mainStage.getWidth()));
+		    	this.hud.setLayoutY(((1 - scaleFactor) * 0.5 * mainStage.getHeight()));
+
+		    	this.camera.setScaleX(scaleFactor);
+		    	this.camera.setScaleY(scaleFactor);
+		    	this.camera.setLayoutX(((1 - scaleFactor) * 0.5 * mainStage.getWidth()));
+		    	this.camera.setLayoutY(((1 - scaleFactor) * 0.5 * mainStage.getHeight()));
+		    }});
 		
 		
-		mainStage.maximizedProperty().addListener( l ->{
+		mainStage.heightProperty()
+		.addListener( l ->{
 			
 		});
 	}

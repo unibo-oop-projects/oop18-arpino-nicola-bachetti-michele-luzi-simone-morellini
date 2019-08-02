@@ -1,0 +1,34 @@
+package tmw.controller.world;
+
+import java.util.List;
+
+import tmw.controller.entities.EntityController;
+import tmw.model.world.GameWorld;
+
+
+/**
+ * This class represents a tool to populate a gameWorld in order to
+ * build different levels/gameRooms. It's also the strategy interface.
+ * 
+ * @author Nicola Arpino
+ * @version 1.1
+ */
+
+
+public interface WorldDispenser {
+	
+	/**
+	 * Method to insert entities in world
+	 * 
+	 * @param world 
+	 */
+	void populateWorld(GameWorld world);
+	
+	/**
+	 * Getter for entities in world.
+	 * 
+	 * @return list of entities
+	 */
+	List<EntityController> getEntities();
+
+}

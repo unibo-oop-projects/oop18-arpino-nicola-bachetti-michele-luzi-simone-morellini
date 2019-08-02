@@ -1,7 +1,7 @@
 package tmw.view;
 
-import javafx.geometry.Rectangle2D;
-
+import javafx.geometry.Dimension2D;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -10,7 +10,8 @@ import javafx.stage.Stage;
  * Main view interface. The mainView allows to render 
  * gameEntities
  * 
- * @author Nico
+ * @author Nicola Arpino
+ * @version 1.2
  *
  */
 public interface MainView {
@@ -26,12 +27,28 @@ public interface MainView {
 	
 	
 	/**
-	 * Getter for stage
+	 * Getter for stage.
 	 * 
 	 * @return current stage
 	 */
 	Stage getStage();
 	
+	/**
+	 * Getter for canvas.
+	 * 
+	 * @return current canvas
+	 */
+	Canvas getCanvas();
 	
+	/**
+	 * Getter for gameResolution.
+	 * 
+	 * @return game-resolution
+	 */
+	Dimension2D getGameResolution();
+	
+	/**
+	 * Closes the game.
+	 */
 	void exit();
 }

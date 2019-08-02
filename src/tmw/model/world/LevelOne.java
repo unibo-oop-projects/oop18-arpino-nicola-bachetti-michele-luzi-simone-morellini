@@ -3,6 +3,7 @@ package tmw.model.world;
 import javafx.beans.InvalidationListener;
 import javafx.scene.shape.Rectangle;
 
+
 /**
  * This class represents the first Level of the game.
  * 
@@ -14,7 +15,6 @@ public class LevelOne extends AbstractWorld{
 
 	public LevelOne(Rectangle area) {
 		super(area);
-		this.populateWorld();
 	}
 	
 
@@ -28,10 +28,4 @@ public class LevelOne extends AbstractWorld{
 
 	}
 
-
-	@Override
-	public void populateWorld() {
-		
-		//TODO
-	}
 }

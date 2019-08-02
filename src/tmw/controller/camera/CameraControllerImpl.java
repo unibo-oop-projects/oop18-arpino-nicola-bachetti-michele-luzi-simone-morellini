@@ -29,7 +29,7 @@ public class CameraControllerImpl implements CameraController {
 	 * Public constructor
 	 * 
 	 * @param camera camera to control
-	 * @param hud pane which represents an hud
+	 * @param hud parent which represents an hud
 	 */
 	public CameraControllerImpl(final Camera camera, final Parent hud, final Dimension2D res) {
 		this.camera = camera;
@@ -69,6 +69,10 @@ public class CameraControllerImpl implements CameraController {
 		
     	this.camera.setScaleX(scaleFactor);
     	this.camera.setScaleY(scaleFactor);
+    	
+    	
+    	this.hud.get().setLayoutX(((1 - scaleFactor) * 0.5 * resolution.getWidth()));
+		this.hud.get().setLayoutY(((1 - scaleFactor) * 0.5 * resolution.getHeight()));
 		this.camera.setLayoutX(((1 - scaleFactor) * 0.5 * resolution.getWidth()));
         this.camera.setLayoutY(((1 - scaleFactor) * 0.5 * resolution.getHeight()));
 	}
@@ -77,4 +81,10 @@ public class CameraControllerImpl implements CameraController {
 	public P2d getCamPosition() {
 		return new P2d(this.posX, this.posY);
 	}
+
+	@Override
+	public void setResolution(Dimension2D res) {
+		this.resolution = res;
+	}
+
 }

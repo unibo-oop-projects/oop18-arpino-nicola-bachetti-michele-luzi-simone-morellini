@@ -8,8 +8,8 @@ import tmw.controller.world.WorldController;
 
 public class HudControllerImpl implements HudController{
 	
-	private final StageController stageController;
-	private final WorldController controller;
+//	private final StageController stageController;
+//	private final WorldController controller;
 	@FXML
 	private ProgressBar life;
 	@FXML
@@ -38,10 +38,10 @@ public class HudControllerImpl implements HudController{
 	private javafx.scene.control.Label dialogLabel;
 	
 
-	public HudControllerImpl(StageController stageController , WorldController controller) {
-		this.stageController = stageController;
-		this.controller = controller;
-	}
+//	public HudControllerImpl(StageController stageController , WorldController controller) {
+//		this.stageController = stageController;
+//		this.controller = controller;
+//	}
 
 	@Override
 	public void draw() {
@@ -49,5 +49,4 @@ public class HudControllerImpl implements HudController{
 //		ogni item verrà inserito nella giusta casella
 		
 	}
-
 }

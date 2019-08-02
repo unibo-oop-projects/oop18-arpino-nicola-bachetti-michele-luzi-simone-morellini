@@ -18,7 +18,6 @@ public class HudView {
 	
 	public HudView() {
 		this.loader= new FXMLLoader(getClass().getResource(HUD_VIEW));
-
 	}
 	
 	/**

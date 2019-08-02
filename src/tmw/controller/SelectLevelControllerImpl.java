@@ -1,10 +1,10 @@
 package tmw.controller;
 
 import javafx.fxml.FXML;
-import javafx.geometry.Dimension2D;
 import javafx.scene.control.Button;
-import tmw.common.GameStatesList;
 import javafx.scene.shape.Rectangle;
+import tmw.controller.world.Room;
+import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.LevelOne;
@@ -49,9 +49,12 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 
 	@Override
 	public void toLevelOne() {
-		//TESTIING/////////////////
-		this.stageController.setScene(new WorldControllerImpl(new LevelOne(new Rectangle(800, 600)),new LevelOneView(new Dimension2D(800, 600))).getScene());
-		
+
+		WorldController worldController= new WorldControllerImpl(new LevelOne(new Rectangle(800, 600)),new LevelOneView(controller.getView()));
+		worldController.loadRoom(new Room());
+		worldController.init();
+		worldController.createPlayer();
+		this.stageController.setScene(worldController.getScene());
 	}
 
 	@Override
