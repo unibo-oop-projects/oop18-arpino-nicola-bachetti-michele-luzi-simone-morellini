@@ -5,6 +5,7 @@ import java.util.List;
 
 import javafx.geometry.Point2D;
 import tmw.common.CharacterStates;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.MilkEntity;
@@ -16,7 +17,7 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 	private long lastUpdate = 0;
 	private final WorldController worldController;
 	private final MilkEntity milk;
-	private Point2D newPosition;
+	private P2d newPosition;
 	private final List<CharacterStates> commandList;
 	
 	public PlayerInputControllerImpl(AbstractLevelView view, WorldController world, MilkEntity milk) {
@@ -26,7 +27,7 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 		this.commandList = LevelView.getCommandList();
 	}
 
-	private Point2D getNewPosition(V2d vel) {
+	private P2d getNewPosition(V2d vel) {
 		this.milk.setVel(vel);
 		final long time = System.currentTimeMillis();
 		final long timeFromLastUpdate = time- this.lastUpdate;
@@ -43,7 +44,7 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 		}else if (positionY > worldController.getGameWorld().getWorldArea().getHeight() - (milk.getBoundary().getHeight() / 2)) {
 			positionY = worldController.getGameWorld().getWorldArea().getHeight() - (milk.getBoundary().getHeight() / 2);
 		}
-		return new Point2D(positionX, positionY);
+		return new P2d(positionX, positionY);
 		
 	}
 	
