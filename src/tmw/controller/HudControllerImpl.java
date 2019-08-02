@@ -1,16 +1,18 @@
 package tmw.controller;
 
-import com.sun.xml.internal.ws.org.objectweb.asm.Label;
+import java.util.LinkedList;
+import java.util.List;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import tmw.controller.world.WorldController;
 
 public class HudControllerImpl implements HudController{
 	
 	private final StageController stageController;
-	private final MainController controller;
+	private final WorldController controller;
 	@FXML
 	private ProgressBar life;
 	@FXML
@@ -39,29 +41,15 @@ public class HudControllerImpl implements HudController{
 	private javafx.scene.control.Label dialogLabel;
 	
 
-	public HudControllerImpl(StageController stageController , MainController controller) {
+	public HudControllerImpl(StageController stageController , WorldController controller) {
 		this.stageController = stageController;
 		this.controller = controller;
 	}
-	
-	@Override
-	public void start() {
-		
-	}
 
 	@Override
-	public void useItem() {
-		
-	}
-
-	@Override
-	public void setScore() {
-//		pointsLabel.setText(gameController.getScore());
-	}
-
-	@Override
-	public void setLife() {
-//		life.setProgress(gameController.getCharacter().getLife());
+	public void draw() {
+//		controller.getGameWorld().getPlayer().getIntems().....   ricevo gli items
+//		ogni item verrà inserito nella giusta casella
 		
 	}
 
