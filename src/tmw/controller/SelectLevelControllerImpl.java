@@ -34,7 +34,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 
 	@Override
 	public void start() {
-		this.stageController.setScene(new SelectLevelView(this).getScene());
+		this.stageController.setScene(new SelectLevelView().getScene());
 		setAudioSettings(controller.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
 		
 	}

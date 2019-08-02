@@ -29,7 +29,7 @@ public class OptionControllerImpl implements OptionController{
 	
 	@Override
 	public void start() {
-		this.stageController.setScene(new OptionView(this).getScene());
+		this.stageController.setScene(new OptionView().getScene());
 		
 	}
 

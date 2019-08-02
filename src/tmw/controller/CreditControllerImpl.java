@@ -18,7 +18,7 @@ public class CreditControllerImpl implements CreditController{
 
 	@Override
 	public void start() {
-		stageController.setScene(new CreditView(this).getScene());
+		stageController.setScene(new CreditView().getScene());
 	}
 
 	@Override

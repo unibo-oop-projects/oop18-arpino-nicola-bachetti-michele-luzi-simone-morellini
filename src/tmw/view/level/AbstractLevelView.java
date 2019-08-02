@@ -13,7 +13,12 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import tmw.common.CharacterStates;
+import tmw.controller.HudControllerImpl;
+import tmw.controller.MainControllerImpl;
+import tmw.controller.StageControllerImpl;
+import tmw.view.MainViewImpl;
 import tmw.view.hud.HudView;
 
 /**

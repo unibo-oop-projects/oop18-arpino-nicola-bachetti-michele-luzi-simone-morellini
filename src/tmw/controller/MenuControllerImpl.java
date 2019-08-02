@@ -27,7 +27,7 @@ public class MenuControllerImpl implements MenuController{
 
 	@Override
 	public void start() {
-		this.stageController.setScene(new MenuView(this).getScene());
+		this.stageController.setScene(new MenuView().getScene());
 	}
 
 	@Override

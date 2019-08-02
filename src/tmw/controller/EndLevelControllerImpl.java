@@ -23,7 +23,7 @@ public class EndLevelControllerImpl implements EndLevelController{
 
 	@Override
 	public void start() {
-		this.stageController.setScene(new EndLevelView(this).getScene());
+		this.stageController.setScene(new EndLevelView().getScene());
 	}
 
 	@Override
