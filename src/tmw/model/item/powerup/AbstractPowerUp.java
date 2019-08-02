@@ -1,25 +1,22 @@
 package tmw.model.item.powerup;
 
 import tmw.model.entities.MilkEntity;
-import tmw.model.item.AbstractItem;
-import tmw.model.item.TemporaryItem;
+import tmw.model.item.AbstractTemporaryItem;
 
 /**
  * Abstract class to implements the features and methods common to all types of power-up.
  * <p>
- * Implementation of {@link tmw.model.item.TemporaryItem}
- * <br>
- * Extension of {@link tmw.model.item.AbstractItem}
+ * Extension of {@link tmw.model.item.AbstractTemporaryItem}
  * 
  * @author luzzo
  */
-public abstract class AbstractPowerUp extends AbstractItem implements TemporaryItem{
+public abstract class AbstractPowerUp extends AbstractTemporaryItem{
 
 	protected final PowerUpType type;
 	
 	/**
-	 * @param type The type of the power-up where all his information is contained
-	 * @param milk The model of the milk character
+	 * @param type	The type of the power-up where all his information is contained
+	 * @param milk	The model of the milk character
 	 */
 	public AbstractPowerUp(PowerUpType type, MilkEntity milk) {
 		super(type.getName(), type.getDescription(), type.getPoints(), milk);
@@ -30,14 +27,4 @@ public abstract class AbstractPowerUp extends AbstractItem implements TemporaryI
 	public int getDuration() {
 		return type.getDuration();
 	}
-
-	@Override
-	public void useItem() {
-		
-		//new ControllerTime(this);
-		
-		// TODO Auto-generated method stub
-		
-	}
-
 }

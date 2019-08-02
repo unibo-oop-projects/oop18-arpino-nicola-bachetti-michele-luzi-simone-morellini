@@ -18,14 +18,15 @@ public class OptionView extends AbstractMenuView{
 	private static final String OPTION_VIEW = FxmlFiles.OPTION.getFxmlPath();
 	private final FXMLLoader loader;
 	
-
+	/**
+	 * @param controller	controller of the OptionView
+	 */
 	public OptionView(final OptionController controller) {
 		this.loader = new FXMLLoader(getClass().getResource(OPTION_VIEW));
 		this.loader.setController(controller);
 		try {
 			super.init(this.loader.load());
 		} catch (IOException e) {
-
 			e.printStackTrace();
 		}
 	}

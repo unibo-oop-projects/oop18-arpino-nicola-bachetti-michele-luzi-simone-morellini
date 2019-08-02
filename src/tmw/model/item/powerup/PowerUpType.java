@@ -13,7 +13,7 @@ public enum PowerUpType {
 	WHITE_SUGAR("White sugar", "Increases the frequency of bullets", 1.5, 30, 50),
 	
 	/**
-	 * increases the speed of the character of 50% for 30 seconds and gives 50 points
+	 * increases character's speed of 50% for 30 seconds and gives 50 points
 	 */
 	SUGAR_CANE("Sugar cane", "Increases the speed of the character", 1.5, 30, 50);
 	
@@ -23,6 +23,13 @@ public enum PowerUpType {
 	private int duration;
 	private int points;
 	
+	/**
+	 * @param name			name of the item
+	 * @param description	description of the item
+	 * @param multiplier	multiplier of the item
+	 * @param duration		duration of the item
+	 * @param points		points that the item gives
+	 */
 	private PowerUpType(final String name, final String description, final double multiplier, final int duration, final int points) {
 		this.name=name;
 		this.description=description;
@@ -31,22 +38,37 @@ public enum PowerUpType {
 		this.points=points;
 	}
 	
+	/**
+	 * @return the name of the item
+	 */
 	public String getName() {
 		return this.name;
 	}
 	
+	/**
+	 * @return the description of the item
+	 */
 	public String getDescription() {
 		return this.description;
 	}
 	
+	/**
+	 * @return the multiplier of the item
+	 */
 	public double getMultiplier() {
 		return this.multiplier;
 	}
 	
+	/**
+	 * @return the duration of the item
+	 */
 	public int getDuration() {
 		return this.duration;
 	}
 	
+	/**
+	 * @return the points that the item gives
+	 */
 	public int getPoints() {
 		return this.points;
 	}

@@ -27,6 +27,12 @@ public enum ConsumableItemType {
 	private double multiplier;
 	private int points;
 	
+	/**
+	 * @param name			name of the item
+	 * @param description	description of the item
+	 * @param multiplier	multiplier of the item
+	 * @param points		points that the item gives
+	 */
 	private ConsumableItemType(final String name, final String description, final double multiplier, final int points) {
 		this.name=name;
 		this.description=description;
@@ -34,18 +40,30 @@ public enum ConsumableItemType {
 		this.points=points;
 	}
 	
+	/**
+	 * @return the name of the item
+	 */
 	public String getName() {
 		return this.name;
 	}
 	
+	/**
+	 * @return the description of the item
+	 */
 	public String getDescription() {
 		return this.description;
 	}
 	
+	/**
+	 * @return the multiplier of the item
+	 */
 	public double getMultiplier() {
 		return this.multiplier;
 	}
 	
+	/**
+	 * @return the points that the item gives
+	 */
 	public int getPoints() {
 		return this.points;
 	}

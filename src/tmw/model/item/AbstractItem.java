@@ -17,10 +17,10 @@ public abstract class AbstractItem implements Item{
 	protected final MilkEntity milk;
 	
 	/**
-	 * 
-	 * @param name	Name of the item
+	 * @param name			Name of the item
 	 * @param description	Description of the item
-	 * @param points	Points that give the item
+	 * @param points		Points that give the item
+	 * @param milk			Model of the character
 	 */
 	public AbstractItem(final String name, final String description, final int points, final MilkEntity milk) {
 		this.name=name;

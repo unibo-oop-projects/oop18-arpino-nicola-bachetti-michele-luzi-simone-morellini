@@ -5,7 +5,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 
 /**
- * abstract class to implements the features and methods common to all the scenes of the menu
+ * Abstract class to implements the features and methods common to all the scenes of the menu
  * 
  * @author luzzo
  */
