@@ -22,7 +22,7 @@ public class TheMilkWay extends Application {
 		//utilities.ImageUtility.getAbbraccioImages().stream().forEach(x -> System.out.println(x.toString()));
 		
 		
-		/*
+		
 
 		//devAle 
 		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));

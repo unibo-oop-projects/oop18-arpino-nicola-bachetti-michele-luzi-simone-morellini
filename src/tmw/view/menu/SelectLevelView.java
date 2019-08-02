@@ -17,10 +17,18 @@ public class SelectLevelView extends AbstractMenuView{
 
 	public SelectLevelView() {
 		this.loader = new FXMLLoader(getClass().getResource(SELECT_LEVEL_VIEW));
+	}
+	
+	public void initLevels() {
 		try {
 			super.init(this.loader.load());
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+	}
+	
+	@Override
+	public FXMLLoader getLoader() {
+		return this.loader;
 	}
 }

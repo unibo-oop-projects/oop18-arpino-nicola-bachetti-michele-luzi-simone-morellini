@@ -25,7 +25,7 @@ public abstract class AbstractMenuView {
 	 * @param root The parent containing all the nodes of the fxml file
 	 */
 	public void init(Parent root) {
-		this.scene= new Scene(root);
+		this.scene = new Scene(root);
 	}
 	
 	/**

@@ -10,7 +10,7 @@ public class OptionControllerImpl implements OptionController{
 
 	private final StageController stageController;
 	private final MainController controller;
-	//private double prevVolume = 0.0;
+	private final OptionView optionView;
 	@FXML
 	private Button saveButton;
 	@FXML
@@ -25,11 +25,14 @@ public class OptionControllerImpl implements OptionController{
 	public OptionControllerImpl(StageController stageController, MainController controller) {
 		this.stageController = stageController;
 		this.controller = controller;
+		optionView = new OptionView();
+		optionView.getLoader().setController(this);
+		optionView.initOption();
 	}
 	
 	@Override
 	public void start() {
-		this.stageController.setScene(new OptionView().getScene());
+		this.stageController.setScene(optionView.getScene());
 		
 	}
 

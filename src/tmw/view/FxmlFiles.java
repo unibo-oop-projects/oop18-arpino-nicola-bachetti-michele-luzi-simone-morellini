@@ -49,7 +49,7 @@ public enum FxmlFiles {
 	 * @param name	The name of the file
 	 */
 	private FxmlFiles(final String name) {
-		this.name=name;
+		this.name = name;
 	}
 	
 	/**

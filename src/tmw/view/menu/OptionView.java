@@ -17,11 +17,18 @@ public class OptionView extends AbstractMenuView{
 
 	public OptionView() {
 		this.loader = new FXMLLoader(getClass().getResource(OPTION_VIEW));
+	}
+
+	public void initOption() {
 		try {
 			super.init(this.loader.load());
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
-
+	
+	@Override
+	public FXMLLoader getLoader() {
+		return this.loader;
+	}
 }

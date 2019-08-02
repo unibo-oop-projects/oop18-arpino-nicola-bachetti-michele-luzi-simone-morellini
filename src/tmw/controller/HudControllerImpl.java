@@ -1,8 +1,5 @@
 package tmw.controller;
 
-import java.util.LinkedList;
-import java.util.List;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;

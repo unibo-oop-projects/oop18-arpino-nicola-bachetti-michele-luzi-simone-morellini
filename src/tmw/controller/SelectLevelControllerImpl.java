@@ -15,6 +15,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	
 	private final StageController stageController;
 	private final MainController controller;
+	private final SelectLevelView levelView;
 	private GameController game;
 	@FXML
 	private Button TutorialButton;
@@ -30,22 +31,20 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	public SelectLevelControllerImpl(StageController stage, MainController controller) {
 		this.stageController = stage;
 		this.controller = controller;
+		levelView = new SelectLevelView();
+		levelView.getLoader().setController(this);
+		levelView.initLevels();
 	}
 
 	@Override
 	public void start() {
-		this.stageController.setScene(new SelectLevelView().getScene());
+		this.stageController.setScene(levelView.getScene());
 		setAudioSettings(controller.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
 		
 	}
 
 	@Override
 	public void toTutorial() {
-		//parte il tutorial 
-
-//		game = new GameControllerImpl(this.controller, this.stageController, GameStatesList.TUTORIAL);
-//		game.start();
-//		setAudioSettings(controller.getAdioSettings(), AudioTracks.LEVELS_TRACK);
 	}
 
 	@Override

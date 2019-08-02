@@ -6,6 +6,7 @@ import java.util.List;
 
 import javafx.fxml.FXMLLoader;
 import tmw.common.CharacterStates;
+import tmw.controller.MenuController;
 import tmw.view.FxmlFiles;
 
 /**
@@ -19,16 +20,23 @@ public class MenuView extends AbstractMenuView {
 	
 	private static final String MENU_VIEW = FxmlFiles.MENU.getFxmlPath();
 	private final FXMLLoader loader;
-	private List<CharacterStates> commandList = new LinkedList<>();
 
 
 	public MenuView() {
 		this.loader = new FXMLLoader(getClass().getResource(MENU_VIEW));
+	}
+	
+	public void initMenu() {
 		try {
 			super.init(this.loader.load());
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+	}
+	
+	@Override
+	public FXMLLoader getLoader() {
+		return this.loader;
 	}
 	
 }
