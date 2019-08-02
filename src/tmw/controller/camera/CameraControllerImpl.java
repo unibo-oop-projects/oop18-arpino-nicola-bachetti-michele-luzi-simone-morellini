@@ -2,9 +2,9 @@ package tmw.controller.camera;
 
 import java.util.Optional;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
+import tmw.common.P2d;
 
 /**
  * Simple controller for a camera. Camera is intended to be
@@ -40,7 +40,7 @@ public class CameraControllerImpl implements CameraController {
 	}
 	
 	@Override
-	public void followEntiy(final Point2D pos) {
+	public void followEntiy(final P2d pos) {
 		this.camera.setTranslateX(pos.getX() - resolution.getWidth() / 2 + spriteOffset.getWidth());
 		this.camera.setTranslateY(pos.getY() - resolution.getHeight() / 2 + spriteOffset.getHeight());
 
@@ -74,7 +74,7 @@ public class CameraControllerImpl implements CameraController {
 	}
 	
 	@Override
-	public Point2D getCamPosition() {
-		return new Point2D(this.posX, this.posY);
+	public P2d getCamPosition() {
+		return new P2d(this.posX, this.posY);
 	}
 }

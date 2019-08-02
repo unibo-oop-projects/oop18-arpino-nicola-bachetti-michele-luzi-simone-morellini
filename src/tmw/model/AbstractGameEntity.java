@@ -1,12 +1,13 @@
 package tmw.model;
 
-import javafx.geometry.*;
+import javafx.geometry.Dimension2D;
+import javafx.geometry.Rectangle2D;
 import tmw.common.*;
 
 public abstract class AbstractGameEntity implements GameEntity  {
 	
 	private final Type type;
-	private Point2D pos;
+	private P2d pos;
 	private V2d vel;
 	private final Dimension2D dimension;
 	protected int hp;
@@ -15,7 +16,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	//Componente grafica
 	//Componente fisica????
 	
-	public AbstractGameEntity(Type type, Point2D pos, V2d vel, int hp, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
+	public AbstractGameEntity(Type type, P2d pos, V2d vel, int hp, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
 		// TODO Auto-generated constructor stub
 		this.type = type;
 		this.pos = pos;
@@ -31,8 +32,8 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public void setPos(final Point2D position){
-		this.pos = new Point2D(position.getX(), position.getY());
+	public void setPos(final P2d position){
+		this.pos = new P2d(position.getX(), position.getY());
 	}
 
 	@Override
@@ -46,7 +47,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public Point2D getCurrentPos(){
+	public P2d getCurrentPos(){
 		return pos;
 	}
 	
@@ -81,7 +82,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public abstract void update(Point2D newPostion);
+	public abstract void update(P2d newPostion);
 	
 	/*								DA VEDERE L'UTILITA'
 	public void flipVelOnY(){

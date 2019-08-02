@@ -3,8 +3,8 @@ package tmw.controller.world;
 import java.util.Observable;
 import java.util.Observer;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import javafx.scene.Scene;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
@@ -60,7 +60,7 @@ public class WorldControllerImpl implements Observer, WorldController{
 
 	@Override
 	public void createPlayer() {
-		this.world.insertPlayer(GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
+		this.world.insertPlayer(GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
 	}
 
 }

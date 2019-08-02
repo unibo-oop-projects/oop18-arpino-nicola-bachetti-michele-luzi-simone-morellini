@@ -1,7 +1,7 @@
 package tmw.model.entities;
 
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
@@ -16,7 +16,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 	private int timeToShoot;
 	private int reloadTime;
 	
-	public BossEntityImpl(Point2D pos, V2d vel, Dimension2D fieldSize) {
+	public BossEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
 		super(Type.BOSS, pos, vel, DEFAULT_HP_BOSS, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_BOSS));
@@ -26,7 +26,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 	}
 
 	@Override
-	public void update(Point2D newPosition) {
+	public void update(P2d newPosition) {
 		// TODO Auto-generated method stub
 		this.setPos(newPosition);
 		this.timeToShoot -= this.reloadTime;

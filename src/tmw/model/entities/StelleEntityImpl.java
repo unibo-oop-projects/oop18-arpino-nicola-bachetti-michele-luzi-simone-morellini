@@ -1,7 +1,7 @@
 package tmw.model.entities;
 
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
@@ -14,7 +14,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements StelleEntity
 	
 	private int timeToShoot = TIME_TO_SHOOT;
 
-	public StelleEntityImpl(Point2D pos, V2d vel, Dimension2D fieldSize) {
+	public StelleEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
 		super(Type.STELLA, pos, vel, DEFAULT_HP_STELLE, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_STELLE));
@@ -22,7 +22,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements StelleEntity
 	}
 
 	@Override
-	public void update(Point2D newPosition) {
+	public void update(P2d newPosition) {
 		// TODO Auto-generated method stub
 		this.setPos(newPosition);
 		this.timeToShoot--;

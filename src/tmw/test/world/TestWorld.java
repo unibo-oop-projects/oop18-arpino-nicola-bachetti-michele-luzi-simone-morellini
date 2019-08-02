@@ -8,6 +8,7 @@ import org.junit.Test;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.GameFactory;
 import tmw.model.world.GameWorld;
@@ -53,16 +54,16 @@ public class TestWorld {
 	public void testPlayer() {
 		GameWorld w = init();
 		
-		w.insertPlayer(GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
+		w.insertPlayer(GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
 		
 		assertTrue(w.getPlayer().isPresent());
 		assertTrue(w.getPlayerPosition().isPresent());
 		
-		assertTrue(w.getWorldArea().contains(w.getPlayerPosition().get()));
+		assertTrue(w.getWorldArea().contains(new Point2D(w.getPlayer().get().getCurrentPos().getX(), w.getPlayer().get().getCurrentPos().getY())));
 		
-		w.getPlayer().get().setPos(new Point2D(100000, 100000));
+		w.getPlayer().get().setPos(new P2d(100000, 100000));
 		
-		assertFalse(w.getWorldArea().contains(w.getPlayer().get().getCurrentPos()));
+		assertFalse(w.getWorldArea().contains(new Point2D(w.getPlayer().get().getCurrentPos().getX(), w.getPlayer().get().getCurrentPos().getY())));
 		
 	}
 	

@@ -25,6 +25,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.model.GameEntity;
@@ -75,7 +76,7 @@ public class TestViewCamera {
 		this.scene = new Scene(stack, gameViewRes.getWidth(), gameRes.getHeight());
 		this.mainStage = anyStage;
 		
-		this.player = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0),this.gameRes);
+		this.player = GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0),this.gameRes);
 		this.world = new LevelOne(new Rectangle(back.getWidth(), back.getHeight()));
 		world.insertPlayer(player);
 		
@@ -134,11 +135,11 @@ public class TestViewCamera {
 		    	
 		    	i++;
 		    	//move the player
-		    	player.setPos(new Point2D(i, i));
+		    	player.setPos(new P2d(i, i));
 				this.gc.drawImage(utilities.ImageUtility.getZolletta(), player.getCurrentPos().getX(), player.getCurrentPos().getY());
 				
 				//This method moves both camera and hud in order to follow player's position
-				this.cameraController.followEntiy(new Point2D(player.getCurrentPos().getX() , player.getCurrentPos().getY()));
+				this.cameraController.followEntiy(new P2d(player.getCurrentPos().getX() , player.getCurrentPos().getY()));
 				
 				//Camera position should be the same of player
 				System.out.println("CAMERA POS" + this.cameraController.getCamPosition().toString());
