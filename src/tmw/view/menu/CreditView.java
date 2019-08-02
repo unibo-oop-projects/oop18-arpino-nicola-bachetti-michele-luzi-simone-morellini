@@ -17,6 +17,9 @@ public class CreditView extends AbstractMenuView {
 	private static final String CREDIT_VIEW = FxmlFiles.CREDIT.getFxmlPath();
 	private final FXMLLoader loader;
 	
+	/**
+	 * @param controller	controller of the CreditView
+	 */
 	public CreditView(final CreditController controller) {
 		this.loader = new FXMLLoader(getClass().getResource(CREDIT_VIEW));
 		this.loader.setController(controller);

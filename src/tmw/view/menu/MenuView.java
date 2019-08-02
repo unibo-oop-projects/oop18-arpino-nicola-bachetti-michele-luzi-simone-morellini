@@ -18,7 +18,9 @@ public class MenuView extends AbstractMenuView {
 	private static final String MENU_VIEW = FxmlFiles.MENU.getFxmlPath();
 	private final FXMLLoader loader;
 
-
+	/**
+	 * @param controller	controller of the MenuView
+	 */
 	public MenuView(final MenuController controller) {
 		this.loader = new FXMLLoader(getClass().getResource(MENU_VIEW));
 		this.loader.setController(controller);

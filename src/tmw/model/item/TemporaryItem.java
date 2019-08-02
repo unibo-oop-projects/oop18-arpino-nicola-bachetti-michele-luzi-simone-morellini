@@ -3,21 +3,21 @@ package tmw.model.item;
 /**
  * Interface to represent a type of item that, when used, improves a character's feature for a limited period of time.
  * <p>
- * Extension of {@link tmw.model.item.Item} and {@link java.lang.Runnable}
+ * Extension of {@link tmw.model.item.Item}
  * 
  * @author luzzo
  */
-public interface TemporaryItem extends Item, Runnable{
+public interface TemporaryItem extends Item{
 
 	/**
 	 * Method to set the feature to the character
 	 */
-	void run();
+	void activeEffect();
 	
 	/**
      * Method to stop the effect
      */
-    void stop();
+    void cancelEffect();
 
     /**
      * Method to get the duration of the feature (in seconds).

@@ -1,25 +1,22 @@
 package tmw.model.item.equipment;
 
 import tmw.model.entities.MilkEntity;
-import tmw.model.item.AbstractItem;
-import tmw.model.item.TemporaryItem;
+import tmw.model.item.AbstractTemporaryItem;
 
 /**
  * A type of item that, when used, increases the damage inflicted by the character of a percentage for a specific period of time.
  * <p>
- * Implementation of {@link tmw.model.item.TemporaryItem}
- * <br>
- * Extension of {@link tmw.model.item.AbstractItem}
+ * Extension of {@link tmw.model.item.AbstractTemporaryItem}
  * 
  * @author luzzo
  */
-public class EquipmentImpl extends AbstractItem implements TemporaryItem{
+public class EquipmentImpl extends AbstractTemporaryItem{
 	
 	private final EquipmentType type;
 
 	/**
-	 * @param type The type of the equipment where all his information is contained
-	 * @param milk The model of the milk character
+	 * @param type	The type of the equipment where all his information is contained
+	 * @param milk	The model of the milk character
 	 */
 	public EquipmentImpl(EquipmentType type, MilkEntity milk) {
 		super(type.getName(), type.getDescription(), type.getPoints(), milk);
@@ -27,12 +24,12 @@ public class EquipmentImpl extends AbstractItem implements TemporaryItem{
 	}
 
 	@Override
-	public void run() {
+	public void activeEffect() {
 		this.milk.setDamage((int) (this.milk.getDefaultDamage()*type.getMultiplier()));
 	}
 
 	@Override
-	public void stop() {
+	public void cancelEffect() {
 		this.milk.setDefaultDamage();
 	}
 
@@ -40,14 +37,4 @@ public class EquipmentImpl extends AbstractItem implements TemporaryItem{
 	public int getDuration() {
 		return type.getDuration();
 	}
-
-	@Override
-	public void useItem() {
-		
-		//new ControllerTime(this);
-		
-		// TODO Auto-generated method stub
-		
-	}
-
 }

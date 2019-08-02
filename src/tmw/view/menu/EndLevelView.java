@@ -16,6 +16,9 @@ public class EndLevelView extends AbstractMenuView {
 	private static final String END_LEVEL_VIEW = FxmlFiles.END_LEVEL.getFxmlPath();
 	private final FXMLLoader loader;
 
+	/**
+	 * @param controller	controller of the EndLevelView
+	 */
 	public EndLevelView(final EndLevelController controller) {
 		this.loader = new FXMLLoader(getClass().getResource(END_LEVEL_VIEW));
 		this.loader.setController(controller);

@@ -18,14 +18,15 @@ public class SelectLevelView extends AbstractMenuView{
 	private static final String SELECT_LEVEL_VIEW = FxmlFiles.SELECT_LEVEL.getFxmlPath();
 	private final FXMLLoader loader;
 	
-
+	/**
+	 * @param controller	controller of the SelectLevelView
+	 */
 	public SelectLevelView(final SelectLevelController controller) {
 		this.loader = new FXMLLoader(getClass().getResource(SELECT_LEVEL_VIEW));
 		this.loader.setController(controller);
 		try {
 			super.init(this.loader.load());
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}

@@ -38,17 +38,23 @@ public enum FxmlFiles {
 	CREDIT("CreditView.fxml");
 	
 	/**
-	 * it doesn't matter which operating system the application is launched on,
-	 * the FXMLLoader requires char "/"
+	 * it doesn't matter which operating system the application is launched on (Windows,
+	 * Linux, MacOS), the FXMLLoader requires char "/"
 	 */
 	private final static String FXML_PATH = "/view/";
 	
 	private final String name;
 	
+	/**
+	 * @param name	The name of the file
+	 */
 	private FxmlFiles(final String name) {
 		this.name=name;
 	}
 	
+	/**
+	 * @return the path of the file fxml, which includes the package and the file name
+	 */
 	public String getFxmlPath() {
 		return FXML_PATH + this.name;
 	}

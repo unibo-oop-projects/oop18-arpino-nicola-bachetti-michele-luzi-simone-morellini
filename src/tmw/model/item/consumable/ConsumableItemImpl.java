@@ -15,8 +15,8 @@ public class ConsumableItemImpl extends AbstractItem{
 	private final ConsumableItemType type;
 	
 	/**
-	 * @param type The type of the consumable where all his information is contained
-	 * @param milk The model of the milk character
+	 * @param type	The type of the consumable where all his information is contained
+	 * @param milk	The model of the milk character
 	 */
 	public ConsumableItemImpl(ConsumableItemType type, MilkEntity milk) {
 		super(type.getName(), type.getDescription(), type.getPoints(), milk);

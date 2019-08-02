@@ -12,18 +12,26 @@ import tmw.model.entities.MilkEntity;
  */
 public class SugarCanePowerUp extends AbstractPowerUp{
 
+	/**
+	 * @param milk	The model of the milk character
+	 */
 	public SugarCanePowerUp(MilkEntity milk) {
 		super(PowerUpType.SUGAR_CANE, milk);
 	}
 
+	/**
+	 * increases character's speed of 50% for 30 seconds
+	 */
 	@Override
-	public void run() {
-		this.milk.setVel(this.milk.getCurrentVel().mul(type.getMultiplier()));
+	public void activeEffect() {
+		//this.milk.setVel(this.milk.getDefaultVel().mul(type.getMultiplier()));
 	}
 
+	/**
+	 * sets character's speed to the default
+	 */
 	@Override
-	public void stop() {
+	public void cancelEffect() {
 		//this.milk.setDefaultVel();
 	}
-
 }

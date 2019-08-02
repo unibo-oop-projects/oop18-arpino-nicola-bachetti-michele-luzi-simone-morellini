@@ -12,18 +12,26 @@ import tmw.model.entities.MilkEntity;
  */
 public class WhiteSugarPowerUp extends AbstractPowerUp{
 
+	/**
+	 * @param milk	The model of the milk character
+	 */
 	public WhiteSugarPowerUp(MilkEntity milk) {
 		super(PowerUpType.WHITE_SUGAR, milk);
 	}
 
+	/**
+	 * increases the frequency of bullets of 50% for 30 seconds
+	 */
 	@Override
-	public void run() {
+	public void activeEffect() {
 		this.milk.setTimeForReload((int) (this.milk.getDefaultTimeForReload()*type.getMultiplier()));
 	}
 
+	/**
+	 * sets the frequency of bullets to the default
+	 */
 	@Override
-	public void stop() {
+	public void cancelEffect() {
 		this.milk.setDefaultTimeForReload();
 	}
-	
 }

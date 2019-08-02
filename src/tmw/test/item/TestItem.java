@@ -28,72 +28,72 @@ public class TestItem {
 	private final static MilkEntity milk = new MilkEntityImpl(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(0, 0));
 	
 	/**
-	 * method to test consumables ConsumableItemType and ConsumableItemImpl
+	 * method to test {@link ConsumableItemType} and {@link ConsumableItemImpl}
 	 */
 	@Test
 	public void testConsumable() {
-		Item cons1 = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK, milk);
-		Item cons2 = new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, milk);
-		Item cons3 = new ConsumableItemImpl(ConsumableItemType.WHOLE_MILK, milk);
+		Item free = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK, milk);
+		Item skimmed = new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, milk);
+		Item whole = new ConsumableItemImpl(ConsumableItemType.WHOLE_MILK, milk);
 		
-		assertFalse(cons1.isTemporary());
-		assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getDescription(), cons1.getDescription());
-		assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getName(), cons1.getName());
-		assertTrue(cons1 instanceof Item);
-		assertFalse(cons1 instanceof TemporaryItem);
-		assertNotEquals(ConsumableItemType.SKIMMED_MILK.getName(), cons1.getName());
+		assertFalse(free.isTemporary());
+		assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getDescription(), free.getDescription());
+		assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getName(), free.getName());
+		assertTrue(free instanceof Item);
+		assertFalse(free instanceof TemporaryItem);
+		assertNotEquals(ConsumableItemType.SKIMMED_MILK.getName(), free.getName());
 		milk.takeDamage(milk.getMaxHp()/2);
-		cons1.useItem();
+		free.useItem();
 		milk.takeDamage(milk.getMaxHp()/2);
-		cons2.useItem();
+		skimmed.useItem();
 		milk.takeDamage(milk.getMaxHp()/2);
-		cons3.useItem();
+		whole.useItem();
 	}
 	
 	/**
-	 * method to test EquipmentType and EquipmentImpl
+	 * method to test {@link EquipmentType} and {@link EquipmentImpl}
 	 */
 	@Test
 	public void testEquipment() {
-		TemporaryItem equip1 = new EquipmentImpl(EquipmentType.CHOCOLATE, milk);
-		TemporaryItem equip2 = new EquipmentImpl(EquipmentType.COFFEE, milk);
+		TemporaryItem chocolate = new EquipmentImpl(EquipmentType.CHOCOLATE, milk);
+		TemporaryItem coffee = new EquipmentImpl(EquipmentType.COFFEE, milk);
 		
 		
-		assertTrue(equip1.isTemporary());
-		assertEquals(EquipmentType.CHOCOLATE.getName(), equip1.getName());
-		assertEquals(EquipmentType.CHOCOLATE.getDuration(), equip1.getDuration());
-		assertTrue(equip1 instanceof AbstractItem);
-		assertTrue(equip1 instanceof TemporaryItem);
-		equip1.run();
-		equip1.stop();
+		assertTrue(chocolate.isTemporary());
+		assertEquals(EquipmentType.CHOCOLATE.getName(), chocolate.getName());
+		assertEquals(EquipmentType.CHOCOLATE.getDuration(), chocolate.getDuration());
+		assertTrue(chocolate instanceof AbstractItem);
+		assertTrue(chocolate instanceof TemporaryItem);
+		chocolate.activeEffect();
+		chocolate.cancelEffect();
 		assertEquals(milk.getDefaultDamage(), milk.getDamage());
-		equip2.run();
-		equip2.stop();
+		coffee.activeEffect();
+		coffee.cancelEffect();
 		assertEquals(milk.getDefaultDamage(), milk.getDamage());
 	}
 	
 	/**
-	 * method to test PowerUpType and PowerUpImpl
+	 * method to test {@link PowerUpType}, {@link SugarCanePowerUp} and {@link WhiteSugarPowerUp}
 	 */
 	@Test
 	public void testPowerUP() {
-		TemporaryItem pu1 = new SugarCanePowerUp(milk);
-		TemporaryItem pu2 = new WhiteSugarPowerUp(milk);
+		TemporaryItem cane = new SugarCanePowerUp(milk);
+		TemporaryItem white = new WhiteSugarPowerUp(milk);
 		
-		assertTrue(pu1.isTemporary());
-		assertTrue(pu1 instanceof TemporaryItem);
-		assertEquals(PowerUpType.SUGAR_CANE.getName(), pu1.getName());
-		assertTrue(pu1 instanceof Item);
-		pu1.run();
-		pu1.stop();
+		assertTrue(cane.isTemporary());
+		assertTrue(cane instanceof TemporaryItem);
+		assertEquals(PowerUpType.SUGAR_CANE.getName(), cane.getName());
+		assertTrue(cane instanceof Item);
+		cane.activeEffect();
+		cane.cancelEffect();
 		//assert...
-		pu2.run();
-		pu2.stop();
+		white.activeEffect();
+		white.cancelEffect();
 		assertEquals(milk.getDefaultTimeForReload(), milk.getTimeForReload());
 	}
 	
 	/**
-	 * method to test the features and functions of the inventory
+	 * method to test {@link InventoryImpl} adding and removing item
 	 */
 	@Test
 	public void testInventory() {

@@ -26,12 +26,16 @@ import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.V2d;
+import tmw.controller.HudControllerImpl;
+import tmw.controller.MainControllerImpl;
+import tmw.controller.StageControllerImpl;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.model.GameEntity;
 import tmw.model.GameFactory;
 import tmw.model.GameModelImpl;
 import tmw.model.world.GameWorld;
 import tmw.model.world.LevelOne;
+import tmw.view.MainViewImpl;
 import tmw.view.hud.HudView;
 
 /**
@@ -89,7 +93,7 @@ public class TestViewCamera {
         stack.prefHeightProperty().bind(scene.heightProperty());
 	    
 	    //HUD, it's an overlay panel which should display game info
-	    this.hud = new HudView().getHud();
+	    this.hud = new HudView(new HudControllerImpl(new StageControllerImpl(anyStage), new MainControllerImpl(new MainViewImpl(anyStage, gameViewRes)))).getHud();
 	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes,world);
 	    
 	    //Stack panel, represents the whole scene made by multiple levels

@@ -51,4 +51,5 @@
 #BackButton:pressed {
 	-fx-font-weight: normal;
 	-fx-font-size: 16pt;
+	-fx-pref-width: 104;
 }
