@@ -8,6 +8,7 @@ import org.junit.Test;
 
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
@@ -25,7 +26,7 @@ import tmw.model.item.powerup.*;
  */
 public class TestItem {
 	
-	private final static MilkEntity milk = new MilkEntityImpl(new Point2D(0, 0), new V2d(0, 0), new Dimension2D(0, 0));
+	private final static MilkEntity milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(0, 0));
 	
 	/**
 	 * method to test consumables ConsumableItemType and ConsumableItemImpl

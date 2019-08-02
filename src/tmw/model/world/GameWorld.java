@@ -2,8 +2,10 @@ package tmw.model.world;
 
 import java.util.List;
 import java.util.Optional;
+
 import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
+import tmw.common.P2d;
 import tmw.model.*;
 import tmw.model.item.Item;
 
@@ -25,7 +27,7 @@ public interface GameWorld {
 	 * a valid position
 	 */
 	default boolean checkInBounds(GameEntity entity) {
-		if( this.getWorldArea().contains(entity.getCurrentPos())) {
+		if( this.getWorldArea().contains(new Point2D(entity.getCurrentPos().getX(), entity.getCurrentPos().getY()))) {
 			return true;
 		}
 		return false;
@@ -47,7 +49,7 @@ public interface GameWorld {
 	 * @param obj
 	 * @param pos fixed position in world
 	 */
-	void insertItem(Item obj, Point2D pos);
+	void insertItem(Item obj, P2d pos);
 	
 	/**
 	 * Removes item in world.
@@ -134,7 +136,7 @@ public interface GameWorld {
 	 * @param enemy 
 	 * @return position of that enemy
 	 */
-	Optional<Point2D> getEnemyPosition(GameEntity enemy);
+	Optional<P2d> getEnemyPosition(GameEntity enemy);
 	
 	/**
 	 * Gets item position in world.
@@ -142,14 +144,14 @@ public interface GameWorld {
 	 * @param item
 	 * @return item position
 	 */
-	Optional<Point2D> getItemPosition(Item item);
+	Optional<P2d> getItemPosition(Item item);
 	
 	/**
 	 * Gets player position in world.
 	 * 
 	 * @return player position
 	 */
-	Optional<Point2D> getPlayerPosition();
+	Optional<P2d> getPlayerPosition();
 		
 	/**
 	 * Getter for world items.

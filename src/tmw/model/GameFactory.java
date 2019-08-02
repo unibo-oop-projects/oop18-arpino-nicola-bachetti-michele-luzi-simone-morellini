@@ -19,24 +19,24 @@ public class GameFactory {
 	}
 	
 
-	public GameEntity createMilk(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
+	public GameEntity createMilk(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
 		return new MilkEntityImpl(pos, vel, fieldSize);
 	}
 	
-	public GameEntity createDefaultBullet(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
+	public GameEntity createDefaultBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
 		return new BulletEntityImpl(pos, vel, fieldSize);
 	}
 	
-	public GameEntity createPersonalizedBullet(final Point2D pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
+	public GameEntity createPersonalizedBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
 		return new  BulletEntityImpl(pos, vel, fieldSize, damage);
 	}
 	
-	
 	/*
 	public GameEntity createStelle(Point2D pos, double radius, V2d vel) {
-		return new AbstractGameEntity(GameEntity.Type.STELLE, pos, vel);
+		return new 
 	}
 	
+	/*
 	public GameEntity createBoss(Point2D pos, double radius, V2d vel) {
 		return new AbstractGameEntity(GameEntity.Type.BOSS, pos, vel);
 	}

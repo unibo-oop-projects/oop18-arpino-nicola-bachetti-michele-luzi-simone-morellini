@@ -7,7 +7,7 @@ public interface MilkEntity extends GameEntity, ShooterEntity{
 	boolean thisIsTheEnd();
 	
 	void heal(int amount);
-
+	
 	int getDefaultTimeForReload();
 
 	int getTimeForReload();

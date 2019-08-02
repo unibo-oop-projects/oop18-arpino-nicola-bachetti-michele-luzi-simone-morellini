@@ -18,7 +18,11 @@ public class TheMilkWay extends Application {
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
-
+		
+		//utilities.ImageUtility.getAbbraccioImages().stream().forEach(x -> System.out.println(x.toString()));
+		
+		
+		/*
 
 		//devAle 
 		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
@@ -36,11 +40,12 @@ public class TheMilkWay extends Application {
 		primaryStage.setMinHeight(450);
 		primaryStage.setMinWidth(450);
 		primaryStage.show();
-		*/
+		*/		
+		
 
 		/*devNicola
-		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));
-		*/
+		final TestViewCamera view = new TestViewCamera(primaryStage, new Dimension2D(800, 600));*/
+		
 	}
 
 }

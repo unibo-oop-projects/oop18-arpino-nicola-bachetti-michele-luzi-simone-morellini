@@ -1,7 +1,7 @@
 package tmw.model.entities;
 
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
@@ -17,7 +17,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	private int reloadTime;
 	private int damage;
 
-	public MilkEntityImpl(final Point2D pos, final V2d vel, final Dimension2D fieldSize) {
+	public MilkEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
 		super(Type.MILK, pos, vel, DEFAULT_HP_MILK, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_MILK));
@@ -27,10 +27,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		this.damage = DEFAULT_DAMAGE;
 	}
 	
-	public synchronized Point2D getCentralPoint() {
-		final Point2D upperLeftCorner = new Point2D(this.getBoundary().getMinX(), this.getBoundary().getMinY());
-		final Point2D lowerLeftCorner = new Point2D(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
-		return upperLeftCorner.midpoint(lowerLeftCorner);
+	public synchronized P2d getCentralPoint() {
+		final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
+		final P2d lowerLeftCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
+		return new P2d((upperLeftCorner.getX() + lowerLeftCorner.getX())/2, (upperLeftCorner.getY() + lowerLeftCorner.getY())/2);
 	}
 	
 	@Override
@@ -46,7 +46,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	}
 
 	@Override
-	public void update(final Point2D newPosition) {
+	public void update(final P2d newPosition) {
 		this.setPos(newPosition);
 		this.timeToShoot -= this.reloadTime;
 	}
@@ -99,13 +99,12 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
     }
 	
 	@Override
-    public int getDamage() {
-        // TODO Auto-generated method stub
-        return this.damage;
-    }
-	
+	public int getDamage() {
+		return this.damage;
+	}
+
 	@Override
-    public int getDefaultTimeForReload() {
-        return DEFAULT_RELOAD_TIME;
-    }
+	public int getDefaultTimeForReload() {
+		return DEFAULT_RELOAD_TIME;
+	}
 }

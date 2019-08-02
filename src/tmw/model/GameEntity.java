@@ -1,6 +1,7 @@
 package tmw.model;
 
 import javafx.geometry.*;
+import tmw.common.P2d;
 import tmw.common.V2d;
 
 /**
@@ -13,11 +14,11 @@ import tmw.common.V2d;
  */
 public interface GameEntity {
 	
-	static enum Type { MILK, STELLE, ABBRACCIO, COOKIE, GOCCIOLE, BULLET, BOSS }
+	static enum Type { MILK, STELLA, ABBRACCIO, COOKIE, GOCCIOLA, BULLET, BOSS }
 	
 	Type getType();
 	
-	void setPos(Point2D position);
+	void setPos(P2d position);
 	
 	void setVel(V2d vel);
 	
@@ -27,7 +28,7 @@ public interface GameEntity {
 	
 	Rectangle2D getBoundary();
 	
-	Point2D getCurrentPos();
+	P2d getCurrentPos();
 	
 	Dimension2D getDimension();
 	
@@ -37,6 +38,6 @@ public interface GameEntity {
 	
 	void destroy();
 	
-	void update(Point2D newPosition);
+	void update(P2d newPosition);
 
 }

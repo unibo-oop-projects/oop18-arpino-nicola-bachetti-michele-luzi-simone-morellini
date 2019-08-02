@@ -8,8 +8,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import javafx.beans.Observable;
-import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
+import tmw.common.P2d;
 import tmw.model.GameEntity;
 import tmw.model.item.Item;
 
@@ -23,13 +23,13 @@ import tmw.model.item.Item;
 public abstract class AbstractWorld implements GameWorld, Observable {
 
 	private final Rectangle worldArea;
-	private final Map<Item, Point2D> wolrdItems = new HashMap<Item, Point2D>();
+	private final Map<Item, P2d> wolrdItems = new HashMap<Item, P2d>();
 	private final List<GameEntity> enemies = new ArrayList<GameEntity>();
 	private final List<GameEntity> playerBullets = new ArrayList<GameEntity>();
 	private final List<GameEntity> enemiesBullets = new ArrayList<GameEntity>();
 	private final List<GameEntity> obstacles = new ArrayList<GameEntity>();
 	private Optional<GameEntity> player = Optional.empty();
-	private Optional<Point2D> playerPosition = Optional.empty();
+	private Optional<P2d> playerPosition = Optional.empty();
 
 	public AbstractWorld(final Rectangle area) {
 		this.worldArea = area;
@@ -41,7 +41,7 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	}
 
 	@Override
-	public void insertItem(Item obj, Point2D pos) {
+	public void insertItem(Item obj, P2d pos) {
 		this.wolrdItems.put(obj, pos);
 	}
 
@@ -121,7 +121,7 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	}
 
 	@Override
-	public Optional<Point2D> getEnemyPosition(GameEntity enemy) {
+	public Optional<P2d> getEnemyPosition(GameEntity enemy) {
 		if(this.enemies.contains(enemy)) {
 			return Optional.of(enemy.getCurrentPos());
 		}
@@ -129,7 +129,7 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	}
 
 	@Override
-	public Optional<Point2D> getItemPosition(Item item) {
+	public Optional<P2d> getItemPosition(Item item) {
 		if(this.wolrdItems.containsKey(item)) {
 			return Optional.of(wolrdItems.get(item));
 		}
@@ -137,7 +137,7 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	}
 
 	@Override
-	public Optional<Point2D> getPlayerPosition() {
+	public Optional<P2d> getPlayerPosition() {
 		return this.playerPosition;
 	}
 

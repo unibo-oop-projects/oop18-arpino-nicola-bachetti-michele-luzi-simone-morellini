@@ -1,6 +1,6 @@
 package tmw.controller.camera;
 
-import javafx.geometry.Point2D;
+import tmw.common.P2d;
 
 public interface CameraController {
 
@@ -12,7 +12,7 @@ public interface CameraController {
 	 * 
 	 * @param pos pos to reach
 	 */
-	void followEntiy(final Point2D pos);
+	void followEntiy(final P2d pos);
 	
 	/**
 	 * This method allows to move hud.
@@ -33,5 +33,5 @@ public interface CameraController {
 	 * 
 	 * @return position
 	 */
-	Point2D getCamPosition();
+	P2d getCamPosition();
 }
