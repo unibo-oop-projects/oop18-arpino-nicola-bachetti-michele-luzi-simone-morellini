@@ -1,5 +1,6 @@
 package tmw.controller.camera;
 
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 
 public interface CameraController {
@@ -20,6 +21,13 @@ public interface CameraController {
 	 * move both camera and hud
 	 */
 	void moveHud();
+	
+	/**
+	 * Allows to modify resolution.
+	 * 
+	 * @param res
+	 */
+	void setResolution(Dimension2D res);
 	
 	/**
 	 * Allows to zoom on the player position.

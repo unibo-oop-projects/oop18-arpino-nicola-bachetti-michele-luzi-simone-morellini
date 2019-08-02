@@ -1,6 +1,10 @@
 package tmw.controller.world;
 
+import java.util.List;
+
 import javafx.scene.Scene;
+import tmw.controller.entities.EntityController;
+import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
 
 /**
@@ -57,4 +61,19 @@ public interface WorldController {
 	 */
 	void renderEntites();
 	
+	/**
+	 * Getter for entities loaded.
+	 * 
+	 * @return list of entities
+	 */
+	List<EntityController> getEntitiesLoaded();
+	
+	/**
+	 * This method can remove an entity in world by
+	 * removing first his controller and then his
+	 * GameEntity instance.
+	 * 
+	 * @param en entity to manage
+	 */
+	void removeEntityController (EntityController en);
 }

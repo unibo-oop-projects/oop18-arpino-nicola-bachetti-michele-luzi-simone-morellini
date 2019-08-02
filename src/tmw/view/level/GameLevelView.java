@@ -4,6 +4,7 @@ import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import tmw.controller.HudController;
 
 public interface GameLevelView {
 	

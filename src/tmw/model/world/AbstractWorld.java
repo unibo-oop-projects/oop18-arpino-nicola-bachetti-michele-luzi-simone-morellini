@@ -18,8 +18,8 @@ import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
 
 /**
- * Game world abstract class which implements GameWorld interface.
- * Should be extended by each gameLevel.
+ * Game world abstract class which implements GameWorld interface. Should be
+ * extended by each gameLevel.
  * 
  * @author Nicola Arpino
  * @version 1.2
@@ -29,8 +29,7 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	private final Rectangle worldArea;
 	private final Map<Item, Point2D> wolrdItems = new HashMap<Item, Point2D>();
 	private final List<GameEntity> enemies = new ArrayList<GameEntity>();
-	private final List<GameEntity> playerBullets = new ArrayList<GameEntity>();
-	private final List<GameEntity> enemiesBullets = new ArrayList<GameEntity>();
+	private final List<GameEntity> bullets = new ArrayList<GameEntity>();
 	private final List<GameEntity> obstacles = new ArrayList<GameEntity>();
 	private Optional<GameEntity> player = Optional.empty();
 	private Optional<Point2D> playerPosition = Optional.empty();
@@ -51,69 +50,55 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 
 	@Override
 	public void removeItem(Item obj) {
-		if(this.wolrdItems.containsKey(obj)) {
+		if (this.wolrdItems.containsKey(obj)) {
 			this.wolrdItems.remove(obj);
 		}
 	}
 
 	@Override
 	public void insertEnemy(GameEntity enemy) {
-		if(this.checkInBounds(enemy)){
+		if (this.checkInBounds(enemy)) {
 			this.enemies.add(enemy);
 		}
 	}
 
 	@Override
 	public void removeEnemy(GameEntity enemy) {
-		if(this.enemies.contains(enemy)) {
+		if (this.enemies.contains(enemy)) {
 			this.enemies.remove(enemy);
 		}
 	}
 
 	@Override
-		public void insertPlayerBullet(GameEntity playerBullet) {
-		if(checkInBounds(playerBullet))
-			this.playerBullets.add(playerBullet);
-		}
+	public void insertBullet(BulletEntity Bullet) {
+		if (checkInBounds(Bullet))
+			this.bullets.add(Bullet);
+	}
 
 	@Override
-		public void removePlayerBullet(GameEntity playerBullet) {
-			if(this.playerBullets.contains(playerBullet)) {
-				this.playerBullets.remove(playerBullet);
-			}
-		}
-	
-	@Override
-	public void insertEnemyBullet(GameEntity enemyBullet) {
-		if(this.checkInBounds(enemyBullet)) {
-			this.enemiesBullets.add(enemyBullet);
+	public void removeBullet(BulletEntity Bullet) {
+		if (this.bullets.contains(Bullet)) {
+			this.bullets.remove(Bullet);
 		}
 	}
-	
+
 	@Override
-	public void removeEnemyBullet(GameEntity enemyBullet) {
-		if(this.enemiesBullets.contains(enemyBullet)) {
-			this.enemiesBullets.remove(enemyBullet);
+	public void insertObstacle(GameEntity obstacle) {
+		if (this.checkInBounds(obstacle)) {
+			this.obstacles.add(obstacle);
 		}
 	}
-	
+
 	@Override
-		public void insertObstacle(GameEntity obstacle) {
-		if(this.checkInBounds(obstacle)) {
-			this.obstacles.add(obstacle);		
+	public void removeObstacle(GameEntity obstacle) {
+		if (this.obstacles.contains(obstacle)) {
+			this.obstacles.remove(obstacle);
 		}
-		}
-	
-	@Override
-		public void removeObstacle(GameEntity obstacle) {
-			if(this.obstacles.contains(obstacle)) {
-				this.obstacles.remove(obstacle);
-			}
-		}
+	}
 
 	@Override
 	public void insertPlayer(GameEntity player) {
-		if(this.checkInBounds(player)) {
+		if (this.checkInBounds(player)) {
 			this.player = Optional.ofNullable(player);
 			this.playerPosition = Optional.ofNullable(player.getCurrentPos());
 		}
@@ -126,7 +111,7 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 
 	@Override
 	public Optional<Point2D> getEnemyPosition(GameEntity enemy) {
-		if(this.enemies.contains(enemy)) {
+		if (this.enemies.contains(enemy)) {
 			return Optional.of(enemy.getCurrentPos());
 		}
 		return Optional.empty();
@@ -134,7 +119,7 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 
 	@Override
 	public Optional<Point2D> getItemPosition(Item item) {
-		if(this.wolrdItems.containsKey(item)) {
+		if (this.wolrdItems.containsKey(item)) {
 			return Optional.of(wolrdItems.get(item));
 		}
 		return Optional.empty();
@@ -160,25 +145,24 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	public Optional<GameEntity> getPlayer() {
 		return this.player;
 	}
-	
+
 	@Override
 	public List<GameEntity> getObstacles() {
 		return Collections.unmodifiableList(this.obstacles);
 	}
 
 	@Override
-		public void populateWorld(List<EntityController> entities) {
-		entities.forEach((c)->{
-			
-			if(c.getEntity() instanceof Enemy) {
+	public void populateWorld(List<EntityController> entities) {
+		entities.forEach((c) -> {
+
+			if (c.getEntity() instanceof Enemy) {
 				this.insertEnemy(c.getEntity());
 			}
-			
-			if(c.getEntity() instanceof MilkEntity) {
+
+			if (c.getEntity() instanceof MilkEntity) {
 				this.insertPlayer(c.getEntity());
 			}
-			
-			//What about bullets?
+
 		});
-		}
+	}
 }

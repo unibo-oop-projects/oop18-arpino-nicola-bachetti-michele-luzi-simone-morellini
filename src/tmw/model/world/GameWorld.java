@@ -6,6 +6,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
 import tmw.controller.entities.EntityController;
 import tmw.model.*;
+import tmw.model.entities.BulletEntity;
 import tmw.model.item.Item;
 
 /**
@@ -73,32 +74,18 @@ public interface GameWorld {
 	void removeEnemy(GameEntity enemy);
 	
 	/**
-	 * Insert a bullet in world shoot by player.
+	 * Insert a bullet in world.
 	 * 
 	 * @param playerBullet bullet entity
 	 */
-	void insertPlayerBullet(GameEntity playerBullet);
+	void insertBullet(BulletEntity Bullet);
 	
 	/**
 	 * Removes bullet in world.
 	 * 
 	 * @param playerBullet bullet entity
 	 */
-	void removePlayerBullet(GameEntity playerBullet);
-	
-	/**
-	 * Insert a bullet in world shoot by an enemy.
-	 * 
-	 * @param enemyBullet bullet entity
-	 */
-	void insertEnemyBullet(GameEntity enemyBullet);
-	
-	/**
-	 * Removes bullet in world.
-	 * 
-	 * @param enemyBullet bullet entity
-	 */
-	void removeEnemyBullet(GameEntity enemyBullet);
+	void removeBullet(BulletEntity Bullet);
 	
 	/**
 	 * Insert player in world.

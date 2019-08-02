@@ -10,12 +10,12 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import tmw.common.V2d;
+import tmw.controller.HudController;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.entities.EntityController;
 import tmw.model.GameFactory;
 import tmw.model.entities.Enemy;
-import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
 import tmw.view.level.GameLevelView;
 
@@ -27,12 +27,13 @@ import tmw.view.level.GameLevelView;
  */
 public class WorldControllerImpl implements Observer, WorldController{
 	
-	private GameWorld world;
-	private GameLevelView levelView;
+	private final GameWorld world;
+	private final GameLevelView levelView;
 	private CameraController cameraController;
+	private HudController hudController;
 	private Optional<WorldInitializer> initializer = Optional.empty();
 	private List<EntityController> entitiesLoaded = new ArrayList<EntityController>();
-	//list of bullets
+	private List<EntityController> bullets = new ArrayList<EntityController>();
 	
 	/**
 	 * Public constructor
@@ -51,7 +52,7 @@ public class WorldControllerImpl implements Observer, WorldController{
 		if(this.initializer.isPresent()) {
 			this.initializer.get().execute(getGameWorld());
 			this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud(), new Dimension2D(800, 600));
-			//instantiate HUD controller
+			
 		}	
 	}
 	
@@ -85,7 +86,7 @@ public class WorldControllerImpl implements Observer, WorldController{
 	@Override
 	public void updateEntities(double dt) {
 		entitiesLoaded.forEach(e->{
-			e.update(); //DIRE A BACO che update vuole dt
+			e.update(); 
 		});
 	}
 
@@ -97,20 +98,12 @@ public class WorldControllerImpl implements Observer, WorldController{
 		});
 	}
 
-	/**
-	 * Getter for entities loaded.
-	 * 
-	 * @return list of entities
-	 */
+	@Override
 	public List<EntityController> getEntitiesLoaded(){
 		return this.entitiesLoaded;
 	}
 	
-	/**
-	 * This method can 
-	 * 
-	 * @param en
-	 */
+	@Override
 	public void removeEntityController (EntityController en) {
 		if(this.entitiesLoaded.contains(en)) {
 			if(en.getEntity() instanceof Enemy) {

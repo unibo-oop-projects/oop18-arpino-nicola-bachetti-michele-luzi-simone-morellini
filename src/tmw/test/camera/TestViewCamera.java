@@ -26,6 +26,7 @@ import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.V2d;
+import tmw.controller.HudControllerImpl;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.model.GameEntity;
 import tmw.model.GameFactory;
@@ -54,7 +55,7 @@ public class TestViewCamera {
 	private final StackPane stack;
 	private final GameWorld world;
 	private GameEntity player;
-	private final Image back = new Image("background/simple.jpg");
+	private Image back; 
 	
 	
 	//HUD
@@ -75,6 +76,8 @@ public class TestViewCamera {
 		this.scene = new Scene(stack, gameViewRes.getWidth(), gameRes.getHeight());
 		this.mainStage = anyStage;
 		
+		this.back = new Image("background/simple.jpg", this.mainStage.getWidth(), this.mainStage.getHeight(), true, true);
+		
 		this.player = GameFactory.getInstance().createMilk(new Point2D(0, 0), new V2d(0, 0),this.gameRes);
 		this.world = new LevelOne(new Rectangle(back.getWidth(), back.getHeight()));
 		world.insertPlayer(player);
@@ -88,10 +91,10 @@ public class TestViewCamera {
         stack.prefHeightProperty().bind(scene.heightProperty());
 	    
 	    //HUD, it's an overlay panel which should display game info
-	    this.hud = new HudView().getHud();
+	    this.hud = new HudView(new HudControllerImpl()).getHud();
 	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes);
 	    
-	    //Stack panel, represents the whole scene made by multiple levels
+	    //Stack panel, represents the whole scene made by multiple layers
 	    this.stack.getChildren().addAll(canvas,hud); 
 	    this.scene.setCamera(camera);
 	    mainStage.setScene(scene);
@@ -152,7 +155,7 @@ public class TestViewCamera {
 		    	
 		    	//A value which represents 150% of zoom
 		    	final double scaleFactor = 0.5;
-		    	//this.cameraController.zoomOnPlayer(scaleFactor);	  
+//		    	this.cameraController.zoomOnPlayer(scaleFactor);	  
 
 		    	//needs to pass to camera right resolution like this
 		    	this.hud.setScaleX(scaleFactor);
@@ -167,7 +170,8 @@ public class TestViewCamera {
 		    }});
 		
 		
-		mainStage.maximizedProperty().addListener( l ->{
+		mainStage.heightProperty()
+		.addListener( l ->{
 			
 		});
 	}
