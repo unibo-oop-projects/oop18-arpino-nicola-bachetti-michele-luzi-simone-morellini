@@ -1,6 +1,7 @@
 package tmw.controller.entities;
 
 import javafx.geometry.Dimension2D;
+import javafx.scene.shape.Rectangle;
 import tmw.common.*;
 import tmw.controller.MainController;
 import tmw.controller.world.WorldController;
@@ -14,6 +15,11 @@ public class AbbraccioController implements EntityController {
 	private final AbbraccioEntity entity;
 	private final MainController mainController;
 	
+	private final static int GOING_DOWN = 0;
+	private final static int GOING_LEFT = 1;
+	private final static int GOING_UP = 2;
+	private final static int GOING_RIGHT = 3;
+	
 	public AbbraccioController(final MainController mainController,final WorldController worldController, P2d pos, Dimension2D fieldSize) {
 		this.mainController = mainController;
 		this.worldController = worldController;
@@ -26,14 +32,33 @@ public class AbbraccioController implements EntityController {
 	public void update() {
 		this.worldController.getGameWorld().getPlayer().ifPresent(x -> {
 			this.entity.setVel(new V2d(this.entity.getCurrentPos(), x.getCurrentPos()));
-			this.entity.update(new P2d(this.entity.getCurrentPos().getX() + this.entity.getCurrentVel().getX(), 
-									   this.entity.getCurrentPos().getY() + this.entity.getCurrentVel().getY()));
+			this.entity.update(this.entity.getCurrentPos().sum(this.entity.getCurrentVel()));
 		});;
 	}
 
 	@Override
 	public void draw() {
-		//this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(0), this.entity.getBoundar);
+		double vx = this.entity.getCurrentVel().getX();
+		double vy = this.entity.getCurrentVel().getY();
+		if(vx > 0) {
+			if(vx > Math.abs(vy)) {
+				//LA MainViewImpl può usare tranquillamente il Rectangle2D
+				this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(GOING_RIGHT), this.entity.getBoundary());
+				//this.mainController.getView().render(this.entity.getClass(), EntityMovement.GOING_RIGHT, this.entity.getCurrentPos());
+			} else if (vy > 0){
+				this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(GOING_UP), this.entity.getBoundary());
+			} else {
+				this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(GOING_DOWN), this.entity.getBoundary());
+			}
+		} else {
+			if(Math.abs(vx) > Math.abs(vy)) {
+				this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(GOING_LEFT), this.entity.getBoundary());
+			} else if (vy > 0){
+				this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(GOING_UP), this.entity.getBoundary());
+			} else {
+				this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(GOING_DOWN), this.entity.getBoundary());
+			}
+		}
 	}
 
 	@Override

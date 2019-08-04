@@ -1,6 +1,7 @@
 package tmw.model;
 
-import javafx.geometry.*;
+import javafx.geometry.Dimension2D;
+import javafx.geometry.Rectangle2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 

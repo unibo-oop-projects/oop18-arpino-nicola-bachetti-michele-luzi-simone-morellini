@@ -1,10 +1,10 @@
 package tmw.view;
 
 import javafx.geometry.Rectangle2D;
-
 import javafx.scene.image.Image;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import tmw.common.EntityDirection;
+import tmw.model.GameEntity;
 
 /**
  * Main view interface. The mainView allows to render 
@@ -22,7 +22,16 @@ public interface MainView {
 	 * @param objImage image to render
 	 * @param box box to render in
 	 */
-	void render(Image objImage, Rectangle box);
+	void render(Image objImage, Rectangle2D box);
+	
+	/**
+	 * Renders an object in the view
+	 *  
+	 * @param the entity to be rendere
+	 * @param the direction that the entity is following, used to understand which image use
+	 * @param the boundary of the entity
+	 */
+	void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
 	
 	
 	/**
