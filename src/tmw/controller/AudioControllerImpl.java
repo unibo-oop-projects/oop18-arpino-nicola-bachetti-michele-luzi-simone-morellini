@@ -2,7 +2,9 @@ package tmw.controller;
 
 import java.util.Observable;
 import tmw.model.audio.AudioMasterImpl;
+import tmw.model.audio.AudioSfx;
 import tmw.model.audio.AudioTracks;
+import tmw.model.world.WorldEvents;
 
 public class AudioControllerImpl implements AudioController{
 	
@@ -46,8 +48,26 @@ public class AudioControllerImpl implements AudioController{
 
 	@Override
 	public void update(Observable o, Object arg) {
-		// TODO Auto-generated method stub
 		
+		if(arg.equals(WorldEvents.BULLET_HIT)) {
+			this.getAudio().playSFX(AudioSfx.BULLET_HIT);
+		}
+		
+		if(arg.equals(WorldEvents.ITEMPICK)) {
+			this.getAudio().playSFX(AudioSfx.ITEMPICK);
+		}
+		
+		if(arg.equals(WorldEvents.ENEMY_KILLED)) {
+			this.getAudio().playSFX(AudioSfx.ENEMY_KILLED);
+		}
+		
+		if(arg.equals(WorldEvents.OBSTACLE_DESTROYED)) {
+			this.getAudio().playSFX(AudioSfx.OBSTACLE_DESTROYED);
+		}
+		
+		if(arg.equals(WorldEvents.PLAYER_DEATH)) {
+			this.getAudio().playSFX(AudioSfx.PLAYER_DEATH);
+		}
 	}
 	
 }

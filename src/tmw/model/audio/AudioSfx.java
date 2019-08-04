@@ -2,15 +2,21 @@ package tmw.model.audio;
 
 public enum AudioSfx {
 	
+	ITEMPICK(""),
+	
+	ENEMY_KILLED(""),
+	
+	OBSTACLE_DESTROYED(""),
+	
 	/**
      *  Basic hit sound
      */
-    HIT("file:res/audio/menu.mp3"),
+    BULLET_HIT("file:res/audio/menu.mp3"),
 	
 	/**
-     *  Death sound
+     *  
      */
-    DEATH("");
+    PLAYER_DEATH("");
 	
 	
 	private final String path;

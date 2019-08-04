@@ -5,9 +5,9 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Observable;
 import java.util.Optional;
 
-import javafx.beans.Observable;
 import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
@@ -24,14 +24,14 @@ import tmw.model.item.Item;
  * @author Nicola Arpino
  * @version 1.2
  */
-public abstract class AbstractWorld implements GameWorld, Observable {
+public abstract class AbstractWorld extends Observable implements GameWorld{
 
 	private final Rectangle worldArea;
 	private final Map<Item, P2d> wolrdItems = new HashMap<Item, P2d>();
-	private final List<GameEntity> enemies = new ArrayList<GameEntity>();
-	private final List<GameEntity> bullets = new ArrayList<GameEntity>();
+	private final List<Enemy> enemies = new ArrayList<Enemy>();
+	private final List<BulletEntity> bullets = new ArrayList<BulletEntity>();
 	private final List<GameEntity> obstacles = new ArrayList<GameEntity>();
-	private Optional<GameEntity> player = Optional.empty();
+	private Optional<MilkEntity> player = Optional.empty();
 	private Optional<P2d> playerPosition = Optional.empty();
 
 	public AbstractWorld(final Rectangle area) {
@@ -52,20 +52,25 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	public void removeItem(Item obj) {
 		if (this.wolrdItems.containsKey(obj)) {
 			this.wolrdItems.remove(obj);
+			setChanged();
+			notifyObservers(WorldEvents.ITEMPICK);
 		}
 	}
 
 	@Override
-	public void insertEnemy(GameEntity enemy) {
+	public void insertEnemy(Enemy enemy) {
 		if (this.checkInBounds(enemy)) {
 			this.enemies.add(enemy);
 		}
 	}
 
 	@Override
-	public void removeEnemy(GameEntity enemy) {
+	public void removeEnemy(Enemy enemy) {
 		if (this.enemies.contains(enemy)) {
 			this.enemies.remove(enemy);
+			setChanged();
+			notifyObservers(WorldEvents.ENEMY_KILLED);
+			notifyObservers(new Integer(enemy.getScore()));
 		}
 	}
 
@@ -79,6 +84,8 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	public void removeBullet(BulletEntity Bullet) {
 		if (this.bullets.contains(Bullet)) {
 			this.bullets.remove(Bullet);
+			setChanged();
+			notifyObservers(WorldEvents.BULLET_HIT);
 		}
 	}
 
@@ -93,11 +100,13 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	public void removeObstacle(GameEntity obstacle) {
 		if (this.obstacles.contains(obstacle)) {
 			this.obstacles.remove(obstacle);
+			setChanged();
+			notifyObservers(WorldEvents.OBSTACLE_DESTROYED);
 		}
 	}
 
 	@Override
-	public void insertPlayer(GameEntity player) {
+	public void insertPlayer(MilkEntity player) {
 		if (this.checkInBounds(player)) {
 			this.player = Optional.ofNullable(player);
 			this.playerPosition = Optional.ofNullable(player.getCurrentPos());
@@ -105,12 +114,14 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	}
 
 	@Override
-	public void killPlayer(GameEntity player) {
+	public void killPlayer(MilkEntity player) {
 		this.player = Optional.empty();
+		setChanged();
+		notifyObservers(WorldEvents.PLAYER_DEATH);
 	}
 
 	@Override
-	public Optional<P2d> getEnemyPosition(GameEntity enemy) {
+	public Optional<P2d> getEnemyPosition(Enemy enemy) {
 		if(this.enemies.contains(enemy)) {
 			return Optional.of(enemy.getCurrentPos());
 		}
@@ -137,12 +148,12 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 	}
 
 	@Override
-	public List<GameEntity> getEnemies() {
+	public List<Enemy> getEnemies() {
 		return Collections.unmodifiableList(this.enemies);
 	}
 
 	@Override
-	public Optional<GameEntity> getPlayer() {
+	public Optional<MilkEntity> getPlayer() {
 		return this.player;
 	}
 
@@ -156,11 +167,11 @@ public abstract class AbstractWorld implements GameWorld, Observable {
 		entities.forEach((c) -> {
 
 			if (c.getEntity() instanceof Enemy) {
-				this.insertEnemy(c.getEntity());
+				this.insertEnemy((Enemy)c.getEntity());
 			}
 
 			if (c.getEntity() instanceof MilkEntity) {
-				this.insertPlayer(c.getEntity());
+				this.insertPlayer((MilkEntity)c.getEntity());
 			}
 
 		});

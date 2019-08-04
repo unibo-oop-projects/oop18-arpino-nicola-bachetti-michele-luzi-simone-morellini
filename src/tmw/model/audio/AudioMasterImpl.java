@@ -10,6 +10,7 @@ import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaPlayer.Status;
+import tmw.model.world.WorldEvents;
 
 /**
  * AudioMaster implementation class.
@@ -18,7 +19,7 @@ import javafx.scene.media.MediaPlayer.Status;
  * @version 1.3
  */
 
-public class AudioMasterImpl implements AudioMaster, Observer{
+public class AudioMasterImpl implements AudioMaster{
 	
 	private static double MINVOLUME = 0.00;
 	private static double MAXVOLUME = 1.00;
@@ -73,15 +74,6 @@ public class AudioMasterImpl implements AudioMaster, Observer{
 			}
 			player.get().pause();
 		}
-	}
-
-	@Override
-	public void update(Observable o, Object arg) {
-		
-		this.stopPlaying();
-		
-		//TODO read new track to play from observed class
-		//this.playBackMusic();
 	}
 
 	@Override

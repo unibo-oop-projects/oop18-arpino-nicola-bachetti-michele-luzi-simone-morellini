@@ -14,9 +14,9 @@ import tmw.view.menu.SelectLevelView;
 public class SelectLevelControllerImpl implements SelectLevelController{
 	
 	private final StageController stageController;
-	private final MainController controller;
+	private final MainController mainController;
 	private final SelectLevelView levelView;
-	private GameController game;
+	private GameController gameController;
 	@FXML
 	private Button TutorialButton;
 	@FXML
@@ -30,7 +30,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	
 	public SelectLevelControllerImpl(StageController stage, MainController controller) {
 		this.stageController = stage;
-		this.controller = controller;
+		this.mainController = controller;
 		levelView = new SelectLevelView();
 		levelView.getLoader().setController(this);
 		levelView.initLevels();
@@ -39,7 +39,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void start() {
 		this.stageController.setScene(levelView.getScene());
-		setAudioSettings(controller.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
+		setAudioSettings(mainController.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
 		
 	}
 
@@ -50,7 +50,10 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@Override
 	public void toLevelOne() {
 
-		WorldController worldController= new WorldControllerImpl(new LevelOne(new Rectangle(800, 600)),new LevelOneView(controller.getView()));
+		
+		WorldController worldController= new WorldControllerImpl(new LevelOne(new Rectangle(800, 600)),new LevelOneView(mainController.getView()));
+		worldController.getGameWorld().addObserver(worldController);
+		worldController.getGameWorld().addObserver(this.mainController.getAudioController());
 		worldController.loadRoom(new Room());
 		worldController.init();
 		worldController.createPlayer();
@@ -71,15 +74,13 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 
 	@Override
 	public void goBack() {
-		new MenuControllerImpl(stageController,controller).start();
-		setAudioSettings(controller.getOptionsSettings(), AudioTracks.MAINMENU_TRACK);
+		new MenuControllerImpl(stageController,mainController).start();
+		setAudioSettings(mainController.getOptionsSettings(), AudioTracks.MAINMENU_TRACK);
 
-		
-		
 	}
 	
 	private void setAudioSettings(OptionsSettings settings, AudioTracks track) {
-		final AudioController audio = this.controller.getAudioController();
+		final AudioController audio = this.mainController.getAudioController();
 		audio.setBackgroudMusic(track);
 		audio.setVolume(settings.getVolume());
 		if(settings.isMute()){

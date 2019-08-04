@@ -1,11 +1,11 @@
 package tmw.controller.world;
 
 import java.util.List;
+import java.util.Observer;
 
 import javafx.scene.Scene;
 import tmw.controller.entities.EntityController;
-import tmw.model.entities.Enemy;
-import tmw.model.world.GameWorld;
+import tmw.model.world.AbstractWorld;
 
 /**
  * This controller manages the world and it's view counterpart.
@@ -15,7 +15,7 @@ import tmw.model.world.GameWorld;
  * @author Nicola Arpino
  * @version 1.1
  */
-public interface WorldController {
+public interface WorldController extends Observer {
 
 	/**
 	 * This method should be called to initialize 
@@ -40,7 +40,7 @@ public interface WorldController {
 	 * 
 	 * @return current world
 	 */
-	GameWorld getGameWorld();
+	AbstractWorld getGameWorld();
 	
 	/**
 	 * Getter for level Scene.
@@ -76,4 +76,11 @@ public interface WorldController {
 	 * @param en entity to manage
 	 */
 	void removeEntityController (EntityController en);
+	
+	/**
+	 * Increments score of specific value.
+	 * 
+	 * @param value value to add
+	 */
+	void incrementScore(int value);
 }

@@ -1,10 +1,12 @@
 package tmw.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import tmw.controller.world.WorldController;
+import tmw.view.hud.HudView;
 
 public class HudControllerImpl implements HudController{
 	
@@ -48,5 +50,12 @@ public class HudControllerImpl implements HudController{
 //		controller.getGameWorld().getPlayer().getIntems().....   ricevo gli items
 //		ogni item verrà inserito nella giusta casella
 		
+	}
+
+
+	@Override
+	public Parent getHud() {
+		// TODO Auto-generated method stub
+		return new HudView().getHud();
 	}
 }

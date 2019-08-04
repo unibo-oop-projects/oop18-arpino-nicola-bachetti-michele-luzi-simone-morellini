@@ -32,6 +32,7 @@ import tmw.controller.camera.CameraControllerImpl;
 import tmw.model.GameEntity;
 import tmw.model.GameFactory;
 import tmw.model.GameModelImpl;
+import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
 import tmw.model.world.LevelOne;
 import tmw.view.MainViewImpl;
@@ -56,7 +57,7 @@ public class TestViewCamera {
 	private final CameraControllerImpl cameraController;
 	private final StackPane stack;
 	private final GameWorld world;
-	private GameEntity player;
+	private MilkEntity player;
 	private Image back; 
 	
 	

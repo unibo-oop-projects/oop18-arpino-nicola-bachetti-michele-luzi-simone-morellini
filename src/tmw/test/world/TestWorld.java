@@ -11,6 +11,7 @@ import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.GameFactory;
+import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
 import tmw.model.world.LevelOne;
 
@@ -54,7 +55,7 @@ public class TestWorld {
 	public void testPlayer() {
 		GameWorld w = init();
 		
-		w.insertPlayer(GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
+		w.insertPlayer((MilkEntity) GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
 		
 		assertTrue(w.getPlayer().isPresent());
 		assertTrue(w.getPlayerPosition().isPresent());

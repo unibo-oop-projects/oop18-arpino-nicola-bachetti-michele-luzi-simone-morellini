@@ -2,6 +2,10 @@ package tmw.controller.world;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
+import tmw.controller.entities.BossController;
 import tmw.controller.entities.EntityController;
 import tmw.model.world.GameWorld;
 
@@ -25,7 +29,7 @@ public class Room implements WorldDispenser{
 	 */
 	private void createEntities() {
 
-//		entities.add(new playerController(new player));
+		entities.add(new BossController(new P2d(0, 0), new Dimension2D(800, 600)));
 //		And so on
 	}
 	

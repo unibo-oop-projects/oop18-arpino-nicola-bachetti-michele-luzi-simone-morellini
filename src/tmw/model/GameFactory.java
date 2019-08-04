@@ -4,7 +4,9 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 
 import tmw.common.*;
+import tmw.model.entities.BulletEntity;
 import tmw.model.entities.BulletEntityImpl;
+import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 
 public class GameFactory {
@@ -19,11 +21,11 @@ public class GameFactory {
 	}
 	
 
-	public GameEntity createMilk(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+	public MilkEntity createMilk(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
 		return new MilkEntityImpl(pos, vel, fieldSize);
 	}
 	
-	public GameEntity createDefaultBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+	public BulletEntity createDefaultBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
 		return new BulletEntityImpl(pos, vel, fieldSize);
 	}
 	
