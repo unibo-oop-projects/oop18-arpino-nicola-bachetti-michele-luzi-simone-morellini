@@ -27,7 +27,7 @@ public class TestAudio {
 		assertTrue(!audio.isPlaying());
 		audio.playBackMusic(AudioTracks.MAINMENU_TRACK);
 		assertTrue(audio.getPlayer().getStatus() != Status.STOPPED);
-		audio.playSFX(AudioSfx.HIT);
+		audio.playSFX(AudioSfx.BULLET_HIT);
 		audio.mutePlayer();
 		assertTrue(audio.getPlayer().isMute());
 	}

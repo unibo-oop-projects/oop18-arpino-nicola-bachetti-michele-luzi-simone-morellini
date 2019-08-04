@@ -1,6 +1,5 @@
 package tmw.model.world;
 
-import javafx.beans.InvalidationListener;
 import javafx.scene.shape.Rectangle;
 
 
@@ -17,15 +16,4 @@ public class LevelOne extends AbstractWorld{
 		super(area);
 	}
 	
-
-	@Override
-	public void addListener(InvalidationListener listener) {
-		
-	}
-
-	@Override
-	public void removeListener(InvalidationListener listener) {
-
-	}
-
 }

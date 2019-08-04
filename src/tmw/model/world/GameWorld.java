@@ -9,6 +9,8 @@ import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.model.*;
 import tmw.model.entities.BulletEntity;
+import tmw.model.entities.Enemy;
+import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
 
 /**
@@ -20,7 +22,7 @@ import tmw.model.item.Item;
  * Allows also to be observed by an observer that'll be aware of changes.
  * 
  * @author  Nicola Arpino
- * @version 1.2
+ * @version 1.3
  */
 public interface GameWorld {
 	
@@ -66,14 +68,14 @@ public interface GameWorld {
 	 * 
 	 * @param enemy generic enemy
 	 */
-	void insertEnemy(GameEntity enemy);
+	void insertEnemy(Enemy enemy);
 	
 	/**
 	 * Removes enemy in world.
 	 * 
 	 * @param enemy generic enemy
 	 */
-	void removeEnemy(GameEntity enemy);
+	void removeEnemy(Enemy enemy);
 	
 	/**
 	 * Insert a bullet in world.
@@ -94,14 +96,14 @@ public interface GameWorld {
 	 * 
 	 * @param player entity
 	 */
-	void insertPlayer(GameEntity player);
+	void insertPlayer(MilkEntity player);
 	
 	/**
 	 * Removes the player. Represents player's death.
 	 * 
 	 * @param player player entity
 	 */
-	void killPlayer(GameEntity player);
+	void killPlayer(MilkEntity player);
 	
 	/**
 	 * Insert an obstacle (such as a simple wall)
@@ -124,7 +126,7 @@ public interface GameWorld {
 	 * @param enemy 
 	 * @return position of that enemy
 	 */
-	Optional<P2d> getEnemyPosition(GameEntity enemy);
+	Optional<P2d> getEnemyPosition(Enemy enemy);
 	
 	/**
 	 * Gets item position in world.
@@ -153,7 +155,7 @@ public interface GameWorld {
 	 * 
 	 * @return list of enemies
 	 */
-	List<GameEntity> getEnemies();
+	List<Enemy> getEnemies();
 	
 	/**
 	 * Getter for all obstacles in world.
@@ -167,7 +169,7 @@ public interface GameWorld {
 	 * 
 	 * @return player
 	 */
-	Optional<GameEntity> getPlayer();
+	Optional<MilkEntity> getPlayer();
 	
 	/**
 	 * Allows to populate world with entities.

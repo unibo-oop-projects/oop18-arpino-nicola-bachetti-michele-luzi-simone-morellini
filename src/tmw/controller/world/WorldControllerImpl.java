@@ -3,20 +3,20 @@ package tmw.controller.world;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Observable;
-import java.util.Observer;
 import java.util.Optional;
 
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.controller.HudController;
+import tmw.controller.HudControllerImpl;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.entities.EntityController;
-import tmw.controller.hud.HudController;
 import tmw.model.GameFactory;
 import tmw.model.entities.Enemy;
-import tmw.model.world.GameWorld;
+import tmw.model.world.AbstractWorld;
 import tmw.view.level.GameLevelView;
 
 /**
@@ -25,12 +25,13 @@ import tmw.view.level.GameLevelView;
  * @author Nicola Arpino
  * @version 1.1
  */
-public class WorldControllerImpl implements Observer, WorldController{
+public class WorldControllerImpl implements WorldController{
 	
-	private final GameWorld world;
+	private int score = 0;
+	private final AbstractWorld world;
 	private final GameLevelView levelView;
-	private CameraController cameraController;
 	private HudController hudController;
+	private CameraController cameraController;
 	private Optional<WorldInitializer> initializer = Optional.empty();
 	private List<EntityController> entitiesLoaded = new ArrayList<EntityController>();
 	private List<EntityController> bullets = new ArrayList<EntityController>();
@@ -41,9 +42,10 @@ public class WorldControllerImpl implements Observer, WorldController{
 	 * @param world world reference
 	 * @param levelView world view reference
 	 */
-	public WorldControllerImpl(final GameWorld world, final GameLevelView levelView) {
+	public WorldControllerImpl(final AbstractWorld world, final GameLevelView levelView) {
 		this.world = world;
 		this.levelView = levelView;
+		
 	}
 	
 	@Override
@@ -51,18 +53,22 @@ public class WorldControllerImpl implements Observer, WorldController{
 		
 		if(this.initializer.isPresent()) {
 			this.initializer.get().execute(getGameWorld());
-			this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud(), new Dimension2D(800, 600));
+			this.hudController = new HudControllerImpl();
+			this.levelView.setHud(this.hudController.getHud());
+			this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud().get(), new Dimension2D(800, 600));
 			
 		}	
 	}
 	
 	@Override
 	public void update(Observable o, Object arg) {
-		// TODO Auto-generated method stub
+		if(arg instanceof Integer) {
+			this.incrementScore(((Integer) arg).intValue());
+		}
 	}
 
 	@Override
-	public GameWorld getGameWorld() {
+	public AbstractWorld getGameWorld() {
 		return this.world;
 	}
 
@@ -107,7 +113,7 @@ public class WorldControllerImpl implements Observer, WorldController{
 	public void removeEntityController (EntityController en) {
 		if(this.entitiesLoaded.contains(en)) {
 			if(en.getEntity() instanceof Enemy) {
-				this.getGameWorld().removeEnemy(en.getEntity());
+				this.getGameWorld().removeEnemy((Enemy)en.getEntity());
 				this.entitiesLoaded.remove(en);
 			}
 		}
@@ -116,5 +122,11 @@ public class WorldControllerImpl implements Observer, WorldController{
 	@Override
 	public GameLevelView getView() {
 		return this.levelView;
+	}
+
+	@Override
+	public void incrementScore(int value) {
+		this.score += value;
+		//hud controller should display this new value
 	}
 }

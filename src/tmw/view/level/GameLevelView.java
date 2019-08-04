@@ -1,16 +1,49 @@
 package tmw.view.level;
 
+import java.util.Optional;
+
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import tmw.controller.hud.HudController;
 
+/**
+ * Interface for a generic view counterpart of a level. Allows
+ * to operate on view aspects of a level such as get the
+ * whole scene.
+ * 
+ * @author Nicola Arpino
+ * @version 1.1
+ *
+ */
 public interface GameLevelView {
 	
+	/**
+	 * Getter for camera in this level.
+	 * 
+	 * @return
+	 */
 	Camera getCamera();
 	
-	Parent getHud();
+	/**
+	 * Getter for hud in this level.
+	 * 
+	 * @return
+	 */
+	Optional<Parent> getHud();
 	
+	/**
+	 * Allows to set for this level such hud.
+	 * 
+	 * @param hud hud to set
+	 */
+	void setHud(Parent hud);
+	
+	/**
+	 * Getter for this level scene.
+	 * 
+	 * @return level scene
+	 */
 	Scene getLevelScene();
 }

@@ -2,8 +2,8 @@ package tmw.view.level;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
-import javafx.geometry.Dimension2D;
 import javafx.scene.Camera;
 import javafx.scene.ParallelCamera;
 import javafx.scene.Parent;
@@ -11,17 +11,9 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
 import tmw.common.CharacterStates;
-import tmw.controller.MainControllerImpl;
-import tmw.controller.hud.HudController;
-import tmw.controller.hud.HudControllerImpl;
-import tmw.controller.menu.StageControllerImpl;
-import tmw.view.MainViewImpl;
 import tmw.view.MainView;
-import tmw.view.hud.HudView;
 
 /**
  * Represents the view component of a gameWorld that is not loaded
@@ -38,7 +30,7 @@ public abstract class AbstractLevelView implements GameLevelView {
 	private final GraphicsContext gc;
 	private final Camera camera;
 	private final StackPane stack;
-	private GridPane hud;
+	private Optional<Parent> hud = Optional.empty();
 	private List<CharacterStates> commandList = new LinkedList<>();
 	
 	public AbstractLevelView(MainView view) {
@@ -47,8 +39,7 @@ public abstract class AbstractLevelView implements GameLevelView {
 		this.canvas = view.getCanvas();
 		this.scene = new Scene(stack, view.getGameResolution().getWidth(), view.getGameResolution().getHeight());
 		this.gc = this.canvas.getGraphicsContext2D();
-	    this.hud = new HudView().getHud();
-	    this.stack.getChildren().addAll(canvas,hud); 
+	    this.stack.getChildren().addAll(canvas); 
 	    this.scene.setCamera(camera);
 	    fullfilList();
 	    
@@ -69,10 +60,16 @@ public abstract class AbstractLevelView implements GameLevelView {
 		}
 	
 	@Override
-		public Parent getHud() {
+		public Optional<Parent> getHud() {
 			return this.hud;
 		}
 	
+	@Override
+		public void setHud(Parent hud) {
+			if(!this.hud.isPresent()) {
+				this.hud = Optional.ofNullable(hud);
+			}
+		}
 	public List<CharacterStates> getCommandList(){
 		return this.commandList;
 	}
