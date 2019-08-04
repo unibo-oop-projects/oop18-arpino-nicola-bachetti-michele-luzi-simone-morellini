@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import tmw.controller.entities.EntityController;
 import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
+import tmw.view.level.GameLevelView;
 
 /**
  * This controller manages the world and it's view counterpart.
@@ -73,7 +74,13 @@ public interface WorldController {
 	 * removing first his controller and then his
 	 * GameEntity instance.
 	 * 
-	 * @param en entity to manage
+	 * @param an entity to manage
 	 */
 	void removeEntityController (EntityController en);
+	
+	/**
+	 * Getter for the level view
+	 * @return level view
+	 */
+	GameLevelView getView();
 }

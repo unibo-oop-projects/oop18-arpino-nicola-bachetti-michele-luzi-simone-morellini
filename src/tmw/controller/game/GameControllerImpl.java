@@ -1,4 +1,4 @@
-package tmw.controller;
+package tmw.controller.game;
 
 import javafx.animation.AnimationTimer;
 import javafx.scene.Camera;
@@ -8,31 +8,30 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import tmw.common.GameStatesList;
 import tmw.controller.camera.CameraControllerImpl;
+import tmw.controller.world.WorldController;
 import tmw.model.GameModel;
 import tmw.model.GameModelImpl;
 import tmw.view.MainView;
+import tmw.view.level.GameLevelView;
 
 public class GameControllerImpl implements GameController{
 
-	private MainView view;
+	private GameLevelView view;
 	private GameModel model;
-	private MainController controller;
+	private WorldController worldController;
 //	private final CameraControllerImpl cameraController;
 	private final Camera camera = new ParallelCamera();
 	private Long lastNanoTime;
 	private AnimationTimer animationTimer;
 	private boolean ended = false;
-	private final StageController stage;
-	private final GameStatesList level;
+	private boolean isAlive = true;
 //	private final GameView GameView;
 	
 	
 
-	public GameControllerImpl(MainController mainController, StageController stageController, GameStatesList level) {
-		this.controller = mainController;
-		this.level = level;
-		this.stage = stageController;
-		this.view = this.controller.getView();
+	public GameControllerImpl(WorldController worldController) {
+		this.worldController = worldController;
+		this.view = this.worldController.getView();
 		this.model = new GameModelImpl();
 		this.lastNanoTime =  new Long(System.nanoTime());
 		this.animationTimer = new AnimationTimer() {
@@ -53,12 +52,6 @@ public class GameControllerImpl implements GameController{
 				
 			}
 		};
-//		stageController.getScene().setOnKeyPressed(e -> {
-//			if(e.getCode().compareTo(KeyCode.SPACE) == 0) {
-//				System.out.println("sto sparando");
-//			}
-//		});
-//		stageController.setScene(gameView.getScene());
 		
 	}
 
@@ -77,12 +70,6 @@ public class GameControllerImpl implements GameController{
 	@Override
 	public void start() {
 		animationTimer.start();
-		controller.getView().getStage().setScene(new Scene(new Group(), 600, 400));
-		controller.getView().getStage().getScene().setOnKeyPressed(e -> {
-			if(e.getCode().compareTo(KeyCode.SPACE) == 0) {
-				System.out.println("sto sparando");
-			}
-		});
 	}	
 	
 }

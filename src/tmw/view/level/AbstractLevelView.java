@@ -15,12 +15,11 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import tmw.common.CharacterStates;
-import tmw.controller.HudControllerImpl;
 import tmw.controller.MainControllerImpl;
-import tmw.controller.StageControllerImpl;
+import tmw.controller.hud.HudController;
+import tmw.controller.hud.HudControllerImpl;
+import tmw.controller.menu.StageControllerImpl;
 import tmw.view.MainViewImpl;
-import tmw.controller.HudController;
-import tmw.controller.HudControllerImpl;
 import tmw.view.MainView;
 import tmw.view.hud.HudView;
 

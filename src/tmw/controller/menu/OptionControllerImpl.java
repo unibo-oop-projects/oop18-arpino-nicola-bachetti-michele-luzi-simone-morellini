@@ -1,9 +1,10 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
+import tmw.controller.MainController;
 import tmw.view.menu.OptionView;
 
 public class OptionControllerImpl implements OptionController{
@@ -22,6 +23,12 @@ public class OptionControllerImpl implements OptionController{
 	@FXML
 	private Slider volumeSlider;
 	
+	/**
+	 * Public constructor
+	 * 
+	 * @param stageController
+	 * @param controller
+	 */
 	public OptionControllerImpl(StageController stageController, MainController controller) {
 		this.stageController = stageController;
 		this.controller = controller;

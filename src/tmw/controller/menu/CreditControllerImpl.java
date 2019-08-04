@@ -1,7 +1,8 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import tmw.controller.MainController;
 import tmw.view.menu.CreditView;
 
 public class CreditControllerImpl implements CreditController{
@@ -11,6 +12,11 @@ public class CreditControllerImpl implements CreditController{
 	@FXML
 	private Button backButton;
 	
+	/**
+	 * Public constructor
+	 * @param stageController
+	 * @param controller
+	 */
 	public CreditControllerImpl(StageController stageController , MainController controller) {
 		this.stageController = stageController;
 		this.controller = controller;
@@ -23,8 +29,8 @@ public class CreditControllerImpl implements CreditController{
 
 	@Override
 	public void goBack() {
-		//new MenuControllerImpl(stageController,controller).start();
-		new EndLevelControllerImpl(stageController, controller).start();
+		new MenuControllerImpl(stageController,controller).start();
+		//new EndLevelControllerImpl(stageController, controller).start();
 	}
 
 }

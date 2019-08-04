@@ -1,4 +1,4 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -7,6 +7,10 @@ public class StageControllerImpl implements StageController{
 	
 	private final Stage stage;
 	
+	/**
+	 * Public constructor
+	 * @param stage
+	 */
 	public StageControllerImpl(Stage stage) {
 		this.stage = stage;
 	}

@@ -1,8 +1,9 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import tmw.common.GameStatesList;
+import tmw.controller.MainController;
 import tmw.view.menu.EndLevelView;
 
 public class EndLevelControllerImpl implements EndLevelController{
@@ -16,6 +17,11 @@ public class EndLevelControllerImpl implements EndLevelController{
 	@FXML
 	private javafx.scene.control.Label pointsLabel;
 	
+	/**
+	 * Public constructor
+	 * @param stageController
+	 * @param controller
+	 */
 	public EndLevelControllerImpl(StageController stageController , MainController controller) {
 		this.stageController = stageController;
 		this.controller = controller;
@@ -38,9 +44,7 @@ public class EndLevelControllerImpl implements EndLevelController{
 
 	@Override
 	public void next() {
-		if(controller.getLevel() == GameStatesList.LEVELBOSS) {
-			new CreditControllerImpl(stageController, controller).start();
-		}
+		//if(level == LEVEL_BOSS)....
 		
 	}
 	

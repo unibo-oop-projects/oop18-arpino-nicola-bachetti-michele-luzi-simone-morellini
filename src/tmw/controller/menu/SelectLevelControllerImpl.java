@@ -1,8 +1,11 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
+import tmw.controller.MainController;
+import tmw.controller.audio.AudioController;
+import tmw.controller.game.GameController;
 import tmw.controller.world.Room;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
@@ -28,6 +31,11 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 	@FXML
 	private Button BackButton;
 	
+	/**
+	 * Public constructor
+	 * @param stage
+	 * @param controller
+	 */
 	public SelectLevelControllerImpl(StageController stage, MainController controller) {
 		this.stageController = stage;
 		this.controller = controller;

@@ -1,4 +1,4 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 import javafx.scene.Scene;
 

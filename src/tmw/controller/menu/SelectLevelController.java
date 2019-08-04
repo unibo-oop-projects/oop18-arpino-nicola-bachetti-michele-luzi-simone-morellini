@@ -1,4 +1,4 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 /**
  * Interface that controls action related to each button present in the fxml file SelectLevelView

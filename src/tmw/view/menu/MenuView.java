@@ -6,7 +6,7 @@ import java.util.List;
 
 import javafx.fxml.FXMLLoader;
 import tmw.common.CharacterStates;
-import tmw.controller.MenuController;
+import tmw.controller.menu.MenuController;
 import tmw.view.FxmlFiles;
 
 /**

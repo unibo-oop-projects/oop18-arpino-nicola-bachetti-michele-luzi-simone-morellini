@@ -1,4 +1,4 @@
-package tmw.controller;
+package tmw.controller.menu;
 
 /**
  * Interface that controls action related to each button present in the fxml file OptionView
@@ -9,35 +9,39 @@ public interface OptionController {
 	
 	
 	/**
-	 * method that set the option scene in the stage
+	 * Set the option scene in the stage.
 	 */
 	void start();
 	
 	/**
-	 * muteVolume permits to mute the volume 
+	 * Permits to mute the volume.
 	 */
 	void muteVolume();
 	
 	/**
-	 * setVolume modified the volume based on the player preference 
+	 *Modified the volume based on the player preference.
 	 */
 	void setVolume();
 	
 	/**
-	 * set the full screen
+	 * Set the full screen.
 	 */
 	void fullScreen();
 	
 	/**
-	 * return to the main menu
+	 * Return to the main menu.
 	 */
 	void goBack();
 	
 	/**
-	 * save the personalize options chose by the player
+	 * Save the personalize options chose by the player.
 	 */
 	void save();
 	
+	/**
+	 * Set the option settings inherited from the previous scene.
+	 * @param settings Option settings
+	 */
 	void resetSettings(final OptionsSettings settings);
 	
 

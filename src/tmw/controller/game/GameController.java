@@ -1,4 +1,4 @@
-package tmw.controller;
+package tmw.controller.game;
 
 public interface GameController {
 	

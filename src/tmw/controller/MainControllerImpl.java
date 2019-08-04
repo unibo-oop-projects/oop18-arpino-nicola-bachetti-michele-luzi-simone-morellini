@@ -1,23 +1,30 @@
 package tmw.controller;
 
-import java.util.Optional;
-
 import tmw.common.GameStatesList;
+import tmw.controller.audio.AudioController;
+import tmw.controller.audio.AudioControllerImpl;
+import tmw.controller.menu.MenuControllerImpl;
+import tmw.controller.menu.OptionsSettings;
+import tmw.controller.menu.StageController;
+import tmw.controller.menu.StageControllerImpl;
 import tmw.view.MainView;
 
 public class MainControllerImpl implements MainController {
 	
-	private final MainView view;
-	private Optional<GameControllerImpl> optionalGame = Optional.empty();
+	private final MainView mainView;
 	private final AudioController audioController;
 	private final StageController stageController;
 	private final MenuControllerImpl menu;
 	private OptionsSettings optionsSettings;
 	
+	/**
+	 * Public constructor
+	 * @param view
+	 */
 	public MainControllerImpl(MainView view) {
-		this.view = view;
+		this.mainView = view;
 		this.audioController = new AudioControllerImpl();
-		this.stageController = new StageControllerImpl(this.view.getStage());
+		this.stageController = new StageControllerImpl(this.mainView.getStage());
 		this.menu = new MenuControllerImpl(this.stageController, this);
 		this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false);
 	}
@@ -28,21 +35,10 @@ public class MainControllerImpl implements MainController {
 		this.menu.start();		
 	}
 
-	@Override
-	public void gotoMenu() {
-		stopGame();
-	}
-
-	private void stopGame() {
-		if (optionalGame.isPresent()) {
-			optionalGame.get().stop();
-			optionalGame = Optional.empty();
-		}
-	}
 
 	@Override
 	public void exit() {
-		this.view.exit();
+		this.mainView.exit();
 	}
 
 	@Override
@@ -52,7 +48,7 @@ public class MainControllerImpl implements MainController {
 
 	@Override
 	public MainView getView() {
-		return this.view;
+		return this.mainView;
 	}
 
 	@Override
@@ -65,10 +61,6 @@ public class MainControllerImpl implements MainController {
 		return this.optionsSettings;
 	}
 
-	@Override
-	public GameStatesList getLevel() {
-		return GameStatesList.LEVELBOSS;
-	}
 
 	
 

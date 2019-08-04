@@ -1,4 +1,4 @@
-package tmw.controller;
+package tmw.controller.audio;
 
 import java.util.Observable;
 import tmw.model.audio.AudioMasterImpl;
@@ -9,6 +9,9 @@ public class AudioControllerImpl implements AudioController{
 	private static AudioMasterImpl audioMaster;
 	private static final double DEFAULT_VALUE = 0.5;
 	
+	/**
+	 * Public constructor 
+	 */
 	public AudioControllerImpl() {
 		audioMaster = new AudioMasterImpl();
 	}

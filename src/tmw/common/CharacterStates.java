@@ -26,6 +26,12 @@ public enum CharacterStates {
 	
 	ITEM4,
 	
-	ITEM5;
+	ITEM5,
+	
+	MOVE,
+	
+	SHOOT,
+	
+	INVENTORY;
 
 }
