@@ -1,11 +1,17 @@
 package tmw.controller.world;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import tmw.common.P2d;
 import tmw.controller.entities.AbbraccioController;
 import tmw.controller.entities.EntityController;
+import tmw.model.item.AbstractItem;
+import tmw.model.item.AbstractTemporaryItem;
+import tmw.model.item.equipment.EquipmentImpl;
+import tmw.model.item.equipment.EquipmentType;
 import tmw.model.world.GameWorld;
 
 /**
@@ -21,8 +27,8 @@ public class Room implements WorldDispenser{
 
 	private WorldController worldController;
 	private List<EntityController> entities = new ArrayList<EntityController>();
+	private Map<AbstractTemporaryItem, P2d> equipments = new HashMap<AbstractTemporaryItem, P2d>();
 //	private List<Obstacles> obstacles = new ArrayList<Obstacles>();
-//  private List<Item> items = new ArrayList<Item>();
 	
 	
 	/**
@@ -37,13 +43,14 @@ public class Room implements WorldDispenser{
 	private void createEntities() {
 		
 		this.entities.add(new AbbraccioController(worldController, new P2d(0,0)));
+		this.equipments.put(new EquipmentImpl(EquipmentType.COFFEE, null), new P2d(200, 200));
 	}
 	
 	@Override
 	public void populateWorld(GameWorld world) {
 	
 		this.createEntities();
-		world.populateWorld(entities);
+		world.populateWorld(entities, equipments);
 	}
 	
 	@Override

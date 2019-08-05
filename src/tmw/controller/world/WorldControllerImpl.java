@@ -58,7 +58,7 @@ public class WorldControllerImpl implements WorldController{
 			this.initializer.get().execute(getGameWorld());
 			this.hudController = new HudControllerImpl();
 			this.levelView.setHud(this.hudController.getHud());
-			this.cameraController = new CameraControllerImpl(levelView.getCamera(),this.levelView.getHud(), new Dimension2D(800, 600));
+			this.cameraController = new CameraControllerImpl(levelView.getCamera(),this.levelView.getHud(), this.levelView.getGameRes());
 			
 		}	
 	}
@@ -94,6 +94,9 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public void updateEntities(double dt) {
+		bullets.forEach(b->{
+			b.update();
+		});
 		entitiesLoaded.forEach(e->{
 			e.update(); 
 		});
@@ -107,6 +110,9 @@ public class WorldControllerImpl implements WorldController{
 			@Override
 			public void run() {
 				levelView.resetViewStack();
+				bullets.forEach(b->{
+					b.draw();
+				});
 				entitiesLoaded.forEach(e->{
 					e.draw();
 				});
@@ -143,6 +149,7 @@ public class WorldControllerImpl implements WorldController{
 	@Override
 	public void addBullet(BulletController blt) {
 		this.bullets.add(blt);
+		this.getGameWorld().insertBullet((BulletEntity) blt.getEntity());
 	}
 
 	@Override

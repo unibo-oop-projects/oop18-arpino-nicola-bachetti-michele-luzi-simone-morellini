@@ -55,6 +55,8 @@ public class ImageUtility {
 	
 	private final static Image ZOLLETTA = new Image(s+"zolletta.png");
 	
+	private final static Image COFFE = new Image(s+"coffe.png");
+	
 	
 	private ImageUtility() {}
 	
@@ -65,6 +67,15 @@ public class ImageUtility {
 	 */
 	public static Image getZucchero() {
 		return ZUCCHERO;
+	}
+	
+	/**
+	 * Get the image for coffe
+	 * 
+	 * @return
+	 */
+	public static Image getCoffe() {
+		return COFFE;
 	}
 	
 	/**
@@ -120,6 +131,7 @@ public class ImageUtility {
 	public static List<Image> getGoccioleImages() {
 		return GOCCIOLA_IMAGES;
 	}
+	
 //
 //	/**
 //	 * Get the Images for the Boss
