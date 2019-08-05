@@ -1,7 +1,6 @@
 package tmw.controller.entities;
 
 import tmw.common.EntityDirection;
-import tmw.controller.MainController;
 import tmw.controller.world.WorldController;
 import tmw.model.GameEntity;
 
