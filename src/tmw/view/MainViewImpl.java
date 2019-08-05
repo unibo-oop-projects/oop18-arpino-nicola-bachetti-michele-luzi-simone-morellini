@@ -82,4 +82,18 @@ public class MainViewImpl implements MainView{
 		
 	}
 
+
+	@Override
+	public Canvas getCanvas() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public Dimension2D getGameResolution() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

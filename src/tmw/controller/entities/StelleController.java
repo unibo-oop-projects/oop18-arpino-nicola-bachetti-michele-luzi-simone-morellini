@@ -35,7 +35,7 @@ public class StelleController extends AbstractController implements EnemyControl
 	@Override
 	public void shoot() {
 		if(this.readyToShoot()) {
-			this.worldController.addBullet(new BulletController(mainController, worldController, this.entity.getCurrentPos(), this.entity.getCurrentVel(), fieldSize))
+			//this.worldController.addBullet(new BulletController(mainController, worldController, this.entity.getCurrentPos(), this.entity.getCurrentVel(), fieldSize))
 		}
 	}
 
