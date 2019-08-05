@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.ParallelCamera;
@@ -78,6 +79,11 @@ public abstract class AbstractLevelView implements GameLevelView {
 	@Override
 	public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
 		this.mainView.render(entity, direction, boundary);
+	}
+
+	@Override
+	public Dimension2D getGameRes() {
+		return this.mainView.getGameResolution();
 	}
 
 	public List<CharacterStates> getCommandList() {

@@ -2,6 +2,7 @@ package tmw.view.level;
 
 import java.util.Optional;
 
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
@@ -49,6 +50,13 @@ public interface GameLevelView {
 	 * @return level scene
 	 */
 	Scene getLevelScene();
+	
+	/**
+	 * Getter for main game resolution.
+	 * 
+	 * @return game resolution.
+	 */
+	Dimension2D getGameRes();
 	
 	/**
 	 * Allows to render entities on screen
