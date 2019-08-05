@@ -84,6 +84,12 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	@Override
 	public abstract void update(P2d newPostion);
 	
+	@Override
+	public abstract void shoot();
+	
+	@Override
+	public abstract boolean readyToShoot();
+	
 	/*								DA VEDERE L'UTILITA'
 	public void flipVelOnY(){
 		this.vel = new V2d(vel.x, -vel.y);

@@ -4,46 +4,36 @@ import javafx.geometry.Dimension2D;
 import tmw.common.*;
 import tmw.controller.MainController;
 import tmw.controller.world.WorldController;
-import tmw.model.GameEntity;
-import tmw.model.entities.AbbraccioEntity;
 import tmw.model.entities.AbbraccioEntityImpl;
+import tmw.model.entities.Enemy;
 
-public class AbbraccioController implements EntityController {
-
-	private final WorldController worldController;
-	private final AbbraccioEntity entity;
-	private final MainController mainController;
+public class AbbraccioController extends AbstractController implements EnemyController{
 	
-	public AbbraccioController(final MainController mainController,final WorldController worldController, P2d pos, Dimension2D fieldSize) {
-		this.mainController = mainController;
-		this.worldController = worldController;
-		this.entity = new AbbraccioEntityImpl(pos, new V2d(0, 0), fieldSize);
+	public AbbraccioController(final MainController mainController, final WorldController worldController, final P2d pos, final Dimension2D fieldSize) {
+		super(worldController, new AbbraccioEntityImpl(pos, new V2d(0, 0), fieldSize));
 	}
-	
-	
+
 	//POTREBBE SERVIRE NORMALIZZARE
 	@Override
 	public void update() {
 		this.worldController.getGameWorld().getPlayer().ifPresent(x -> {
 			this.entity.setVel(new V2d(this.entity.getCurrentPos(), x.getCurrentPos()));
-			this.entity.update(new P2d(this.entity.getCurrentPos().getX() + this.entity.getCurrentVel().getX(), 
-									   this.entity.getCurrentPos().getY() + this.entity.getCurrentVel().getY()));
+			this.entity.update(this.entity.getCurrentPos().sum(this.entity.getCurrentVel()));
 		});;
 	}
 
 	@Override
-	public void draw() {
-		//this.mainController.getView().render(utilities.ImageUtility.getAbbraccioImages().get(0), this.entity.getBoundar);
-	}
-
-	@Override
-	public GameEntity getEntity() {
-		return this.entity;
-	}
-
-	@Override
 	public void delete() {
-		
+		this.worldController.removeEntityController(this);
+		this.worldController.incrementScore(((Enemy)this.entity).getScore());
 	}
+
+	@Override
+	public boolean readyToShoot() {
+		return this.entity.readyToShoot();
+	}
+
+	@Override
+	public void shoot() {}
 
 }

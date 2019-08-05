@@ -48,4 +48,12 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 		return this.damage;
 	}
 
+	@Override
+	public void shoot() {	}
+
+	@Override
+	public boolean readyToShoot() {
+		return false;
+	}
+
 }

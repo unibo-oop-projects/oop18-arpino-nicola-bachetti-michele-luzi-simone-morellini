@@ -11,10 +11,12 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
+import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.model.GameFactory;
+import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.world.AbstractWorld;
 import tmw.view.level.GameLevelView;
@@ -128,5 +130,18 @@ public class WorldControllerImpl implements WorldController{
 	public void incrementScore(int value) {
 		this.score += value;
 		//hud controller should display this new value
+	}
+
+	@Override
+	public void addBullet(BulletController blt) {
+		this.bullets.add(blt);
+	}
+
+	@Override
+	public void removeBullet(BulletController blt) {
+		if(this.bullets.contains(blt)) {
+			this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
+			this.bullets.remove(blt);
+		}
 	}
 }

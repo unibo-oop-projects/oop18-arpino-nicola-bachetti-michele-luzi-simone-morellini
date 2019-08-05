@@ -20,11 +20,11 @@ public class P2d implements java.io.Serializable{
     public V2d sub(P2d v){
         return new V2d(x-v.x,y-v.y);
     }
-
+    
     public double getX() {
 		return this.x;
 	}
-
+    
 	public double getY() {
 		return this.y;
 	}

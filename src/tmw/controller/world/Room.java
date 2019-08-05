@@ -28,8 +28,7 @@ public class Room implements WorldDispenser{
 	 * should have different entities.
 	 */
 	private void createEntities() {
-
-		entities.add(new BossController(new P2d(0, 0), new Dimension2D(800, 600)));
+		
 	}
 	
 	@Override
