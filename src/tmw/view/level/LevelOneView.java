@@ -1,7 +1,6 @@
 package tmw.view.level;
 
 import java.io.File;
-import javafx.geometry.Dimension2D;
 import javafx.scene.image.Image;
 import tmw.view.MainView;
 
@@ -19,5 +18,10 @@ public class LevelOneView extends AbstractLevelView{
 		super(view);
 		super.setBackground(background);
 	}
-
+	
+	@Override
+	public void resetViewStack() {
+		super.mainView.getCanvas().getGraphicsContext2D().clearRect(0, 0, this.getGameRes().getWidth(), this.getGameRes().getHeight());
+		super.setBackground(background);
+	}
 }

@@ -63,4 +63,10 @@ public interface GameLevelView {
 	 * by calling 
 	 */
 	void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
+	
+	/**
+	 * This method resets the stack view by clearing
+	 * previous frames and by displaying again background.
+	 */
+	public void resetViewStack();
 }

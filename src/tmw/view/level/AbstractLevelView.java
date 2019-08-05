@@ -34,7 +34,7 @@ public abstract class AbstractLevelView implements GameLevelView {
 	private final GraphicsContext gc;
 	private final Camera camera;
 	private final StackPane stack;
-	private final MainView mainView;
+	protected final MainView mainView;
 	private Optional<Parent> hud = Optional.empty();
 	private List<CharacterStates> commandList = new LinkedList<>();
 	

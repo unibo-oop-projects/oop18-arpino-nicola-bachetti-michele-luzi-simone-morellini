@@ -58,17 +58,17 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 
 	@Override
 	public void toLevelOne() {
-
 		
 		WorldController worldController= new WorldControllerImpl(new LevelOne(new Rectangle(800, 600)),new LevelOneView(mainController.getView()));
 		worldController.getGameWorld().addObserver(worldController);
 		worldController.getGameWorld().addObserver(this.mainController.getAudioController());
-		worldController.loadRoom(new Room());
+		worldController.loadRoom(new Room(worldController));
 		worldController.init();
 		worldController.createPlayer();
 		this.stageController.setScene(worldController.getScene());
 		this.gameController = new GameControllerImpl(worldController);
-		this.gameController.start();
+		Thread gameLoop = new Thread(gameController);
+		gameLoop.start();
 	}
 
 	@Override

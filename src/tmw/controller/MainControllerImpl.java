@@ -1,6 +1,5 @@
 package tmw.controller;
 
-import tmw.common.GameStatesList;
 import tmw.controller.audio.AudioController;
 import tmw.controller.audio.AudioControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;

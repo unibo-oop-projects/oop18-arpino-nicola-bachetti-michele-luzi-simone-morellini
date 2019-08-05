@@ -1,6 +1,6 @@
 package tmw.controller.game;
 
-public interface GameController {
+public interface GameController extends Runnable {
 	
 	void stop();
 	

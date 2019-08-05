@@ -62,6 +62,7 @@ public class MainViewImpl implements MainView{
 
 	@Override
 	public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
+		
 		if(entity instanceof MilkEntity) {
 			this.render(utilities.ImageUtility.getMilkImages().get(this.IndexOfImage(direction)), boundary);
 		}

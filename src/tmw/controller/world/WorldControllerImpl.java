@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Observable;
 import java.util.Optional;
 
+import javafx.application.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import tmw.common.P2d;
@@ -81,7 +82,7 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public void createPlayer() {
-		this.world.insertPlayer(GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0), new Dimension2D(800, 600)));
+		this.world.insertPlayer(GameFactory.getInstance().createMilk(new P2d(100, 100), new V2d(0, 0), new Dimension2D(800, 600)));
 	}
 
 	@Override
@@ -101,8 +102,15 @@ public class WorldControllerImpl implements WorldController{
 	@Override
 	public void renderEntites() {
 		
-		entitiesLoaded.forEach(e->{
-			e.draw();
+		Platform.runLater(new Runnable() {
+			
+			@Override
+			public void run() {
+				levelView.resetViewStack();
+				entitiesLoaded.forEach(e->{
+					e.draw();
+				});
+			}
 		});
 	}
 
@@ -123,7 +131,7 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public GameLevelView getView() {
-		return this.getView();
+		return this.levelView;
 	}
 
 	@Override

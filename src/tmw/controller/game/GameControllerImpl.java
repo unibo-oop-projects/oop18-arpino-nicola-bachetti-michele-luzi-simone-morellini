@@ -35,15 +35,24 @@ public class GameControllerImpl implements GameController, Runnable{
 		this.lastNanoTime =  new Long(System.nanoTime());
 		while(isAlive) {
 			final long currentNanoTime = new Long(System.nanoTime());
-			double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
+			double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0 ;
 			
 			worldController.updateEntities(elapsedTime);
 			
 			worldController.renderEntites();
-			waitForNextFrame(currentNanoTime);
+			
+			//Needs a rework
+			//waitForNextFrame(currentNanoTime);
 			lastNanoTime = currentNanoTime;
 			
-			System.out.println(elapsedTime);
+			try {
+				Thread.sleep(15);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			
+			//System.out.printf("FPS: %f\n", 1/elapsedTime);
 		}
 		
 	}
@@ -61,6 +70,5 @@ public class GameControllerImpl implements GameController, Runnable{
 			}
 		}
 		
-	}	
-	
+	}
 }
