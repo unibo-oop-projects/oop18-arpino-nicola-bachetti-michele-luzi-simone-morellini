@@ -2,7 +2,7 @@ package tmw.model.entities;
 
 import tmw.model.GameEntity;
 
-public interface MilkEntity extends GameEntity, ShooterEntity{
+public interface MilkEntity extends GameEntity {
 
 	boolean thisIsTheEnd();
 	

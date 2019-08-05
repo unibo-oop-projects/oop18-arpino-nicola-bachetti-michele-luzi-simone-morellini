@@ -1,31 +1,26 @@
 package tmw.controller.entities;
 
-import tmw.model.GameEntity;
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
+import tmw.common.V2d;
+import tmw.controller.MainController;
+import tmw.controller.world.WorldController;
+import tmw.model.entities.BulletEntityImpl;
 
-public class BulletController implements EntityController {
+public class BulletController extends AbstractController {
+
+	public BulletController(final MainController mainController, final WorldController worldController, final P2d pos, final V2d vel,final Dimension2D fieldSize) {
+		super(mainController, worldController, new BulletEntityImpl(pos, vel, fieldSize));
+	}
 
 	@Override
 	public void update() {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void draw() {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public GameEntity getEntity() {
-		// TODO Auto-generated method stub
-		return null;
+		this.entity.update(this.entity.getCurrentPos().sum(this.entity.getCurrentVel()));
 	}
 
 	@Override
 	public void delete() {
-		// TODO Auto-generated method stub
-
+		//this.worldController.removeBullet(this.entity);
 	}
 
 }

@@ -5,7 +5,7 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
-public class StelleEntityImpl extends AbstractGameEntity implements StelleEntity {
+public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 	
 	private final static int DEFAULT_HP_STELLE = 40;
 	private final static int TIME_TO_SHOOT = 60;

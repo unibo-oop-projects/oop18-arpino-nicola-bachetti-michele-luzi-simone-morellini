@@ -7,13 +7,12 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.*;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
-import tmw.model.entities.AbbraccioEntity;
+import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.MilkEntity;
-import tmw.model.entities.StelleEntity;
+import tmw.model.entities.StelleEntityImpl;
 
 
 public class MainViewImpl implements MainView{ 
@@ -73,11 +72,11 @@ public class MainViewImpl implements MainView{
 			this.render(utilities.ImageUtility.getMilkImages().get(this.IndexOfImage(direction)), boundary);
 		}
 		
-		if(entity instanceof AbbraccioEntity) {
+		if(entity instanceof AbbraccioEntityImpl) {
 			this.render(utilities.ImageUtility.getAbbraccioImages().get(this.IndexOfImage(direction)), boundary);
 		}
 		
-		if(entity instanceof StelleEntity) {
+		if(entity instanceof StelleEntityImpl) {
 			this.render(utilities.ImageUtility.getStelleImages().get(this.IndexOfImage(direction)), boundary);
 		}
 		

@@ -40,5 +40,9 @@ public interface GameEntity {
 	void destroy();
 	
 	void update(P2d newPosition);
+	
+	void shoot();
+	
+	boolean readyToShoot();
 
 }

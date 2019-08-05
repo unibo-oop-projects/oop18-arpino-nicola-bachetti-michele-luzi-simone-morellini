@@ -1,19 +1,20 @@
 package tmw.controller.entities;
 
-import javafx.geometry.Dimension2D;
-import tmw.common.P2d;
-import tmw.common.V2d;
+import tmw.controller.MainController;
+import tmw.controller.world.WorldController;
 import tmw.model.GameEntity;
-import tmw.model.entities.BossEntity;
-import tmw.model.entities.BossEntityImpl;
 
-public class BossController implements EntityController {
-	
-	private final BossEntity boss;
-	//private final World world;
-	
-	public BossController(final P2d pos, final Dimension2D fieldSize) {
-		this.boss = new BossEntityImpl(pos, new V2d(0, 0), fieldSize);
+public class BossController extends AbstractController implements EnemyController {
+
+	public BossController(MainController mainController, WorldController worldController, GameEntity entity) {
+		super(mainController, worldController, entity);
+		// TODO Auto-generated constructor stub
+	}
+
+	@Override
+	public void delete() {
+		// TODO Auto-generated method stub
+		
 	}
 
 	@Override
@@ -23,20 +24,15 @@ public class BossController implements EntityController {
 	}
 
 	@Override
-	public void draw() {
-		//Scrivere il codice quando so come disegnare nel mondo
-	}
-
-	@Override
-	public GameEntity getEntity() {
+	public boolean readyToShoot() {
 		// TODO Auto-generated method stub
-		return this.boss;
+		return false;
 	}
 
 	@Override
-	public void delete() {
+	public void shoot() {
 		// TODO Auto-generated method stub
 		
 	}
-
+	
 }

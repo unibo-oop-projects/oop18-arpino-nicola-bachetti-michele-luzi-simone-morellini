@@ -5,7 +5,7 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
-public class AbbraccioEntityImpl extends AbstractGameEntity implements AbbraccioEntity {
+public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
 	
 	private final static int DEFAULT_HP_ABBRACCIO = 60;
 	private final static double DIMENSION_PROPORTION_ABBRACCIO= 0.04;
@@ -25,6 +25,14 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Abbraccio
 	@Override
 	public int getScore() {
 		return SCORE;
+	}
+
+	@Override
+	public void shoot() {	}
+
+	@Override
+	public boolean readyToShoot() {
+		return false;
 	}
 
 }
