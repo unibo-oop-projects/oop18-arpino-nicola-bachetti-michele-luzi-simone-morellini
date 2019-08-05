@@ -11,6 +11,9 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	private V2d vel;
 	private final Dimension2D dimension;
 	protected int hp;
+	protected double speed;
+	
+	//FINIRE L'IMPLEMENTAZIONE DI SPEED
 	
 	//Componente input
 	//Componente grafica

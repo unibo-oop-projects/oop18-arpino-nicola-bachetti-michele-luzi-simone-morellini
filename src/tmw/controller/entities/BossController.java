@@ -18,7 +18,7 @@ public class BossController extends AbstractController implements EnemyControlle
 	}
 
 	@Override
-	public void update() {
+	public void update(double dt) {
 		// TODO Auto-generated method stub
 		
 	}

@@ -13,7 +13,7 @@ public class StelleController extends AbstractController implements EnemyControl
 	}
 
 	@Override
-	public void update() {
+	public void update(double dt) {
 		this.worldController.getGameWorld().getPlayer().ifPresent(x -> {
 			this.entity.setVel(new V2d(this.entity.getCurrentPos(), x.getCurrentPos()).getNormalized());
 			this.entity.update(this.entity.getCurrentPos());

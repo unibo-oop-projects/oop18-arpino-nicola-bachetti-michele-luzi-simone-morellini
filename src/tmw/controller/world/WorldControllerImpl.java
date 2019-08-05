@@ -95,11 +95,11 @@ public class WorldControllerImpl implements WorldController{
 	@Override
 	public void updateEntities(double dt) {
 		entitiesLoaded.forEach(e->{
-			e.update(); 
+			e.update(dt); 
 		});
 		
 		bullets.forEach(x -> {;
-			x.update();
+			x.update(dt);
 		});
 	}
 

@@ -4,7 +4,7 @@ import tmw.model.GameEntity;
 
 public interface EntityController {
 	
-	void update();
+	void update(double dt);
 	
 	void draw();
 	

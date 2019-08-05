@@ -52,7 +52,7 @@ public class GameControllerImpl implements GameController, Runnable{
 				e.printStackTrace();
 			}
 			
-			//System.out.printf("FPS: %f\n", 1/elapsedTime);
+			System.out.printf("FPS: %f\n", 1/elapsedTime);
 		}
 		
 	}
