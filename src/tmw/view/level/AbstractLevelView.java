@@ -21,7 +21,7 @@ import tmw.view.MainView;
  * It should be extended to create different view component for each level.
  * 
  * @author Nicola Arpino
- * @version 1.0
+ * @version 1.1
  */
 public abstract class AbstractLevelView implements GameLevelView {
 
@@ -30,10 +30,12 @@ public abstract class AbstractLevelView implements GameLevelView {
 	private final GraphicsContext gc;
 	private final Camera camera;
 	private final StackPane stack;
+	private final MainView mainView;
 	private Optional<Parent> hud = Optional.empty();
 	private List<CharacterStates> commandList = new LinkedList<>();
 	
 	public AbstractLevelView(MainView view) {
+		this.mainView = view;
 		this.camera = new ParallelCamera();
 		this.stack = new StackPane();
 		this.canvas = view.getCanvas();
@@ -69,6 +71,12 @@ public abstract class AbstractLevelView implements GameLevelView {
 			this.hud = Optional.ofNullable(hud);
 			this.stack.getChildren().add(this.hud.get());
 		}
+	
+	@Override
+		public void draw() {
+			this.mainView.render(objImage, box);
+		}
+	
 	public List<CharacterStates> getCommandList(){
 		return this.commandList;
 	}

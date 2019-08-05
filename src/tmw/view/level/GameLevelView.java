@@ -46,4 +46,10 @@ public interface GameLevelView {
 	 * @return level scene
 	 */
 	Scene getLevelScene();
+	
+	/**
+	 * Allows to render entities on screen
+	 * by calling 
+	 */
+	void draw();
 }
