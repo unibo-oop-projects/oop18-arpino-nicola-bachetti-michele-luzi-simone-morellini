@@ -14,7 +14,7 @@ public class V2d implements java.io.Serializable {
     }
 
 
-    public V2d(P2d to, P2d from){
+    public V2d(P2d from, P2d to){
 
         this.x=to.getX()-from.getX();
         this.y=to.getY()-from.getY();

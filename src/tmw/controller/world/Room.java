@@ -5,13 +5,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javafx.geometry.Point2D;
 import tmw.common.P2d;
 import tmw.controller.entities.AbbraccioController;
 import tmw.controller.entities.EntityController;
-import tmw.model.item.AbstractItem;
 import tmw.model.item.AbstractTemporaryItem;
 import tmw.model.item.equipment.EquipmentImpl;
 import tmw.model.item.equipment.EquipmentType;
+import tmw.controller.entities.StelleController;
 import tmw.model.world.GameWorld;
 
 /**
@@ -41,9 +42,10 @@ public class Room implements WorldDispenser{
 	}
 	
 	private void createEntities() {
-		
+
 		this.entities.add(new AbbraccioController(worldController, new P2d(0,0)));
 		this.equipments.put(new EquipmentImpl(EquipmentType.COFFEE, null), new P2d(200, 200));
+		this.entities.add(new StelleController(worldController, new P2d(0,0)));
 	}
 	
 	@Override

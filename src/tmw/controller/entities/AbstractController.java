@@ -26,7 +26,7 @@ public abstract class AbstractController implements EntityController {
 		int dir = 0;
 		
 		if(vx > 0) {
-			if(vx > Math.abs(vy)) {
+			if(vx >= Math.abs(vy)) {
 				dir = GOING_RIGHT;
 			} else if (vy > 0){
 				dir = GOING_UP;
@@ -34,7 +34,7 @@ public abstract class AbstractController implements EntityController {
 				dir = GOING_DOWN;
 			}
 		} else {
-			if(Math.abs(vx) > Math.abs(vy)) {
+			if(Math.abs(vx) >= Math.abs(vy)) {
 				dir = GOING_LEFT;
 			} else if (vy > 0){
 				dir = GOING_UP;

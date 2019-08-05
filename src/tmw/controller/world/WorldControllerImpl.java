@@ -82,7 +82,7 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public void createPlayer() {
-		this.world.insertPlayer(GameFactory.getInstance().createMilk(new P2d(100, 100), new V2d(0, 0), new Dimension2D(800, 600)));
+		this.world.insertPlayer(GameFactory.getInstance().createMilk(new P2d(400, 300), new V2d(0, 0), this.getView().getGameRes()));
 	}
 
 	@Override
@@ -100,6 +100,10 @@ public class WorldControllerImpl implements WorldController{
 		entitiesLoaded.forEach(e->{
 			e.update(); 
 		});
+		
+		bullets.forEach(x -> {;
+			x.update();
+		});
 	}
 
 	@Override
@@ -115,6 +119,9 @@ public class WorldControllerImpl implements WorldController{
 				});
 				entitiesLoaded.forEach(e->{
 					e.draw();
+				});
+				bullets.forEach(x -> {;
+					x.draw();
 				});
 			}
 		});
