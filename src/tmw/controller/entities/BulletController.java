@@ -18,7 +18,7 @@ public class BulletController extends AbstractController {
 
 	@Override
 	public void delete() {
-		this.worldController.removeBullet(this);;
+		this.worldController.removeBullet(this);
 	}
 
 }
