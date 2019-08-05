@@ -3,6 +3,7 @@ package tmw.view.hud;
 import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
 import tmw.view.FxmlFiles;
 
@@ -17,13 +18,14 @@ public class HudView {
 	private final FXMLLoader loader;
 	
 	public HudView() {
-		this.loader= new FXMLLoader(getClass().getResource(HUD_VIEW));
+		this.loader = new FXMLLoader(getClass().getResource(HUD_VIEW));
+
 	}
 	
 	/**
 	 * @return a {@link GridPane} containing the hud
 	 */
-	public GridPane getHud() {
+	public Parent getHud() {
 		try {
 			return this.loader.load();
 		} catch (IOException e) {

@@ -66,9 +66,8 @@ public abstract class AbstractLevelView implements GameLevelView {
 	
 	@Override
 		public void setHud(Parent hud) {
-			if(!this.hud.isPresent()) {
-				this.hud = Optional.ofNullable(hud);
-			}
+			this.hud = Optional.ofNullable(hud);
+			this.stack.getChildren().add(this.hud.get());
 		}
 	public List<CharacterStates> getCommandList(){
 		return this.commandList;

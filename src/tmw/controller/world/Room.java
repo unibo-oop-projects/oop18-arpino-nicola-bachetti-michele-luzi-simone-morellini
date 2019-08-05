@@ -30,7 +30,6 @@ public class Room implements WorldDispenser{
 	private void createEntities() {
 
 		entities.add(new BossController(new P2d(0, 0), new Dimension2D(800, 600)));
-//		And so on
 	}
 	
 	@Override

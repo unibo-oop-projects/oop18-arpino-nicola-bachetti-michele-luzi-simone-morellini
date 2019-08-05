@@ -18,7 +18,7 @@ import tmw.common.P2d;
 public class CameraControllerImpl implements CameraController {
 	
 	private final Camera camera;
-	private final Optional<Parent> hud;
+	private Optional<Parent> hud = Optional.empty();
 	private double posX;
 	private double posY;
 	private Dimension2D spriteOffset = new Dimension2D(16, 16);
@@ -31,9 +31,9 @@ public class CameraControllerImpl implements CameraController {
 	 * @param camera camera to control
 	 * @param hud parent which represents an hud
 	 */
-	public CameraControllerImpl(final Camera camera, final Parent hud, final Dimension2D res) {
+	public CameraControllerImpl(final Camera camera, final Optional<Parent> hud, final Dimension2D res) {
 		this.camera = camera;
-		this.hud = Optional.ofNullable(hud);
+		this.hud = hud;
 		this.resolution = res;
 		this.posX = 0;
 		this.posY = 0;

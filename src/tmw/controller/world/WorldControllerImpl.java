@@ -55,7 +55,7 @@ public class WorldControllerImpl implements WorldController{
 			this.initializer.get().execute(getGameWorld());
 			this.hudController = new HudControllerImpl();
 			this.levelView.setHud(this.hudController.getHud());
-			this.cameraController = new CameraControllerImpl(levelView.getCamera(),levelView.getHud().get(), new Dimension2D(800, 600));
+			this.cameraController = new CameraControllerImpl(levelView.getCamera(),this.levelView.getHud(), new Dimension2D(800, 600));
 			
 		}	
 	}

@@ -6,6 +6,7 @@ import javafx.scene.shape.Rectangle;
 import tmw.controller.MainController;
 import tmw.controller.audio.AudioController;
 import tmw.controller.game.GameController;
+import tmw.controller.game.GameControllerImpl;
 import tmw.controller.world.Room;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
@@ -66,6 +67,8 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		worldController.init();
 		worldController.createPlayer();
 		this.stageController.setScene(worldController.getScene());
+		this.gameController = new GameControllerImpl(worldController);
+		this.gameController.start();
 	}
 
 	@Override
