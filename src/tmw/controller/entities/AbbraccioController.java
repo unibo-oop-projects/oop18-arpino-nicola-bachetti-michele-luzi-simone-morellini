@@ -10,7 +10,7 @@ import tmw.model.entities.Enemy;
 public class AbbraccioController extends AbstractController implements EnemyController{
 	
 	public AbbraccioController(final MainController mainController, final WorldController worldController, final P2d pos, final Dimension2D fieldSize) {
-		super(mainController, worldController, new AbbraccioEntityImpl(pos, new V2d(0, 0), fieldSize));
+		super(worldController, new AbbraccioEntityImpl(pos, new V2d(0, 0), fieldSize));
 	}
 
 	//POTREBBE SERVIRE NORMALIZZARE

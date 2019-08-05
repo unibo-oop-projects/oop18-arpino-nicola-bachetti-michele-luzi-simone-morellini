@@ -12,7 +12,7 @@ import tmw.model.entities.StelleEntityImpl;
 public class StelleController extends AbstractController implements EnemyController{
 	
 	public StelleController(final MainController mainController, final WorldController worldController, final P2d pos, final Dimension2D fieldSize) {
-		super(mainController, worldController, new StelleEntityImpl(pos, new V2d(0, 0), fieldSize));
+		super(worldController, new StelleEntityImpl(pos, new V2d(0, 0), fieldSize));
 	}
 
 	@Override

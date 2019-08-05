@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.ParallelCamera;
 import javafx.scene.Parent;
@@ -13,6 +14,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import tmw.common.CharacterStates;
+import tmw.common.EntityDirection;
+import tmw.model.GameEntity;
 import tmw.view.MainView;
 
 /**
@@ -21,7 +24,7 @@ import tmw.view.MainView;
  * It should be extended to create different view component for each level.
  * 
  * @author Nicola Arpino
- * @version 1.0
+ * @version 1.1
  */
 public abstract class AbstractLevelView implements GameLevelView {
 
@@ -30,51 +33,59 @@ public abstract class AbstractLevelView implements GameLevelView {
 	private final GraphicsContext gc;
 	private final Camera camera;
 	private final StackPane stack;
+	private final MainView mainView;
 	private Optional<Parent> hud = Optional.empty();
 	private List<CharacterStates> commandList = new LinkedList<>();
 	
 	public AbstractLevelView(MainView view) {
+		this.mainView = view;
 		this.camera = new ParallelCamera();
 		this.stack = new StackPane();
 		this.canvas = view.getCanvas();
 		this.scene = new Scene(stack, view.getGameResolution().getWidth(), view.getGameResolution().getHeight());
 		this.gc = this.canvas.getGraphicsContext2D();
-	    this.stack.getChildren().addAll(canvas); 
-	    this.scene.setCamera(camera);
-	    fullfilList();
-	    
+		this.stack.getChildren().addAll(canvas);
+		this.scene.setCamera(camera);
+		fullfilList();
+
 	}
-	
+
 	public void setBackground(Image img) {
-		this.gc.drawImage(img,0,0);
+		this.gc.drawImage(img, 0, 0);
 	}
-	
+
 	@Override
 	public Scene getLevelScene() {
 		return this.scene;
 	}
 
 	@Override
-		public Camera getCamera() {
-			return this.camera;
-		}
-	
+	public Camera getCamera() {
+		return this.camera;
+	}
+
 	@Override
-		public Optional<Parent> getHud() {
-			return this.hud;
-		}
-	
+	public Optional<Parent> getHud() {
+		return this.hud;
+	}
+
 	@Override
-		public void setHud(Parent hud) {
-			this.hud = Optional.ofNullable(hud);
-			this.stack.getChildren().add(this.hud.get());
-		}
-	public List<CharacterStates> getCommandList(){
+	public void setHud(Parent hud) {
+		this.hud = Optional.ofNullable(hud);
+		this.stack.getChildren().add(this.hud.get());
+	}
+
+	@Override
+	public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
+		this.mainView.render(entity, direction, boundary);
+	}
+
+	public List<CharacterStates> getCommandList() {
 		return this.commandList;
 	}
-	
+
 	private void fullfilList() {
-		this.scene.setOnKeyPressed(e ->{
+		this.scene.setOnKeyPressed(e -> {
 			switch (e.getCode()) {
 			case LEFT:
 				this.commandList.add(CharacterStates.SHOOT_LEFT);

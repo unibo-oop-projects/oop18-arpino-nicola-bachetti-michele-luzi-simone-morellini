@@ -2,11 +2,14 @@ package tmw.view.level;
 
 import java.util.Optional;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import tmw.common.EntityDirection;
 import tmw.controller.hud.HudController;
+import tmw.model.GameEntity;
 
 /**
  * Interface for a generic view counterpart of a level. Allows
@@ -46,4 +49,10 @@ public interface GameLevelView {
 	 * @return level scene
 	 */
 	Scene getLevelScene();
+	
+	/**
+	 * Allows to render entities on screen
+	 * by calling 
+	 */
+	void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
 }

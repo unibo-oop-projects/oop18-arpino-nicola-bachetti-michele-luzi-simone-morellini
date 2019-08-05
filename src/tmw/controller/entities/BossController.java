@@ -7,7 +7,7 @@ import tmw.model.GameEntity;
 public class BossController extends AbstractController implements EnemyController {
 
 	public BossController(MainController mainController, WorldController worldController, GameEntity entity) {
-		super(mainController, worldController, entity);
+		super(worldController, entity);
 		// TODO Auto-generated constructor stub
 	}
 

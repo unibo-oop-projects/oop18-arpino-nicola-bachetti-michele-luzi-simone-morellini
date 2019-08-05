@@ -9,17 +9,15 @@ public abstract class AbstractController implements EntityController {
 
 	protected final WorldController worldController;
 	protected final GameEntity entity;
-	protected final MainController mainController;
 	
 	private final static int GOING_DOWN = 0;
 	private final static int GOING_LEFT = 1;
 	private final static int GOING_UP = 2;
 	private final static int GOING_RIGHT = 3;
 	
-	public AbstractController(final MainController mainController, final WorldController worldController, final GameEntity entity) {
+	public AbstractController(final WorldController worldController, final GameEntity entity) {
 		this.worldController = worldController;
 		this.entity = entity;
-		this.mainController = mainController;
 	}
 
 	@Override
@@ -47,7 +45,7 @@ public abstract class AbstractController implements EntityController {
 		}
 		
 		try {
-			this.mainController.getView().render(this.entity, EntityDirection.getDirection(dir), this.entity.getBoundary());
+			this.worldController.getView().render(this.entity, EntityDirection.getDirection(dir), this.entity.getBoundary());
 		} catch(IllegalArgumentException e) {
 			//AGGIUNGERE LA GESTIONE DELL'ERRORE
 		}

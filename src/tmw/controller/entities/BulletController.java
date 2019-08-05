@@ -10,7 +10,7 @@ import tmw.model.entities.BulletEntityImpl;
 public class BulletController extends AbstractController {
 
 	public BulletController(final MainController mainController, final WorldController worldController, final P2d pos, final V2d vel,final Dimension2D fieldSize) {
-		super(mainController, worldController, new BulletEntityImpl(pos, vel, fieldSize));
+		super(worldController, new BulletEntityImpl(pos, vel, fieldSize));
 	}
 
 	@Override

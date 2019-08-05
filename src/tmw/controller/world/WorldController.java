@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Observer;
 
 import javafx.scene.Scene;
+import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
 import tmw.view.level.GameLevelView;
 import tmw.model.world.AbstractWorld;
@@ -77,6 +78,23 @@ public interface WorldController extends Observer {
 	 * @param an entity to manage
 	 */
 	void removeEntityController (EntityController en);
+	
+	/**
+	 * Insert a bulletController in world in 
+	 * order to manage bullets.
+	 * 
+	 * @param blt bullet controller
+	 */
+	void addBullet(BulletController blt);
+	
+	/**
+	 * Destroys a bullet in world by removing
+	 * first his controller and then his model
+	 * in world.
+	 * 
+	 * @param blt
+	 */
+	void removeBullet(BulletController blt);
 	
 	/**
 	 * Getter for the level view
