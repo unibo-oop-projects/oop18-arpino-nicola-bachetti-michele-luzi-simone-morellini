@@ -1,6 +1,5 @@
 package tmw.controller.entities;
 
-import javafx.geometry.Dimension2D;
 import tmw.common.*;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.AbbraccioEntityImpl;
@@ -8,8 +7,8 @@ import tmw.model.entities.Enemy;
 
 public class AbbraccioController extends AbstractController implements EnemyController{
 	
-	public AbbraccioController(final WorldController worldController, final P2d pos, final Dimension2D fieldSize) {
-		super(worldController, new AbbraccioEntityImpl(pos, new V2d(0, 0), fieldSize));
+	public AbbraccioController(final WorldController worldController, final P2d pos) {
+		super(worldController, new AbbraccioEntityImpl(pos, new V2d(0, 0), worldController.getView().getGameRes()));
 	}
 
 	//POTREBBE SERVIRE NORMALIZZARE

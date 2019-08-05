@@ -1,7 +1,5 @@
 package tmw.controller.entities;
 
-import javafx.geometry.Dimension2D;
-
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
@@ -10,8 +8,8 @@ import tmw.model.entities.StelleEntityImpl;
 
 public class StelleController extends AbstractController implements EnemyController{
 	
-	public StelleController(final WorldController worldController, final P2d pos, final Dimension2D fieldSize) {
-		super(worldController, new StelleEntityImpl(pos, new V2d(0, 0), fieldSize));
+	public StelleController(final WorldController worldController, final P2d pos) {
+		super(worldController, new StelleEntityImpl(pos, new V2d(0, 0), worldController.getView().getGameRes()));
 	}
 
 	@Override
@@ -35,7 +33,7 @@ public class StelleController extends AbstractController implements EnemyControl
 	@Override
 	public void shoot() {
 		if(this.readyToShoot()) {
-			//this.worldController.addBullet(new BulletController(worldController, this.entity.getCurrentPos(), this.entity.getCurrentVel(), fieldSize));
+			this.worldController.addBullet(new BulletController(worldController, this.entity.getCurrentPos(), this.entity.getCurrentVel()));
 		}
 	}
 
