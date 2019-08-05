@@ -77,7 +77,7 @@ public class MainViewImpl implements MainView{
 		}
 		
 		if(entity instanceof BulletEntity) {
-			this.render(utilities.ImageUtility.getZolletta(), boundary);
+			this.render(utilities.ImageUtility.getEnemyBullet(), boundary);
 		}
 		
 	}

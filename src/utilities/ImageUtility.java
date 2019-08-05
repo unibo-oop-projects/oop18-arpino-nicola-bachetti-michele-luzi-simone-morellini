@@ -57,6 +57,7 @@ public class ImageUtility {
 	
 	private final static Image COFFE = new Image(s+"coffe.png");
 	
+	private final static Image ENEMY_BULLET = new Image(s+"enemy_bullet.png");
 	
 	private ImageUtility() {}
 	
@@ -67,6 +68,15 @@ public class ImageUtility {
 	 */
 	public static Image getZucchero() {
 		return ZUCCHERO;
+	}
+	
+	/**
+	 * Get enemy bullet image
+	 * 
+	 * @return enemy bullet image
+	 */
+	public static Image getEnemyBullet() {
+		return ENEMY_BULLET;
 	}
 	
 	/**
