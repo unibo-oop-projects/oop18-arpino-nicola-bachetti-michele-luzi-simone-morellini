@@ -108,5 +108,6 @@ public interface WorldController extends Observer {
 	 * @param value value to add
 	 */
 	void incrementScore(int value);
+	
 
 }

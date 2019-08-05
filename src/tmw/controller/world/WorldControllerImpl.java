@@ -123,7 +123,7 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public GameLevelView getView() {
-		return this.levelView;
+		return this.getView();
 	}
 
 	@Override
