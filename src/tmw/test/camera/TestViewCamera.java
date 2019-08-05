@@ -1,6 +1,7 @@
 package tmw.test.camera;
 
 import java.io.File;
+import java.util.Optional;
 
 import javafx.application.Platform;
 import javafx.event.EventHandler;
@@ -10,6 +11,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Group;
 import javafx.scene.ParallelCamera;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -62,7 +64,7 @@ public class TestViewCamera {
 	
 	
 	//HUD
-	private final GridPane hud;
+	private final Parent hud;
 	
 	private int i = 0;
 	
@@ -92,8 +94,8 @@ public class TestViewCamera {
         stack.prefHeightProperty().bind(scene.heightProperty());
 	    
 	    //HUD, it's an overlay panel which should display game info
-	    this.hud = new HudView().getHud();
-	    this.cameraController = new CameraControllerImpl(camera,hud,gameViewRes);
+	    this.hud = new HudControllerImpl().getHud();
+	    this.cameraController = new CameraControllerImpl(camera,Optional.ofNullable(hud),gameViewRes);
 	    
 	    //Stack panel, represents the whole scene made by multiple layers
 	    this.stack.getChildren().addAll(canvas,hud); 

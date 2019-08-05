@@ -7,7 +7,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import tmw.controller.world.WorldController;
 import tmw.model.item.Item;
 import tmw.view.hud.HudView;
 

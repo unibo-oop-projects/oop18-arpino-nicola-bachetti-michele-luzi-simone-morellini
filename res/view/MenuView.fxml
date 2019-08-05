@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.*?>
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
@@ -13,24 +21,6 @@
 <?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="pane1" prefHeight="500.0" prefWidth="750.0" stylesheets="@../css/menuStyle.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
-   <top>
-      <Label fx:id="titleLabel" opacity="0.8" text="The Milk Way" BorderPane.alignment="CENTER">
-         <font>
-            <Font name="Britannic Bold" size="70.0" />
-         </font>
-         <BorderPane.margin>
-            <Insets top="30.0" />
-         </BorderPane.margin>
-         <textFill>
-            <LinearGradient endX="0.3320610523223877" endY="0.6068702126277312" startX="0.3320610841721978" startY="0.4045800926121136">
-               <stops>
-                  <Stop color="#acacac" />
-                  <Stop color="WHITE" offset="1.0" />
-               </stops>
-            </LinearGradient>
-         </textFill>
-      </Label>
-   </top>
    <center>
       <GridPane BorderPane.alignment="CENTER">
         <columnConstraints>
@@ -45,7 +35,7 @@
             <RowConstraints minHeight="10.0" percentHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button fx:id="playButton" minWidth="140.0" mnemonicParsing="false" text="Play" onAction="#toLevelMenu" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Button fx:id="playButton" minWidth="140.0" mnemonicParsing="false" onAction="#toLevelMenu" text="Play" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -53,7 +43,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="optionButton" minWidth="140.0" mnemonicParsing="false" text="Option" onAction="#toOption" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Button fx:id="optionButton" minWidth="140.0" mnemonicParsing="false" onAction="#toOption" text="Option" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -61,7 +51,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="exitButton" minWidth="140.0" mnemonicParsing="false" text="Exit" onAction="#quit" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Button fx:id="exitButton" minWidth="140.0" mnemonicParsing="false" onAction="#quit" text="Exit" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -72,4 +62,15 @@
          </children>
       </GridPane>
    </center>
+   <top>
+      <Pane BorderPane.alignment="CENTER">
+         <children>
+            <ImageView id="title" fitHeight="69.0" fitWidth="414.0" layoutX="201.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
+               <image>
+                  <Image url="@../images/Menu.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+   </top>
 </BorderPane>
