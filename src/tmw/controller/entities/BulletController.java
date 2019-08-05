@@ -14,6 +14,7 @@ public class BulletController extends AbstractController {
 	@Override
 	public void update() {
 		this.entity.update(this.entity.getCurrentPos().sum(this.entity.getCurrentVel()));
+		System.out.println(this.entity.getCurrentPos());
 	}
 
 	@Override

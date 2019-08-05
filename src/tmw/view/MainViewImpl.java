@@ -11,6 +11,7 @@ import javafx.stage.*;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
 import tmw.model.entities.AbbraccioEntityImpl;
+import tmw.model.entities.BulletEntity;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.StelleEntityImpl;
 
@@ -73,6 +74,10 @@ public class MainViewImpl implements MainView{
 		
 		if(entity instanceof StelleEntityImpl) {
 			this.render(utilities.ImageUtility.getStelleImages().get(this.IndexOfImage(direction)), boundary);
+		}
+		
+		if(entity instanceof BulletEntity) {
+			this.render(utilities.ImageUtility.getZolletta(), boundary);
 		}
 		
 	}
