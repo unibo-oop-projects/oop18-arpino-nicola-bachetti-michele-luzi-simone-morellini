@@ -8,7 +8,7 @@ import tmw.model.AbstractGameEntity;
 public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 	
 	private final static int DEFAULT_HP_STELLE = 40;
-	private final static int TIME_TO_SHOOT = 60;
+	private final static int TIME_TO_SHOOT = 150;
 	private final static double DIMENSION_PROPORTION_STELLE= 0.04;
 	private final static int SCORE = 100; 
 	
@@ -18,22 +18,17 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 		super(Type.STELLA, pos, vel, DEFAULT_HP_STELLE, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_STELLE));
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public void update(P2d newPosition) {
-		// TODO Auto-generated method stub
 		this.setPos(newPosition);
 		this.timeToShoot--;
 	}
 
 	@Override
 	public void shoot() {
-		// TODO Auto-generated method stub
-		if(this.readyToShoot()) {
-			this.timeToShoot = TIME_TO_SHOOT;
-		}
+		this.timeToShoot = TIME_TO_SHOOT;
 	}
 	
 	@Override
@@ -43,7 +38,6 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 
 	@Override
 	public int getScore() {
-		// TODO Auto-generated method stub
 		return SCORE;
 	}
 

@@ -76,8 +76,6 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 			}
 	}
 
-
-
 	@Override
 	public V2d getVel() {
 		return this.vel;

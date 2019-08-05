@@ -13,8 +13,9 @@ public class BulletController extends AbstractController {
 
 	@Override
 	public void update() {
-		this.entity.update(this.entity.getCurrentPos().sum(this.entity.getCurrentVel()));
-		System.out.println(this.entity.getCurrentPos());
+		P2d newPosition = this.entity.getCurrentPos().sum(this.entity.getCurrentVel());
+		//if(this.worldController.getGameWorld())
+		this.entity.update(newPosition);
 	}
 
 	@Override
