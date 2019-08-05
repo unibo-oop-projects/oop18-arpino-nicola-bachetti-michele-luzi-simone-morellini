@@ -1,62 +1,66 @@
 package tmw.controller.game;
 
-import javafx.animation.AnimationTimer;
 import tmw.controller.world.WorldController;
-import tmw.model.GameModel;
-import tmw.model.GameModelImpl;
-import tmw.view.level.GameLevelView;
 
-public class GameControllerImpl implements GameController{
+public class GameControllerImpl implements GameController, Runnable{
 
-	private final GameLevelView view;
-	private final GameModel model;
 	private final WorldController worldController;
 	private Long lastNanoTime;
-	private AnimationTimer animationTimer;
-	private boolean ended = false;
 	private boolean isAlive = true;
+	private static final long PERIOD = 20;
 	
 	
 	public GameControllerImpl(WorldController worldController) {
 		this.worldController = worldController;
-		this.view = this.worldController.getView();
-		this.model = new GameModelImpl();
-		this.lastNanoTime =  new Long(System.nanoTime());
-		this.animationTimer = new AnimationTimer() {
-			
-			@Override
-			public void handle(long currentNanoTime) {
-
-				double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
-				
-				worldController.updateEntities(elapsedTime);
-				
-				worldController.renderEntites();
-
-				lastNanoTime = currentNanoTime;
-				
-				System.out.println(elapsedTime);
-						
-			}
-		};
 		
 	}
 
 
 	@Override
 	public void stop() {
-		this.ended = true;
-		animationTimer.stop();
+		this.isAlive = false;
 //		new GameOverController().start();
 //		view.exit();
-		
-		
-		
+			
 	}
 
 	@Override
 	public void start() {
-		animationTimer.start();
+		run();
+	}
+
+
+	@Override
+	public void run() {
+		this.lastNanoTime =  new Long(System.nanoTime());
+		while(isAlive) {
+			final long currentNanoTime = new Long(System.nanoTime());
+			double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
+			
+			worldController.updateEntities(elapsedTime);
+			
+			worldController.renderEntites();
+			waitForNextFrame(currentNanoTime);
+			lastNanoTime = currentNanoTime;
+			
+			System.out.println(elapsedTime);
+		}
+		
+	}
+
+
+	@Override
+	public void waitForNextFrame(long current) {
+		long dt = System.nanoTime() - current;
+		if ( dt < PERIOD) {
+			try {
+				Thread.sleep(PERIOD - dt);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+		
 	}	
 	
 }

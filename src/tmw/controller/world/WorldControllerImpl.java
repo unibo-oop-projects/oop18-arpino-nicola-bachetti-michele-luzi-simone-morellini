@@ -35,7 +35,7 @@ public class WorldControllerImpl implements WorldController{
 	private HudController hudController;
 	private CameraController cameraController;
 	private Optional<WorldInitializer> initializer = Optional.empty();
-	private List<EntityController> entitiesLoaded = new ArrayList<EntityController>();
+	private List<EntityController> entitiesLoaded = new ArrayList<>();
 	private List<EntityController> bullets = new ArrayList<EntityController>();
 	
 	/**

@@ -5,4 +5,6 @@ public interface GameController {
 	void stop();
 	
 	void start();
+	
+	void waitForNextFrame(long current);
 }
