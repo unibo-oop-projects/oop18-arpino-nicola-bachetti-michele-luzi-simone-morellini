@@ -49,13 +49,13 @@
                </GridPane.margin>
                <children>
                   <Pane fx:id="pane2" />
-                  <ImageView fx:id="item2" onAction="#useItem" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="item2" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
             <StackPane prefHeight="150.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <children>
                   <Pane fx:id="pane3" prefHeight="200.0" prefWidth="200.0" />
-                  <ImageView fx:id="item3" onAction="#useItem" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="item3" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                      <viewport>
                         <Rectangle2D />
                      </viewport>
@@ -65,19 +65,19 @@
             <StackPane prefHeight="150.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <children>
                   <Pane fx:id="pane4" prefHeight="200.0" prefWidth="200.0" />
-                  <ImageView fx:id="item4" onAction="#useItem" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="item4" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
             <StackPane prefHeight="150.0" prefWidth="200.0" GridPane.columnIndex="4">
                <children>
                   <Pane fx:id="pane5" prefHeight="200.0" prefWidth="200.0" />
-                  <ImageView fx:id="item5" onAction="#useItem" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="item5" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
             <StackPane prefHeight="150.0" prefWidth="200.0">
                <children>
                   <Pane fx:id="pane1" prefHeight="200.0" prefWidth="200.0" />
-                  <ImageView fx:id="item1" onAction="#useItem" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="item1" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
          </children>

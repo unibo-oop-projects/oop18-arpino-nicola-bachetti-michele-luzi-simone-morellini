@@ -9,11 +9,11 @@ import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.controller.HudController;
-import tmw.controller.HudControllerImpl;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.entities.EntityController;
+import tmw.controller.hud.HudController;
+import tmw.controller.hud.HudControllerImpl;
 import tmw.model.GameFactory;
 import tmw.model.entities.Enemy;
 import tmw.model.world.AbstractWorld;
@@ -33,7 +33,7 @@ public class WorldControllerImpl implements WorldController{
 	private HudController hudController;
 	private CameraController cameraController;
 	private Optional<WorldInitializer> initializer = Optional.empty();
-	private List<EntityController> entitiesLoaded = new ArrayList<EntityController>();
+	private List<EntityController> entitiesLoaded = new ArrayList<>();
 	private List<EntityController> bullets = new ArrayList<EntityController>();
 	
 	/**
