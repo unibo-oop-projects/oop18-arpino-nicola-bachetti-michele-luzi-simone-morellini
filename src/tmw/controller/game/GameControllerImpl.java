@@ -19,9 +19,6 @@ public class GameControllerImpl implements GameController, Runnable{
 	@Override
 	public void stop() {
 		this.isAlive = false;
-//		new GameOverController().start();
-//		view.exit();
-			
 	}
 
 	@Override
@@ -52,7 +49,7 @@ public class GameControllerImpl implements GameController, Runnable{
 				e.printStackTrace();
 			}
 			
-			//System.out.printf("FPS: %f\n", 1/elapsedTime);
+			System.out.printf("FPS: %f\n", 1/elapsedTime);
 		}
 		
 	}

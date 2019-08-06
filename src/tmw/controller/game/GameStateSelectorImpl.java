@@ -1,13 +1,12 @@
 package tmw.controller.game;
-//package tmw.controller;
-//
-//import javafx.scene.Scene;
-//import tmw.common.GameStatesList;
-//import tmw.view.MainView;
-//import static tmw.common.GameStatesList.*;
-//
-//public class GameStateSelectorImpl implements GameStateSelector{
-//	
+
+import javafx.scene.Scene;
+import tmw.common.GameStatesList;
+import tmw.view.MainView;
+import static tmw.common.GameStatesList.*;
+
+public class GameStateSelectorImpl implements GameStateSelector{
+	
 //	/**
 //	 * GameSceneSelector implementation class
 //	 * 
@@ -94,4 +93,4 @@ package tmw.controller.game;
 //		return this.scene;
 //	};
 //	
-//}
+}

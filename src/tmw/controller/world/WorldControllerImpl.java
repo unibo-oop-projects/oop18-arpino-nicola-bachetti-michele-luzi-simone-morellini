@@ -58,7 +58,7 @@ public class WorldControllerImpl implements WorldController{
 			this.initializer.get().execute(getGameWorld());
 			this.hudController = new HudControllerImpl();
 			this.levelView.setHud(this.hudController.getHud());
-			this.cameraController = new CameraControllerImpl(levelView.getCamera(),this.levelView.getHud(), new Dimension2D(800, 600));
+			this.cameraController = new CameraControllerImpl(levelView.getCamera(),this.levelView.getHud(), this.levelView.getGameRes());
 			
 		}	
 	}
@@ -94,6 +94,9 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public void updateEntities(double dt) {
+		bullets.forEach(b->{
+			b.update();
+		});
 		entitiesLoaded.forEach(e->{
 			e.update(); 
 		});
@@ -111,6 +114,10 @@ public class WorldControllerImpl implements WorldController{
 			@Override
 			public void run() {
 				levelView.resetViewStack();
+				cameraController.followEntiy(entitiesLoaded.get(0).getEntity().getCurrentPos());
+				bullets.forEach(b->{
+					b.draw();
+				});
 				entitiesLoaded.forEach(e->{
 					e.draw();
 				});
@@ -150,7 +157,7 @@ public class WorldControllerImpl implements WorldController{
 	@Override
 	public void addBullet(BulletController blt) {
 		this.bullets.add(blt);
-		System.out.println("aggiungo proiettile");
+		this.getGameWorld().insertBullet((BulletEntity) blt.getEntity());
 	}
 
 	@Override
