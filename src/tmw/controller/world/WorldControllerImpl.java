@@ -1,13 +1,16 @@
 package tmw.controller.world;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Observable;
 import java.util.Optional;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.application.Platform;
-import javafx.geometry.Dimension2D;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
+import tmw.common.EntityDirection;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraController;
@@ -36,8 +39,10 @@ public class WorldControllerImpl implements WorldController{
 	private HudController hudController;
 	private CameraController cameraController;
 	private Optional<WorldInitializer> initializer = Optional.empty();
-	private List<EntityController> entitiesLoaded = new ArrayList<>();
-	private List<EntityController> bullets = new ArrayList<EntityController>();
+	private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
+	private CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
+	
+	private int i = 0;
 	
 	/**
 	 * Public constructor
@@ -94,7 +99,8 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public void updateEntities(double dt) {
-		bullets.forEach(b->{
+		this.getGameWorld().getPlayer().get().setPos(new P2d(i, 200));
+		this.bullets.forEach(b->{
 			b.update();
 		});
 		entitiesLoaded.forEach(e->{
@@ -104,6 +110,9 @@ public class WorldControllerImpl implements WorldController{
 		bullets.forEach(x -> {;
 			x.update();
 		});
+		
+		i++;
+		System.out.println(getGameWorld().getPlayer().get().getCurrentPos());
 	}
 
 	@Override
@@ -114,7 +123,8 @@ public class WorldControllerImpl implements WorldController{
 			@Override
 			public void run() {
 				levelView.resetViewStack();
-				cameraController.followEntiy(entitiesLoaded.get(0).getEntity().getCurrentPos());
+				getView().render(getGameWorld().getPlayer().get(), EntityDirection.GOING_DOWN, getGameWorld().getPlayer().get().getBoundary());
+				cameraController.followEntiy(getGameWorld().getPlayer().get().getCurrentPos());
 				bullets.forEach(b->{
 					b.draw();
 				});

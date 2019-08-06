@@ -85,8 +85,6 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 	public void removeBullet(BulletEntity Bullet) {
 		if (this.bullets.contains(Bullet)) {
 			this.bullets.remove(Bullet);
-			setChanged();
-			notifyObservers(WorldEvents.BULLET_HIT);
 		}
 	}
 
