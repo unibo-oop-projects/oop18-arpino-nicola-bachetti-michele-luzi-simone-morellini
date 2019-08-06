@@ -28,9 +28,9 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 	
 	@Override
 	public boolean intersect(GameEntity entity) {
-		// TODO Auto-generated method stub
 		if(super.intersect(entity)) {
 			this.destroy();
+			entity.takeDamage(damage);
 			return true;
 		}
 		
@@ -39,13 +39,11 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 
 	@Override
 	public void update(final P2d newPosition) {
-		// TODO Auto-generated method stub
 		this.setPos(newPosition);
 	}
 
 	@Override
 	public int getDamage() {
-		// TODO Auto-generated method stub
 		return this.damage;
 	}
 
