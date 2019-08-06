@@ -9,10 +9,11 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
 	
 	private final static int DEFAULT_HP_ABBRACCIO = 60;
 	private final static double DIMENSION_PROPORTION_ABBRACCIO= 0.04;
-	private final static int SCORE = 200; 
+	private final static double STANDARD_SPEED_ABBRACCIO = 2;
+	private final static int SCORE = 200;
 
 	public AbbraccioEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
-		super(Type.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, 
+		super(Type.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, STANDARD_SPEED_ABBRACCIO, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_ABBRACCIO));
 	}

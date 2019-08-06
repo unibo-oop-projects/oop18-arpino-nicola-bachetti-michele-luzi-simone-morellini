@@ -101,14 +101,14 @@ public class WorldControllerImpl implements WorldController{
 	public void updateEntities(double dt) {
 		this.getGameWorld().getPlayer().get().setPos(new P2d(i, 200));
 		this.bullets.forEach(b->{
-			b.update();
+			b.update(dt);
 		});
 		entitiesLoaded.forEach(e->{
-			e.update(); 
+			e.update(dt); 
 		});
 		
 		bullets.forEach(x -> {;
-			x.update();
+			x.update(dt);
 		});
 		
 		i++;

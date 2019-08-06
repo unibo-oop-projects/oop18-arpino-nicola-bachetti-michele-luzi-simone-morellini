@@ -11,13 +11,14 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
 	private final static int TIME_TO_SHOOT = 60;
 	private final static double DIMENSION_PROPORTION_BOSS = 0.08;
 	private final static int DEFAULT_RELOAD_TIME = 2;
+	private final static double STANDARD_SPEED_BOSS = 0.5;
 	private final static int SCORE = 1000;
 	
 	private int timeToShoot;
 	private int reloadTime;
 	
 	public BossEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
-		super(Type.BOSS, pos, vel, DEFAULT_HP_BOSS, 
+		super(Type.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS,
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_BOSS));
 		
@@ -27,26 +28,22 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
 
 	@Override
 	public void update(P2d newPosition) {
-		// TODO Auto-generated method stub
 		this.setPos(newPosition);
 		this.timeToShoot -= this.reloadTime;
 	}
 
 	@Override
 	public boolean readyToShoot() {
-		// TODO Auto-generated method stub
 		return this.timeToShoot < 0;
 	}
 
 	@Override
 	public void shoot() {
-		// TODO Auto-generated method stub
 		this.timeToShoot = TIME_TO_SHOOT;
 	}
 
 	@Override
 	public int getScore() {
-		// TODO Auto-generated method stub
 		return SCORE;
 	}
 

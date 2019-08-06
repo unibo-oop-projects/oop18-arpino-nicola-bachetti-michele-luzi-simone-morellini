@@ -1,5 +1,7 @@
 package tmw.model;
 
+import com.sun.corba.se.impl.ior.GenericTaggedComponent;
+
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import tmw.common.*;
@@ -11,18 +13,22 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	private V2d vel;
 	private final Dimension2D dimension;
 	protected int hp;
+	protected double speed;
+	
+	//FINIRE L'IMPLEMENTAZIONE DI SPEED
 	
 	//Componente input
 	//Componente grafica
 	//Componente fisica????
 	
-	public AbstractGameEntity(Type type, P2d pos, V2d vel, int hp, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
+	public AbstractGameEntity(Type type, P2d pos, V2d vel, int hp, double speed, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
 		// TODO Auto-generated constructor stub
 		this.type = type;
 		this.pos = pos;
 		this.vel = vel;
 		this.hp = hp;
 		this.dimension = dimension;
+		this.speed = speed;
 		//altri componenti
 	}
 	
@@ -42,6 +48,16 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
+	public void setSpeed(double newSpeed) {
+		this.speed = newSpeed;
+	}
+	
+	@Override
+	public double getSpeed() {
+		return this.speed;
+	}
+	
+	@Override
 	public Rectangle2D getBoundary(){	
 		return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getHeight());
 	}
@@ -49,6 +65,13 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	@Override
 	public P2d getCurrentPos(){
 		return pos;
+	}
+	
+	@Override
+	public P2d getCentralPosition() {
+		final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
+		final P2d lowerLeftCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
+		return new P2d((upperLeftCorner.getX() + lowerLeftCorner.getX())/2, (upperLeftCorner.getY() + lowerLeftCorner.getY())/2);
 	}
 	
 	@Override

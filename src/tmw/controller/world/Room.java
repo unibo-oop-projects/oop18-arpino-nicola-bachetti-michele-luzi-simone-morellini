@@ -42,8 +42,8 @@ public class Room implements WorldDispenser{
 	}
 	
 	private void createEntities() {
-
 		this.entities.add(new AbbraccioController(worldController, new P2d(0,0)));
+		this.entities.add(new AbbraccioController(worldController, new P2d(500,0)));
 		this.equipments.put(new EquipmentImpl(EquipmentType.COFFEE, null), new P2d(200, 200));
 		for(int i=0; i<1; i++) {
 			this.entities.add(new StelleController(worldController, new P2d(i,i)));

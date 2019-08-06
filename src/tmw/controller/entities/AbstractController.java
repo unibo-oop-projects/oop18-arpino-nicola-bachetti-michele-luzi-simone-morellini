@@ -59,6 +59,6 @@ public abstract class AbstractController implements EntityController {
 	public abstract void delete();
 
 	@Override
-	public abstract void update();
+	public abstract void update(double dt);
 
 }

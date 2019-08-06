@@ -13,9 +13,9 @@ public class StelleController extends AbstractController implements EnemyControl
 	}
 
 	@Override
-	public void update() {
+	public void update(double dt) {
 		this.worldController.getGameWorld().getPlayer().ifPresent(x -> {
-			this.entity.setVel(new V2d(this.entity.getCurrentPos(), x.getCurrentPos()).getNormalized());
+			this.entity.setVel(new V2d(this.entity.getCurrentPos(), x.getCentralPosition()).getNormalized());
 			this.entity.update(this.entity.getCurrentPos());
 		});
 		
@@ -38,7 +38,7 @@ public class StelleController extends AbstractController implements EnemyControl
 	@Override
 	public void shoot() {
 		this.entity.shoot();
-		this.worldController.addBullet(new BulletController(this.worldController, this.entity.getCurrentPos(), this.entity.getCurrentVel()));
+		this.worldController.addBullet(new BulletController(this.worldController, this.entity.getCentralPosition(), this.entity.getCurrentVel()));
 	}
 
 }

@@ -23,6 +23,10 @@ public interface GameEntity {
 	
 	void setVel(V2d vel);
 	
+	void setSpeed(double newSpeed);
+	
+	double getSpeed();
+	
 	void takeDamage(int damage);
 	
 	boolean isAlive();
@@ -30,6 +34,8 @@ public interface GameEntity {
 	Rectangle2D getBoundary();
 	
 	P2d getCurrentPos();
+	
+	P2d getCentralPosition();
 	
 	Dimension2D getDimension();
 	
