@@ -1,5 +1,7 @@
 package tmw.model;
 
+import com.sun.corba.se.impl.ior.GenericTaggedComponent;
+
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import tmw.common.*;
@@ -63,6 +65,13 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	@Override
 	public P2d getCurrentPos(){
 		return pos;
+	}
+	
+	@Override
+	public P2d getCentralPosition() {
+		final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
+		final P2d lowerLeftCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
+		return new P2d((upperLeftCorner.getX() + lowerLeftCorner.getX())/2, (upperLeftCorner.getY() + lowerLeftCorner.getY())/2);
 	}
 	
 	@Override

@@ -35,6 +35,8 @@ public interface GameEntity {
 	
 	P2d getCurrentPos();
 	
+	P2d getCentralPosition();
+	
 	Dimension2D getDimension();
 	
 	V2d getCurrentVel();

@@ -27,13 +27,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 		this.reloadTime = DEFAULT_RELOAD_TIME;
 		this.damage = DEFAULT_DAMAGE;
 	}
-	
-	public synchronized P2d getCentralPoint() {
-		final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
-		final P2d lowerLeftCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
-		return new P2d((upperLeftCorner.getX() + lowerLeftCorner.getX())/2, (upperLeftCorner.getY() + lowerLeftCorner.getY())/2);
-	}
-	
+		
 	@Override
 	public void shoot() {
 		if(this.readyToShoot()) {

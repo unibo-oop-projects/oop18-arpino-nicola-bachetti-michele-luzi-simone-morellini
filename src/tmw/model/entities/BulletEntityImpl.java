@@ -11,7 +11,7 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 	private final static int DEFAULT_LIFE_BULLET = 1;
 	private final static double DIMENSION_PROPORTIONS_BULLET = 0.003;
 	private final static int DEFAULT_DAMAGE = 20;
-	private final static double STANDARD_SPEED_BULLET = 6;
+	private final static double STANDARD_SPEED_BULLET = 5;
 	
 	private final int damage;
 
