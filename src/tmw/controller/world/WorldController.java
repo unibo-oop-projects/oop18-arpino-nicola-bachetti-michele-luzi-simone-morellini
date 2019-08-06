@@ -6,7 +6,7 @@ import java.util.Observer;
 import javafx.scene.Scene;
 import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
-import tmw.view.level.GameLevelView;
+import tmw.view.level.AbstractLevelView;
 import tmw.model.world.AbstractWorld;
 
 /**
@@ -15,7 +15,7 @@ import tmw.model.world.AbstractWorld;
  * world events by updating view.
  * 
  * @author Nicola Arpino
- * @version 1.1
+ * @version 1.2
  */
 public interface WorldController extends Observer {
 
@@ -100,7 +100,7 @@ public interface WorldController extends Observer {
 	 * Getter for the level view
 	 * @return level view
 	 */
-	GameLevelView getView();
+	AbstractLevelView getView();
 	
 	/**
 	 * Increments score of specific value.
@@ -108,6 +108,12 @@ public interface WorldController extends Observer {
 	 * @param value value to add
 	 */
 	void incrementScore(int value);
-	
+
+	/**
+	 * Getter for current score.
+	 * 
+	 * @return score
+	 */
+	int getActualScore();
 
 }

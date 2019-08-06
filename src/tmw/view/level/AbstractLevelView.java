@@ -2,6 +2,7 @@ package tmw.view.level;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Observable;
 import java.util.Optional;
 
 import javafx.geometry.Dimension2D;
@@ -27,7 +28,7 @@ import tmw.view.MainView;
  * @author Nicola Arpino
  * @version 1.1
  */
-public abstract class AbstractLevelView implements GameLevelView {
+public abstract class AbstractLevelView  extends Observable implements GameLevelView {
 
 	private final Scene scene;
 	private final Canvas canvas;
@@ -47,7 +48,7 @@ public abstract class AbstractLevelView implements GameLevelView {
 		this.gc = this.canvas.getGraphicsContext2D();
 		this.stack.getChildren().addAll(canvas);
 		this.scene.setCamera(camera);
-		fullfilList();
+		listenUserInput();
 
 	}
 
@@ -89,12 +90,17 @@ public abstract class AbstractLevelView implements GameLevelView {
 	public List<CharacterStates> getCommandList() {
 		return this.commandList;
 	}
-
-	private void fullfilList() {
+	
+	
+	/**
+	 * Method to read user input.
+	 */
+	private void listenUserInput() {
 		this.scene.setOnKeyPressed(e -> {
 			switch (e.getCode()) {
 			case LEFT:
 				this.commandList.add(CharacterStates.SHOOT_LEFT);
+				System.out.println("ASDASD");
 				break;
 			case RIGHT:
 				this.commandList.add(CharacterStates.SHOOT_RIGHT);
@@ -131,6 +137,10 @@ public abstract class AbstractLevelView implements GameLevelView {
 				break;
 			case DIGIT5:
 				this.commandList.add(CharacterStates.ITEM5);
+				break;
+			case ENTER:
+				setChanged();
+				notifyObservers(CameraEvents.ZOOM);
 				break;
 
 			default:

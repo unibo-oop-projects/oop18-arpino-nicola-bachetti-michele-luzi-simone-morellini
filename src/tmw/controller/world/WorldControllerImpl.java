@@ -1,14 +1,11 @@
 package tmw.controller.world;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Observable;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.application.Platform;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import tmw.common.EntityDirection;
 import tmw.common.P2d;
@@ -23,19 +20,20 @@ import tmw.model.GameFactory;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.world.AbstractWorld;
-import tmw.view.level.GameLevelView;
+import tmw.view.level.AbstractLevelView;
+import tmw.view.level.CameraEvents;
 
 /**
  * This class implements {@link WorldController}.
  * 
  * @author Nicola Arpino
- * @version 1.1
+ * @version 1.2
  */
 public class WorldControllerImpl implements WorldController{
 	
 	private int score = 0;
 	private final AbstractWorld world;
-	private final GameLevelView levelView;
+	private final AbstractLevelView levelView;
 	private HudController hudController;
 	private CameraController cameraController;
 	private Optional<WorldInitializer> initializer = Optional.empty();
@@ -50,7 +48,7 @@ public class WorldControllerImpl implements WorldController{
 	 * @param world world reference
 	 * @param levelView world view reference
 	 */
-	public WorldControllerImpl(final AbstractWorld world, final GameLevelView levelView) {
+	public WorldControllerImpl(final AbstractWorld world, final AbstractLevelView levelView) {
 		this.world = world;
 		this.levelView = levelView;
 		
@@ -72,6 +70,10 @@ public class WorldControllerImpl implements WorldController{
 	public void update(Observable o, Object arg) {
 		if(arg instanceof Integer) {
 			this.incrementScore(((Integer) arg).intValue());
+		}
+		
+		if(arg.equals(CameraEvents.ZOOM)) {
+			this.cameraController.zoomOnPlayer(0.5);
 		}
 	}
 
@@ -112,7 +114,6 @@ public class WorldControllerImpl implements WorldController{
 		});
 		
 		i++;
-		System.out.println(getGameWorld().getPlayer().get().getCurrentPos());
 	}
 
 	@Override
@@ -154,7 +155,7 @@ public class WorldControllerImpl implements WorldController{
 	}
 
 	@Override
-	public GameLevelView getView() {
+	public AbstractLevelView getView() {
 		return this.levelView;
 	}
 
@@ -176,5 +177,10 @@ public class WorldControllerImpl implements WorldController{
 			this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
 			this.bullets.remove(blt);
 		}
+	}
+
+	@Override
+	public int getActualScore() {
+		return this.score;
 	}
 }

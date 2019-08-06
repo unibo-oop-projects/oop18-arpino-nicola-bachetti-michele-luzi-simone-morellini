@@ -1,15 +1,13 @@
 package tmw.view.level;
 
+import java.util.Observer;
 import java.util.Optional;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import tmw.common.EntityDirection;
-import tmw.controller.hud.HudController;
 import tmw.model.GameEntity;
 
 /**

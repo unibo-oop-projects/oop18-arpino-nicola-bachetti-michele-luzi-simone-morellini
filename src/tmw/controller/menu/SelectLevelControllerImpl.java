@@ -61,6 +61,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		
 		WorldController worldController= new WorldControllerImpl(new LevelOne(new Rectangle(800, 600)),new LevelOneView(mainController.getView()));
 		worldController.getGameWorld().addObserver(worldController);
+		worldController.getView().addObserver(worldController);
 		worldController.getGameWorld().addObserver(this.mainController.getAudioController());
 		worldController.loadRoom(new Room(worldController));
 		worldController.init();
