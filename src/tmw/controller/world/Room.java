@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javafx.geometry.Point2D;
 import tmw.common.P2d;
 import tmw.controller.entities.AbbraccioController;
 import tmw.controller.entities.EntityController;

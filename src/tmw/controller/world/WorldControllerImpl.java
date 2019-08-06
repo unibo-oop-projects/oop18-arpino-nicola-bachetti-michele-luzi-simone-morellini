@@ -114,6 +114,7 @@ public class WorldControllerImpl implements WorldController{
 			@Override
 			public void run() {
 				levelView.resetViewStack();
+				cameraController.followEntiy(entitiesLoaded.get(0).getEntity().getCurrentPos());
 				bullets.forEach(b->{
 					b.draw();
 				});

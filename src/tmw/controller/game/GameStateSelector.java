@@ -1,22 +1,21 @@
 package tmw.controller.game;
-//package tmw.controller;
-//
+
 //import javafx.scene.Scene;
 //import tmw.common.GameStatesList;
-//
-///**
-// * Interface for a gameSelector. This class knows 
-// * gameStates ( such as menu or level one ) and allows to 
-// * select the proper one by switching scene in the mainWiew and
-// * changing the current GameWorld.
-// * 
-// * @author  Nicola Arpino
-// * @version 1.1
-// */
-//
-//
-//public interface GameStateSelector {
-//	
+
+/**
+ * Interface for a gameSelector. This class knows 
+ * gameStates ( such as menu or level one ) and allows to 
+ * select the proper one by switching scene in the mainWiew and
+ * changing the current GameWorld.
+ * 
+ * @author  Nicola Arpino
+ * @version 1.1
+ */
+
+
+public interface GameStateSelector {
+	
 //	/**
 //	 * Allows to change game state to another one
 //	 * 
@@ -33,4 +32,4 @@ package tmw.controller.game;
 //	public GameStatesList getCurrentGameState();
 //	
 //	public Scene getScene();
-//}
+}
