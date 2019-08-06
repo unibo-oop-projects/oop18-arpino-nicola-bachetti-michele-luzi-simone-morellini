@@ -23,6 +23,10 @@ public interface GameEntity {
 	
 	void setVel(V2d vel);
 	
+	void setSpeed(double newSpeed);
+	
+	double getSpeed();
+	
 	void takeDamage(int damage);
 	
 	boolean isAlive();

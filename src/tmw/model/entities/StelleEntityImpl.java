@@ -11,11 +11,12 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 	private final static int TIME_TO_SHOOT = 150;
 	private final static double DIMENSION_PROPORTION_STELLE= 0.04;
 	private final static int SCORE = 100; 
+	private final static double STANDARD_SPEED_STELLE = 0;
 	
 	private int timeToShoot = TIME_TO_SHOOT;
 
 	public StelleEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
-		super(Type.STELLA, pos, vel, DEFAULT_HP_STELLE, 
+		super(Type.STELLA, pos, vel, DEFAULT_HP_STELLE, STANDARD_SPEED_STELLE,
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_STELLE));
 	}

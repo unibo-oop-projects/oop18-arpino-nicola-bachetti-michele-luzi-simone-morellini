@@ -19,13 +19,14 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	//Componente grafica
 	//Componente fisica????
 	
-	public AbstractGameEntity(Type type, P2d pos, V2d vel, int hp, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
+	public AbstractGameEntity(Type type, P2d pos, V2d vel, int hp, double speed, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
 		// TODO Auto-generated constructor stub
 		this.type = type;
 		this.pos = pos;
 		this.vel = vel;
 		this.hp = hp;
 		this.dimension = dimension;
+		this.speed = speed;
 		//altri componenti
 	}
 	
@@ -42,6 +43,16 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	@Override
 	public void setVel(final V2d vel){
 		this.vel = new V2d(vel.getX(), vel.getY());
+	}
+	
+	@Override
+	public void setSpeed(double newSpeed) {
+		this.speed = newSpeed;
+	}
+	
+	@Override
+	public double getSpeed() {
+		return this.speed;
 	}
 	
 	@Override

@@ -37,7 +37,7 @@ public class Room implements WorldDispenser{
 	}
 	
 	private void createEntities() {
-		this.entities.add(new StelleController(worldController, new P2d(0,0)));
+		this.entities.add(new AbbraccioController(worldController, new P2d(0,0)));
 	}
 	
 	@Override
