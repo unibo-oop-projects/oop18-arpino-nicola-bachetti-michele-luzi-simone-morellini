@@ -36,9 +36,10 @@ public class MainViewImpl implements MainView{
 		this.mainStage = anyStage;
 		this.gameResolution = gameViewRes;
 		this.canvas = new Canvas(this.gameResolution.getWidth(), this.gameResolution.getHeight());
+		
 	    this.gc = canvas.getGraphicsContext2D();
 	    mainStage.show();
-	    
+	 
 		mainStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
 			@Override
 			public void handle(WindowEvent event) {

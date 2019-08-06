@@ -35,6 +35,11 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 	private Optional<MilkEntity> player = Optional.empty();
 	private Optional<P2d> playerPosition = Optional.empty();
 
+	/**
+	 * Public constructor
+	 * 
+	 * @param area dimension of game world area 
+	 */
 	public AbstractWorld(final Rectangle area) {
 		this.worldArea = area;
 	}

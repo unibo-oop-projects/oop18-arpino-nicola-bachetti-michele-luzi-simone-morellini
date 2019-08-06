@@ -39,7 +39,6 @@ public class WorldControllerImpl implements WorldController{
 	private Optional<WorldInitializer> initializer = Optional.empty();
 	private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
 	private CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
-	
 	private int i = 0;
 	
 	/**

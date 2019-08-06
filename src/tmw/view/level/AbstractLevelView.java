@@ -48,12 +48,18 @@ public abstract class AbstractLevelView  extends Observable implements GameLevel
 		this.gc = this.canvas.getGraphicsContext2D();
 		this.stack.getChildren().addAll(canvas);
 		this.scene.setCamera(camera);
+		this.stack.setMaxHeight(600);
+		this.stack.setMaxWidth(800);
+		
+		canvas.widthProperty().bind(stack.maxWidthProperty());
+	    canvas.heightProperty().bind(stack.maxHeightProperty());
+	    
 		listenUserInput();
 
 	}
 
 	public void setBackground(Image img) {
-		this.gc.drawImage(img, 0, 0);
+		this.gc.drawImage(img, 0, 0, mainView.getGameResolution().getWidth(), mainView.getGameResolution().getHeight());
 	}
 
 	@Override
