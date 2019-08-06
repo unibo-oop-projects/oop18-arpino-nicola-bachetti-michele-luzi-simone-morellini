@@ -3,6 +3,7 @@ package tmw.model.inventory;
 import java.util.List;
 import java.util.Optional;
 
+import tmw.common.CharacterStates;
 import tmw.model.item.Item;
 
 /**
@@ -36,10 +37,10 @@ public interface Inventory {
      * It will be called when the user decides to use that item.
      * If there is no item in this position an Optional.empty will be returned
      * 
-     * @param index The index of the item
+     * @param index The enum value which represents the index of the item in the inventory
      * @return an optional of the item
      */
-    Optional<Item> getItem(int index);
+    Optional<Item> getItem(CharacterStates index);
 
     /**
      * Returns a list of the inventory's items.
