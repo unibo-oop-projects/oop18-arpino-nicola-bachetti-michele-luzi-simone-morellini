@@ -1,6 +1,5 @@
 package tmw.view;
 
-import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
@@ -15,6 +14,15 @@ import tmw.model.entities.BulletEntity;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.StelleEntityImpl;
 
+/**
+ * This is the main view of the game. Manages game rendering;
+ * for each content that asks to be rendered, this class knows
+ * how to do it. It's the only one class which has access to game
+ * textures.
+ * 
+ * @author Nicola Arpino
+ * @version 1.2
+ */
 
 public class MainViewImpl implements MainView{ 
 	
@@ -34,7 +42,7 @@ public class MainViewImpl implements MainView{
 		mainStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
 			@Override
 			public void handle(WindowEvent event) {
-				Platform.exit();	
+				exit();
 			}
 		});
 	}
@@ -47,7 +55,7 @@ public class MainViewImpl implements MainView{
 
 	@Override
 	public void exit() {
-		Platform.exit();
+		System.exit(0);
 	}
 	
 	private int IndexOfImage(EntityDirection direction) {
@@ -77,7 +85,7 @@ public class MainViewImpl implements MainView{
 		}
 		
 		if(entity instanceof BulletEntity) {
-			this.render(utilities.ImageUtility.getZolletta(), boundary);
+			this.render(utilities.ImageUtility.getEnemyBullet(), boundary);
 		}
 		
 	}

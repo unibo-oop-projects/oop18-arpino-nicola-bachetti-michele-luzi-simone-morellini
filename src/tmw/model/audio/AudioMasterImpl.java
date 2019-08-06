@@ -2,15 +2,13 @@ package tmw.model.audio;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Observable;
-import java.util.Observer;
 import java.util.Optional;
 
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaPlayer.Status;
-import tmw.model.world.WorldEvents;
+
 
 /**
  * AudioMaster implementation class.
@@ -26,7 +24,7 @@ public class AudioMasterImpl implements AudioMaster{
 	private boolean init = false;
 	private static Optional<MediaPlayer> player = Optional.empty();
 	private Optional<Double> currentVolume;
-	private Media defaultTune = new Media(getClass().getClassLoader().getResource("audio/menu.mp3").toExternalForm());
+	//private Media defaultTune = new Media(getClass().getClassLoader().getResource("audio/menu.mp3").toExternalForm());
 	private List<AudioClip> currentSFX = new ArrayList<AudioClip>();
 	
 	public AudioMasterImpl() {

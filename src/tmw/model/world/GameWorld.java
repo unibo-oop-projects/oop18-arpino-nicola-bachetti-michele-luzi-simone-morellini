@@ -1,6 +1,7 @@
 package tmw.model.world;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import javafx.geometry.Point2D;
@@ -11,6 +12,7 @@ import tmw.model.*;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
+import tmw.model.item.AbstractTemporaryItem;
 import tmw.model.item.Item;
 
 /**
@@ -176,5 +178,5 @@ public interface GameWorld {
 	 * 
 	 * @param entities entities with their positions
 	 */
-	void populateWorld(List<EntityController> entities);
+	void populateWorld(List<EntityController> entities, Map<AbstractTemporaryItem, P2d> equipments);
 }

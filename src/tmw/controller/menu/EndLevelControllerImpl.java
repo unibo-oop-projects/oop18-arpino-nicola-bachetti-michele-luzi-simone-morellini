@@ -2,7 +2,6 @@ package tmw.controller.menu;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import tmw.common.GameStatesList;
 import tmw.controller.MainController;
 import tmw.view.menu.EndLevelView;
 

@@ -55,6 +55,9 @@ public class ImageUtility {
 	
 	private final static Image ZOLLETTA = new Image(s+"zolletta.png");
 	
+	private final static Image COFFE = new Image(s+"coffe.png");
+	
+	private final static Image ENEMY_BULLET = new Image(s+"enemy_bullet.png");
 	
 	private ImageUtility() {}
 	
@@ -65,6 +68,24 @@ public class ImageUtility {
 	 */
 	public static Image getZucchero() {
 		return ZUCCHERO;
+	}
+	
+	/**
+	 * Get enemy bullet image
+	 * 
+	 * @return enemy bullet image
+	 */
+	public static Image getEnemyBullet() {
+		return ENEMY_BULLET;
+	}
+	
+	/**
+	 * Get the image for coffe
+	 * 
+	 * @return
+	 */
+	public static Image getCoffe() {
+		return COFFE;
 	}
 	
 	/**
@@ -120,6 +141,7 @@ public class ImageUtility {
 	public static List<Image> getGoccioleImages() {
 		return GOCCIOLA_IMAGES;
 	}
+	
 //
 //	/**
 //	 * Get the Images for the Boss

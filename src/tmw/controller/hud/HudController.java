@@ -4,7 +4,6 @@ import java.util.List;
 
 import javafx.scene.Parent;
 import tmw.model.item.Item;
-import tmw.view.hud.HudView;
 
 /**
  * Interface that handle the HUD

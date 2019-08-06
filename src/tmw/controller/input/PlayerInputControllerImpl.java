@@ -3,12 +3,8 @@ package tmw.controller.input;
 
 import java.util.List;
 
-import javafx.geometry.Point2D;
 import tmw.common.CharacterStates;
-import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.controller.world.WorldController;
-import tmw.model.entities.MilkEntity;
 import tmw.view.level.AbstractLevelView;
 
 public class PlayerInputControllerImpl implements PlayerInputController{

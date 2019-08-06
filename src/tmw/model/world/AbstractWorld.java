@@ -15,6 +15,7 @@ import tmw.model.GameEntity;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
+import tmw.model.item.AbstractTemporaryItem;
 import tmw.model.item.Item;
 
 /**
@@ -163,8 +164,12 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 	}
 
 	@Override
-	public void populateWorld(List<EntityController> entities) {
+	public void populateWorld(List<EntityController> entities, Map<AbstractTemporaryItem, P2d> equipments) {
 		entities.forEach((c) -> {
+			
+			equipments.forEach((e,p)->{
+				this.wolrdItems.put(e,p);
+			});
 
 			if (c.getEntity() instanceof Enemy) {
 				this.insertEnemy((Enemy)c.getEntity());
@@ -173,7 +178,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 			if (c.getEntity() instanceof MilkEntity) {
 				this.insertPlayer((MilkEntity)c.getEntity());
 			}
-
+			
 		});
 	}
 }

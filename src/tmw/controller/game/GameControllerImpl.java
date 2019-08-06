@@ -19,9 +19,6 @@ public class GameControllerImpl implements GameController, Runnable{
 	@Override
 	public void stop() {
 		this.isAlive = false;
-//		new GameOverController().start();
-//		view.exit();
-			
 	}
 
 	@Override

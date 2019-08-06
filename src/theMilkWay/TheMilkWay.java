@@ -2,13 +2,8 @@ package theMilkWay;
 
 import javafx.application.Application;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import javafx.stage.Stage;
-import tmw.common.V2d;
 import tmw.controller.MainControllerImpl;
-import tmw.model.entities.BulletEntity;
-import tmw.model.entities.BulletEntityImpl;
-import tmw.test.camera.TestViewCamera;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {
@@ -22,11 +17,8 @@ public class TheMilkWay extends Application {
 		
 		//utilities.ImageUtility.getAbbraccioImages().stream().forEach(x -> System.out.println(x.toString()));
 		
-		
-		
-
 		//devAle 
-		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
+		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(1200, 600));
 		new MainControllerImpl(view).init();
 		
 		/*devSimone
