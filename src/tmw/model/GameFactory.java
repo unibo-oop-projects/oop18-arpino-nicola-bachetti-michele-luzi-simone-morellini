@@ -29,8 +29,9 @@ public class GameFactory {
 		return new BulletEntityImpl(pos, vel, fieldSize);
 	}
 	
-	public GameEntity createPersonalizedBullet(Type type, final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
-		return new  BulletEntityImpl(type, pos, vel, fieldSize, damage);
+
+	public GameEntity createPersonalizedBullet(final Type type,final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
+		return new BulletEntityImpl(type, pos, vel, fieldSize, damage);
 	}
 	
 	/*
