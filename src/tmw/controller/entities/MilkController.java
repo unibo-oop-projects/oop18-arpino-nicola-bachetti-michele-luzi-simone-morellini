@@ -30,6 +30,7 @@ public class MilkController extends AbstractController {
 		
 		case MOVE:
 			//CONTROLLO INTERSECT NUOVA POSIZIONE
+			this.entity.setVel(this.input.getVel());
 			P2d newPosition = this.entity.getCurrentPos().sum(this.entity.getCurrentVel().getNormalized().mul(this.entity.getSpeed()));
 			
 			if(!(newPosition.getX() > this.worldController.getGameWorld().getWorldArea().getWidth() ||
