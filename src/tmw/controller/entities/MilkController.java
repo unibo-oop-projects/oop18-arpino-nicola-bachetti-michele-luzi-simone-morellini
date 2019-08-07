@@ -5,6 +5,7 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.input.PlayerInputController;
 import tmw.controller.world.WorldController;
+import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
 import tmw.model.inventory.InventoryImpl;
@@ -30,6 +31,7 @@ public class MilkController extends AbstractController {
 		
 		case MOVE:
 			//CONTROLLO INTERSECT NUOVA POSIZIONE
+			this.entity.setVel(this.input.getVel());
 			P2d newPosition = this.entity.getCurrentPos().sum(this.entity.getCurrentVel().getNormalized().mul(this.entity.getSpeed()));
 			
 			if(!(newPosition.getX() > this.worldController.getGameWorld().getWorldArea().getWidth() ||
@@ -43,7 +45,7 @@ public class MilkController extends AbstractController {
 			
 		case SHOOT:
 			this.entity.shoot();
-			this.worldController.addBullet(new BulletController(this.worldController, this.entity.getCentralPosition(), this.input.getVel()));
+			this.worldController.addBullet(new PlayerBulletController(this.worldController, this.entity.getCentralPosition(), this.input.getVel(), ((MilkEntity)this.entity).getDamage()));
 		break;
 		
 		case INVENTORY:

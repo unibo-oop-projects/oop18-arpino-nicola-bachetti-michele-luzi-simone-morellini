@@ -15,15 +15,15 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 	
 	private final int damage;
 
-	public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
-		super(Type.BULLET, pos, vel, DEFAULT_LIFE_BULLET, STANDARD_SPEED_BULLET,
+	public BulletEntityImpl(final Type type, final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
+		super(type, pos, vel, DEFAULT_LIFE_BULLET, STANDARD_SPEED_BULLET,
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET, 
 								fieldSize.getHeight() * DIMENSION_PROPORTIONS_BULLET));
 		this.damage = damage;
 	}
 	
 	public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-		this(pos, vel, fieldSize, DEFAULT_DAMAGE);
+		this(Type.BULLET, pos, vel, fieldSize, DEFAULT_DAMAGE);
 	}
 	
 	@Override
