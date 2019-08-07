@@ -13,13 +13,11 @@ import tmw.common.V2d;
  * 
  * @version 1.0
  */
-public interface GameEntity {
+public interface GameEntity extends GameObject {
 	
 	static enum Type { MILK, STELLA, ABBRACCIO, COOKIE, GOCCIOLA, BULLET, PLAYER_BULLET, BOSS }
 	
 	Type getType();
-	
-	void setPos(P2d position);
 	
 	void setVel(V2d vel);
 	
@@ -31,17 +29,7 @@ public interface GameEntity {
 	
 	boolean isAlive();
 	
-	Rectangle2D getBoundary();
-	
-	P2d getCurrentPos();
-	
-	P2d getCentralPosition();
-	
-	Dimension2D getDimension();
-	
 	V2d getCurrentVel();
-	
-	boolean intersect(GameEntity entity);
 	
 	void destroy();
 	

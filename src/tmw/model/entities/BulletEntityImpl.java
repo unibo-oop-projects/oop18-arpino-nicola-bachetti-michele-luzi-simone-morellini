@@ -4,7 +4,6 @@ import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
-import tmw.model.GameEntity;
 
 public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity {
 	
@@ -24,17 +23,6 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 	
 	public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
 		this(Type.BULLET, pos, vel, fieldSize, DEFAULT_DAMAGE);
-	}
-	
-	@Override
-	public boolean intersect(GameEntity entity) {
-		if(super.intersect(entity)) {
-			this.destroy();
-			entity.takeDamage(damage);
-			return true;
-		}
-		
-		return false;
 	}
 
 	@Override

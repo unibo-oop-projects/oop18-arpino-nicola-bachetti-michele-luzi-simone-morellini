@@ -68,8 +68,8 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	@Override
 	public P2d getCentralPosition() {
 		final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
-		final P2d lowerLeftCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
-		return new P2d((upperLeftCorner.getX() + lowerLeftCorner.getX())/2, (upperLeftCorner.getY() + lowerLeftCorner.getY())/2);
+		final P2d lowerRightCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
+		return new P2d((upperLeftCorner.getX() + lowerRightCorner.getX())/2, (upperLeftCorner.getY() + lowerRightCorner.getY())/2);
 	}
 	
 	@Override
@@ -93,7 +93,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public boolean intersect(GameEntity entity) {
+	public boolean intersect(GameObject entity) {
 		return this.getBoundary().intersects(entity.getBoundary());
 	}
 	
