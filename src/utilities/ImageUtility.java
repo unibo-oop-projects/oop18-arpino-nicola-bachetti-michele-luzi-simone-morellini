@@ -59,6 +59,8 @@ public class ImageUtility {
 	
 	private final static Image ENEMY_BULLET = new Image(s+"enemy_bullet.png");
 	
+	private final static Image PLAYER_BULLET = new Image(s+"player_bullet.png");
+	
 	private ImageUtility() {}
 	
 	/**
@@ -77,6 +79,10 @@ public class ImageUtility {
 	 */
 	public static Image getEnemyBullet() {
 		return ENEMY_BULLET;
+	}
+	
+	public static Image getPlayerBullet() {
+		return PLAYER_BULLET;
 	}
 	
 	/**

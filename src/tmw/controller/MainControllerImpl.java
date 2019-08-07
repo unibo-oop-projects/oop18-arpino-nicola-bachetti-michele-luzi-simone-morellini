@@ -25,7 +25,7 @@ public class MainControllerImpl implements MainController {
 		this.audioController = new AudioControllerImpl();
 		this.stageController = new StageControllerImpl(this.mainView.getStage());
 		this.menu = new MenuControllerImpl(this.stageController, this);
-		this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false);
+		this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), true, false, false);
 	}
 	
 	@Override

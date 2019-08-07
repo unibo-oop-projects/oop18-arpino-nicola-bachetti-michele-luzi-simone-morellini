@@ -84,6 +84,8 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 	public void insertBullet(BulletEntity Bullet) {
 		if (checkInBounds(Bullet))
 			this.bullets.add(Bullet);
+			setChanged();
+			notifyObservers(WorldEvents.SHOOT);
 	}
 
 	@Override

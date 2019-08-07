@@ -27,5 +27,11 @@ public interface PlayerInputController {
 	 * @return the exact item
 	 */
 	CharacterStates getItem();
+	
+	/**
+	 * Allows to say that last command
+	 * has been processed.
+	 */
+	void cleanCommand();
 
 }

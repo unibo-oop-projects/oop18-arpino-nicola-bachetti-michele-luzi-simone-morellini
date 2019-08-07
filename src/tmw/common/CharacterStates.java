@@ -32,6 +32,8 @@ public enum CharacterStates {
 	
 	SHOOT,
 	
-	INVENTORY;
+	INVENTORY,
+	
+	EMPTY_COMMAND;
 
 }

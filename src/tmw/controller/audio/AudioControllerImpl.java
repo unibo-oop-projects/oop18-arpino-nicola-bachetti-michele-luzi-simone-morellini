@@ -71,6 +71,11 @@ public class AudioControllerImpl implements AudioController{
 		if(arg.equals(WorldEvents.PLAYER_DEATH)) {
 			this.getAudio().playSFX(AudioSfx.PLAYER_DEATH);
 		}
+		
+		if(arg.equals(WorldEvents.SHOOT)) {
+			this.getAudio().playSFX(AudioSfx.SHOOT);
+		}
+		
 	}
 	
 }

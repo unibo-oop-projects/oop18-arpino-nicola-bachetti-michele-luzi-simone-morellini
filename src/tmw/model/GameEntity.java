@@ -15,9 +15,9 @@ import tmw.common.V2d;
  */
 public interface GameEntity extends GameObject {
 	
-	static enum Type { MILK, STELLA, ABBRACCIO, COOKIE, GOCCIOLA, BULLET, PLAYER_BULLET, BOSS }
+	public static enum GameEntityType { MILK, STELLA, ABBRACCIO, COOKIE, GOCCIOLA, BULLET, PLAYER_BULLET, BOSS }
 	
-	Type getType();
+	GameEntityType getType();
 	
 	void setVel(V2d vel);
 	
