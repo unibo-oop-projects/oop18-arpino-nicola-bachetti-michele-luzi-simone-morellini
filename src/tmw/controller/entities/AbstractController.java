@@ -29,17 +29,17 @@ public abstract class AbstractController implements EntityController {
 			if(vx >= Math.abs(vy)) {
 				dir = GOING_RIGHT;
 			} else if (vy > 0){
-				dir = GOING_UP;
-			} else {
 				dir = GOING_DOWN;
+			} else {
+				dir = GOING_UP;
 			}
 		} else {
 			if(Math.abs(vx) >= Math.abs(vy)) {
 				dir = GOING_LEFT;
 			} else if (vy > 0){
-				dir = GOING_UP;
-			} else {
 				dir = GOING_DOWN;
+			} else {
+				dir = GOING_UP;
 			}
 		}
 		

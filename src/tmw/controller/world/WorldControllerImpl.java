@@ -14,11 +14,15 @@ import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
+import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
+import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.model.GameFactory;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
+import tmw.model.entities.MilkEntity;
+import tmw.model.inventory.InventoryImpl;
 import tmw.model.world.AbstractWorld;
 import tmw.view.level.AbstractLevelView;
 import tmw.view.level.CameraEvents;
@@ -36,10 +40,10 @@ public class WorldControllerImpl implements WorldController{
 	private final AbstractLevelView levelView;
 	private HudController hudController;
 	private CameraController cameraController;
+	private MilkController playerController;
 	private Optional<WorldInitializer> initializer = Optional.empty();
 	private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
 	private CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
-	private int i = 0;
 	
 	/**
 	 * Public constructor
@@ -88,7 +92,8 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public void createPlayer() {
-		this.world.insertPlayer(GameFactory.getInstance().createMilk(new P2d(400, 300), new V2d(0, 0), this.getView().getGameRes()));
+		this.playerController = new MilkController(this, new P2d(100, 100), new PlayerInputControllerImpl(getView()), new InventoryImpl());
+		this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
 	}
 
 	@Override
@@ -100,7 +105,7 @@ public class WorldControllerImpl implements WorldController{
 
 	@Override
 	public void updateEntities(double dt) {
-		this.getGameWorld().getPlayer().get().setPos(new P2d(i, 200));
+		this.playerController.update(dt);
 		this.bullets.forEach(b->{
 			b.update(dt);
 		});
@@ -111,8 +116,6 @@ public class WorldControllerImpl implements WorldController{
 		bullets.forEach(x -> {;
 			x.update(dt);
 		});
-		
-		i++;
 	}
 
 	@Override
@@ -123,7 +126,7 @@ public class WorldControllerImpl implements WorldController{
 			@Override
 			public void run() {
 				levelView.resetViewStack();
-				getView().render(getGameWorld().getPlayer().get(), EntityDirection.GOING_DOWN, getGameWorld().getPlayer().get().getBoundary());
+				playerController.draw();
 				cameraController.followEntiy(getGameWorld().getPlayer().get().getCurrentPos());
 				bullets.forEach(b->{
 					b.draw();

@@ -26,13 +26,16 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 	
 	@Override
 	public CharacterStates update() {
-		final CharacterStates state = commandList.get(0);
+		final CharacterStates state = commandList.isEmpty() ? CharacterStates.EMPTY_COMMAND : commandList.get(0);
+		if(state!= CharacterStates.EMPTY_COMMAND) {
+			this.commandList.remove(0);
+		}
 			switch (state) {
 			case MOVE_UP:
-				this.vel = new V2d(0 , 1);
+				this.vel = new V2d(0 , -1);
 				return CharacterStates.MOVE;
 			case MOVE_DOWN:
-				this.vel = new V2d(0 , -1);
+				this.vel = new V2d(0 , 1);
 				return CharacterStates.MOVE;
 			case MOVE_LEFT:
 				this.vel = new V2d(-1 , 0);
@@ -41,10 +44,10 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 				this.vel = new V2d(1 , 0);
 				return CharacterStates.MOVE;
 			case SHOOT_UP:
-				this.vel = new V2d(0 , 1);
+				this.vel = new V2d(0 , -1);
 				return CharacterStates.SHOOT;
 			case SHOOT_DOWN:
-				this.vel = new V2d(0 , -1);
+				this.vel = new V2d(0 , 1);
 				return CharacterStates.SHOOT;
 			case SHOOT_LEFT:
 				this.vel = new V2d(-1 , 0);
@@ -68,7 +71,7 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 				this.item = CharacterStates.ITEM5;
 				return CharacterStates.INVENTORY;
 			default:
-				return null;
+				return CharacterStates.EMPTY_COMMAND;
 			}
 	}
 
@@ -78,10 +81,17 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 	}
 
 
-
 	@Override
 	public CharacterStates getItem() {
 		return this.item;
+	}
+
+
+	@Override
+	public void cleanCommand() {
+		if(!this.commandList.isEmpty()) {
+			this.commandList.remove(0);
+		}
 	}
 
 }
