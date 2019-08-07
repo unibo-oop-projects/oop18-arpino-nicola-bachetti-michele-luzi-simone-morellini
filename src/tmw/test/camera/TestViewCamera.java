@@ -1,44 +1,41 @@
 package tmw.test.camera;
 
-import java.io.File;
+
 import java.util.Optional;
 
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
-import javafx.geometry.Rectangle2D;
+
 import javafx.scene.Camera;
-import javafx.scene.Group;
+
 import javafx.scene.ParallelCamera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Label;
-import javafx.scene.effect.BlendMode;
+
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
+
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.transform.Scale;
+
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.hud.HudControllerImpl;
-import tmw.model.GameEntity;
+
 import tmw.model.GameFactory;
-import tmw.model.GameModelImpl;
+
 import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
 import tmw.model.world.LevelOne;
-import tmw.view.MainViewImpl;
-import tmw.view.hud.HudView;
+import utilities.ImageUtility;
+
 
 /**
  * This class is a simple view in which there is a camera.
@@ -60,7 +57,7 @@ public class TestViewCamera {
 	private final StackPane stack;
 	private final GameWorld world;
 	private MilkEntity player;
-	private Image back; 
+	private Image back = new Image("background/simple.jpg");
 	
 	
 	//HUD
@@ -171,11 +168,5 @@ public class TestViewCamera {
 		    	this.camera.setLayoutX(((1 - scaleFactor) * 0.5 * mainStage.getWidth()));
 		    	this.camera.setLayoutY(((1 - scaleFactor) * 0.5 * mainStage.getHeight()));
 		    }});
-		
-		
-		mainStage.heightProperty()
-		.addListener( l ->{
-			
-		});
 	}
 }

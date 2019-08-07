@@ -1,7 +1,5 @@
 package tmw.model;
 
-import com.sun.corba.se.impl.ior.GenericTaggedComponent;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import tmw.common.*;

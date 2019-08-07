@@ -35,6 +35,11 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 	private Optional<MilkEntity> player = Optional.empty();
 	private Optional<P2d> playerPosition = Optional.empty();
 
+	/**
+	 * Public constructor
+	 * 
+	 * @param area dimension of game world area 
+	 */
 	public AbstractWorld(final Rectangle area) {
 		this.worldArea = area;
 	}
@@ -85,8 +90,6 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 	public void removeBullet(BulletEntity Bullet) {
 		if (this.bullets.contains(Bullet)) {
 			this.bullets.remove(Bullet);
-			setChanged();
-			notifyObservers(WorldEvents.BULLET_HIT);
 		}
 	}
 

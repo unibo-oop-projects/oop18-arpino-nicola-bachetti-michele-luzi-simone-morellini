@@ -4,11 +4,16 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.BulletEntityImpl;
+import tmw.model.GameEntity.Type;
 
 public class BulletController extends AbstractController {
 
 	public BulletController(final WorldController worldController, final P2d pos, final V2d vel) {
 		super(worldController, new BulletEntityImpl(pos, vel, worldController.getView().getGameRes()));
+	}
+	
+	public BulletController(final WorldController worldController, final P2d pos, final V2d vel, final int damage) {
+		super(worldController, new BulletEntityImpl(Type.PLAYER_BULLET, pos, vel, worldController.getView().getGameRes(), damage));
 	}
 
 	@Override
