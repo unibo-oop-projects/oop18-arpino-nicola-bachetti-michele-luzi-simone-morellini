@@ -1,6 +1,7 @@
 package tmw.controller.menu;
 
 import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 /**
  * Interface that handle the scene 
@@ -28,5 +29,12 @@ public interface StageController {
 	 * set the scene received as a param
 	 * @param scene
 	 */
-	void setScene(Scene scene);
+	void setScene(final Scene scene);
+	
+	Stage getStage();
+	
+	
+
+	
+	
 }

@@ -1,5 +1,7 @@
 package tmw.controller;
 
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 import tmw.controller.audio.AudioController;
 import tmw.controller.audio.AudioControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;
@@ -15,6 +17,7 @@ public class MainControllerImpl implements MainController {
 	private final StageController stageController;
 	private final MenuControllerImpl menu;
 	private OptionsSettings optionsSettings;
+	private Rectangle2D screenBound = Screen.getPrimary().getVisualBounds();
 	
 	/**
 	 * Public constructor
@@ -58,6 +61,12 @@ public class MainControllerImpl implements MainController {
 	@Override
 	public OptionsSettings getOptionsSettings() {
 		return this.optionsSettings;
+	}
+
+	@Override
+	public Rectangle2D getScreenBound() {
+		// TODO Auto-generated method stub
+		return this.screenBound;
 	}
 
 }

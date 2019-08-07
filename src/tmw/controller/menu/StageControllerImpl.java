@@ -31,10 +31,16 @@ public class StageControllerImpl implements StageController{
 	}
 
 	@Override
-	public void setScene(Scene scene) {
+	public void setScene(final Scene scene) {
 		this.stage.setScene(scene);
 		this.stage.centerOnScreen();
-		
 	}
+
+	@Override
+	public Stage getStage() {
+		return this.stage;
+	}
+
+
 
 }
