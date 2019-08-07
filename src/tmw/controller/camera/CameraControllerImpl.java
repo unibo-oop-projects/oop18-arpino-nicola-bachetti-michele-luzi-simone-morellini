@@ -71,6 +71,7 @@ public class CameraControllerImpl implements CameraController {
     	this.camera.setScaleY(scaleFactor);
     	
     	
+    	
     	this.hud.get().setLayoutX(((1 - scaleFactor) * 0.5 * resolution.getWidth()));
 		this.hud.get().setLayoutY(((1 - scaleFactor) * 0.5 * resolution.getHeight()));
 		this.camera.setLayoutX(((1 - scaleFactor) * 0.5 * resolution.getWidth()));
