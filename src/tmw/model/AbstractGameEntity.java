@@ -6,7 +6,7 @@ import tmw.common.*;
 
 public abstract class AbstractGameEntity implements GameEntity  {
 	
-	private final Type type;
+	private final GameEntityType type;
 	private P2d pos;
 	private V2d vel;
 	private final Dimension2D dimension;
@@ -19,7 +19,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	//Componente grafica
 	//Componente fisica????
 	
-	public AbstractGameEntity(Type type, P2d pos, V2d vel, int hp, double speed, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
+	public AbstractGameEntity(GameEntityType type, P2d pos, V2d vel, int hp, double speed, Dimension2D dimension/*aggiungere le componenti mancanti*/) {
 		// TODO Auto-generated constructor stub
 		this.type = type;
 		this.pos = pos;
@@ -31,7 +31,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public Type getType(){
+	public GameEntityType getType(){
 		return type;
 	}
 	
@@ -67,7 +67,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	
 	@Override
 	public P2d getCentralPosition() {
-		final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
+		final P2d upperLeftCorner = new P2d(this.getCurrentPos().getX(), this.getCurrentPos().getY());
 		final P2d lowerLeftCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
 		return new P2d((upperLeftCorner.getX() + lowerLeftCorner.getX())/2, (upperLeftCorner.getY() + lowerLeftCorner.getY())/2);
 	}

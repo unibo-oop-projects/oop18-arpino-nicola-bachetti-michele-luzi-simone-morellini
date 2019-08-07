@@ -1,6 +1,5 @@
 package tmw.controller.entities;
 
-import javafx.geometry.Dimension2D;
 import tmw.common.CharacterStates;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -17,7 +16,7 @@ public class MilkController extends AbstractController {
 	private final Inventory inventory;
 
 	public MilkController(WorldController worldController, final P2d pos, PlayerInputController input, InventoryImpl inventory) {
-		super(worldController, new MilkEntityImpl(pos, new V2d(0,0), new Dimension2D(32, 32)));
+		super(worldController, new MilkEntityImpl(pos, new V2d(0,0), worldController.getView().getGameRes()));
 		
 		this.input = input;
 		this.inventory = inventory;

@@ -18,7 +18,7 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
 	private int reloadTime;
 	
 	public BossEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
-		super(Type.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS,
+		super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS,
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, 
 								fieldSize.getHeight() * DIMENSION_PROPORTION_BOSS));
 		

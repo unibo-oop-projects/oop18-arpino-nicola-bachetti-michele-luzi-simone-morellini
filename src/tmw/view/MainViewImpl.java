@@ -9,8 +9,8 @@ import javafx.scene.image.Image;
 import javafx.stage.*;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
+import tmw.model.GameEntity.GameEntityType;
 import tmw.model.entities.AbbraccioEntityImpl;
-import tmw.model.entities.BulletEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.entities.StelleEntityImpl;
 
@@ -50,7 +50,7 @@ public class MainViewImpl implements MainView{
 
 	@Override
 	public void render(Image objImage, Rectangle2D box) {
-		this.gc.drawImage(objImage, box.getMinX(), box.getMaxY());
+		this.gc.drawImage(objImage, box.getMaxX(), box.getMaxY(), box.getWidth(), box.getHeight());
 	}
 
 
@@ -74,6 +74,7 @@ public class MainViewImpl implements MainView{
 	public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
 		
 		if(entity instanceof MilkEntityImpl) {
+			System.out.println("Milk: " + entity.getBoundary().toString());
 			this.render(utilities.ImageUtility.getMilkImages().get(this.IndexOfImage(direction)), boundary);
 		}
 		
@@ -85,8 +86,12 @@ public class MainViewImpl implements MainView{
 			this.render(utilities.ImageUtility.getStelleImages().get(this.IndexOfImage(direction)), boundary);
 		}
 		
-		if(entity instanceof BulletEntity) {
+		if(entity.getType().equals(GameEntityType.BULLET)) {
 			this.render(utilities.ImageUtility.getEnemyBullet(), boundary);
+		}
+		
+		if(entity.getType().equals(GameEntityType.PLAYER_BULLET)) {
+			this.render(utilities.ImageUtility.getPlayerBullet(), boundary);
 		}
 		
 	}
