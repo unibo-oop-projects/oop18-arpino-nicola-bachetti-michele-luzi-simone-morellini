@@ -7,9 +7,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.application.Platform;
 import javafx.scene.Scene;
-import tmw.common.EntityDirection;
 import tmw.common.P2d;
-import tmw.common.V2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.entities.BulletController;
@@ -18,7 +16,6 @@ import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
-import tmw.model.GameFactory;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -31,7 +28,7 @@ import tmw.view.level.CameraEvents;
  * This class implements {@link WorldController}.
  * 
  * @author Nicola Arpino
- * @version 1.2
+ * @version 1.3
  */
 public class WorldControllerImpl implements WorldController{
 	

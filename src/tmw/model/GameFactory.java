@@ -3,6 +3,7 @@ package tmw.model;
 import javafx.geometry.Dimension2D;
 
 import tmw.common.*;
+import tmw.model.GameEntity.Type;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.BulletEntityImpl;
 import tmw.model.entities.MilkEntity;
@@ -28,8 +29,8 @@ public class GameFactory {
 		return new BulletEntityImpl(pos, vel, fieldSize);
 	}
 	
-	public GameEntity createPersonalizedBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
-		return new  BulletEntityImpl(pos, vel, fieldSize, damage);
+	public GameEntity createPersonalizedBullet(Type type, final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
+		return new  BulletEntityImpl(type, pos, vel, fieldSize, damage);
 	}
 	
 	/*

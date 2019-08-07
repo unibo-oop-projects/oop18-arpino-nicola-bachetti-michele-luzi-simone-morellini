@@ -1,5 +1,6 @@
 package tmw.controller.entities;
 
+import javafx.geometry.Dimension2D;
 import tmw.common.CharacterStates;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -15,7 +16,7 @@ public class MilkController extends AbstractController {
 	private final Inventory inventory;
 
 	public MilkController(WorldController worldController, final P2d pos, PlayerInputController input, InventoryImpl inventory) {
-		super(worldController, new MilkEntityImpl(pos, new V2d(0,0), worldController.getView().getGameRes()));
+		super(worldController, new MilkEntityImpl(pos, new V2d(0,0), new Dimension2D(32, 32)));
 		
 		this.input = input;
 		this.inventory = inventory;
@@ -30,8 +31,8 @@ public class MilkController extends AbstractController {
 		
 		case MOVE:
 			//CONTROLLO INTERSECT NUOVA POSIZIONE
-			this.entity.setSpeed(5);
-			P2d newPosition = this.entity.getCurrentPos().sum(this.input.getVel().getNormalized().mul(this.entity.getSpeed()));
+			this.entity.setVel(this.input.getVel());
+			P2d newPosition = this.entity.getCurrentPos().sum(this.entity.getCurrentVel().getNormalized().mul(this.entity.getSpeed()));
 			
 			if(!(newPosition.getX() > this.worldController.getGameWorld().getWorldArea().getWidth() ||
 			   newPosition.getY() > this.worldController.getGameWorld().getWorldArea().getHeight() ||
@@ -61,5 +62,4 @@ public class MilkController extends AbstractController {
 	public void delete() {
 		
 	}
-
 }

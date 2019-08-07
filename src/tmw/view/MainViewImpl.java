@@ -11,7 +11,7 @@ import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
 import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.BulletEntity;
-import tmw.model.entities.MilkEntity;
+import tmw.model.entities.MilkEntityImpl;
 import tmw.model.entities.StelleEntityImpl;
 
 /**
@@ -73,7 +73,7 @@ public class MainViewImpl implements MainView{
 	@Override
 	public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
 		
-		if(entity instanceof MilkEntity) {
+		if(entity instanceof MilkEntityImpl) {
 			this.render(utilities.ImageUtility.getMilkImages().get(this.IndexOfImage(direction)), boundary);
 		}
 		

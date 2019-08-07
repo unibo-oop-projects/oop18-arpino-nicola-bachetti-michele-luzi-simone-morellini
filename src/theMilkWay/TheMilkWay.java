@@ -4,7 +4,6 @@ import javafx.application.Application;
 import javafx.geometry.Dimension2D;
 import javafx.stage.Stage;
 import tmw.controller.MainControllerImpl;
-import tmw.test.camera.TestViewCamera;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {
@@ -19,7 +18,7 @@ public class TheMilkWay extends Application {
 		//utilities.ImageUtility.getAbbraccioImages().stream().forEach(x -> System.out.println(x.toString()));
 		
 		//devAle 
-		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(1280, 720));
+		final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
 		new MainControllerImpl(view).init();
 		
 		/*devSimone

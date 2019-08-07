@@ -12,7 +12,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	private final static double DIMENSION_PROPORTION_MILK = 0.04;
 	private final static int DEFAULT_RELOAD_TIME = 2;
 	private final static int DEFAULT_DAMAGE = 20;
-	private final static double STANDARD_SPEED_MILK = 2;
+	private final static double STANDARD_SPEED_MILK = 5;
 	
 	private int timeToShoot;
 	private int reloadTime;
