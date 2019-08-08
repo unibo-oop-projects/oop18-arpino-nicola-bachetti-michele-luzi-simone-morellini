@@ -33,11 +33,10 @@ public class MenuControllerImpl implements MenuController{
 	@Override
 	public void start() {
 		this.stageController.setScene(menuView.getScene());
-		System.out.println(stageController.getStage().fullScreenProperty());
-		
-		if(controller.getOptionsSettings().isFullScreen()) {
-			stageController.getStage().setFullScreen(true);
-		}
+//		use for fullScreen
+//		if(controller.getOptionsSettings().isFullScreen()) {
+//			stageController.getStage().setFullScreen(true);
+//		}
 	}
 
 	@Override

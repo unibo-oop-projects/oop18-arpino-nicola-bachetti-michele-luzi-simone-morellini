@@ -1,6 +1,5 @@
 package tmw.controller;
 
-import javafx.geometry.Rectangle2D;
 import tmw.controller.audio.AudioController;
 import tmw.controller.menu.OptionsSettings;
 import tmw.view.MainView;
@@ -41,6 +40,5 @@ public interface MainController {
 	 */
 	OptionsSettings getOptionsSettings();
 	
-	Rectangle2D getScreenBound();
 	
 }

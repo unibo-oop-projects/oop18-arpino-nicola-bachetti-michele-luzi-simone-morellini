@@ -2,10 +2,8 @@ package tmw.view.menu;
 
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.Screen;
 
 /**
  * Abstract class to implements the features and methods common to all the scenes of the menu

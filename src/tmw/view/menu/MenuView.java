@@ -1,12 +1,7 @@
 package tmw.view.menu;
 
 import java.io.IOException;
-import java.util.LinkedList;
-import java.util.List;
-
 import javafx.fxml.FXMLLoader;
-import tmw.common.CharacterStates;
-import tmw.controller.menu.MenuController;
 import tmw.view.FxmlFiles;
 
 /**

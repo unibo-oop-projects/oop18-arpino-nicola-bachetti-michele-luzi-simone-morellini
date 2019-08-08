@@ -43,10 +43,10 @@ public class OptionControllerImpl implements OptionController{
 	public void start() {
 		this.stageController.setScene(optionView.getScene());
 		resetSettings(currentOptions);
-		if(mainController.getOptionsSettings().isFullScreen()) {
-			
-			this.stageController.getStage().setFullScreen(true);
-		}
+//		use for fullScreen
+//		if(mainController.getOptionsSettings().isFullScreen()) {
+//			this.stageController.getStage().setFullScreen(true);
+//		}
 		
 	}
 
@@ -87,9 +87,8 @@ public class OptionControllerImpl implements OptionController{
 	public void save() {
 		muteVolume();
 		setVolume();
-		fullScreen();
+//		fullScreen();
 		this.currentOptions = new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(), fullScreenCheckBox.isSelected(), volumeSlider.isDisable());
-		System.out.println(stageController.getStage().fullScreenProperty());
 	}
 
 	@Override

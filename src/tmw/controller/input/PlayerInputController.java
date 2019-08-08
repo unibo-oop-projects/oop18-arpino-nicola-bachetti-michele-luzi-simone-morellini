@@ -26,7 +26,7 @@ public interface PlayerInputController {
 	 * return the exact item chosen by the player in the inventory
 	 * @return the exact item
 	 */
-	CharacterStates getItem();
+	int getItem();
 	
 	/**
 	 * Allows to say that last command
