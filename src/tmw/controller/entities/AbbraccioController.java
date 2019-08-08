@@ -13,7 +13,7 @@ public class AbbraccioController extends AbstractController implements EnemyCont
 
 	//POTREBBE SERVIRE NORMALIZZARE
 	@Override
-	public void update(double dt) {
+	public void update(final double dt) {
 		this.worldController.getGameWorld().getPlayer().ifPresent(x -> {
 			this.entity.setVel(new V2d(this.entity.getCurrentPos(), x.getCentralPosition()).getNormalized().mul(this.entity.getSpeed()));
 			this.entity.update(this.entity.getCurrentPos().sum(this.entity.getCurrentVel()));
@@ -32,6 +32,6 @@ public class AbbraccioController extends AbstractController implements EnemyCont
 	}
 
 	@Override
-	public void shoot() {}
+	public void shoot() { }
 
 }

@@ -25,12 +25,12 @@ import tmw.model.item.powerup.*;
  * @author luzzo
  */
 public class TestItem {
-	
-	private final static MilkEntity MILK = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(0, 0));
-	
-	/**
-	 * method to test {@link ConsumableItemType} and {@link ConsumableItemImpl}
-	 */
+
+    private static final MilkEntity MILK = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(0, 0));
+
+    /**
+     * method to test {@link ConsumableItemType} and {@link ConsumableItemImpl}.
+     */
 	@Test
 	public void testConsumable() {
 		Item free = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK, MILK);

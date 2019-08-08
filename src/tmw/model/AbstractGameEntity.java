@@ -31,22 +31,22 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public GameEntityType getType(){
+	public GameEntityType getType() {
 		return type;
 	}
 	
 	@Override
-	public void setPos(final P2d position){
+	public void setPos(final P2d position) {
 		this.pos = new P2d(position.getX(), position.getY());
 	}
 
 	@Override
-	public void setVel(final V2d vel){
+	public void setVel(final V2d vel) {
 		this.vel = new V2d(vel.getX(), vel.getY());
 	}
 	
 	@Override
-	public void setSpeed(double newSpeed) {
+	public void setSpeed(final double newSpeed) {
 		this.speed = newSpeed;
 	}
 	
@@ -56,12 +56,12 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public Rectangle2D getBoundary(){	
+	public Rectangle2D getBoundary() {
 		return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getHeight());
 	}
 	
 	@Override
-	public P2d getCurrentPos(){
+	public P2d getCurrentPos() {
 		return pos;
 	}
 	
@@ -69,11 +69,11 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	public P2d getCentralPosition() {
 		final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
 		final P2d lowerRightCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
-		return new P2d((upperLeftCorner.getX() + lowerRightCorner.getX())/2, (upperLeftCorner.getY() + lowerRightCorner.getY())/2);
+		return new P2d((upperLeftCorner.getX() + lowerRightCorner.getX()) / 2, (upperLeftCorner.getY() + lowerRightCorner.getY()) / 2);
 	}
 	
 	@Override
-	public V2d getCurrentVel(){
+	public V2d getCurrentVel() {
 		return vel;
 	}
 	
@@ -93,7 +93,7 @@ public abstract class AbstractGameEntity implements GameEntity  {
 	}
 	
 	@Override
-	public boolean intersect(GameObject entity) {
+	public boolean intersect(final GameObject entity) {
 		return this.getBoundary().intersects(entity.getBoundary());
 	}
 	
