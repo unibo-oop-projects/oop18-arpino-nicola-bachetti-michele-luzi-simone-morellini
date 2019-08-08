@@ -178,5 +178,5 @@ public interface GameWorld {
 	 * 
 	 * @param entities entities with their positions
 	 */
-	void populateWorld(List<EntityController> entities, Map<AbstractTemporaryItem, P2d> equipments);
+	void populateWorld(List<EntityController> entities, Map<Item, P2d> equipments);
 }
