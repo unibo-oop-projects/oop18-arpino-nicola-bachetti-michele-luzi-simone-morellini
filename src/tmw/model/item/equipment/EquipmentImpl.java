@@ -4,37 +4,36 @@ import tmw.model.entities.MilkEntity;
 import tmw.model.item.AbstractTemporaryItem;
 
 /**
- * A type of item that, when used, increases the damage inflicted by the character of a percentage for a specific period of time.
+ * A type of item that, when used, increases the damage inflicted by the
+ * character of a percentage for a specific period of time.
  * <p>
  * Extension of {@link tmw.model.item.AbstractTemporaryItem}
- * 
- * @author luzzo
  */
-public class EquipmentImpl extends AbstractTemporaryItem{
-	
-	private final EquipmentType type;
+public class EquipmentImpl extends AbstractTemporaryItem {
 
-	/**
-	 * @param type	The type of the equipment where all his information is contained
-	 * @param milk	The model of the milk character
-	 */
-	public EquipmentImpl(EquipmentType type, MilkEntity milk) {
-		super(type.getName(), type.getDescription(), type.getPoints(), milk);
-		this.type=type;
-	}
+    private final EquipmentType type;
 
-	@Override
-	public void activeEffect() {
-		this.milk.setDamage((int) (this.milk.getDefaultDamage()*type.getMultiplier()));
-	}
+    /**
+     * @param type The type of the equipment where all his information is contained
+     * @param milk The model of the milk character
+     */
+    public EquipmentImpl(final EquipmentType type, final MilkEntity milk) {
+        super(type.getName(), type.getDescription(), type.getPoints(), milk);
+        this.type = type;
+    }
 
-	@Override
-	public void cancelEffect() {
-		this.milk.setDefaultDamage();
-	}
+    @Override
+    public final void activeEffect() {
+        this.milk.setDamage((int) (this.milk.getDefaultDamage() * type.getMultiplier()));
+    }
 
-	@Override
-	public int getDuration() {
-		return type.getDuration();
-	}
+    @Override
+    public final void cancelEffect() {
+        this.milk.setDefaultDamage();
+    }
+
+    @Override
+    public final int getDuration() {
+        return type.getDuration();
+    }
 }
