@@ -18,7 +18,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 	public StelleEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
 		super(GameEntityType.STELLA, pos, vel, DEFAULT_HP_STELLE, STANDARD_SPEED_STELLE,
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE, 
-								fieldSize.getHeight() * DIMENSION_PROPORTION_STELLE));
+								fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE));
 	}
 
 	@Override

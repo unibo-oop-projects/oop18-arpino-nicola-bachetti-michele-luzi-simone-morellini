@@ -15,7 +15,7 @@ public class AbbraccioController extends AbstractController implements EnemyCont
 	@Override
 	public void update(final double dt) {
 		this.worldController.getGameWorld().getPlayer().ifPresent(x -> {
-			this.entity.setVel(new V2d(this.entity.getCurrentPos(), x.getCentralPosition()).getNormalized().mul(this.entity.getSpeed()));
+			this.entity.setVel(new V2d(this.entity.getCentralPosition(), x.getCentralPosition()).getNormalized().mul(this.entity.getSpeed()));
 			this.entity.update(this.entity.getCurrentPos().sum(this.entity.getCurrentVel()));
 		});
 	}

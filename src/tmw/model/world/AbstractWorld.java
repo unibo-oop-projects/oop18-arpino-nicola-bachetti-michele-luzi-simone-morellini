@@ -169,7 +169,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld{
 	}
 
 	@Override
-	public void populateWorld(List<EntityController> entities, Map<AbstractTemporaryItem, P2d> equipments) {
+	public void populateWorld(List<EntityController> entities, Map<Item,P2d> equipments) {
 		entities.forEach((c) -> {
 			
 			equipments.forEach((e,p)->{
