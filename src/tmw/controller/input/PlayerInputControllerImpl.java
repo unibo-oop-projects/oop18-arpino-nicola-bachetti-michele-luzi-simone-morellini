@@ -9,8 +9,14 @@ import tmw.view.level.AbstractLevelView;
 
 public class PlayerInputControllerImpl implements PlayerInputController{
 	
+	private static final int FIRST_SLOT_INDEX = 0;
+	private static final int SECOND_SLOT_INDEX = 1;
+	private static final int THIRD_SLOT_INDEX = 2;
+	private static final int FOURTH_SLOT_INDEX = 3;
+	private static final int FIFTH_SLOT_INDEX = 4;
+	
 	private final AbstractLevelView LevelView;
-	private CharacterStates item;
+	private int item;
 	private V2d vel;
 	private final List<CharacterStates> commandList;
 	
@@ -56,19 +62,19 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 				this.vel = new V2d(1 , 0);
 				return CharacterStates.SHOOT;
 			case ITEM1:
-				this.item = CharacterStates.ITEM1;
+				this.item = FIRST_SLOT_INDEX;
 				return CharacterStates.INVENTORY;
 			case ITEM2:
-				this.item = CharacterStates.ITEM2;
+				this.item = SECOND_SLOT_INDEX;
 				return CharacterStates.INVENTORY;
 			case ITEM3:
-				this.item = CharacterStates.ITEM3;
+				this.item = THIRD_SLOT_INDEX;
 				return CharacterStates.INVENTORY;
 			case ITEM4:
-				this.item = CharacterStates.ITEM4;
+				this.item = FOURTH_SLOT_INDEX;
 				return CharacterStates.INVENTORY;
 			case ITEM5:
-				this.item = CharacterStates.ITEM5;
+				this.item = FIFTH_SLOT_INDEX;
 				return CharacterStates.INVENTORY;
 			default:
 				return CharacterStates.EMPTY_COMMAND;
@@ -82,7 +88,7 @@ public class PlayerInputControllerImpl implements PlayerInputController{
 
 
 	@Override
-	public CharacterStates getItem() {
+	public int getItem() {
 		return this.item;
 	}
 

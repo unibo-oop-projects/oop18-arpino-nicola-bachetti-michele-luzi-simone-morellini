@@ -8,10 +8,11 @@ import tmw.controller.MainController;
 import tmw.view.menu.OptionView;
 
 public class OptionControllerImpl implements OptionController{
-
+	
 	private final StageController stageController;
-	private final MainController controller;
+	private final MainController mainController;
 	private final OptionView optionView;
+	private OptionsSettings currentOptions;
 	@FXML
 	private Button saveButton;
 	@FXML
@@ -31,15 +32,21 @@ public class OptionControllerImpl implements OptionController{
 	 */
 	public OptionControllerImpl(StageController stageController, MainController controller) {
 		this.stageController = stageController;
-		this.controller = controller;
+		this.mainController = controller;
 		optionView = new OptionView();
 		optionView.getLoader().setController(this);
 		optionView.initOption();
+		currentOptions = mainController.getOptionsSettings();
 	}
 	
 	@Override
 	public void start() {
 		this.stageController.setScene(optionView.getScene());
+		resetSettings(currentOptions);
+//		use for fullScreen
+//		if(mainController.getOptionsSettings().isFullScreen()) {
+//			this.stageController.getStage().setFullScreen(true);
+//		}
 		
 	}
 
@@ -47,35 +54,46 @@ public class OptionControllerImpl implements OptionController{
 	public void muteVolume() {
 		if(muteCheckBox.isSelected()) {
 			volumeSlider.setDisable(true);
-			controller.getAudioController().muteVolume(true);
+			mainController.getAudioController().muteVolume(true);
+			mainController.getOptionsSettings().setMute(true);
+			mainController.getOptionsSettings().setDisable(true);
 		}else {
 			volumeSlider.setDisable(false);
-			controller.getAudioController().muteVolume(false);
+			mainController.getAudioController().muteVolume(false);
+			mainController.getOptionsSettings().setMute(false);
+			mainController.getOptionsSettings().setDisable(false);
 		}
 	}
 
 	@Override
 	public void fullScreen() {
-		//controller.getView().setFullScreen();
+		if(fullScreenCheckBox.isSelected()) {
+			stageController.getStage().setFullScreen(true);
+			mainController.getOptionsSettings().setFullScreen(true);
+		}else {
+			stageController.getStage().setFullScreen(false);
+			mainController.getOptionsSettings().setFullScreen(false);
+		}
 	}
 
 	@Override
 	public void goBack() {
-		save();
-		new MenuControllerImpl(stageController,controller).start();
-		controller.setOptionsSettings(new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(), fullScreenCheckBox.isSelected(),volumeSlider.isDisable()));
+		new MenuControllerImpl(stageController,mainController).start();
+		mainController.setOptionsSettings(currentOptions);
+		
 	}
 
 	@Override
 	public void save() {
 		muteVolume();
 		setVolume();
-		
+//		fullScreen();
+		this.currentOptions = new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(), fullScreenCheckBox.isSelected(), volumeSlider.isDisable());
 	}
 
 	@Override
 	public void setVolume() {
-		controller.getAudioController().setVolume(volumeSlider.getValue());
+		mainController.getAudioController().setVolume(volumeSlider.getValue());
 	}
 
 	@Override
@@ -84,7 +102,6 @@ public class OptionControllerImpl implements OptionController{
 		muteCheckBox.setSelected(settings.isMute());
 		fullScreenCheckBox.setSelected(settings.isFullScreen());
 		volumeSlider.setDisable(settings.isDisable());
-		
 	}
 
 

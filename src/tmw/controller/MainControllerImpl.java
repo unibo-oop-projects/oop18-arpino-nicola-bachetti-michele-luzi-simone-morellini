@@ -25,12 +25,13 @@ public class MainControllerImpl implements MainController {
 		this.audioController = new AudioControllerImpl();
 		this.stageController = new StageControllerImpl(this.mainView.getStage());
 		this.menu = new MenuControllerImpl(this.stageController, this);
-		this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), true, false, false);
+		this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false);
 	}
 	
 	@Override
 	public void init() {
 		this.audioController.setVolume(optionsSettings.getVolume());
+		this.audioController.muteVolume(this.optionsSettings.isMute());
 		this.menu.start();		
 	}
 
@@ -59,5 +60,6 @@ public class MainControllerImpl implements MainController {
 	public OptionsSettings getOptionsSettings() {
 		return this.optionsSettings;
 	}
+
 
 }

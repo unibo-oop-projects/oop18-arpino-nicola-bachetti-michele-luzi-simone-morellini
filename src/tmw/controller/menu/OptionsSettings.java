@@ -1,5 +1,10 @@
 package tmw.controller.menu;
 
+/**
+ * Class that stores options
+ * @author Alessandra
+ *
+ */
 public class OptionsSettings {
 	
 	private double volume;
@@ -53,5 +58,36 @@ public class OptionsSettings {
 	public boolean isDisable() {
 		return this.isDisable;
 	}
+	
+	/**
+	 * Setter for game volume
+	 * @param volume the volume
+	 */
+	public void setVolume(final double volume) {
+		this.volume = volume;
+	}
 
+	/**
+	 * Setter for mute Option
+	 * @param value true if mute, false otherwise
+	 */
+	public void setMute(final boolean value) {
+		this.isMute = value;
+	}
+	
+	/**
+	 * Setter for full screen option
+	 * @param value value true if is fullScreen, false otherwise
+	 */
+	public void setFullScreen(final boolean value) {
+		this.isFullScreen = value;
+	}
+	
+	/**
+	 * Setter for disable the slider
+	 * @param value true if is disable, false otherwise
+	 */
+	public void setDisable(final boolean value) {
+		this.isDisable = value;
+	}
 }

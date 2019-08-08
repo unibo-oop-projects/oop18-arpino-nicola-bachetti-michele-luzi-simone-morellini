@@ -1,7 +1,6 @@
 package tmw.controller.menu;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import tmw.controller.MainController;
 import tmw.view.menu.MenuView;
@@ -34,6 +33,10 @@ public class MenuControllerImpl implements MenuController{
 	@Override
 	public void start() {
 		this.stageController.setScene(menuView.getScene());
+//		use for fullScreen
+//		if(controller.getOptionsSettings().isFullScreen()) {
+//			stageController.getStage().setFullScreen(true);
+//		}
 	}
 
 	@Override

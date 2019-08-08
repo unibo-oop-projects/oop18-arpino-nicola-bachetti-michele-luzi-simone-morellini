@@ -1,10 +1,5 @@
 package tmw.controller.game;
 
-import javafx.scene.Scene;
-import tmw.common.GameStatesList;
-import tmw.view.MainView;
-import static tmw.common.GameStatesList.*;
-
 public class GameStateSelectorImpl implements GameStateSelector{
 	
 //	/**
