@@ -86,10 +86,12 @@ public enum CharacterStates {
 	 * Value to represent a general shoot
 	 */
 	SHOOT,
-	
+
 	/**
 	 * Value to represent a general request from the inventory
 	 */
-	INVENTORY;
+	INVENTORY,
+	
+	EMPTY_COMMAND;
 
 }

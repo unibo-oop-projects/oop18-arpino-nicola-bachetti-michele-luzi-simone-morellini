@@ -11,137 +11,129 @@ import javafx.scene.image.Image;
  *
  */
 
-public class ImageUtility {
-	
-	private final static String s = "texture/";
-	
-	private final static List<Image> MILK_IMAGES = Arrays.asList(
-			new Image(s+"milk_down.png"),
-			new Image(s+"milk_left.png"),
-			new Image(s+"milk_up.png"),
-			new Image(s+"milk_right.png"));
-	
-	private final static List<Image> ABBRACCIO_IMAGES = Arrays.asList(
-			new Image(s+"abbraccio_down.png"),
-			new Image(s+"abbraccio_left.png"),
-			new Image(s+"abbraccio_up.png"),
-			new Image(s+"abbraccio_right.png"));
-	
-	private final static List<Image> STELLA_IMAGES = Arrays.asList(
-			new Image(s+"pandistelle_down.png"),
-			new Image(s+"pandistelle_left.png"),
-			new Image(s+"pandistelle_up.png"),
-			new Image(s+"pandistelle_right.png"));
-	
-	private final static List<Image> COOKIE_IMAGES = Arrays.asList(
-			new Image(s+"cookie_down.png"),
-			new Image(s+"cookie_left.png"),
-			new Image(s+"cookie_up.png"),
-			new Image(s+"cookie_right.png"));
-	
-	private final static List<Image> GOCCIOLA_IMAGES = Arrays.asList(
-			new Image(s+"gocciola_down.png"),
-			new Image(s+"gocciola_left.png"),
-			new Image(s+"gocciola_up.png"),
-			new Image(s+"gocciola_right.png"));
-	/*
-	private final static List<Image> BOSS_IMAGES = Arrays.asList(
-			new Image(""),
-			new Image(""),
-			new Image(""),
-			new Image(""));*/
-	
-	private final static Image ZUCCHERO = new Image(s+"zucchero.png");
-	
-	private final static Image ZOLLETTA = new Image(s+"zolletta.png");
-	
-	private final static Image COFFE = new Image(s+"coffe.png");
-	
-	private final static Image ENEMY_BULLET = new Image(s+"enemy_bullet.png");
-	
-	private ImageUtility() {}
-	
-	/**
-	 * Get the Image of the sugar bag
-	 * 	
-	 * @return the Image of the sugar bag
-	 */
-	public static Image getZucchero() {
-		return ZUCCHERO;
-	}
-	
-	/**
-	 * Get enemy bullet image
-	 * 
-	 * @return enemy bullet image
-	 */
-	public static Image getEnemyBullet() {
-		return ENEMY_BULLET;
-	}
-	
-	/**
-	 * Get the image for coffe
-	 * 
-	 * @return
-	 */
-	public static Image getCoffe() {
-		return COFFE;
-	}
-	
-	/**
-	 * Get the Image of the sugar cube
-	 * 	
-	 * @return the Image of the sugar cube
-	 */
-	public static Image getZolletta() {
-		return ZOLLETTA;
-	}
-	
-	/**
-	 * Get the Images for the Milk
-	 * 
-	 * @return the List of Image for the Milk
-	 */
-	public static List<Image> getMilkImages() {
-		return MILK_IMAGES; 
-	}
-	
-	/**
-	 * Get the Images for the Abbraccio
-	 * 
-	 * @return the List of Image for the Abbraccio
-	 */
-	public static List<Image> getAbbraccioImages() {
-		return ABBRACCIO_IMAGES;
-	}
-	
-	/**
-	 * Get the Images for the Stelle
-	 * 
-	 * @return the List of Image for the Stelle
-	 */
-	public static List<Image> getStelleImages() {
-		return STELLA_IMAGES;
-	}
-	
-	/**
-	 * Get the Images for the Cookie
-	 * 
-	 * @return the List of Image for the Cookie
-	 */
-	public static List<Image> getCookieImages() {
-		return COOKIE_IMAGES;
-	}
-	
-	/**
-	 * Get the Images for the Gocciole
-	 * 
-	 * @return the List of Image for the Gocciole
-	 */
-	public static List<Image> getGoccioleImages() {
-		return GOCCIOLA_IMAGES;
-	}
-	
+public final class ImageUtility {
+
+    private static final String S = "texture/";
+
+    private static final List<Image> MILK_IMAGES = Arrays.asList(new Image(S + "milk_down.png"),
+            new Image(S + "milk_left.png"), new Image(S + "milk_up.png"), new Image(S + "milk_right.png"));
+
+    private static final List<Image> ABBRACCIO_IMAGES = Arrays.asList(new Image(S + "abbraccio_down.png"),
+            new Image(S + "abbraccio_left.png"), new Image(S + "abbraccio_up.png"),
+            new Image(S + "abbraccio_right.png"));
+
+    private static final List<Image> STELLA_IMAGES = Arrays.asList(new Image(S + "pandistelle_down.png"),
+            new Image(S + "pandistelle_left.png"), new Image(S + "pandistelle_up.png"),
+            new Image(S + "pandistelle_right.png"));
+
+    private static final List<Image> COOKIE_IMAGES = Arrays.asList(new Image(S + "cookie_down.png"),
+            new Image(S + "cookie_left.png"), new Image(S + "cookie_up.png"), new Image(S + "cookie_right.png"));
+
+    private static final List<Image> GOCCIOLA_IMAGES = Arrays.asList(new Image(S + "gocciola_down.png"),
+            new Image(S + "gocciola_left.png"), new Image(S + "gocciola_up.png"), new Image(S + "gocciola_right.png"));
+    /*
+     * private final static List<Image> BOSS_IMAGES = Arrays.asList( new Image(""),
+     * new Image(""), new Image(""), new Image(""));
+     */
+
+    private static final Image ZUCCHERO = new Image(S + "zucchero.png");
+
+    private static final Image ZOLLETTA = new Image(S + "zolletta.png");
+
+    private static final Image COFFE = new Image(S + "coffe.png");
+
+    private static final Image ENEMY_BULLET = new Image(S + "enemy_bullet.png");
+
+    private static final Image PLAYER_BULLET = new Image(S + "player_bullet.png");
+
+    private ImageUtility() {
+    }
+
+    /**
+     * Get the Image of the sugar bag
+     * 
+     * @return the Image of the sugar bag
+     */
+    public static Image getZucchero() {
+        return ZUCCHERO;
+    }
+
+    /**
+     * Get enemy bullet image
+     * 
+     * @return enemy bullet image
+     */
+    public static Image getEnemyBullet() {
+        return ENEMY_BULLET;
+    }
+
+    public static Image getPlayerBullet() {
+        return PLAYER_BULLET;
+    }
+
+    /**
+     * Get the image for coffe
+     * 
+     * @return the coffe image
+     */
+    public static Image getCoffe() {
+        return COFFE;
+    }
+
+    /**
+     * Get the Image of the sugar cube
+     * 
+     * @return the Image of the sugar cube
+     */
+    public static Image getZolletta() {
+        return ZOLLETTA;
+    }
+
+    /**
+     * Get the Images for the Milk
+     * 
+     * @return the List of Image for the Milk
+     */
+    public static List<Image> getMilkImages() {
+        return MILK_IMAGES;
+    }
+
+    /**
+     * Get the Images for the Abbraccio
+     * 
+     * @return the List of Image for the Abbraccio
+     */
+    public static List<Image> getAbbraccioImages() {
+        return ABBRACCIO_IMAGES;
+    }
+
+    /**
+     * Get the Images for the Stelle
+     * 
+     * @return the List of Image for the Stelle
+     */
+    public static List<Image> getStelleImages() {
+        return STELLA_IMAGES;
+    }
+
+    /**
+     * Get the Images for the Cookie
+     * 
+     * @return the List of Image for the Cookie
+     */
+    public static List<Image> getCookieImages() {
+        return COOKIE_IMAGES;
+    }
+
+    /**
+     * Get the Images for the Gocciole
+     * 
+     * @return the List of Image for the Gocciole
+     */
+    public static List<Image> getGoccioleImages() {
+        return GOCCIOLA_IMAGES;
+    }
+
 //
 //	/**
 //	 * Get the Images for the Boss
@@ -151,5 +143,5 @@ public class ImageUtility {
 //	public static List<Image> getBossImages() {
 //		return null;//BOSS_IMAGES; 
 //	}
-	
+
 }

@@ -40,6 +40,7 @@ public class MilkController extends AbstractController {
 			   newPosition.getY() < 0)) 
 			{
 				this.entity.update(newPosition);
+				System.out.println("PLAYER POS " + this.entity.getCurrentPos());
 			}
 		break;
 			
@@ -61,5 +62,4 @@ public class MilkController extends AbstractController {
 	public void delete() {
 		
 	}
-
 }

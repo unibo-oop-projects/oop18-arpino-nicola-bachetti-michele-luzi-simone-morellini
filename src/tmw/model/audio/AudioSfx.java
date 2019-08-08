@@ -11,12 +11,17 @@ public enum AudioSfx {
 	/**
      *  Basic hit sound
      */
-    BULLET_HIT("file:res/audio/menu.mp3"),
+    BULLET_HIT("file:res/sfx/hit.mp3"),
 	
 	/**
      *  
      */
-    PLAYER_DEATH("");
+    PLAYER_DEATH(""),
+	
+	/**
+	 * Shoot sound.
+	 */
+	SHOOT("file:res/sfx/hit.mp3");
 	
 	
 	private final String path;
