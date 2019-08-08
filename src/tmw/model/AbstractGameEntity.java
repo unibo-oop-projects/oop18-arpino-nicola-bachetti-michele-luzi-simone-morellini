@@ -25,6 +25,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         this.speed = speed;
         // altri componenti
     }
+    
 
     @Override
     public GameEntityType getType() {
@@ -48,7 +49,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
 
     @Override
     public Rectangle2D getBoundary() {
-        return new Rectangle2D(this.getCentralPosition().getX(), this.getCurrentPos().getY(),
+        return new Rectangle2D(this.getCurrentPos().getX(), this.getCurrentPos().getY(),
                 this.getDimension().getWidth(), this.getDimension().getHeight());
     }
 

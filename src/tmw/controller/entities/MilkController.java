@@ -17,7 +17,6 @@ public class MilkController extends AbstractController {
 
 	public MilkController(WorldController worldController, final P2d pos, PlayerInputController input, InventoryImpl inventory) {
 		super(worldController, new MilkEntityImpl(pos, new V2d(0,0), worldController.getView().getGameRes()));
-		
 		this.input = input;
 		this.inventory = inventory;
 	}
