@@ -59,7 +59,7 @@ public class MainViewImpl implements MainView{
 		System.exit(0);
 	}
 	
-	private int IndexOfImage(EntityDirection direction) {
+	private int indexOfImage(EntityDirection direction) {
 		switch(direction) {
 			case GOING_DOWN: return 0;
 			case GOING_LEFT: return 1;
@@ -75,15 +75,15 @@ public class MainViewImpl implements MainView{
 		
 		if(entity instanceof MilkEntityImpl) {
 			System.out.println("Milk: " + entity.getBoundary().toString());
-			this.render(utilities.ImageUtility.getMilkImages().get(this.IndexOfImage(direction)), boundary);
+			this.render(utilities.ImageUtility.getMilkImages().get(this.indexOfImage(direction)), boundary);
 		}
 		
 		if(entity instanceof AbbraccioEntityImpl) {
-			this.render(utilities.ImageUtility.getAbbraccioImages().get(this.IndexOfImage(direction)), boundary);
+			this.render(utilities.ImageUtility.getAbbraccioImages().get(this.indexOfImage(direction)), boundary);
 		}
 		
 		if(entity instanceof StelleEntityImpl) {
-			this.render(utilities.ImageUtility.getStelleImages().get(this.IndexOfImage(direction)), boundary);
+			this.render(utilities.ImageUtility.getStelleImages().get(this.indexOfImage(direction)), boundary);
 		}
 		
 		if(entity.getType().equals(GameEntityType.BULLET)) {
