@@ -9,7 +9,7 @@ import tmw.model.entities.MilkEntity;
  * 
  * @author luzzo
  */
-public abstract class AbstractItem implements Item{
+public abstract class AbstractItem implements Item {
 
 	private final String name;
 	private final String description;
