@@ -27,7 +27,6 @@ import tmw.view.level.CameraEvents;
 /**
  * This class implements {@link WorldController}.
  * 
- * @author Nicola Arpino
  * @version 1.3
  */
 public class WorldControllerImpl implements WorldController {
@@ -43,7 +42,7 @@ public class WorldControllerImpl implements WorldController {
     private CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
 
     /**
-     * Public constructor
+     * Public constructor.
      * 
      * @param world     world reference
      * @param levelView world view reference

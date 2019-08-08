@@ -2,6 +2,7 @@ package tmw.controller.camera;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
+import tmw.model.GameEntity;
 
 /**
  * Interface to manage camera. Camera can also control an hud.
@@ -14,10 +15,15 @@ public interface CameraController {
     /**
      * This method should be called each time the position of a entity changes. In
      * this case moves automatically also an hud if present.
-     * 
-     * @param pos pos to reach
      */
-    void followEntiy(P2d pos);
+    void followEntiy();
+    
+    /**
+     * Allows to associate camera to a specific entity.
+     * 
+     * @param entity entity to associate with
+     */
+    void associtateToEntity(GameEntity entity);
 
     /**
      * This method allows to move hud. Should be used in addiction to followEntity

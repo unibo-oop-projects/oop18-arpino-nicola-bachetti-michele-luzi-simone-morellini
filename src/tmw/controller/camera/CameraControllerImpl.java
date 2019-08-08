@@ -5,6 +5,7 @@ import javafx.geometry.Dimension2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import tmw.common.P2d;
+import tmw.model.GameEntity;
 
 /**
  * Simple controller for a camera. Camera is intended to be the javaFx Camera.
@@ -19,8 +20,9 @@ public class CameraControllerImpl implements CameraController {
     private Optional<Parent> hud = Optional.empty();
     private double posX;
     private double posY;
-    private Dimension2D spriteOffset = new Dimension2D(16, 16);
-    private Dimension2D resolution;
+    private GameEntity entity;
+    private Dimension2D spriteOffset = new Dimension2D(0, 0);
+    private final Dimension2D resolution;
 
     /**
      * Public constructor.
@@ -38,12 +40,12 @@ public class CameraControllerImpl implements CameraController {
     }
 
     @Override
-    public final void followEntiy(final P2d pos) {
-        this.camera.setTranslateX(pos.getX() - resolution.getWidth() / 2 + spriteOffset.getWidth());
-        this.camera.setTranslateY(pos.getY() - resolution.getHeight() / 2 + spriteOffset.getHeight());
+    public final void followEntiy() {
+        this.camera.setTranslateX(entity.getCurrentPos().getX() - resolution.getWidth() / 2 + spriteOffset.getWidth());
+        this.camera.setTranslateY(entity.getCurrentPos().getY() - resolution.getHeight() / 2 + spriteOffset.getHeight());
 
-        this.posX = pos.getX();
-        this.posY = pos.getY();
+        this.posX = entity.getCurrentPos().getX(); 
+        this.posY = entity.getCurrentPos().getY();
 
         this.moveHud();
     }
@@ -84,6 +86,12 @@ public class CameraControllerImpl implements CameraController {
     @Override
     public final void setResolution(final Dimension2D res) {
         this.resolution = res;
+    }
+
+    @Override
+    public void associtateToEntity(GameEntity entity) {
+        // TODO Auto-generated method stub
+        
     }
 
 }
