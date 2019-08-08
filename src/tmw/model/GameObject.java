@@ -17,5 +17,4 @@ public interface GameObject {
 	Dimension2D getDimension();
 	
 	boolean intersect(GameObject object);
-
 }
