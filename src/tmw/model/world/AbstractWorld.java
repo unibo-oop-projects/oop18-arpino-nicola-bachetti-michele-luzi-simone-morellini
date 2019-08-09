@@ -11,11 +11,15 @@ import java.util.Optional;
 import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
+import tmw.controller.item.AbstractItemController;
+import tmw.controller.item.ConsumableItemController;
+import tmw.controller.item.EquipmentItemController;
 import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
+import tmw.model.item.consumable.ConsumableItemType;
 
 /**
  * Game world abstract class which implements GameWorld interface. Should be
@@ -26,7 +30,7 @@ import tmw.model.item.Item;
 public abstract class AbstractWorld extends Observable implements GameWorld {
 
     private final Rectangle worldArea;
-    private final Map<Item, P2d> wolrdItems = new HashMap<Item, P2d>();
+    private final List<GameObject> wolrdItems = new ArrayList<GameObject>();
     private final List<Enemy> enemies = new ArrayList<Enemy>();
     private final List<BulletEntity> bullets = new ArrayList<BulletEntity>();
     private final List<GameObject> obstacles = new ArrayList<GameObject>();
@@ -49,13 +53,13 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final void insertItem(final Item obj, final P2d pos) {
-        this.wolrdItems.put(obj, pos);
+    public final void insertItem(final GameObject obj) {
+        this.wolrdItems.add(obj);
     }
 
     @Override
-    public final void removeItem(final Item obj) {
-        if (this.wolrdItems.containsKey(obj)) {
+    public final void removeItem(final GameObject obj) {
+        if (this.wolrdItems.contains(obj)) {
             this.wolrdItems.remove(obj);
             setChanged();
             notifyObservers(WorldEvents.ITEMPICK);
@@ -135,9 +139,9 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final Optional<P2d> getItemPosition(final Item item) {
-        if (this.wolrdItems.containsKey(item)) {
-            return Optional.of(wolrdItems.get(item));
+    public final Optional<P2d> getItemPosition(final GameObject item) {
+        if (this.wolrdItems.contains(item)) {
+            return Optional.of(wolrdItems.get(wolrdItems.indexOf(item)).getCurrentPos());
         }
         return Optional.empty();
     }
@@ -148,8 +152,8 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final List<Item> getItems() {
-        final List<Item> out = new ArrayList<Item>(this.wolrdItems.keySet());
+    public final List<GameObject> getItems() {
+        final List<GameObject> out = new ArrayList<GameObject>(this.wolrdItems);
         return Collections.unmodifiableList(out);
     }
 
@@ -172,13 +176,8 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
      * {@inheritDoc}
      */
     @Override
-    public void populateWorld(final List<EntityController> entities, final Map<Item, P2d> equipments) {
+    public void populateWorld(final List<EntityController> entities, final List<AbstractItemController> items) {
         entities.forEach((c) -> {
-
-            equipments.forEach((e, p) -> {
-                this.wolrdItems.put(e, p);
-            });
-
             if (c.getEntity() instanceof Enemy) {
                 this.insertEnemy((Enemy) c.getEntity());
             }
@@ -188,5 +187,17 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
             }
 
         });
+
+        items.forEach(i -> {
+            if (i instanceof ConsumableItemController) {
+                this.insertItem(((ConsumableItemController) i).getItem());
+            }
+
+            if (i instanceof EquipmentItemController) {
+                this.insertItem(((EquipmentItemController) i).getItem());
+            }
+
+        });
+
     }
 }

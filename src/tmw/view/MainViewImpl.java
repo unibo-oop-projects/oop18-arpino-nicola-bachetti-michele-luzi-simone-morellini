@@ -11,11 +11,14 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
+import tmw.controller.item.ConsumableItemControllerImpl;
+import tmw.controller.item.EquipmentItemControllerImpl;
 import tmw.model.GameEntity;
 import tmw.model.GameEntity.GameEntityType;
 import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.entities.StelleEntityImpl;
+import tmw.model.item.consumable.ConsumableItemType;
 
 /**
  * This is the main view of the game. Manages game rendering; for each content
@@ -35,7 +38,7 @@ public class MainViewImpl implements MainView {
     /**
      * Public constructor.
      * 
-     * @param anyStage Stage in which main view should act
+     * @param anyStage    Stage in which main view should act
      * @param gameViewRes Game resolution
      */
     public MainViewImpl(final Stage anyStage, final Dimension2D gameViewRes) {
@@ -123,12 +126,20 @@ public class MainViewImpl implements MainView {
         return this.gameResolution;
     }
 
+    @Override
+    public final void render(final AbstractItemController itemController) {
+        if (itemController instanceof ConsumableItemControllerImpl) {
+            if (((ConsumableItemControllerImpl) itemController).getItem().getName()
+                    .equals(ConsumableItemType.LACTOSE_FREE_MILK)) {
+                this.render(utilities.ImageUtility.getLactoseFreeMilk(),
+                        ((ConsumableItemControllerImpl) itemController).getItem().getBoundary());
+            }
+        }
 
-	@Override
-	public void render(AbstractItemController itemController) {
-		// TODO Auto-generated method stub
-		
-	}
+        if (itemController instanceof EquipmentItemControllerImpl) {
+
+        }
+    }
 
     @Override
     public final void render(final GameEntity entity, final Rectangle2D boundary) {
@@ -141,11 +152,11 @@ public class MainViewImpl implements MainView {
             this.render(utilities.ImageUtility.getPlayerBullet(), boundary);
         }
     }
-    
+
     @Override
     public final void setGameResolution() {
-        this.gameResolution = new Dimension2D(Screen.getPrimary().getBounds().getWidth(), Screen.getPrimary().getBounds().getHeight());
+        this.gameResolution = new Dimension2D(Screen.getPrimary().getBounds().getWidth(),
+                Screen.getPrimary().getBounds().getHeight());
     }
-
 
 }

@@ -5,7 +5,8 @@ import java.util.List;
 import javafx.scene.image.Image;
 
 /**
- * This class is used to get the {@link Image} relative to an object of the game.
+ * This class is used to get the {@link Image} relative to an object of the
+ * game.
  *
  */
 
@@ -44,7 +45,40 @@ public final class ImageUtility {
 
     private static final Image PLAYER_BULLET = new Image(S + "player_bullet.png");
 
+    private static final Image LACTOSE_FREE_MILK = new Image(S + "lactose_free_milk.png");
+
+    private static final Image WHOLE_MILK = new Image(S + "whole_milk.png");
+
+    private static final Image SKIMMED_MILK = new Image(S + "skimmed_milk.png");
+
     private ImageUtility() {
+    }
+
+    /**
+     * Get image of lactose free milk.
+     * 
+     * @return the Image
+     */
+    public static Image getLactoseFreeMilk() {
+        return LACTOSE_FREE_MILK;
+    }
+
+    /**
+     * Get image for whole milk.
+     * 
+     * @return the Image.
+     */
+    public static Image getWholeMilk() {
+        return WHOLE_MILK;
+    }
+
+    /**
+     * Get image for skimmed milk.
+     * 
+     * @return the Image.
+     */
+    public static Image getSkimmedMilk() {
+        return SKIMMED_MILK;
     }
 
     /**

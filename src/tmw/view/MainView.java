@@ -27,9 +27,10 @@ public interface MainView {
 
     /**
      * Render an item in the view through its controller.
+     * 
      * @param itemController item controller
      */
-	void render(AbstractItemController itemController);
+    void render(AbstractItemController itemController);
 
     /**
      * Renders an object in the view.
@@ -70,7 +71,7 @@ public interface MainView {
      * @return game-resolution
      */
     Dimension2D getGameResolution();
-    
+
     /**
      * Setter for game resolution.
      */
@@ -81,4 +82,3 @@ public interface MainView {
      */
     void exit();
 }
-

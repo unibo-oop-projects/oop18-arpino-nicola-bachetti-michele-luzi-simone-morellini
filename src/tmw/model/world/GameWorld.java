@@ -8,6 +8,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
+import tmw.controller.item.AbstractItemController;
 import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
@@ -47,17 +48,16 @@ public interface GameWorld {
      * Insert item in world. Items have fixed position and must be specified because
      * items does not have any position value inside their classes.
      * 
-     * @param obj {@link Item} item to insert
-     * @param pos {@link P2d} fixed position in world
+     * @param obj {@link GameObject} item to insert
      */
-    void insertItem(Item obj, P2d pos);
+    void insertItem(GameObject obj);
 
     /**
      * Removes item in world.
      * 
-     * @param obj {@link Item} item to remove
+     * @param obj {@link GameObject} item to remove
      */
-    void removeItem(Item obj);
+    void removeItem(GameObject obj);
 
     /**
      * Insert enemy in world.
@@ -126,10 +126,10 @@ public interface GameWorld {
     /**
      * Gets item position in world.
      * 
-     * @param item {@link Item} item reference
+     * @param item {@link GameObject} item reference
      * @return {@link P2d} item position
      */
-    Optional<P2d> getItemPosition(Item item);
+    Optional<P2d> getItemPosition(GameObject item);
 
     /**
      * Gets player position in world.
@@ -143,7 +143,7 @@ public interface GameWorld {
      * 
      * @return {@link List} list of items
      */
-    List<Item> getItems();
+    List<GameObject> getItems();
 
     /**
      * Getter for enemies in world.
@@ -170,7 +170,7 @@ public interface GameWorld {
      * Allows to populate world with entities.
      * 
      * @param entities {@link EntityController} entities with their positions encapsulated
-     * @param equipments equipments
+     * @param items items
      */
-    void populateWorld(List<EntityController> entities, Map<Item, P2d> equipments);
+    void populateWorld(List<EntityController> entities, List<AbstractItemController> items);
 }

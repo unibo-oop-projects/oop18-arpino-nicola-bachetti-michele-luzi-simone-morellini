@@ -1,5 +1,7 @@
 package tmw.controller.item;
 
+import com.sun.javafx.binding.SelectBinding.AsBoolean;
+
 import tmw.view.MainView;
 
 /**
@@ -24,5 +26,4 @@ public abstract class AbstractItemController {
 	public void draw() {
 		this.mainView.render(this);
 	}
-
 }

@@ -19,6 +19,7 @@ import tmw.controller.entities.MilkControllerImpl;
 import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
+import tmw.controller.item.AbstractItemController;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -43,6 +44,7 @@ public class WorldControllerImpl implements WorldController {
     private MilkController playerController;
     private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
+    private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
 
     /**
@@ -115,6 +117,7 @@ public class WorldControllerImpl implements WorldController {
 
         this.initializer = Optional.ofNullable(new WorldInitializer(room));
         this.entitiesLoaded = room.getEntities();
+        this.items = room.getItems();
     }
 
     /**
@@ -156,6 +159,9 @@ public class WorldControllerImpl implements WorldController {
                 });
                 bullets.forEach(x -> {
                     x.draw();
+                });
+                items.forEach(i -> {
+                    i.draw();
                 });
             }
         });
