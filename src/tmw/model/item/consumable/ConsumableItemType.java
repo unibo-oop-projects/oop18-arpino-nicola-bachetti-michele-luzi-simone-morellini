@@ -8,34 +8,38 @@ public enum ConsumableItemType {
     /**
      * adds 25% of life to the character and gives 10 points.
      */
-    LACTOSE_FREE_MILK("Lactose-free milk", "Restores 25% of the life", 0.25, 10),
+    LACTOSE_FREE_MILK("Lactose-free milk", "Restores 25% of the life", 0.25, 10, 0.03),
 
     /**
      * adds 50% of life to the character and gives 20 points.
      */
-    SKIMMED_MILK("Skimmed milk", "Restores 50% of the life", 0.50, 20),
+    SKIMMED_MILK("Skimmed milk", "Restores 50% of the life", 0.50, 20, 0.03),
 
     /**
      * adds 100% of life to the character and gives 30 points.
      */
-    WHOLE_MILK("Whole milk", "Restores 100% of the life", 1.0, 30);
+    WHOLE_MILK("Whole milk", "Restores 100% of the life", 1.0, 30, 0.03);
 
     private String name;
     private String description;
     private double multiplier;
     private int points;
+    private double proportion;
 
     /**
-     * @param name        name of the item
-     * @param description description of the item
-     * @param multiplier  multiplier of the item
-     * @param points      points that the item gives
+     * @param name        Name of the item
+     * @param description Description of the item
+     * @param multiplier  Multiplier of the item
+     * @param points      Points that the item gives
+     * @param proportion  Proportion of the item
      */
-    ConsumableItemType(final String name, final String description, final double multiplier, final int points) {
+    ConsumableItemType(final String name, final String description, final double multiplier, final int points,
+            final double proportion) {
         this.name = name;
         this.description = description;
         this.multiplier = multiplier;
         this.points = points;
+        this.proportion = proportion;
     }
 
     /**
@@ -64,5 +68,12 @@ public enum ConsumableItemType {
      */
     public int getPoints() {
         return this.points;
+    }
+
+    /**
+     * @return the proportion of the item
+     */
+    public double getProportion() {
+        return this.proportion;
     }
 }

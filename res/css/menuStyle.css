@@ -34,6 +34,11 @@
 	-fx-pref-width: 183
 }
 
+#titlePane {
+    -fx-background-image: url("/images/Menu.png");
+    -fx-background-size: 100% 100%;
+}
+
 #playButton:pressed {
 	-fx-background-color: linear-gradient(lime 0%, #00cc00 50%, #00bf00 51%, #00cc00 100%);
 	-fx-font-size: 28pt;

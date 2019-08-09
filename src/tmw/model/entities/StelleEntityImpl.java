@@ -6,45 +6,45 @@ import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
 public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
-	
-	private final static int DEFAULT_HP_STELLE = 40;
-	private final static int TIME_TO_SHOOT = 150;
-	private final static double DIMENSION_PROPORTION_STELLE= 0.04;
-	private final static int SCORE = 100; 
-	private final static double STANDARD_SPEED_STELLE = 0;
-	
-	private int timeToShoot = TIME_TO_SHOOT;
 
-	public StelleEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
-		super(GameEntityType.STELLA, pos, vel, DEFAULT_HP_STELLE, STANDARD_SPEED_STELLE,
-				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE, 
-								fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE));
-	}
+    private final static int DEFAULT_HP_STELLE = 40;
+    private final static int TIME_TO_SHOOT = 150;
+    private final static double DIMENSION_PROPORTION_STELLE = 0.04;
+    private final static int SCORE = 100;
+    private final static double STANDARD_SPEED_STELLE = 0;
 
-	@Override
-	public void update(P2d newPosition) {
-		this.setPos(newPosition);
-		this.timeToShoot--;
-	}
+    private int timeToShoot = TIME_TO_SHOOT;
 
-	@Override
-	public void shoot() {
-		this.timeToShoot = TIME_TO_SHOOT;
-	}
-	
-	@Override
-	public boolean readyToShoot() {
-		return this.timeToShoot < 0;
-	}
+    public StelleEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
+        super(GameEntityType.STELLA, pos, vel, DEFAULT_HP_STELLE, STANDARD_SPEED_STELLE,
+                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE,
+                        fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE));
+    }
 
-	@Override
-	public int getScore() {
-		return SCORE;
-	}
+    @Override
+    public void update(P2d newPosition) {
+        this.setPos(newPosition);
+        this.timeToShoot--;
+    }
 
-	@Override
-	public int getLife() {
-		return this.hp;
-	}
+    @Override
+    public void shoot() {
+        this.timeToShoot = TIME_TO_SHOOT;
+    }
+
+    @Override
+    public boolean readyToShoot() {
+        return this.timeToShoot < 0;
+    }
+
+    @Override
+    public int getScore() {
+        return SCORE;
+    }
+
+    @Override
+    public void setDimension(Dimension2D dimension) {
+        this.dimension = new Dimension2D(DIMENSION_PROPORTION_STELLE * dimension.getWidth(), DIMENSION_PROPORTION_STELLE * dimension.getWidth());
+    }
 
 }

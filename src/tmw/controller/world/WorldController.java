@@ -3,6 +3,7 @@ package tmw.controller.world;
 import java.util.List;
 import java.util.Observer;
 
+import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
@@ -63,6 +64,15 @@ public interface WorldController extends Observer {
 	 * Allows to render entities.
 	 */
 	void renderEntites();
+	
+	/**
+	 * This method should be called when game changes its resolution,
+	 * because hitBox is in proportion with game resolution has to be
+	 * recalculated.
+	 * 
+	 * @param dim {@link Dimension2D} new game resolution
+	 */
+	void updateEntitiesHitBox(Dimension2D dim);
 	
 	/**
 	 * Getter for entities loaded.

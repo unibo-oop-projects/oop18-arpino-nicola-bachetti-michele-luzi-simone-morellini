@@ -16,6 +16,8 @@ public interface MilkEntity extends GameEntity {
 	
 	int getDefaultDamage();
 	
+	double getDefaultSpeed();
+	
 	int getDamage();
 	
 	void setDamage(int newDamage);
@@ -25,5 +27,7 @@ public interface MilkEntity extends GameEntity {
 	void setDefaultTimeForReload();
 	
 	void setDefaultDamage();
+	
+	void setDefaultSpeed();
 
 }

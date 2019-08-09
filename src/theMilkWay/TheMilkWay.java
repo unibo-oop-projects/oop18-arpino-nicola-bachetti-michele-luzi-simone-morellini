@@ -7,7 +7,6 @@ import javafx.application.Application;
 import javafx.geometry.Dimension2D;
 import javafx.stage.Stage;
 import tmw.controller.MainControllerImpl;
-import tmw.test.entities.TestEntities;
 import tmw.view.MainViewImpl;
 
 public class TheMilkWay extends Application {

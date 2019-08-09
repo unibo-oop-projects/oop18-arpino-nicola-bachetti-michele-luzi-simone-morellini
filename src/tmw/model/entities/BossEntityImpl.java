@@ -7,49 +7,48 @@ import tmw.model.AbstractGameEntity;
 
 public class BossEntityImpl extends AbstractGameEntity implements Enemy {
 
-	private final static int DEFAULT_HP_BOSS = 200;
-	private final static int TIME_TO_SHOOT = 60;
-	private final static double DIMENSION_PROPORTION_BOSS = 0.08;
-	private final static int DEFAULT_RELOAD_TIME = 2;
-	private final static double STANDARD_SPEED_BOSS = 0.5;
-	private final static int SCORE = 1000;
-	
-	private int timeToShoot;
-	private int reloadTime;
-	
-	public BossEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
-		super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS,
-				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, 
-								fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
-		
-		this.timeToShoot = TIME_TO_SHOOT;
-		this.reloadTime = DEFAULT_RELOAD_TIME;		
-	}
+    private final static int DEFAULT_HP_BOSS = 200;
+    private final static int TIME_TO_SHOOT = 60;
+    private final static double DIMENSION_PROPORTION_BOSS = 0.08;
+    private final static int DEFAULT_RELOAD_TIME = 2;
+    private final static double STANDARD_SPEED_BOSS = 0.5;
+    private final static int SCORE = 1000;
 
-	@Override
-	public void update(P2d newPosition) {
-		this.setPos(newPosition);
-		this.timeToShoot -= this.reloadTime;
-	}
+    private int timeToShoot;
+    private int reloadTime;
 
-	@Override
-	public boolean readyToShoot() {
-		return this.timeToShoot < 0;
-	}
+    public BossEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
+        super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS, new Dimension2D(
+                fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
 
-	@Override
-	public void shoot() {
-		this.timeToShoot = TIME_TO_SHOOT;
-	}
+        this.timeToShoot = TIME_TO_SHOOT;
+        this.reloadTime = DEFAULT_RELOAD_TIME;
+    }
 
-	@Override
-	public int getScore() {
-		return SCORE;
-	}
+    @Override
+    public void update(P2d newPosition) {
+        this.setPos(newPosition);
+        this.timeToShoot -= this.reloadTime;
+    }
 
-	@Override
-	public int getLife() {
-		return this.hp;
-	}
+    @Override
+    public boolean readyToShoot() {
+        return this.timeToShoot < 0;
+    }
+
+    @Override
+    public void shoot() {
+        this.timeToShoot = TIME_TO_SHOOT;
+    }
+
+    @Override
+    public int getScore() {
+        return SCORE;
+    }
+
+    @Override
+    public void setDimension(Dimension2D dimension) {
+        dimension = new Dimension2D(DIMENSION_PROPORTION_BOSS * dimension.getWidth(), DIMENSION_PROPORTION_BOSS * dimension.getHeight());
+    }
 
 }

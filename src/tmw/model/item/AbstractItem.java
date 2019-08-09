@@ -1,14 +1,18 @@
 package tmw.model.item;
 
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
+import tmw.model.BaseGameObject;
 import tmw.model.entities.MilkEntity;
 
 /**
  * Abstract class to implements the features and methods common to all types of
  * item.
  * <p>
- * Implementation of {@link tmw.model.item.Item}
+ * Implementation of {@link tmw.model.item.Item} <br>
+ * Extension of {@link BaseGameObject}
  */
-public abstract class AbstractItem implements Item {
+public abstract class AbstractItem extends BaseGameObject implements Item {
 
     private final String name;
     private final String description;
@@ -19,8 +23,14 @@ public abstract class AbstractItem implements Item {
      * @param name        Name of the item
      * @param description Description of the item
      * @param points      Points that give the item
+     * @param pos         A {@link P2d} which represents the position of the item in
+     *                    the map
+     * @param dimension   A {@link Dimension2D} which represents the dimension of
+     *                    the item
      */
-    public AbstractItem(final String name, final String description, final int points) {
+    public AbstractItem(final String name, final String description, final int points, final P2d pos,
+            final Dimension2D dimension) {
+        super(pos, dimension);
         this.name = name;
         this.description = description;
         this.points = points;

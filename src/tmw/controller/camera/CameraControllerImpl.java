@@ -44,6 +44,7 @@ public class CameraControllerImpl implements CameraController {
         this.posX = entity.getCentralPosition().getX();
         this.posY = entity.getCentralPosition().getY();
 
+        System.out.println(this.getCamPosition());
         this.moveHud();
     }
 
@@ -82,6 +83,7 @@ public class CameraControllerImpl implements CameraController {
     @Override
     public final void setResolution(final Dimension2D res) {
         this.resolution = res;
+        System.out.println("NEW RES" + res);
     }
 
     /**

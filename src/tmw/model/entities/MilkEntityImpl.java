@@ -7,12 +7,12 @@ import tmw.model.AbstractGameEntity;
 
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
-    private final static int DEFAULT_HP_MILK = 100;
-    private final static int TIME_TO_SHOOT = 60;
-    private final static double DIMENSION_PROPORTION_MILK = 0.04;
-    private final static int DEFAULT_RELOAD_TIME = 2;
-    private final static int DEFAULT_DAMAGE = 20;
-    private final static double STANDARD_SPEED_MILK = 5;
+    private static final int DEFAULT_HP_MILK = 100;
+    private static final int TIME_TO_SHOOT = 10;
+    private static final double DIMENSION_PROPORTION_MILK = 0.04;
+    private static final int DEFAULT_RELOAD_TIME = 2;
+    private static final int DEFAULT_DAMAGE = 20;
+    private static final double STANDARD_SPEED_MILK = 5;
 
     private int timeToShoot;
     private int reloadTime;
@@ -48,8 +48,9 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     @Override
     public void heal(int amount) {
         this.hp += amount;
-        if (this.hp > DEFAULT_HP_MILK)
+        if (this.hp > DEFAULT_HP_MILK) {
             this.hp = DEFAULT_HP_MILK;
+        }
     }
 
     @Override
@@ -91,21 +92,28 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public int getMaxHp() {
         return DEFAULT_HP_MILK;
     }
+    
+    @Override
+    public double getDefaultSpeed() {
+        return STANDARD_SPEED_MILK;
+    }
 
-	
-	@Override
-	public int getDamage() {
-		return this.damage;
-	}
+    @Override
+    public int getDamage() {
+        return this.damage;
+    }
 
-	@Override
-	public int getDefaultTimeForReload() {
-		return DEFAULT_RELOAD_TIME;
-	}
+    @Override
+    public int getDefaultTimeForReload() {
+        return DEFAULT_RELOAD_TIME;
+    }
 
-	@Override
-	public int getLife() {
-		return this.hp;
-	}
+    @Override
+    public void setDefaultSpeed() {
+        this.setSpeed(STANDARD_SPEED_MILK);
+    }
 
+    public void setDimension(Dimension2D dimension) {
+        this.dimension = new Dimension2D(DIMENSION_PROPORTION_MILK * dimension.getWidth(), DIMENSION_PROPORTION_MILK * dimension.getWidth());
+    }
 }

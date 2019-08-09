@@ -1,5 +1,8 @@
 package tmw.model.item.powerup;
 
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
+
 /**
  * Class to implements the effect of the white sugar item that increases the
  * frequency of bullets of a percentage for a specific period of time.
@@ -10,10 +13,15 @@ package tmw.model.item.powerup;
 public class WhiteSugarPowerUp extends AbstractPowerUp {
 
     /**
-     * WhiteSugarPowerUp constructor.
+     * @param pos       A {@link P2d} which represents the position of the item in
+     *                  the map
+     * @param fieldSize A {@link Dimension2D} which represents the resolution of the
+     *                  game
      */
-    public WhiteSugarPowerUp() {
-        super(PowerUpType.WHITE_SUGAR);
+    public WhiteSugarPowerUp(final P2d pos, final Dimension2D fieldSize) {
+        super(PowerUpType.WHITE_SUGAR, pos,
+                new Dimension2D(fieldSize.getWidth() * PowerUpType.WHITE_SUGAR.getProportion(),
+                        fieldSize.getHeight() * PowerUpType.WHITE_SUGAR.getProportion()));
     }
 
     /**

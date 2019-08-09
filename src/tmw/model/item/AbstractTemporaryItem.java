@@ -1,5 +1,7 @@
 package tmw.model.item;
 
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
 import tmw.model.entities.MilkEntity;
 
 /**
@@ -17,9 +19,14 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
      * @param name        Name of the item
      * @param description Description of the item
      * @param points      Points that give the item
+     * @param pos         A {@link P2d} which represents the position of the item in
+     *                    the map
+     * @param dimension   A {@link Dimension2D} which represents the dimension of
+     *                    the item
      */
-    public AbstractTemporaryItem(final String name, final String description, final int points) {
-        super(name, description, points);
+    public AbstractTemporaryItem(final String name, final String description, final int points, final P2d pos,
+            final Dimension2D dimension) {
+        super(name, description, points, pos, dimension);
     }
 
     /**
@@ -44,7 +51,7 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
             }
         }.start();
     }
-
+    
     @Override
     public abstract void activeEffect();
 

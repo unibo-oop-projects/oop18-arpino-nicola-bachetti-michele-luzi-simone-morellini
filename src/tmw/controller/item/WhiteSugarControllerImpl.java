@@ -1,5 +1,6 @@
 package tmw.controller.item;
 
+import tmw.common.P2d;
 import tmw.model.item.powerup.PowerUpType;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
 import tmw.view.MainView;
@@ -7,14 +8,16 @@ import tmw.view.MainView;
 public class WhiteSugarControllerImpl extends AbstractItemController implements WhiteSugarController{
 
 	private final WhiteSugarPowerUp whiteSugar;
+	private final P2d pos;
 	
 	/**
 	 * Public constructor.
 	 * @param mainView main view
 	 */
-	public WhiteSugarControllerImpl(MainView mainView) {
+	public WhiteSugarControllerImpl(final P2d pos, MainView mainView) {
 		super(mainView);
-		this.whiteSugar = new WhiteSugarPowerUp();
+		this.pos = pos;
+		this.whiteSugar = new WhiteSugarPowerUp(this.pos, mainView.getGameResolution());
 	}
 
 	@Override

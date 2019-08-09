@@ -1,5 +1,7 @@
 package tmw.model.item.equipment;
 
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
 import tmw.model.item.AbstractTemporaryItem;
 
 /**
@@ -13,10 +15,16 @@ public class EquipmentImpl extends AbstractTemporaryItem {
     private final EquipmentType type;
 
     /**
-     * @param type The type of the equipment where all his information is contained
+     * @param type      The type of the equipment where all his information is
+     *                  contained
+     * @param pos       A {@link P2d} which represents the position of the item in
+     *                  the map
+     * @param fieldSize A {@link Dimension2D} which represents the resolution of the
+     *                  game
      */
-    public EquipmentImpl(final EquipmentType type) {
-        super(type.getName(), type.getDescription(), type.getPoints());
+    public EquipmentImpl(final EquipmentType type, final P2d pos, final Dimension2D fieldSize) {
+        super(type.getName(), type.getDescription(), type.getPoints(), pos, new Dimension2D(
+                fieldSize.getWidth() * type.getProportion(), fieldSize.getHeight() * type.getProportion()));
         this.type = type;
     }
 
@@ -33,5 +41,10 @@ public class EquipmentImpl extends AbstractTemporaryItem {
     @Override
     public final int getDuration() {
         return type.getDuration();
+    }
+    
+    @Override
+    public void setDimension(final Dimension2D dimension) {
+        this.dimension = new Dimension2D(type.getProportion() * dimension.getWidth(), type.getProportion()* dimension.getWidth());
     }
 }
