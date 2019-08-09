@@ -24,7 +24,7 @@ import tmw.view.MainView;
  * classes. This class provides methods common to all levels. It should be
  * extended to create different view component for each level.
  * 
- * @version 1.1
+ * @version 1.2
  */
 public abstract class AbstractLevelView extends Observable implements GameLevelView {
 
@@ -34,7 +34,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
     private final StackPane stack;
     private final MainView mainView;
     private Optional<Parent> hud = Optional.empty();
-    private List<CharacterStates> commandList = new LinkedList<>();
+    private final List<CharacterStates> commandList = new LinkedList<>();
 
     /**
      * Public constructor.
@@ -60,7 +60,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
                 this.canvas.resize(getGameRes().getWidth(), getGameRes().getHeight());
                 this.stack.resize(getGameRes().getWidth(), getGameRes().getHeight());
             }
-        }); 
+        });
     }
 
     /**
@@ -69,49 +69,57 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
      * @param img to set as background
      */
     public void setBackground(final Image img) {
-        this.canvas.getGraphicsContext2D().drawImage(img, 0, 0, this.getMainView().getStage().getWidth(), this.getMainView().getStage().getHeight());
+        this.canvas.getGraphicsContext2D().drawImage(img, 0, 0, this.getMainView().getStage().getWidth(),
+                this.getMainView().getStage().getHeight());
     }
 
     @Override
-    public Scene getLevelScene() {
+    public final Scene getLevelScene() {
         return this.scene;
     }
 
     @Override
-    public Camera getCamera() {
+    public final Camera getCamera() {
         return this.camera;
     }
 
     @Override
-    public Optional<Parent> getHud() {
+    public final Optional<Parent> getHud() {
         return this.hud;
     }
 
     @Override
-    public void setHud(Parent hud) {
+    public final void setHud(final Parent hud) {
         this.hud = Optional.ofNullable(hud);
         this.stack.getChildren().add(this.hud.get());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void render(GameEntity entity, Rectangle2D boundary) {
+    public void render(final GameEntity entity, final Rectangle2D boundary) {
         this.mainView.render(entity, boundary);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
+    public void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
         this.mainView.render(entity, direction, boundary);
     }
 
     @Override
-    public Dimension2D getGameRes() {
+    public final Dimension2D getGameRes() {
         return this.mainView.getGameResolution();
     }
 
-    public List<CharacterStates> getCommandList() {
+    @Override
+    public final List<CharacterStates> getCommandList() {
         return this.commandList;
     }
-    
+
     @Override
     public final MainView getMainView() {
         return this.mainView;

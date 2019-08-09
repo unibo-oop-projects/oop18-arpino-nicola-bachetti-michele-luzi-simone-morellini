@@ -16,7 +16,7 @@ public interface WorldDispenser {
     /**
      * Method to insert entities in world.
      * 
-     * @param world world reference
+     * @param world {@link GameWorld} world reference
      */
     void populateWorld(GameWorld world);
 

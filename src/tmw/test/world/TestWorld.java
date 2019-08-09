@@ -1,7 +1,7 @@
 package tmw.test.world;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.Test;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
@@ -21,8 +21,6 @@ import tmw.model.world.LevelOne;
 
 public class TestWorld {
 
-    // UTILS
-
     /**
      * Utilities to initialize test.
      *
@@ -32,14 +30,12 @@ public class TestWorld {
         return new LevelOne(new Rectangle(800, 600));
     }
 
-    // TESTS
-
     /**
      * Initially world should be empty.
      */
     @Test
     public void testInitialConditions() {
-        GameWorld w = init();
+        final GameWorld w = init();
         assertTrue(w.getEnemies().isEmpty());
         assertTrue(!w.getPlayer().isPresent());
         assertTrue(!w.getPlayerPosition().isPresent());
@@ -47,22 +43,25 @@ public class TestWorld {
         assertTrue(w.getItems().isEmpty());
     }
 
+    /**
+     * Test for player entity.
+     */
     @Test
     public void testPlayer() {
-        GameWorld w = init();
+        final GameWorld w = init();
 
         w.insertPlayer((MilkEntity) GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0),
                 new Dimension2D(800, 600)));
 
-        assertTrue(w.getPlayer().isPresent());
-        assertTrue(w.getPlayerPosition().isPresent());
+        assertTrue("player present", w.getPlayer().isPresent());
+        assertTrue("pass", w.getPlayerPosition().isPresent());
 
-        assertTrue(w.getWorldArea().contains(
+        assertTrue("pass", w.getWorldArea().contains(
                 new Point2D(w.getPlayer().get().getCurrentPos().getX(), w.getPlayer().get().getCurrentPos().getY())));
 
         w.getPlayer().get().setPos(new P2d(100000, 100000));
 
-        assertFalse(w.getWorldArea().contains(
+        assertFalse("pass", w.getWorldArea().contains(
                 new Point2D(w.getPlayer().get().getCurrentPos().getX(), w.getPlayer().get().getCurrentPos().getY())));
 
     }
