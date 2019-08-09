@@ -59,7 +59,7 @@ public class WorldControllerImpl implements WorldController{
 		
 		if(this.initializer.isPresent()) {
 			this.initializer.get().execute(getGameWorld());
-			this.hudController = new HudControllerImpl();
+			this.hudController = new HudControllerImpl(this);
 			this.levelView.setHud(this.hudController.getHud());
 			this.cameraController = new CameraControllerImpl(levelView.getCamera(),this.levelView.getHud(), this.levelView.getGameRes());
 			
@@ -125,6 +125,7 @@ public class WorldControllerImpl implements WorldController{
 				levelView.resetViewStack();
 				playerController.draw();
 				cameraController.followEntiy(getGameWorld().getPlayer().get().getCurrentPos());
+				hudController.draw();
 				bullets.forEach(b->{
 					b.draw();
 				});
@@ -181,5 +182,15 @@ public class WorldControllerImpl implements WorldController{
 	@Override
 	public int getActualScore() {
 		return this.score;
+	}
+
+	@Override
+	public HudController getHud() {
+		return this.hudController;
+	}
+
+	@Override
+	public MilkController getPlayer() {
+		return this.playerController;
 	}
 }

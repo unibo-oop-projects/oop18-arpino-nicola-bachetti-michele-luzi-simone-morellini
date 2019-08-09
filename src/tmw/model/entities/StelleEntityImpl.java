@@ -42,4 +42,9 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 		return SCORE;
 	}
 
+	@Override
+	public int getLife() {
+		return this.hp;
+	}
+
 }

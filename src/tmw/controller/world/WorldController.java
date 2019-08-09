@@ -6,6 +6,8 @@ import java.util.Observer;
 import javafx.scene.Scene;
 import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
+import tmw.controller.entities.MilkController;
+import tmw.controller.hud.HudController;
 import tmw.view.level.AbstractLevelView;
 import tmw.model.world.AbstractWorld;
 
@@ -115,5 +117,13 @@ public interface WorldController extends Observer {
 	 * @return score
 	 */
 	int getActualScore();
+	
+	/**
+	 * Getter for Hud controller
+	 * @return Hud controller
+	 */
+	HudController getHud();
+	
+	MilkController getPlayer();
 
 }

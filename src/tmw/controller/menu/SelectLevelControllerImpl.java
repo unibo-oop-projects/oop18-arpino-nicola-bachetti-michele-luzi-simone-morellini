@@ -68,8 +68,9 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		worldController.getView().addObserver(worldController);
 		worldController.getGameWorld().addObserver(this.mainController.getAudioController());
 		worldController.loadRoom(new Room(worldController));
-		worldController.init();
 		worldController.createPlayer();
+		worldController.init();
+		worldController.getHud().setValue();
 		this.stageController.setScene(worldController.getScene());
 		this.gameController = new GameControllerImpl(worldController);
 		Thread gameLoop = new Thread(gameController);

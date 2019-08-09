@@ -1,8 +1,6 @@
 package tmw.controller.world;
 
-import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import tmw.controller.entities.EntityController;
 import tmw.model.world.GameWorld;
 

@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.Test;
 
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.entities.MilkEntity;

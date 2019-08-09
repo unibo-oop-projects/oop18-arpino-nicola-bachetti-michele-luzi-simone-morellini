@@ -1,7 +1,5 @@
 package tmw.model;
 
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Rectangle2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -38,5 +36,7 @@ public interface GameEntity extends GameObject {
 	void shoot();
 	
 	boolean readyToShoot();
+	
+	int getLife();
 
 }

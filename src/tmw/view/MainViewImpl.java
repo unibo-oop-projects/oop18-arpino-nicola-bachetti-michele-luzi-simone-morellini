@@ -74,7 +74,7 @@ public class MainViewImpl implements MainView{
 	public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
 		
 		if(entity instanceof MilkEntityImpl) {
-			System.out.println("Milk: " + entity.getBoundary().toString());
+//			System.out.println("Milk: " + entity.getBoundary().toString());
 			this.render(utilities.ImageUtility.getMilkImages().get(this.IndexOfImage(direction)), boundary);
 		}
 		

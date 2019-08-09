@@ -51,6 +51,8 @@ public class MilkController extends AbstractController {
 		
 		case INVENTORY:
 			this.inventory.getItem(state).ifPresent(x -> x.useItem());
+//			this.worldController.getHud().setItems(this.inventory.getAll());
+			
 		break;
 		
 		default:
@@ -61,5 +63,14 @@ public class MilkController extends AbstractController {
 	@Override
 	public void delete() {
 		
+	}
+
+	public int getLife() {
+		return this.entity.getLife();
+		
+	}
+	
+	public Inventory getInventory() {
+		return this.inventory;
 	}
 }

@@ -102,4 +102,11 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity{
 	public int getDefaultTimeForReload() {
 		return DEFAULT_RELOAD_TIME;
 	}
+
+	@Override
+	public int getLife() {
+		return this.hp;
+	}
+
+
 }

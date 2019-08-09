@@ -1,9 +1,6 @@
 package tmw.controller.hud;
 
-import java.util.List;
-
 import javafx.scene.Parent;
-import tmw.model.item.Item;
 
 /**
  * Interface that handle the HUD
@@ -18,26 +15,11 @@ public interface HudController {
 	void draw();
 	
 	/**
-	 * Set the current player's life.
-	 * @param life player's life
-	 */
-	void setLife(final int life);
-	
-	/**
-	 * Set the current score.
-	 * @param score player's score
-	 */
-	void setScore(final int score);
-	
-	/**
-	 * Set the items present in the inventory.
-	 * @param items list of items
-	 */
-	void setItems(final List<Item> items);
-	
-	/**
 	 * Getter for the Hud .
 	 * @return Hud
 	 */
 	Parent getHud();
+	
+	void setValue();
+	
 }

@@ -1,12 +1,14 @@
 package tmw.controller.hud;
 
 import java.util.List;
+import java.util.Optional;
 
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import tmw.controller.world.WorldController;
 import tmw.model.item.Item;
 import tmw.view.hud.HudView;
 
@@ -15,10 +17,12 @@ public class HudControllerImpl implements HudController{
 	private static final int DEFAULT_LIFE = 100;
 	
 	private final HudView hudView;
+	private final WorldController worldController;
+	private List<Optional<Item>> inventoryList;
 	private int lifeValue = DEFAULT_LIFE;
 	private int score = 0;
 	@FXML
-	private ProgressBar lifeBar;
+	private ProgressBar life;
 	@FXML
 	private Pane pane1;
 	@FXML
@@ -48,37 +52,31 @@ public class HudControllerImpl implements HudController{
 	 * Public constructor
 	 * @param worldController
 	 */
-	public HudControllerImpl() {
+	public HudControllerImpl(final WorldController worldController) {
 		hudView = new HudView();
 		hudView.getLoader().setController(this);
+		this.worldController = worldController;
 		
 	}
 	
 	@Override
 	public void draw() {
-		this.lifeBar.setProgress(lifeValue);
-		this.pointsLabel.setText(Integer.toString(score));
-		//data la lista faccio display di tutti i powerup
-	}
-
-	@Override
-	public void setLife(int life) {
-		this.lifeValue = life;
-	}
-
-	@Override
-	public void setScore(int score) {
-		this.score = score;
-	}
-
-	@Override
-	public void setItems(List<Item> items) {
-		// TODO Auto-generated method stub
-		
+		life.setProgress(lifeValue);
+		pointsLabel.setText(Integer.toString(score));
 	}
 
 	@Override
 	public Parent getHud() {
 		return this.hudView.getHud();
 	}
+
+@Override
+public void setValue() {
+	this.score = this.worldController.getActualScore();
+	this.lifeValue =this. worldController.getPlayer().getLife();
+	this.inventoryList = this.worldController.getPlayer().getInventory().getAll();
+	
+}
+	
+
 }

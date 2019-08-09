@@ -36,4 +36,9 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
 		return false;
 	}
 
+	@Override
+	public int getLife() {
+		return this.hp;
+	}
+
 }
