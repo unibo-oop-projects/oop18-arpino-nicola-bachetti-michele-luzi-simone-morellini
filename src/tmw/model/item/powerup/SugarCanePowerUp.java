@@ -1,5 +1,8 @@
 package tmw.model.item.powerup;
 
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
+
 /**
  * Class to implements the effect of the sugar cane item that increases the
  * speed of the character of a percentage for a specific period of time.
@@ -10,10 +13,15 @@ package tmw.model.item.powerup;
 public class SugarCanePowerUp extends AbstractPowerUp {
 
     /**
-     * SugarCanePowerUp constructor.
+     * @param pos       A {@link P2d} which represents the position of the item in
+     *                  the map
+     * @param fieldSize A {@link Dimension2D} which represents the resolution of the
+     *                  game
      */
-    public SugarCanePowerUp() {
-        super(PowerUpType.SUGAR_CANE);
+    public SugarCanePowerUp(final P2d pos, final Dimension2D fieldSize) {
+        super(PowerUpType.SUGAR_CANE, pos,
+                new Dimension2D(fieldSize.getWidth() * PowerUpType.SUGAR_CANE.getProportion(),
+                        fieldSize.getHeight() * PowerUpType.SUGAR_CANE.getProportion()));
     }
 
     /**
@@ -21,7 +29,8 @@ public class SugarCanePowerUp extends AbstractPowerUp {
      */
     @Override
     public void activeEffect() {
-        // this.getMilk().setSpeed((int) Math.round(this.getMilk().getDefaultSpeed() * PowerUpType.SUGAR_CANE.getMultiplier()));
+        // this.getMilk().setSpeed((int) Math.round(this.getMilk().getDefaultSpeed() *
+        // PowerUpType.SUGAR_CANE.getMultiplier()));
     }
 
     /**

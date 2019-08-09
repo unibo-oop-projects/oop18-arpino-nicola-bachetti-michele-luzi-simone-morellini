@@ -4,6 +4,7 @@
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -84,14 +85,11 @@
       </GridPane>
       <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <children>
-            <Label fx:id="lifeLabel" minHeight="70.0" minWidth="70.0" text="Life:" textFill="RED">
-               <font>
-                  <Font size="40.0" />
-               </font>
-               <HBox.margin>
-                  <Insets top="1.0" />
-               </HBox.margin>
-            </Label>
+            <ImageView pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/life.png" />
+               </image>
+            </ImageView>
             <ProgressBar fx:id="life" minHeight="40.0" minWidth="80.0" prefHeight="40.0" prefWidth="80.0" progress="1.0" rotate="-90.0">
                <HBox.margin>
                   <Insets top="15.0" />
@@ -103,20 +101,20 @@
          <children>
             <Label fx:id="pointsLabel" text="000">
                <font>
-                  <Font size="40.0" />
+                  <Font size="50.0" />
                </font>
                <HBox.margin>
-                  <Insets top="7.0" />
+                  <Insets />
                </HBox.margin>
             </Label>
-            <Label text="Score: " textFill="RED">
-               <font>
-                  <Font size="40.0" />
-               </font>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/score.png" />
+               </image>
                <HBox.margin>
-                  <Insets top="7.0" />
+                  <Insets left="10.0" />
                </HBox.margin>
-            </Label>
+            </ImageView>
          </children>
       </HBox>
       <Label fx:id="dialogLabel" opacity="0.6" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">

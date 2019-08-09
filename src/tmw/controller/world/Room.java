@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.entities.AbbraccioController;
 import tmw.controller.entities.EntityController;
@@ -40,7 +41,7 @@ public class Room implements WorldDispenser {
     private void createEntities() {
         this.entities.add(new AbbraccioController(worldController, new P2d(0, 0)));
         this.entities.add(new AbbraccioController(worldController, new P2d(500, 0)));
-        this.items.put(new EquipmentImpl(EquipmentType.COFFEE), new P2d(200, 200));
+        this.items.put(new EquipmentImpl(EquipmentType.COFFEE, new P2d(200, 200), new Dimension2D(32, 32)), new P2d(200, 200));
         for (int i = 0; i < 1; i++) {
             this.entities.add(new StelleController(worldController, new P2d(i, i)));
         }

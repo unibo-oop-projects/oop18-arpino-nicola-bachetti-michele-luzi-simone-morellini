@@ -1,5 +1,7 @@
 package tmw.model.item.powerup;
 
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
 import tmw.model.item.AbstractTemporaryItem;
 
 /**
@@ -13,10 +15,15 @@ public abstract class AbstractPowerUp extends AbstractTemporaryItem {
     private final PowerUpType type;
 
     /**
-     * @param type The type of the power-up where all his information is contained
+     * @param type      The type of the power-up where all his information is
+     *                  contained
+     * @param pos       A {@link P2d} which represents the position of the item in
+     *                  the map
+     * @param dimension A {@link Dimension2D} which represents the dimension of the
+     *                  item
      */
-    public AbstractPowerUp(final PowerUpType type) {
-        super(type.getName(), type.getDescription(), type.getPoints());
+    public AbstractPowerUp(final PowerUpType type, final P2d pos, final Dimension2D dimension) {
+        super(type.getName(), type.getDescription(), type.getPoints(), pos, dimension);
         this.type = type;
     }
 
