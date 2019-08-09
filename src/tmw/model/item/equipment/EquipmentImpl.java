@@ -24,12 +24,12 @@ public class EquipmentImpl extends AbstractTemporaryItem {
 
     @Override
     public final void activeEffect() {
-        this.milk.setDamage((int) (this.milk.getDefaultDamage() * type.getMultiplier()));
+        this.getMilk().setDamage((int) Math.round(this.getMilk().getDefaultDamage() * type.getMultiplier()));
     }
 
     @Override
     public final void cancelEffect() {
-        this.milk.setDefaultDamage();
+        this.getMilk().setDefaultDamage();
     }
 
     @Override

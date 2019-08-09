@@ -6,9 +6,9 @@ import tmw.view.FxmlFiles;
 /**
  * Class of the menu scene.
  * <p>
- * Extension of {@link tmw.view.menu.AbstractMenuView}
+ * Extension of {@link tmw.view.menu.GenericMenuViewImpl}
  */
-public class MenuView extends AbstractMenuView {
+public class MenuView extends GenericMenuViewImpl {
 
     private static final String MENU_VIEW = FxmlFiles.MENU.getFxmlPath();
 
@@ -17,6 +17,6 @@ public class MenuView extends AbstractMenuView {
      */
     public MenuView() {
         super();
-        this.loader = new FXMLLoader(getClass().getResource(MENU_VIEW));
+        this.setLoader(new FXMLLoader(getClass().getResource(MENU_VIEW)));
     }
 }

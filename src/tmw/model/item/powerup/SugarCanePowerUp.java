@@ -23,7 +23,7 @@ public class SugarCanePowerUp extends AbstractPowerUp {
      */
     @Override
     public void activeEffect() {
-        // this.milk.setVel(this.milk.getDefaultVel().mul(type.getMultiplier()));
+        // this.getMilk().setSpeed((int) Math.round(this.getMilk().getDefaultSpeed() * PowerUpType.SUGAR_CANE.getMultiplier()));
     }
 
     /**
@@ -31,6 +31,6 @@ public class SugarCanePowerUp extends AbstractPowerUp {
      */
     @Override
     public void cancelEffect() {
-        // this.milk.setDefaultVel();
+        // this.milk.setDefaultSpeed();
     }
 }

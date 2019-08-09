@@ -26,7 +26,6 @@ public class ConsumableItemImpl extends AbstractItem {
      */
     @Override
     public void useItem() {
-        this.milk.heal((int) (this.milk.getMaxHp() * type.getMultiplier()));
+        this.getMilk().heal((int) Math.round(this.getMilk().getMaxHp() * type.getMultiplier()));
     }
-
 }

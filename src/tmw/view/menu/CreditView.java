@@ -6,9 +6,9 @@ import tmw.view.FxmlFiles;
 /**
  * Class of the credit scene.
  * <p>
- * Extension of {@link tmw.view.menu.AbstractMenuView}
+ * Extension of {@link tmw.view.menu.GenericMenuViewImpl}
  */
-public class CreditView extends AbstractMenuView {
+public class CreditView extends GenericMenuViewImpl {
 
     private static final String CREDIT_VIEW = FxmlFiles.CREDIT.getFxmlPath();
 
@@ -17,6 +17,6 @@ public class CreditView extends AbstractMenuView {
      */
     public CreditView() {
         super();
-        this.loader = new FXMLLoader(getClass().getResource(CREDIT_VIEW));
+        this.setLoader(new FXMLLoader(getClass().getResource(CREDIT_VIEW)));
     }
 }

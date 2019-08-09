@@ -3,7 +3,6 @@ package tmw.model.inventory;
 import java.util.List;
 import java.util.Optional;
 
-import tmw.common.CharacterStates;
 import tmw.model.item.Item;
 
 /**

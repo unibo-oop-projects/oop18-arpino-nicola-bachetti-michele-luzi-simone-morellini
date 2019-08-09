@@ -6,9 +6,9 @@ import tmw.view.FxmlFiles;
 /**
  * Class of the end level scene.
  * <p>
- * Extension of {@link tmw.view.menu.AbstractMenuView}
+ * Extension of {@link tmw.view.menu.GenericMenuViewImpl}
  */
-public class EndLevelView extends AbstractMenuView {
+public class EndLevelView extends GenericMenuViewImpl {
 
     private static final String END_LEVEL_VIEW = FxmlFiles.END_LEVEL.getFxmlPath();
 
@@ -17,6 +17,6 @@ public class EndLevelView extends AbstractMenuView {
      */
     public EndLevelView() {
         super();
-        this.loader = new FXMLLoader(getClass().getResource(END_LEVEL_VIEW));
+        this.setLoader(new FXMLLoader(getClass().getResource(END_LEVEL_VIEW)));
     }
 }

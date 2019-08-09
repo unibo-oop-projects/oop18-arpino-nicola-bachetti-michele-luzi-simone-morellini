@@ -10,20 +10,18 @@ import javafx.scene.Scene;
  * Abstract class to implements the features and methods common to all the
  * scenes of the menu.
  */
-public abstract class AbstractMenuView {
+public class GenericMenuViewImpl implements GenericMenuView {
 
     private Scene scene;
-    protected FXMLLoader loader;
+    private FXMLLoader loader;
     private static final int MIN_WIDHT = 450;
     private static final int MIN_HEIGHT = 450;
     /*
-     * private static final int PREF_WIDHT = 750; private static final int
-     * PREF_HEIGHT = 500;
+     * private static final int PREF_WIDHT = 750;
+     * private static final int PREF_HEIGHT = 500;
      */
 
-    /**
-     * Method to initialize the view class.
-     */
+    @Override
     public void init() {
         try {
             this.scene = new Scene(this.loader.load());
@@ -33,22 +31,34 @@ public abstract class AbstractMenuView {
     }
 
     /**
-     * @return the scene generated with the root previously received
+     * {@inheritDoc}
      */
+    @Override
     public Scene getScene() {
         return this.scene;
     }
 
     /**
-     * @return the FXMLLoader which contains the fxml file of the view
+     * Method to set the FXMLLoader of the view element.
+     * 
+     * @param loader The FXMLLoader of the view element
      */
+    protected void setLoader(final FXMLLoader loader) {
+        this.loader = loader;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public FXMLLoader getLoader() {
         return this.loader;
     }
 
     /**
-     * @return the minimum windows size
+     * {@inheritDoc}
      */
+    @Override
     public Dimension2D getMinSize() {
         return new Dimension2D(MIN_WIDHT, MIN_HEIGHT);
     }

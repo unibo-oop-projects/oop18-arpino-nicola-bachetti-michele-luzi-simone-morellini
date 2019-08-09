@@ -35,9 +35,10 @@ public class TestItem {
      */
     @Test
     public void testConsumable() {
-        Item free = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK, MILK);
-        Item skimmed = new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, MILK);
-        Item whole = new ConsumableItemImpl(ConsumableItemType.WHOLE_MILK, MILK);
+        final Item free = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK, MILK);
+        final Item skimmed = new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, MILK);
+        final Item whole = new ConsumableItemImpl(ConsumableItemType.WHOLE_MILK, MILK);
+
         assertFalse(free.isTemporary());
         assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getDescription(), free.getDescription());
         assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getName(), free.getName());
@@ -55,8 +56,8 @@ public class TestItem {
      */
     @Test
     public void testEquipment() {
-        TemporaryItem chocolate = new EquipmentImpl(EquipmentType.CHOCOLATE, MILK);
-        TemporaryItem coffee = new EquipmentImpl(EquipmentType.COFFEE, MILK);
+        final TemporaryItem chocolate = new EquipmentImpl(EquipmentType.CHOCOLATE, MILK);
+        final TemporaryItem coffee = new EquipmentImpl(EquipmentType.COFFEE, MILK);
 
         assertTrue(chocolate.isTemporary());
         assertEquals(EquipmentType.CHOCOLATE.getName(), chocolate.getName());
@@ -75,8 +76,8 @@ public class TestItem {
      */
     @Test
     public void testPowerUP() {
-        TemporaryItem cane = new SugarCanePowerUp(MILK);
-        TemporaryItem white = new WhiteSugarPowerUp(MILK);
+        final TemporaryItem cane = new SugarCanePowerUp(MILK);
+        final TemporaryItem white = new WhiteSugarPowerUp(MILK);
 
         assertTrue(cane.isTemporary());
         assertEquals(PowerUpType.SUGAR_CANE.getName(), cane.getName());
@@ -93,7 +94,7 @@ public class TestItem {
      */
     @Test
     public void testInventory() {
-        Inventory inv = new InventoryImpl();
+        final Inventory inv = new InventoryImpl();
 
         inv.addItem(new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, MILK));
         inv.removeItem(0);

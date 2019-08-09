@@ -11,7 +11,7 @@ import tmw.model.item.AbstractTemporaryItem;
  */
 public abstract class AbstractPowerUp extends AbstractTemporaryItem {
 
-    protected final PowerUpType type;
+    private final PowerUpType type;
 
     /**
      * @param type The type of the power-up where all his information is contained

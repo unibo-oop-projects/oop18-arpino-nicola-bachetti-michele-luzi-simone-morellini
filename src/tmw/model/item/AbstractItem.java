@@ -6,14 +6,14 @@ import tmw.model.entities.MilkEntity;
  * Abstract class to implements the features and methods common to all types of
  * item.
  * <p>
- * Implementaion of {@link tmw.model.item.Item}
+ * Implementation of {@link tmw.model.item.Item}
  */
 public abstract class AbstractItem implements Item {
 
     private final String name;
     private final String description;
     private final int points;
-    protected final MilkEntity milk;
+    private final MilkEntity milk;
 
     /**
      * @param name        Name of the item
@@ -46,5 +46,14 @@ public abstract class AbstractItem implements Item {
     @Override
     public final int getPoints() {
         return this.points;
+    }
+
+    /**
+     * Method to get the model of the milk.
+     * 
+     * @return the model of the milk
+     */
+    protected final MilkEntity getMilk() {
+        return milk;
     }
 }

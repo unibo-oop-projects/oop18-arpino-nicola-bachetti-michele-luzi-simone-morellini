@@ -6,9 +6,9 @@ import tmw.view.FxmlFiles;
 /**
  * Class of the option scene.
  * <p>
- * Extension of {@link tmw.view.menu.AbstractMenuView}
+ * Extension of {@link tmw.view.menu.GenericMenuViewImpl}
  */
-public class OptionView extends AbstractMenuView {
+public class OptionView extends GenericMenuViewImpl {
 
     private static final String OPTION_VIEW = FxmlFiles.OPTION.getFxmlPath();
 
@@ -16,6 +16,7 @@ public class OptionView extends AbstractMenuView {
      * OptionView constructor.
      */
     public OptionView() {
-        this.loader = new FXMLLoader(getClass().getResource(OPTION_VIEW));
+        super();
+        this.setLoader(new FXMLLoader(getClass().getResource(OPTION_VIEW)));
     }
 }
