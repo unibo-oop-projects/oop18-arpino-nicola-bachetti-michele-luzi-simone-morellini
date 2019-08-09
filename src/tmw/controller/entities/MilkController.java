@@ -34,10 +34,10 @@ public class MilkController extends AbstractController {
             this.entity.setVel(this.input.getVel());
             P2d newPosition = this.entity.getCurrentPos()
                     .sum(this.entity.getCurrentVel().getNormalized().mul(this.entity.getSpeed()));
-            if (!((newPosition.getX() + this.entity.getBoundary().getWidth()) 
-                    > this.worldController.getGameWorld().getWorldArea().getWidth()
-                    || (newPosition.getY() + this.entity.getBoundary().getHeight()) 
-                    > this.worldController.getGameWorld().getWorldArea().getHeight()
+            if (!((newPosition.getX() + this.entity.getBoundary().getWidth()) > this.worldController.getGameWorld()
+                    .getWorldArea().getWidth()
+                    || (newPosition.getY() + this.entity.getBoundary().getHeight()) > this.worldController
+                            .getGameWorld().getWorldArea().getHeight()
                     || newPosition.getX() < 0 || newPosition.getY() < 0)) {
                 this.entity.update(newPosition);
                 System.out.println("PLAYER POS " + this.entity.getCurrentPos());
@@ -64,12 +64,12 @@ public class MilkController extends AbstractController {
 
     }
 
-	public int getLife() {
-		return this.entity.getLife();
-		
-	}
-	
-	public Inventory getInventory() {
-		return this.inventory;
-	}
+    public int getLife() {
+        return this.entity.getLife();
+
+    }
+
+    public Inventory getInventory() {
+        return this.inventory;
+    }
 }

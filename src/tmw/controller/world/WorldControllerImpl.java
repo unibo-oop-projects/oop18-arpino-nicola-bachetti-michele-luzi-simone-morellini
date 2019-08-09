@@ -133,7 +133,6 @@ public class WorldControllerImpl implements WorldController {
                     e.draw();
                 });
                 bullets.forEach(x -> {
-                    ;
                     x.draw();
                 });
             }
