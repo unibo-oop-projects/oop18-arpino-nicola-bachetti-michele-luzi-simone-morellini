@@ -28,7 +28,7 @@ import tmw.view.MainView;
  * @author Nicola Arpino
  * @version 1.1
  */
-public abstract class AbstractLevelView  extends Observable implements GameLevelView {
+public abstract class AbstractLevelView extends Observable implements GameLevelView {
 
 	private final Scene scene;
 	private final Canvas canvas;
@@ -81,6 +81,11 @@ public abstract class AbstractLevelView  extends Observable implements GameLevel
 		this.hud = Optional.ofNullable(hud);
 		this.stack.getChildren().add(this.hud.get());
 	}
+	
+	@Override
+        public void render(GameEntity entity, Rectangle2D boundary) {
+                this.mainView.render(entity, boundary);
+        }
 
 	@Override
 	public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {

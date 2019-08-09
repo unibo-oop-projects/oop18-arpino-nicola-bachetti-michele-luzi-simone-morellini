@@ -9,57 +9,65 @@ import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
 
 /**
- * Main view interface. The mainView allows to render 
- * gameEntities
+ * Main view interface. The mainView allows to render gameEntities
  * 
- * @author Nicola Arpino
  * @version 1.2
  *
  */
 public interface MainView {
 
-	
-	/**
-	 * Renders an object in a box that has a dimension and a position
-	 * 
-	 * @param objImage image to render
-	 * @param box box to render in
-	 */
-	void render(Image objImage, Rectangle2D box);
-	
-	/**
-	 * Renders an object in the view
-	 *  
-	 * @param the entity to be rendere
-	 * @param the direction that the entity is following, used to understand which image use
-	 * @param the boundary of the entity
-	 */
-	void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
-	
-	
-	/**
-	 * Getter for stage.
-	 * 
-	 * @return current stage
-	 */
-	Stage getStage();
-	
-	/**
-	 * Getter for canvas.
-	 * 
-	 * @return current canvas
-	 */
-	Canvas getCanvas();
-	
-	/**
-	 * Getter for gameResolution.
-	 * 
-	 * @return game-resolution
-	 */
-	Dimension2D getGameResolution();
-	
-	/**
-	 * Closes the game.
-	 */
-	void exit();
+    /**
+     * Renders an object in a box that has a dimension and a position.
+     * 
+     * @param objImage image to render
+     * @param box      box to render in
+     */
+    void render(Image objImage, Rectangle2D box);
+
+    /**
+     * Renders an object in the view.
+     * 
+     * @param entity   - the entity to render
+     * @param boundary - the boundary of the entity
+     */
+    void render(GameEntity entity, Rectangle2D boundary);
+
+    /**
+     * Renders an object in the view that has a different image depending by
+     * direction he's following.
+     * 
+     * @param entity    - the entity to be rendered
+     * @param direction - the direction that the entity is following, used to
+     *                  understand which image use
+     * @param boundary  - the boundary of the entity
+     */
+    void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
+
+    /**
+     * Getter for stage.
+     * 
+     * @return current stage
+     */
+    Stage getStage();
+
+    /**
+     * Getter for canvas.
+     * 
+     * @return current canvas
+     */
+    Canvas getCanvas();
+
+    /**
+     * Getter for gameResolution.
+     * 
+     * @return game-resolution
+     */
+    Dimension2D getGameResolution();
+
+    /**
+     * Closes the game.
+     */
+    void exit();
+
 }
+

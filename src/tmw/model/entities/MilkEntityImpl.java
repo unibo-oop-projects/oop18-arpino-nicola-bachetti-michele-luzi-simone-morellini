@@ -8,7 +8,7 @@ import tmw.model.AbstractGameEntity;
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     private final static int DEFAULT_HP_MILK = 100;
-    private final static int TIME_TO_SHOOT = 60;
+    private final static int TIME_TO_SHOOT = 10;
     private final static double DIMENSION_PROPORTION_MILK = 0.04;
     private final static int DEFAULT_RELOAD_TIME = 2;
     private final static int DEFAULT_DAMAGE = 20;
@@ -92,7 +92,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public int getMaxHp() {
         return DEFAULT_HP_MILK;
     }
-    
+
     @Override
     public double getDefaultSpeed() {
         return STANDARD_SPEED_MILK;

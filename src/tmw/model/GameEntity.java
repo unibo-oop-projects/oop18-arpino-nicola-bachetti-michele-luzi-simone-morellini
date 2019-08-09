@@ -23,6 +23,8 @@ public interface GameEntity extends GameObject {
     void setSpeed(double newSpeed);
 
     double getSpeed();
+    
+    int getCurrentHealth();
 
     void takeDamage(int damage);
 

@@ -15,7 +15,7 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
 	public AbbraccioEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
 		super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, STANDARD_SPEED_ABBRACCIO, 
 				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO, 
-								fieldSize.getHeight() * DIMENSION_PROPORTION_ABBRACCIO));
+								fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO));
 	}
 
 	@Override

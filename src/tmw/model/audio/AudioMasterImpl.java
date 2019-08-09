@@ -19,8 +19,8 @@ import javafx.scene.media.MediaPlayer.Status;
 
 public class AudioMasterImpl implements AudioMaster{
 	
-	private static double MINVOLUME = 0.00;
-	private static double MAXVOLUME = 1.00;
+	private static final double MINVOLUME = 0.00;
+	private static final double MAXVOLUME = 1.00;
 	private boolean init = false;
 	private static Optional<MediaPlayer> player = Optional.empty();
 	private Optional<Double> currentVolume;

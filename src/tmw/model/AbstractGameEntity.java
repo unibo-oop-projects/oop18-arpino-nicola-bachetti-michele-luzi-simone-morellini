@@ -48,6 +48,11 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     }
 
     @Override
+    public int getCurrentHealth() {
+        return this.hp;
+    }
+
+    @Override
     public V2d getCurrentVel() {
         return vel;
     }
