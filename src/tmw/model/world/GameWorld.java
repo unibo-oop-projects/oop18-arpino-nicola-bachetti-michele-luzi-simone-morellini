@@ -27,18 +27,17 @@ import tmw.model.item.Item;
  * @version 1.3
  */
 public interface GameWorld {
-	
-	/**
-	 * This method check if entity it's placed in
-	 * a valid position
-	 */
-	default boolean checkInBounds(GameEntity entity) {
-		if( this.getWorldArea().contains(new Point2D(entity.getCurrentPos().getX(), entity.getCurrentPos().getY()))) {
-			return true;
-		}
-		return false;
-	}
-	
+
+    /**
+     * This method check if entity it's placed in a valid position
+     */
+    default boolean checkInBounds(GameEntity entity) {
+        if (this.getWorldArea().contains(new Point2D(entity.getCurrentPos().getX(), entity.getCurrentPos().getY()))) {
+            return true;
+        }
+        return false;
+    }
+
 	/**
 	 * Returns the worldArea.
 	 * 
@@ -82,16 +81,16 @@ public interface GameWorld {
 	/**
 	 * Insert a bullet in world.
 	 * 
-	 * @param playerBullet bullet entity
+	 * @param bullet bullet entity
 	 */
-	void insertBullet(BulletEntity Bullet);
+	void insertBullet(BulletEntity bullet);
 	
 	/**
 	 * Removes bullet in world.
 	 * 
-	 * @param playerBullet bullet entity
+	 * @param bullet bullet entity
 	 */
-	void removeBullet(BulletEntity Bullet);
+	void removeBullet(BulletEntity bullet);
 	
 	/**
 	 * Insert player in world.
@@ -144,7 +143,7 @@ public interface GameWorld {
 	 * @return player position
 	 */
 	Optional<P2d> getPlayerPosition();
-		
+
 	/**
 	 * Getter for world items.
 	 * 

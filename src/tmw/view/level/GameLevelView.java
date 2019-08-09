@@ -10,60 +10,72 @@ import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
 
 /**
- * Interface for a generic view counterpart of a level. Allows
- * to operate on view aspects of a level such as get the
- * whole scene.
+ * Interface for a generic view counterpart of a level. Allows to operate on
+ * view aspects of a level such as get the whole scene.
  * 
  * @author Nicola Arpino
  * @version 1.1
  *
  */
 public interface GameLevelView {
-	
-	/**
-	 * Getter for camera in this level.
-	 * 
-	 * @return
-	 */
-	Camera getCamera();
-	
-	/**
-	 * Getter for hud in this level.
-	 * 
-	 * @return
-	 */
-	Optional<Parent> getHud();
-	
-	/**
-	 * Allows to set for this level such hud.
-	 * 
-	 * @param hud hud to set
-	 */
-	void setHud(Parent hud);
-	
-	/**
-	 * Getter for this level scene.
-	 * 
-	 * @return level scene
-	 */
-	Scene getLevelScene();
-	
-	/**
-	 * Getter for main game resolution.
-	 * 
-	 * @return game resolution.
-	 */
-	Dimension2D getGameRes();
-	
-	/**
-	 * Allows to render entities on screen
-	 * by calling 
-	 */
-	void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
-	
-	/**
-	 * This method resets the stack view by clearing
-	 * previous frames and by displaying again background.
-	 */
-	public void resetViewStack();
+
+    /**
+     * Getter for camera in this level.
+     * 
+     * @return
+     */
+    Camera getCamera();
+
+    /**
+     * Getter for hud in this level.
+     * 
+     * @return
+     */
+    Optional<Parent> getHud();
+
+    /**
+     * Allows to set for this level such hud.
+     * 
+     * @param hud hud to set
+     */
+    void setHud(Parent hud);
+
+    /**
+     * Getter for this level scene.
+     * 
+     * @return level scene
+     */
+    Scene getLevelScene();
+
+    /**
+     * Getter for main game resolution.
+     * 
+     * @return game resolution.
+     */
+    Dimension2D getGameRes();
+
+    /**
+     * Allows to render entities with one image on screen by calling.
+     * 
+     * @param entity - the entity to render
+     * @param boundary - the entity's boundary
+     */
+    void render(GameEntity entity, Rectangle2D boundary);
+
+    /**
+     * Allows to render entities whom images depends on which direction is following
+     * on screen by calling.
+     * 
+     * @param entity - the entity to render
+     * @param direction - the direction that the entity is following, used to
+     *                  understand which image use
+     * @param boundary - the entity's boundary
+     */
+    void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
+
+    /**
+     * This method resets the stack view by clearing previous frames and by
+     * displaying again background.
+     */
+    void resetViewStack();
 }

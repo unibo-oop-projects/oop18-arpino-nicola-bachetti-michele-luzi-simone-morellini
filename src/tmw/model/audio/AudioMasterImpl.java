@@ -129,5 +129,4 @@ public class AudioMasterImpl implements AudioMaster {
     public final MediaPlayer getPlayer() {
         return player.orElse(null);
     }
-
 }

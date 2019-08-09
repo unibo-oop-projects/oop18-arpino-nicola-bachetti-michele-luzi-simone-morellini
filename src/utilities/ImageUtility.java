@@ -5,9 +5,7 @@ import java.util.List;
 import javafx.scene.image.Image;
 
 /**
- * This class is used to get the {@link Image} relative to an object of the game
- * 
- * @author Michele Bachetti
+ * This class is used to get the {@link Image} relative to an object of the game.
  *
  */
 
@@ -50,7 +48,7 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Image of the sugar bag
+     * Get the Image of the sugar bag.
      * 
      * @return the Image of the sugar bag
      */
@@ -59,7 +57,7 @@ public final class ImageUtility {
     }
 
     /**
-     * Get enemy bullet image
+     * Get enemy bullet image.
      * 
      * @return enemy bullet image
      */
@@ -67,21 +65,26 @@ public final class ImageUtility {
         return ENEMY_BULLET;
     }
 
+    /**
+     * Get player bullet image.
+     * 
+     * @return player bullet image
+     */
     public static Image getPlayerBullet() {
         return PLAYER_BULLET;
     }
 
     /**
-     * Get the image for coffe
+     * Get the image for coffee.
      * 
-     * @return the coffe image
+     * @return the coffee image
      */
     public static Image getCoffe() {
         return COFFE;
     }
 
     /**
-     * Get the Image of the sugar cube
+     * Get the Image of the sugar cube.
      * 
      * @return the Image of the sugar cube
      */
@@ -90,7 +93,7 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Images for the Milk
+     * Get the Images for the Milk.
      * 
      * @return the List of Image for the Milk
      */
@@ -99,7 +102,7 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Images for the Abbraccio
+     * Get the Images for the Abbraccio.
      * 
      * @return the List of Image for the Abbraccio
      */
@@ -108,7 +111,7 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Images for the Stelle
+     * Get the Images for the Stelle.
      * 
      * @return the List of Image for the Stelle
      */
@@ -117,7 +120,7 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Images for the Cookie
+     * Get the Images for the Cookie.
      * 
      * @return the List of Image for the Cookie
      */
@@ -126,7 +129,7 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Images for the Gocciole
+     * Get the Images for the Gocciole.
      * 
      * @return the List of Image for the Gocciole
      */

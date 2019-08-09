@@ -46,7 +46,12 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     public double getSpeed() {
         return this.speed;
     }
-    
+    @Override
+    public int getCurrentHealth() {
+        return this.hp;
+    }
+
+    @Override
     public V2d getCurrentVel() {
         return vel;
     }

@@ -1,0 +1,14 @@
+package tmw.controller.entities;
+
+import tmw.common.P2d;
+import tmw.common.V2d;
+import tmw.controller.world.WorldController;
+import tmw.model.entities.BulletEntityImpl;
+
+public class EnemyBulletController extends BulletController {
+
+    public EnemyBulletController(final WorldController worldController, final P2d pos, final V2d vel) {
+        super(worldController, new BulletEntityImpl(pos, vel, worldController.getView().getGameRes()));
+    }
+
+}

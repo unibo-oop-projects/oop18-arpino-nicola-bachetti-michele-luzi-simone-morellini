@@ -17,7 +17,7 @@ import tmw.model.GameEntity;
 public interface MainView {
 
     /**
-     * Renders an object in a box that has a dimension and a position
+     * Renders an object in a box that has a dimension and a position.
      * 
      * @param objImage image to render
      * @param box      box to render in
@@ -32,10 +32,19 @@ public interface MainView {
     /**
      * Renders an object in the view.
      * 
-     * @param entity    the entity to be rendered
-     * @param direction the direction that the entity is following, used to understand which
-     *            image use
-     * @param boundary  the boundary of the entity
+     * @param entity   - the entity to render
+     * @param boundary - the boundary of the entity
+     */
+    void render(GameEntity entity, Rectangle2D boundary);
+
+    /**
+     * Renders an object in the view that has a different image depending by
+     * direction he's following.
+     * 
+     * @param entity    - the entity to be rendered
+     * @param direction - the direction that the entity is following, used to
+     *                  understand which image use
+     * @param boundary  - the boundary of the entity
      */
     void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
 
@@ -65,3 +74,4 @@ public interface MainView {
      */
     void exit();
 }
+

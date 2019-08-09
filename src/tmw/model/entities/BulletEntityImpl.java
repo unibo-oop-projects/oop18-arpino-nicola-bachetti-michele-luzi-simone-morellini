@@ -43,9 +43,4 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 		return false;
 	}
 
-	@Override
-	public int getLife() {
-		return this.hp;
-	}
-
 }

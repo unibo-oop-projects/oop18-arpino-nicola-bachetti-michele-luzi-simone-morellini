@@ -93,6 +93,11 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
     }
 
     @Override
+    public void render(GameEntity entity, Rectangle2D boundary) {
+        this.mainView.render(entity, boundary);
+    }
+
+    @Override
     public void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary) {
         this.mainView.render(entity, direction, boundary);
     }

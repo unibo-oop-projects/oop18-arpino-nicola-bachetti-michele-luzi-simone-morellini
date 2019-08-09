@@ -11,32 +11,33 @@ import tmw.common.V2d;
  * @version 1.0
  */
 public interface GameEntity extends GameObject {
-	
-	public static enum GameEntityType { MILK, STELLA, ABBRACCIO, COOKIE, GOCCIOLA, BULLET, PLAYER_BULLET, BOSS }
-	
-	GameEntityType getType();
-	
-	void setVel(V2d vel);
-	
-	void setSpeed(double newSpeed);
-	
-	double getSpeed();
-	
-	void takeDamage(int damage);
-	
-	boolean isAlive();
-	
-	V2d getCurrentVel();
-	
-	void destroy();
-	
-	void update(P2d newPosition);
-	
-	void shoot();
-	
-	boolean readyToShoot();
-	
-	int getLife();
 
+    public static enum GameEntityType {
+        MILK, STELLA, ABBRACCIO, COOKIE, GOCCIOLA, BULLET, PLAYER_BULLET, BOSS
+    }
+
+    GameEntityType getType();
+
+    void setVel(V2d vel);
+
+    void setSpeed(double newSpeed);
+
+    double getSpeed();
+
+    int getCurrentHealth();
+
+    void takeDamage(int damage);
+
+    boolean isAlive();
+
+    V2d getCurrentVel();
+
+    void destroy();
+
+    void update(P2d newPosition);
+
+    void shoot();
+
+    boolean readyToShoot();
 
 }

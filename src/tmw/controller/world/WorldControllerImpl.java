@@ -13,6 +13,8 @@ import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
+import tmw.controller.entities.MilkControllerImpl;
+import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
@@ -29,6 +31,7 @@ import tmw.view.level.CameraEvents;
  * 
  * @version 1.3
  */
+
 public class WorldControllerImpl implements WorldController {
 
     private int score;
@@ -88,10 +91,9 @@ public class WorldControllerImpl implements WorldController {
 
     @Override
     public void createPlayer() {
-        this.playerController = new MilkController(this, new P2d(250, 0), new PlayerInputControllerImpl(getView()),
-                new InventoryImpl());
+        this.playerController = new MilkControllerImpl(this, new P2d(100, 100),
+                new PlayerInputControllerImpl(getView()), new InventoryImpl());
         this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
-        this.cameraController.associtateToEntity(playerController.getEntity());
     }
 
     @Override
@@ -133,7 +135,6 @@ public class WorldControllerImpl implements WorldController {
                     e.draw();
                 });
                 bullets.forEach(x -> {
-                    ;
                     x.draw();
                 });
             }
@@ -194,5 +195,4 @@ public class WorldControllerImpl implements WorldController {
     public MilkController getPlayer() {
         return this.playerController;
     }
-
 }

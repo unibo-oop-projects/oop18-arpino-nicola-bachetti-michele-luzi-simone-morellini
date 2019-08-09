@@ -53,7 +53,6 @@ public class MainViewImpl implements MainView {
         });
     }
 
-
     /**
      * {@inheritDoc}
      */
@@ -125,6 +124,18 @@ public class MainViewImpl implements MainView {
     @Override
     public final Dimension2D getGameResolution() {
         return this.gameResolution;
+    }
+
+    @Override
+    public final void render(final GameEntity entity, final Rectangle2D boundary) {
+
+        if (entity.getType().equals(GameEntityType.BULLET)) {
+            this.render(utilities.ImageUtility.getEnemyBullet(), boundary);
+        }
+
+        if (entity.getType().equals(GameEntityType.PLAYER_BULLET)) {
+            this.render(utilities.ImageUtility.getPlayerBullet(), boundary);
+        }
     }
 
 }
