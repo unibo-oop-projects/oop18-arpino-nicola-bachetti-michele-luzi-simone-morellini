@@ -26,6 +26,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         // altri componenti
     }
 
+
     @Override
     public GameEntityType getType() {
         return type;
@@ -45,22 +46,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     public double getSpeed() {
         return this.speed;
     }
-
-    @Override
-    public Rectangle2D getBoundary() {
-        return new Rectangle2D(this.getCurrentPos().getX(), this.getCurrentPos().getY(),
-                this.getDimension().getWidth(), this.getDimension().getHeight());
-    }
-
-    @Override
-    public P2d getCentralPosition() {
-        final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
-        final P2d lowerRightCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
-        return new P2d((upperLeftCorner.getX() + lowerRightCorner.getX()) / 2,
-                (upperLeftCorner.getY() + lowerRightCorner.getY()) / 2);
-    }
-
-    @Override
+    
     public V2d getCurrentVel() {
         return vel;
     }
@@ -73,11 +59,6 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     @Override
     public boolean isAlive() {
         return this.hp > 0;
-    }
-
-    @Override
-    public boolean intersect(final GameObject entity) {
-        return this.getBoundary().intersects(entity.getBoundary());
     }
 
     @Override

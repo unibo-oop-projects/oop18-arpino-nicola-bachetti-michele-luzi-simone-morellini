@@ -3,10 +3,23 @@ package tmw.model;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 
+/**
+ * This Class represents a normal obstacle in the game. It extends the Class
+ * {@link BaseGameObject}.
+ *
+ */
 public class Obstacle extends BaseGameObject {
 
     private static final double DIMENSION_PROPORTION_OBSTACLE = 0.04;
 
+    /**
+     * Construct an Obstacle in certain position and a dimension that depends by the
+     * resolution of the game.
+     * 
+     * @param pos       - the {@link P2d} which represents the position where the
+     *                  obstacle is located
+     * @param fieldSize - the size used to compute the dimension of the object
+     */
     public Obstacle(final P2d pos, final Dimension2D fieldSize) {
         super(pos, new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_OBSTACLE,
                 fieldSize.getWidth() * DIMENSION_PROPORTION_OBSTACLE));
