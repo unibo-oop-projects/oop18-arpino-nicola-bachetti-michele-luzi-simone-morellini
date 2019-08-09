@@ -1,5 +1,8 @@
 package theMilkWay;
 
+import java.awt.Dimension;
+import java.awt.Toolkit;
+
 import javafx.application.Application;
 import javafx.geometry.Dimension2D;
 import javafx.stage.Stage;
@@ -19,7 +22,11 @@ public class TheMilkWay extends Application {
         // System.out.println(x.toString()));
 
         // devAle
-        final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(1280, 720));
+        
+//        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+//        double width = screenSize.getWidth();
+//        double height = screenSize.getHeight();
+        final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
         new MainControllerImpl(view).init();
 
         /*

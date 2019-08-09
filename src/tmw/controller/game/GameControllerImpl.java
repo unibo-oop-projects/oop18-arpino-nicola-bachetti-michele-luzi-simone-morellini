@@ -2,70 +2,66 @@ package tmw.controller.game;
 
 import tmw.controller.world.WorldController;
 
-public class GameControllerImpl implements GameController, Runnable{
+public class GameControllerImpl implements GameController, Runnable {
 
-	private final WorldController worldController;
-	private Long lastNanoTime;
-	private boolean isAlive = true;
-	private static final long PERIOD = 20;
-	
-	
-	public GameControllerImpl(WorldController worldController) {
-		this.worldController = worldController;
-		
-	}
+    private final WorldController worldController;
+    private Long lastNanoTime;
+    private boolean isAlive = true;
+    private static final long PERIOD = 20;
 
+    public GameControllerImpl(WorldController worldController) {
+        this.worldController = worldController;
 
-	@Override
-	public void stop() {
-		this.isAlive = false;
-	}
+    }
 
-	@Override
-	public void start() {
-		run();
-	}
+    @Override
+    public void stop() {
+        this.isAlive = false;
+    }
 
+    @Override
+    public void start() {
+        run();
+    }
 
-	@Override
-	public void run() {
-		this.lastNanoTime =  new Long(System.nanoTime());
-		while(isAlive) {
-			final long currentNanoTime = new Long(System.nanoTime());
-			double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0 ;
-			
-			worldController.updateEntities(elapsedTime);
-			
-			worldController.renderEntites();
-			
-			//Needs a rework
-			//waitForNextFrame(currentNanoTime);
-			lastNanoTime = currentNanoTime;
-			
-			try {
-				Thread.sleep(15);
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			
-			//System.out.printf("FPS: %f\n", 1/elapsedTime);
-		}
-		
-	}
+    @Override
+    public void run() {
+        this.lastNanoTime = new Long(System.nanoTime());
+        while (isAlive) {
+            final long currentNanoTime = new Long(System.nanoTime());
+            double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
 
+            worldController.updateEntities(elapsedTime);
 
-	@Override
-	public void waitForNextFrame(long current) {
-		long dt = System.nanoTime() - current;
-		if ( dt < PERIOD) {
-			try {
-				Thread.sleep(PERIOD - dt);
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
-		
-	}
+            worldController.renderEntites();
+
+            // Needs a rework
+            // waitForNextFrame(currentNanoTime);
+            lastNanoTime = currentNanoTime;
+
+            try {
+                Thread.sleep(15);
+            } catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+
+            // System.out.printf("FPS: %f\n", 1/elapsedTime);
+        }
+
+    }
+
+    @Override
+    public void waitForNextFrame(long current) {
+        long dt = System.nanoTime() - current;
+        if (dt < PERIOD) {
+            try {
+                Thread.sleep(PERIOD - dt);
+            } catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+        }
+
+    }
 }
