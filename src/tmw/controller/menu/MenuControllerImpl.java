@@ -3,13 +3,14 @@ package tmw.controller.menu;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import tmw.controller.MainController;
+import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.MenuView;
 
 public class MenuControllerImpl implements MenuController{
 	
 	private final StageController stageController;
 	private final MainController controller;
-	private final MenuView menuView;
+	private final  GenericMenuView menuView;
 	@FXML
 	private Button playButton;
 	@FXML
@@ -27,7 +28,7 @@ public class MenuControllerImpl implements MenuController{
 		this.controller = controller;
 		menuView = new MenuView();
 		menuView.getLoader().setController(this);
-		menuView.initMenu();
+		menuView.init();
 	}
 
 	@Override

@@ -5,13 +5,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import tmw.controller.MainController;
+import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.OptionView;
 
 public class OptionControllerImpl implements OptionController{
 	
 	private final StageController stageController;
 	private final MainController mainController;
-	private final OptionView optionView;
+	private final GenericMenuView optionView;
 	private OptionsSettings currentOptions;
 	@FXML
 	private Button saveButton;
@@ -35,7 +36,7 @@ public class OptionControllerImpl implements OptionController{
 		this.mainController = controller;
 		optionView = new OptionView();
 		optionView.getLoader().setController(this);
-		optionView.initOption();
+		optionView.init();
 		currentOptions = mainController.getOptionsSettings();
 	}
 	
