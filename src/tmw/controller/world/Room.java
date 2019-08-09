@@ -23,7 +23,7 @@ import tmw.model.world.GameWorld;
  */
 public class Room implements WorldDispenser {
 
-    private WorldController worldController;
+    private final WorldController worldController;
     private CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
     private Map<Item, P2d> items = new HashMap<Item, P2d>();
 

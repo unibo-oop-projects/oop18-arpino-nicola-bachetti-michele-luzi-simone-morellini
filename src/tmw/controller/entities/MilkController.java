@@ -28,6 +28,7 @@ public class MilkController extends AbstractController {
 
         final CharacterStates state = this.input.update();
 
+
         switch (state) {
 
         case MOVE:
@@ -35,7 +36,6 @@ public class MilkController extends AbstractController {
             this.entity.setVel(this.input.getVel());
             final P2d newPosition = this.entity.getCurrentPos()
                     .sum(this.entity.getCurrentVel().getNormalized().mul(this.entity.getSpeed()));
-
 
             if (!((newPosition.getX() + this.entity.getBoundary().getWidth()) 
                     > this.worldController.getGameWorld().getWorldArea().getWidth()
@@ -77,5 +77,4 @@ public class MilkController extends AbstractController {
     public Inventory getInventory() {
         return this.inventory;
     }
-
 }
