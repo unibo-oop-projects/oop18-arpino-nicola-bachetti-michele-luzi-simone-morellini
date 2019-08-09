@@ -16,7 +16,6 @@ import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.entities.MilkControllerImpl;
-import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
@@ -44,7 +43,7 @@ public class WorldControllerImpl implements WorldController {
     private MilkController playerController;
     private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
-    private CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
 
     /**
      * Public constructor.
@@ -59,7 +58,7 @@ public class WorldControllerImpl implements WorldController {
     }
 
     @Override
-    public void init() {
+    public final void init() {
 
         if (this.initializer.isPresent()) {
             this.initializer.get().execute(getGameWorld());
@@ -70,8 +69,11 @@ public class WorldControllerImpl implements WorldController {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void update(Observable o, Object arg) {
+    public void update(final Observable o, final Object arg) {
         if (arg instanceof Integer) {
             this.incrementScore(((Integer) arg).intValue());
         }
@@ -79,7 +81,7 @@ public class WorldControllerImpl implements WorldController {
         if (arg.equals(LevelViewEvents.ZOOM)) {
             this.cameraController.zoomOnPlayer(0.5);
         }
-        
+
         if (arg.equals(LevelViewEvents.FULLSCREEN) || arg.equals(LevelViewEvents.WINDOWED)) {
             this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(), Screen.getPrimary().getBounds().getHeight()));
             updateEntitiesHitBox(this.getView().getGameRes());
@@ -87,31 +89,39 @@ public class WorldControllerImpl implements WorldController {
     }
 
     @Override
-    public AbstractWorld getGameWorld() {
-        return this.world;
+    public final void updateEntitiesHitBox(final Dimension2D dim) {
+        this.playerController.getEntity().setDimension(this.getView().getGameRes());
+        entitiesLoaded.forEach(e -> {
+            e.getEntity().setDimension(this.getView().getGameRes());
+        });
     }
 
-    @Override
-    public Scene getScene() {
-        return this.levelView.getLevelScene();
-    }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void createPlayer() {
         this.playerController = new MilkControllerImpl(this, new P2d(100, 100),
                 new PlayerInputControllerImpl(getView()), new InventoryImpl());
         this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
+        this.cameraController.associtateToEntity(playerController.getEntity());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void loadRoom(WorldDispenser room) {
+    public final void loadRoom(final WorldDispenser room) {
 
         this.initializer = Optional.ofNullable(new WorldInitializer(room));
         this.entitiesLoaded = room.getEntities();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void updateEntities(double dt) {
+    public void updateEntities(final double dt) {
         this.playerController.update(dt);
         this.bullets.forEach(b -> {
             b.update(dt);
@@ -125,6 +135,9 @@ public class WorldControllerImpl implements WorldController {
         });
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void renderEntites() {
 
@@ -148,40 +161,48 @@ public class WorldControllerImpl implements WorldController {
         });
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public List<EntityController> getEntitiesLoaded() {
+    public final List<EntityController> getEntitiesLoaded() {
         return this.entitiesLoaded;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void removeEntityController(EntityController en) {
-        if (this.entitiesLoaded.contains(en)) {
-            if (en.getEntity() instanceof Enemy) {
-                this.getGameWorld().removeEnemy((Enemy) en.getEntity());
-                this.entitiesLoaded.remove(en);
-            }
+    public final void removeEntityController(final EntityController en) {
+        if (this.entitiesLoaded.contains(en) || en.getEntity() instanceof Enemy) {
+            this.getGameWorld().removeEnemy((Enemy) en.getEntity());
+            this.entitiesLoaded.remove(en);
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public AbstractLevelView getView() {
+    public final AbstractLevelView getView() {
         return this.levelView;
     }
 
     @Override
-    public void incrementScore(final int value) {
+    public final void incrementScore(final int value) {
         this.score += value;
         // hud controller should display this new value
     }
 
+
     @Override
-    public void addBullet(final BulletController blt) {
+    public final void addBullet(final BulletController blt) {
         this.bullets.add(blt);
         this.getGameWorld().insertBullet((BulletEntity) blt.getEntity());
     }
 
     @Override
-    public void removeBullet(final BulletController blt) {
+    public final void removeBullet(final BulletController blt) {
         if (this.bullets.contains(blt)) {
             this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
             this.bullets.remove(blt);
@@ -189,25 +210,27 @@ public class WorldControllerImpl implements WorldController {
     }
 
     @Override
-    public int getActualScore() {
+    public final int getActualScore() {
         return this.score;
     }
 
     @Override
-    public HudController getHud() {
+    public final HudController getHud() {
         return this.hudController;
     }
 
     @Override
-    public MilkController getPlayer() {
+    public final MilkController getPlayer() {
         return this.playerController;
     }
 
     @Override
-    public final void updateEntitiesHitBox(final Dimension2D dim) {
-        this.playerController.getEntity().setDimension(this.getView().getGameRes());
-        entitiesLoaded.forEach(e -> {
-            e.getEntity().setDimension(this.getView().getGameRes());
-        });
+    public final AbstractWorld getGameWorld() {
+        return this.world;
+    }
+
+    @Override
+    public final Scene getScene() {
+        return this.levelView.getLevelScene();
     }
 }

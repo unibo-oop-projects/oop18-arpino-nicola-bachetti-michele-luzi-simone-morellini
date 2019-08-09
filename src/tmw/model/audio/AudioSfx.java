@@ -1,14 +1,24 @@
 package tmw.model.audio;
 
 /**
- * Audio sfx container. Here there are all sound effects to use in game.
+ * Audio effects (SFX) container. Here there are all sound effects to use in game.
+ * 
  */
 public enum AudioSfx {
 
+    /**
+     * Sound for item picking.
+     */
     ITEMPICK(""),
 
+    /**
+     * Sound for enemy death.
+     */
     ENEMY_KILLED(""),
 
+    /**
+     * Sound effect for destroyed obstacle.
+     */
     OBSTACLE_DESTROYED(""),
 
     /**
@@ -33,7 +43,7 @@ public enum AudioSfx {
     }
 
     /**
-     * Getter for audio sfx path.
+     * Getter for audio effects path.
      * 
      * @return path in string form
      */

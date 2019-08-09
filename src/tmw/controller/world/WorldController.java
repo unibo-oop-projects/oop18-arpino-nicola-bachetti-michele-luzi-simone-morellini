@@ -13,131 +13,132 @@ import tmw.view.level.AbstractLevelView;
 import tmw.model.world.AbstractWorld;
 
 /**
- * This controller manages the world and it's view counterpart. Allows to
- * instantiate both of them and allows to react to world events by updating
- * view.
+ * This controller manages the whole world and it's view counterpart. Basically
+ * provides fundamentals methods to execute the game; if fact allows to call
+ * update and render methods according to gameLoop speed. To achieve these
+ * functionalities it has references of all entities/gameObjects present in a
+ * specific world.
  * 
- * @version 1.2
+ * It allows to
+ * 
+ * @version 1.3
  */
 public interface WorldController extends Observer {
 
-	/**
-	 * This method should be called to initialize 
-	 * controllers.
-	 */
-	void init();
-	
-	/**
-	 * Method to load a specific room.
-	 * 
-	 * @param room room to load
-	 */
-	void loadRoom(WorldDispenser room);
-	
-	/**
-	 * Allows to create a player.
-	 */
-	void createPlayer();
-	
-	/**
-	 * Getter for gameWorld.
-	 * 
-	 * @return current world
-	 */
-	AbstractWorld getGameWorld();
-	
-	/**
-	 * Getter for level Scene.
-	 * 
-	 * @return level scene
-	 */
-	Scene getScene();
-	
-	/**
-	 * Allows to update game entities.
-	 * 
-	 * @param dt time since last update
-	 */
-	void updateEntities(double dt);
-	
-	/**
-	 * Allows to render entities.
-	 */
-	void renderEntites();
-	
-	/**
-	 * This method should be called when game changes its resolution,
-	 * because hitBox is in proportion with game resolution has to be
-	 * recalculated.
-	 * 
-	 * @param dim {@link Dimension2D} new game resolution
-	 */
-	void updateEntitiesHitBox(Dimension2D dim);
-	
-	/**
-	 * Getter for entities loaded.
-	 * 
-	 * @return list of entities
-	 */
-	List<EntityController> getEntitiesLoaded();
-	
-	/**
-	 * This method can remove an entity in world by
-	 * removing first his controller and then his
-	 * GameEntity instance.
-	 * 
-	 * @param an entity to manage
-	 */
-	void removeEntityController (EntityController en);
-	
-	/**
-	 * Insert a bulletController in world in 
-	 * order to manage bullets.
-	 * 
-	 * @param blt bullet controller
-	 */
-	void addBullet(BulletController blt);
-	
-	/**
-	 * Destroys a bullet in world by removing
-	 * first his controller and then his model
-	 * in world.
-	 * 
-	 * @param blt
-	 */
-	void removeBullet(BulletController blt);
-	
-	/**
-	 * Getter for the level view
-	 * @return level view
-	 */
-	AbstractLevelView getView();
-	
-	/**
-	 * Increments score of specific value.
-	 * 
-	 * @param value value to add
-	 */
-	void incrementScore(int value);
+    /**
+     * This method should be called to initialize controllers.
+     */
+    void init();
 
-	/**
-	 * Getter for current score.
-	 * 
-	 * @return score
-	 */
-	int getActualScore();
-	
-	/**
-	 * Getter for Hud controller
-	 * @return Hud controller
-	 */
-	HudController getHud();
-	
-	/**
-	 * Getter for the player controller
-	 * @return the player controller
-	 */
-	MilkController getPlayer();
+    /**
+     * Method to load a specific room.
+     * 
+     * @param room  {@link WorldDispenser} represents a room to load
+     */
+    void loadRoom(WorldDispenser room);
 
+    /**
+     * Allows to create a player.
+     */
+    void createPlayer();
+
+    /**
+     * Allows to update game entities.
+     * 
+     * @param dt time since last update
+     */
+    void updateEntities(double dt);
+
+    /**
+     * Allows to render entities.
+     */
+    void renderEntites();
+
+    /**
+     * This method should be called when game changes its resolution, because hitBox
+     * is in proportion with game resolution has to be recalculated.
+     * 
+     * @param dim {@link Dimension2D} new game resolution
+     */
+    void updateEntitiesHitBox(Dimension2D dim);
+
+    /**
+     * This method can remove an entity in world by removing first his controller
+     * and then his GameEntity instance.
+     * 
+     * @param en {@link EntityController} controller to remove
+     */
+    void removeEntityController(EntityController en);
+
+    /**
+     * Insert a bulletController in world in order to manage bullets.
+     * 
+     * @param blt {@link BulletController} bullet controller to add
+     */
+    void addBullet(BulletController blt);
+
+    /**
+     * Destroys a bullet in world by removing first his controller and then his
+     * model in world.
+     * 
+     * @param blt {@link BulletController} controller to remove
+     */
+    void removeBullet(BulletController blt);
+
+    /**
+     * Getter for the level view.
+     * 
+     * @return {@link AbstractLevelView} level view
+     */
+    AbstractLevelView getView();
+
+    /**
+     * Increments score of specific value.
+     * 
+     * @param value value to add
+     */
+    void incrementScore(int value);
+
+    /**
+     * Getter for current score.
+     * 
+     * @return integer value of current score
+     */
+    int getActualScore();
+
+    /**
+     * Getter for hud controller.
+     * 
+     * @return {@link HudController}  the hud controller
+     */
+    HudController getHud();
+
+    /**
+     * Getter for the player controller.
+     * 
+     * @return {@link MilkController} the player controller
+     */
+    MilkController getPlayer();
+
+    /**
+     * Getter for gameWorld.
+     * 
+     * @return {@link AbstractWorld} current world
+     */
+    AbstractWorld getGameWorld();
+
+    /**
+     * Getter for level Scene.
+     * 
+     * @return {@link Scene} represents the level scene
+     */
+    Scene getScene();
+
+    /**
+     * Getter for entities loaded.
+     * 
+     * @return list of entities
+     */
+    List<EntityController> getEntitiesLoaded();
 
 }

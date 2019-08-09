@@ -1,11 +1,13 @@
 package tmw.view.level;
 
+import java.util.List;
 import java.util.Optional;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
 import tmw.view.MainView;
@@ -14,7 +16,7 @@ import tmw.view.MainView;
  * Interface for a generic view counterpart of a level. Allows to operate on
  * view aspects of a level such as get the whole scene.
  * 
- * @version 1.1
+ * @version 1.2
  *
  */
 public interface GameLevelView {
@@ -22,7 +24,7 @@ public interface GameLevelView {
     /**
      * Getter for camera in this level.
      * 
-     * @return
+     * @return {@link Camera} camera reference
      */
     Camera getCamera();
 
@@ -36,28 +38,28 @@ public interface GameLevelView {
     /**
      * Allows to set for this level such hud.
      * 
-     * @param hud hud to set
+     * @param hud {@link Parent} hud to set
      */
     void setHud(Parent hud);
 
     /**
      * Getter for this level scene.
      * 
-     * @return level scene
+     * @return {@link Scene} level scene
      */
     Scene getLevelScene();
 
     /**
      * Getter for main game resolution.
      * 
-     * @return game resolution.
+     * @return {@link Dimension2D} game resolution
      */
     Dimension2D getGameRes();
 
     /**
      * Allows to render entities with one image on screen by calling.
      * 
-     * @param entity - the entity to render
+     * @param entity   - the entity to render
      * @param boundary - the entity's boundary
      */
     void render(GameEntity entity, Rectangle2D boundary);
@@ -66,10 +68,10 @@ public interface GameLevelView {
      * Allows to render entities whom images depends on which direction is following
      * on screen by calling.
      * 
-     * @param entity - the entity to render
+     * @param entity    - the entity to render
      * @param direction - the direction that the entity is following, used to
      *                  understand which image use
-     * @param boundary - the entity's boundary
+     * @param boundary  - the entity's boundary
      */
     void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
 
@@ -78,11 +80,18 @@ public interface GameLevelView {
      * displaying again background.
      */
     void resetViewStack();
-    
+
     /**
      * Getter for main view of game.
      * 
      * @return {@link MainView} view of game
      */
     MainView getMainView();
+
+    /**
+     * Getter for command list.
+     * 
+     * @return {@link CharacterStates} list of states represents commands
+     */
+    List<CharacterStates> getCommandList();
 }

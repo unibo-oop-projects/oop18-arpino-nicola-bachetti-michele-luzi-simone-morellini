@@ -25,8 +25,8 @@ import tmw.model.world.GameWorld;
 public class Room implements WorldDispenser {
 
     private final WorldController worldController;
-    private CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
-    private Map<Item, P2d> items = new HashMap<Item, P2d>();
+    private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
+    private final Map<Item, P2d> items = new HashMap<Item, P2d>();
 
     /**
      * This method insert entities in world. Each room should have different

@@ -19,20 +19,15 @@ public class AudioMasterImpl implements AudioMaster {
 
     private static final double MINVOLUME = 0.00;
     private static final double MAXVOLUME = 1.00;
-    private boolean init = false;
     private static Optional<MediaPlayer> player = Optional.empty();
     private Optional<Double> currentVolume;
-    // private Media defaultTune = new
-    // Media(getClass().getClassLoader().getResource("audio/menu.mp3").toExternalForm());
-    private List<AudioClip> currentSFX = new ArrayList<AudioClip>();
+    private final List<AudioClip> currentSFX = new ArrayList<AudioClip>();
 
     /**
-     * 
+     * Public constructor. 
      */
     public AudioMasterImpl() {
-        if (!init) {
             initialize();
-        }
     }
 
     @Override
@@ -66,7 +61,7 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void pauseAll() {
+    public final void pauseAll() {
 
         if (player.isPresent()) {
             if (!currentSFX.isEmpty()) {
@@ -77,7 +72,7 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void resumePlaying() {
+    public final void resumePlaying() {
 
         if (player.isPresent()) {
             player.get().play();
@@ -85,15 +80,13 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void playSFX(AudioSfx sound) {
+    public final void playSFX(final AudioSfx sound) {
         new AudioClip(sound.getPath()).play(currentVolume.get());
     }
 
     @Override
-    public void run() {
-
+    public final void run() {
         initialize();
-        this.init = true;
     }
 
     @Override
@@ -118,10 +111,9 @@ public class AudioMasterImpl implements AudioMaster {
 
     @Override
     public final void unMute() {
-        if (player.isPresent()) {
-            if (player.get().isMute()) {
-                player.get().setMute(false);
-            }
+        if (player.isPresent() || (player.get().isMute())) {
+            player.get().setMute(false);
+
         }
     }
 

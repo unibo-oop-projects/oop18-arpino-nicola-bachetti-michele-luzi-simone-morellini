@@ -10,11 +10,11 @@ import tmw.model.world.GameWorld;
 
 public class WorldInitializer {
 
-    private WorldDispenser populator;
+    private final WorldDispenser populator;
     /**
      * Public constructor.
      * 
-     * @param populator dispenser with something to load
+     * @param populator {@link WorldDispenser} dispenser with something to load
      */
     public WorldInitializer(final WorldDispenser populator) {
 
@@ -25,7 +25,7 @@ public class WorldInitializer {
      * Execute a specific strategy by putting in world
      * entities present in dispenser.
      * 
-     * @param world world in which load entities
+     * @param world {@link GameWorld} world in which load entities
      */
     public void execute(final GameWorld world) {
         this.populator.populateWorld(world);
