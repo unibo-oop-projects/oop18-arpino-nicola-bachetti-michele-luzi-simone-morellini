@@ -24,7 +24,7 @@ public interface GameObject {
     /**
      * This method is used to set a new position to the object, indicates by a {@link P2d}.
      * 
-     * @param position - the {@link P2d} which indicates the new location of the boject
+     * @param position - the {@link P2d} which indicates the new location of the object
      */
     void setPos(P2d position);
 

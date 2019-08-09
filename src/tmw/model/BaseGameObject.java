@@ -1,7 +1,5 @@
 package tmw.model;
 
-import com.sun.webkit.ThemeClient;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import tmw.common.P2d;
