@@ -9,123 +9,125 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaPlayer.Status;
 
-
 /**
  * AudioMaster implementation class.
  * 
- * @author  Nicola Arpino
  * @version 1.3
  */
 
-public class AudioMasterImpl implements AudioMaster{
-	
-	private static double MINVOLUME = 0.00;
-	private static double MAXVOLUME = 1.00;
-	private boolean init = false;
-	private static Optional<MediaPlayer> player = Optional.empty();
-	private Optional<Double> currentVolume;
-	//private Media defaultTune = new Media(getClass().getClassLoader().getResource("audio/menu.mp3").toExternalForm());
-	private List<AudioClip> currentSFX = new ArrayList<AudioClip>();
-	
-	public AudioMasterImpl() {
-		if(!init) {
-			initialize();
-		}
-	}
-	
-	@Override
-	public void initialize() {	
-		
-		this.currentVolume = Optional.of(MINVOLUME);
-		this.playBackMusic(AudioTracks.MAINMENU_TRACK);
-		this.setVoulme(MINVOLUME);
-		player.get().setCycleCount(MediaPlayer.INDEFINITE);
-		player.get().play();
-	}
-	
-	@Override
-	public void setVoulme(double value) {
-		
-		if(!(value < MINVOLUME || value > MAXVOLUME)) {
-			this.currentVolume = Optional.ofNullable(value);
-			player.get().setVolume(value);
-		}
-	}
+public class AudioMasterImpl implements AudioMaster {
 
-	@Override
-	public void stopPlaying() {
-		
-		if(player.isPresent()) {
-			if(!currentSFX.isEmpty()) {
-				currentSFX.forEach(e -> e.stop());
-			}
-			player.get().stop();
-		}
-	}
+    private static final double MINVOLUME = 0.00;
+    private static final double MAXVOLUME = 1.00;
+    private boolean init = false;
+    private static Optional<MediaPlayer> player = Optional.empty();
+    private Optional<Double> currentVolume;
+    // private Media defaultTune = new
+    // Media(getClass().getClassLoader().getResource("audio/menu.mp3").toExternalForm());
+    private List<AudioClip> currentSFX = new ArrayList<AudioClip>();
 
-	@Override
-	public void pauseAll() {
-		
-		if(player.isPresent()) {
-			if(!currentSFX.isEmpty()) {
-				currentSFX.forEach(e -> e.stop());
-			}
-			player.get().pause();
-		}
-	}
+    /**
+     * 
+     */
+    public AudioMasterImpl() {
+        if (!init) {
+            initialize();
+        }
+    }
 
-	@Override
-	public void resumePlaying() {
-		
-		if(player.isPresent()) {
-			player.get().play();
-		}
-	}
+    @Override
+    public final void initialize() {
 
-	@Override
-	public void playSFX(AudioSfx sound) {
-		 new AudioClip(sound.getPath()).play(currentVolume.get());
-	}
+        this.currentVolume = Optional.of(MINVOLUME);
+        this.playBackMusic(AudioTracks.MAINMENU_TRACK);
+        this.setVoulme(MINVOLUME);
+        player.get().setCycleCount(MediaPlayer.INDEFINITE);
+        player.get().play();
+    }
 
-	@Override
-	public void run() {
+    @Override
+    public final void setVoulme(final double value) {
 
-		initialize();
-		this.init = true;
-	}
+        if (!(value < MINVOLUME || value > MAXVOLUME)) {
+            this.currentVolume = Optional.ofNullable(value);
+            player.get().setVolume(value);
+        }
+    }
 
-	@Override
-	public void playBackMusic(AudioTracks track) {
-		stopPlaying();
-		player = Optional.of(new MediaPlayer(new Media(track.getPath())));
-		player.get().play();
-	}
+    @Override
+    public final void stopPlaying() {
 
-	@Override
-	public boolean isPlaying() {
-		if(player.isPresent()) {
-			return player.get().getStatus() == Status.PLAYING ? true : false;
-		}
-		return false;
-	}
+        if (player.isPresent()) {
+            if (!currentSFX.isEmpty()) {
+                currentSFX.forEach(e -> e.stop());
+            }
+            player.get().stop();
+        }
+    }
 
-	@Override
-	public void mutePlayer() {
-			player.get().setMute(true);
-	}
+    @Override
+    public void pauseAll() {
 
-	@Override
-	public void unMute() {
-		if(player.isPresent()) {
-			if (player.get().isMute()) {
-				player.get().setMute(false);
-			}
-		}
-	}
+        if (player.isPresent()) {
+            if (!currentSFX.isEmpty()) {
+                currentSFX.forEach(e -> e.stop());
+            }
+            player.get().pause();
+        }
+    }
 
-	@Override
-	public MediaPlayer getPlayer() {
-		return player.orElse(null);
-	}
+    @Override
+    public void resumePlaying() {
+
+        if (player.isPresent()) {
+            player.get().play();
+        }
+    }
+
+    @Override
+    public void playSFX(AudioSfx sound) {
+        new AudioClip(sound.getPath()).play(currentVolume.get());
+    }
+
+    @Override
+    public void run() {
+
+        initialize();
+        this.init = true;
+    }
+
+    @Override
+    public final void playBackMusic(final AudioTracks track) {
+        stopPlaying();
+        player = Optional.of(new MediaPlayer(new Media(track.getPath())));
+        player.get().play();
+    }
+
+    @Override
+    public final boolean isPlaying() {
+        if (player.isPresent()) {
+            return player.get().getStatus() == Status.PLAYING ? true : false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void mutePlayer() {
+        player.get().setMute(true);
+    }
+
+    @Override
+    public final void unMute() {
+        if (player.isPresent()) {
+            if (player.get().isMute()) {
+                player.get().setMute(false);
+            }
+        }
+    }
+
+    @Override
+    public final MediaPlayer getPlayer() {
+        return player.orElse(null);
+    }
 
 }

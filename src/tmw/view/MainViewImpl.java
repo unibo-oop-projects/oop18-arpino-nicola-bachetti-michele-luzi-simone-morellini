@@ -59,7 +59,7 @@ public class MainViewImpl implements MainView {
      */
     @Override
     public void render(final Image objImage, final Rectangle2D box) {
-        this.gc.drawImage(objImage, box.getMaxX(), box.getMaxY(), box.getWidth(), box.getHeight());
+        this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
     }
 
     @Override
@@ -91,7 +91,6 @@ public class MainViewImpl implements MainView {
     public final void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
 
         if (entity instanceof MilkEntityImpl) {
-            System.out.println("Milk: " + entity.getBoundary().toString());
             this.render(utilities.ImageUtility.getMilkImages().get(this.indexOfImage(direction)), boundary);
         }
 
