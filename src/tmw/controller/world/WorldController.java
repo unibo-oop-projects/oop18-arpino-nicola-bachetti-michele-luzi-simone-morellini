@@ -12,11 +12,10 @@ import tmw.view.level.AbstractLevelView;
 import tmw.model.world.AbstractWorld;
 
 /**
- * This controller manages the world and it's view counterpart.
- * Allows to instantiate both of them and allows to react to 
- * world events by updating view.
+ * This controller manages the world and it's view counterpart. Allows to
+ * instantiate both of them and allows to react to world events by updating
+ * view.
  * 
- * @author Nicola Arpino
  * @version 1.2
  */
 public interface WorldController extends Observer {
@@ -124,6 +123,11 @@ public interface WorldController extends Observer {
 	 */
 	HudController getHud();
 	
+	/**
+	 * Getter for the player controller
+	 * @return the player controller
+	 */
 	MilkController getPlayer();
+
 
 }

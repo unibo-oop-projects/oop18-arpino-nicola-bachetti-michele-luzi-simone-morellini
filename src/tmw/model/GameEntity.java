@@ -4,10 +4,9 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 
 /**
- * This interfeace represents the base for every object in the game that needs to move and
- * has a position in the GameWorld.
+ * This interfeace represents the base for every object in the game that needs
+ * to move and has a position in the GameWorld.
  * 
- * @author Michele Bachetti
  * 
  * @version 1.0
  */
@@ -38,5 +37,6 @@ public interface GameEntity extends GameObject {
 	boolean readyToShoot();
 	
 	int getLife();
+
 
 }
