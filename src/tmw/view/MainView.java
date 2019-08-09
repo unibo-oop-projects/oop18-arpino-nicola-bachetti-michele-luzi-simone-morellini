@@ -6,6 +6,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import tmw.common.EntityDirection;
+import tmw.controller.item.AbstractItemController;
 import tmw.model.GameEntity;
 
 /**
@@ -24,10 +25,11 @@ public interface MainView {
      */
     void render(Image objImage, Rectangle2D box);
 
-//	/**
-//	 * Renders items.
-//	 */
-//	void render(Item itm);
+    /**
+     * Render an item in the view through its controller.
+     * @param itemController item controller
+     */
+	void render(AbstractItemController itemController);
 
     /**
      * Renders an object in the view.

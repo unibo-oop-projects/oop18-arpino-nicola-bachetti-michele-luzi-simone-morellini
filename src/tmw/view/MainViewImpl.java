@@ -9,6 +9,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
+import tmw.controller.item.AbstractItemController;
 import tmw.model.GameEntity;
 import tmw.model.GameEntity.GameEntityType;
 import tmw.model.entities.AbbraccioEntityImpl;
@@ -126,5 +127,12 @@ public class MainViewImpl implements MainView {
     public final Dimension2D getGameResolution() {
         return this.gameResolution;
     }
+
+
+	@Override
+	public void render(AbstractItemController itemController) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }
