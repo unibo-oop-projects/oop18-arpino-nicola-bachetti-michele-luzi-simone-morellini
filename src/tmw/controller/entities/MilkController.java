@@ -56,7 +56,7 @@ public class MilkController extends AbstractController {
             break;
 
         case INVENTORY:
-            this.inventory.getItem(this.input.getItem()).ifPresent(x -> x.useItem());
+            this.inventory.getItem(this.input.getItem()).ifPresent(x -> x.useItem((MilkEntity) this.entity));
             break;
 
         default:
