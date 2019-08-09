@@ -108,7 +108,7 @@ public class MilkControllerImpl implements MilkController {
 
     @Override
     public Inventory getInventory() {
-        return null;
+        return this.inventory;
     }
 
     @Override

@@ -6,39 +6,34 @@ import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
 public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
-	
-	private final static int DEFAULT_HP_ABBRACCIO = 60;
-	private final static double DIMENSION_PROPORTION_ABBRACCIO= 0.04;
-	private final static double STANDARD_SPEED_ABBRACCIO = 2;
-	private final static int SCORE = 200;
 
-	public AbbraccioEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
-		super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, STANDARD_SPEED_ABBRACCIO, 
-				new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO, 
-								fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO));
-	}
+    private final static int DEFAULT_HP_ABBRACCIO = 60;
+    private final static double DIMENSION_PROPORTION_ABBRACCIO = 0.04;
+    private final static double STANDARD_SPEED_ABBRACCIO = 2;
+    private final static int SCORE = 200;
 
-	@Override
-	public void update(P2d newPosition) {
-		this.setPos(newPosition);
-	}
+    public AbbraccioEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
+        super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, STANDARD_SPEED_ABBRACCIO,
+                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO,
+                        fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO));
+    }
 
-	@Override
-	public int getScore() {
-		return SCORE;
-	}
+    @Override
+    public void update(P2d newPosition) {
+        this.setPos(newPosition);
+    }
 
-	@Override
-	public void shoot() {	}
+    @Override
+    public int getScore() {
+        return SCORE;
+    }
 
-	@Override
-	public boolean readyToShoot() {
-		return false;
-	}
+    @Override
+    public void shoot() {
+    }
 
-	@Override
-	public int getLife() {
-		return this.hp;
-	}
-
+    @Override
+    public boolean readyToShoot() {
+        return false;
+    }
 }

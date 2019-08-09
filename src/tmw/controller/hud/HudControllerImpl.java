@@ -73,7 +73,7 @@ public class HudControllerImpl implements HudController{
 @Override
 public void setValue() {
 	this.score = this.worldController.getActualScore();
-	this.lifeValue =this. worldController.getPlayer().getLife();
+	this.lifeValue = this.worldController.getPlayer().getHp();
 	this.inventoryList = this.worldController.getPlayer().getInventory().getAll();
 	
 }
