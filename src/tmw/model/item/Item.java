@@ -1,5 +1,7 @@
 package tmw.model.item;
 
+import tmw.model.entities.MilkEntity;
+
 /**
  * Interface to represent the items obtainable in the map. The different
  * existing types, if necessary, will extend this interface.
@@ -29,6 +31,8 @@ public interface Item {
 
     /**
      * method to use the item.
+     * 
+     * @param milk The model of the milk character
      */
-    void useItem();
+    void useItem(MilkEntity milk);
 }

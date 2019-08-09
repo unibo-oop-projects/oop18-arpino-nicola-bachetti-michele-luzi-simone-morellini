@@ -17,18 +17,20 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
      * @param name        Name of the item
      * @param description Description of the item
      * @param points      Points that give the item
-     * @param milk        Model of the character
      */
-    public AbstractTemporaryItem(final String name, final String description, final int points, final MilkEntity milk) {
-        super(name, description, points, milk);
+    public AbstractTemporaryItem(final String name, final String description, final int points) {
+        super(name, description, points);
     }
 
     /**
      * the use of a {@link TemporaryItem} consists in the activation of its effect
      * and, once its duration is over, cancel that effect.
+     * 
+     * @param milk Model of the character
      */
     @Override
-    public void useItem() {
+    public final void useItem(final MilkEntity milk) {
+        this.setMilk(milk);
         activeEffect();
         new Thread() {
             @Override
@@ -42,4 +44,10 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
             }
         }.start();
     }
+
+    @Override
+    public abstract void activeEffect();
+
+    @Override
+    public abstract void cancelEffect();
 }

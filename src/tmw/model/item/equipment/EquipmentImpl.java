@@ -1,6 +1,5 @@
 package tmw.model.item.equipment;
 
-import tmw.model.entities.MilkEntity;
 import tmw.model.item.AbstractTemporaryItem;
 
 /**
@@ -15,10 +14,9 @@ public class EquipmentImpl extends AbstractTemporaryItem {
 
     /**
      * @param type The type of the equipment where all his information is contained
-     * @param milk The model of the milk character
      */
-    public EquipmentImpl(final EquipmentType type, final MilkEntity milk) {
-        super(type.getName(), type.getDescription(), type.getPoints(), milk);
+    public EquipmentImpl(final EquipmentType type) {
+        super(type.getName(), type.getDescription(), type.getPoints());
         this.type = type;
     }
 

@@ -14,18 +14,20 @@ public class ConsumableItemImpl extends AbstractItem {
 
     /**
      * @param type The type of the consumable where all his information is contained
-     * @param milk The model of the milk character
      */
-    public ConsumableItemImpl(final ConsumableItemType type, final MilkEntity milk) {
-        super(type.getName(), type.getDescription(), type.getPoints(), milk);
+    public ConsumableItemImpl(final ConsumableItemType type) {
+        super(type.getName(), type.getDescription(), type.getPoints());
         this.type = type;
     }
 
     /**
      * Method to increase character's life when he uses a consumable.
+     * 
+     * @param milk The model of the milk character
      */
     @Override
-    public void useItem() {
+    public void useItem(final MilkEntity milk) {
+        this.setMilk(milk);
         this.getMilk().heal((int) Math.round(this.getMilk().getMaxHp() * type.getMultiplier()));
     }
 }

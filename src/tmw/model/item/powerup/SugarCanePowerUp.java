@@ -1,7 +1,5 @@
 package tmw.model.item.powerup;
 
-import tmw.model.entities.MilkEntity;
-
 /**
  * Class to implements the effect of the sugar cane item that increases the
  * speed of the character of a percentage for a specific period of time.
@@ -12,10 +10,10 @@ import tmw.model.entities.MilkEntity;
 public class SugarCanePowerUp extends AbstractPowerUp {
 
     /**
-     * @param milk The model of the milk character
+     * SugarCanePowerUp constructor.
      */
-    public SugarCanePowerUp(final MilkEntity milk) {
-        super(PowerUpType.SUGAR_CANE, milk);
+    public SugarCanePowerUp() {
+        super(PowerUpType.SUGAR_CANE);
     }
 
     /**

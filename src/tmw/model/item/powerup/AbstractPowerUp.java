@@ -1,6 +1,5 @@
 package tmw.model.item.powerup;
 
-import tmw.model.entities.MilkEntity;
 import tmw.model.item.AbstractTemporaryItem;
 
 /**
@@ -15,10 +14,9 @@ public abstract class AbstractPowerUp extends AbstractTemporaryItem {
 
     /**
      * @param type The type of the power-up where all his information is contained
-     * @param milk The model of the milk character
      */
-    public AbstractPowerUp(final PowerUpType type, final MilkEntity milk) {
-        super(type.getName(), type.getDescription(), type.getPoints(), milk);
+    public AbstractPowerUp(final PowerUpType type) {
+        super(type.getName(), type.getDescription(), type.getPoints());
         this.type = type;
     }
 

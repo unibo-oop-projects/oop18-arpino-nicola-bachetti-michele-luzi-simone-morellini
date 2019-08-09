@@ -1,7 +1,5 @@
 package tmw.model.item.powerup;
 
-import tmw.model.entities.MilkEntity;
-
 /**
  * Class to implements the effect of the white sugar item that increases the
  * frequency of bullets of a percentage for a specific period of time.
@@ -12,10 +10,10 @@ import tmw.model.entities.MilkEntity;
 public class WhiteSugarPowerUp extends AbstractPowerUp {
 
     /**
-     * @param milk The model of the milk character
+     * WhiteSugarPowerUp constructor.
      */
-    public WhiteSugarPowerUp(final MilkEntity milk) {
-        super(PowerUpType.WHITE_SUGAR, milk);
+    public WhiteSugarPowerUp() {
+        super(PowerUpType.WHITE_SUGAR);
     }
 
     /**

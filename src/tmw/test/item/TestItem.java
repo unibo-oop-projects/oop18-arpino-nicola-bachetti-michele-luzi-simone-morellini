@@ -35,20 +35,20 @@ public class TestItem {
      */
     @Test
     public void testConsumable() {
-        final Item free = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK, MILK);
-        final Item skimmed = new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, MILK);
-        final Item whole = new ConsumableItemImpl(ConsumableItemType.WHOLE_MILK, MILK);
+        final Item free = new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK);
+        final Item skimmed = new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK);
+        final Item whole = new ConsumableItemImpl(ConsumableItemType.WHOLE_MILK);
 
         assertFalse(free.isTemporary());
         assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getDescription(), free.getDescription());
         assertEquals(ConsumableItemType.LACTOSE_FREE_MILK.getName(), free.getName());
         assertNotEquals(ConsumableItemType.SKIMMED_MILK.getName(), free.getName());
         MILK.takeDamage(MILK.getMaxHp() / 2);
-        free.useItem();
+        free.useItem(MILK);
         MILK.takeDamage(MILK.getMaxHp() / 2);
-        skimmed.useItem();
+        skimmed.useItem(MILK);
         MILK.takeDamage(MILK.getMaxHp() / 2);
-        whole.useItem();
+        whole.useItem(MILK);
     }
 
     /**
@@ -56,8 +56,8 @@ public class TestItem {
      */
     @Test
     public void testEquipment() {
-        final TemporaryItem chocolate = new EquipmentImpl(EquipmentType.CHOCOLATE, MILK);
-        final TemporaryItem coffee = new EquipmentImpl(EquipmentType.COFFEE, MILK);
+        final TemporaryItem chocolate = new EquipmentImpl(EquipmentType.CHOCOLATE);
+        final TemporaryItem coffee = new EquipmentImpl(EquipmentType.COFFEE);
 
         assertTrue(chocolate.isTemporary());
         assertEquals(EquipmentType.CHOCOLATE.getName(), chocolate.getName());
@@ -76,8 +76,8 @@ public class TestItem {
      */
     @Test
     public void testPowerUP() {
-        final TemporaryItem cane = new SugarCanePowerUp(MILK);
-        final TemporaryItem white = new WhiteSugarPowerUp(MILK);
+        final TemporaryItem cane = new SugarCanePowerUp();
+        final TemporaryItem white = new WhiteSugarPowerUp();
 
         assertTrue(cane.isTemporary());
         assertEquals(PowerUpType.SUGAR_CANE.getName(), cane.getName());
@@ -96,21 +96,21 @@ public class TestItem {
     public void testInventory() {
         final Inventory inv = new InventoryImpl();
 
-        inv.addItem(new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, MILK));
+        inv.addItem(new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK));
         inv.removeItem(0);
-        inv.addItem(new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, MILK));
+        inv.addItem(new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK));
         assertFalse(inv.isFull());
-        inv.addItem(new EquipmentImpl(EquipmentType.CHOCOLATE, MILK));
-        inv.addItem(new WhiteSugarPowerUp(MILK));
+        inv.addItem(new EquipmentImpl(EquipmentType.CHOCOLATE));
+        inv.addItem(new WhiteSugarPowerUp());
         inv.removeItem(0);
-        inv.addItem(new SugarCanePowerUp(MILK));
-        inv.addItem(new EquipmentImpl(EquipmentType.COFFEE, MILK));
+        inv.addItem(new SugarCanePowerUp());
+        inv.addItem(new EquipmentImpl(EquipmentType.COFFEE));
         assertFalse(inv.isFull());
-        inv.addItem(new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK, MILK));
+        inv.addItem(new ConsumableItemImpl(ConsumableItemType.LACTOSE_FREE_MILK));
         assertTrue(inv.isFull());
         inv.removeItem(0);
         assertFalse(inv.isFull());
-        inv.addItem(new EquipmentImpl(EquipmentType.CHOCOLATE, MILK));
+        inv.addItem(new EquipmentImpl(EquipmentType.CHOCOLATE));
         assertTrue(inv.isFull());
     }
 }
