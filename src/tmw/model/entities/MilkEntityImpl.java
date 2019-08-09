@@ -48,8 +48,9 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     @Override
     public void heal(int amount) {
         this.hp += amount;
-        if (this.hp > DEFAULT_HP_MILK)
+        if (this.hp > DEFAULT_HP_MILK) {
             this.hp = DEFAULT_HP_MILK;
+        }
     }
 
     @Override
@@ -91,6 +92,11 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public int getMaxHp() {
         return DEFAULT_HP_MILK;
     }
+    
+    @Override
+    public double getDefaultSpeed() {
+        return STANDARD_SPEED_MILK;
+    }
 
     @Override
     public int getDamage() {
@@ -100,5 +106,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     @Override
     public int getDefaultTimeForReload() {
         return DEFAULT_RELOAD_TIME;
+    }
+
+    @Override
+    public void setDefaultSpeed() {
+        this.setSpeed(STANDARD_SPEED_MILK);
     }
 }
