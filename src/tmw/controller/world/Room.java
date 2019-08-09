@@ -9,7 +9,7 @@ import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.model.item.Item;
-import tmw.model.GameFactory;
+import tmw.model.GameFactoryImpl;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.world.GameWorld;
@@ -40,11 +40,11 @@ public class Room implements WorldDispenser {
 
     private void createEntities() {
 
-        this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(200, 200), new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(700, 0), new V2d(0, 0), worldController.getView().getGameRes())));
 //        this.entities.add(new AbbraccioController(worldController, new P2d(0, 0)));
 //        this.entities.add(new AbbraccioController(worldController, new P2d(500, 0)));
