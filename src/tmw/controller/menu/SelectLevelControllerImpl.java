@@ -61,7 +61,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 
 	@Override
 	public void toLevelOne() {
-		Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth(), this.mainController.getView().getGameResolution().getWidth());
+		Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth(), this.mainController.getView().getGameResolution().getHeight());
 		WorldController worldController = new WorldControllerImpl(new LevelOne(dim), new LevelOneView(mainController.getView()));
 		worldController.getGameWorld().addObserver(worldController);
 		worldController.getView().addObserver(worldController);

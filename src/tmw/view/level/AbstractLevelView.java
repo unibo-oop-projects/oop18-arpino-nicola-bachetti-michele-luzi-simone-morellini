@@ -12,9 +12,10 @@ import javafx.scene.ParallelCamera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
@@ -31,7 +32,6 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
 
     private final Scene scene;
     private final Canvas canvas;
-    private final GraphicsContext gc;
     private final Camera camera;
     private final StackPane stack;
     protected final MainView mainView;
@@ -44,26 +44,31 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
      * @param view main view reference
      */
     public AbstractLevelView(final MainView view) {
+        super();
         this.mainView = view;
         this.camera = new ParallelCamera();
         this.stack = new StackPane();
-        this.canvas = view.getCanvas();
         this.scene = new Scene(stack, view.getGameResolution().getWidth(), view.getGameResolution().getHeight());
-        this.gc = this.canvas.getGraphicsContext2D();
+        this.canvas = view.getCanvas();
         this.stack.getChildren().addAll(canvas);
         this.scene.setCamera(camera);
-        
-//		this.stack.setMaxHeight(600);
-//		this.stack.setMaxWidth(800);
-//		canvas.widthProperty().bind(stack.maxWidthProperty());
-//	    canvas.heightProperty().bind(stack.maxHeightProperty());
-
         listenUserInput();
 
+        view.getStage().maximizedProperty().addListener(e -> {
+            if (view.getStage().isMaximized()) {
+                view.getStage().setFullScreen(true);
+                this.stack.resize(getGameRes().getWidth(), getGameRes().getHeight());
+            }
+        }); 
     }
 
-    public void setBackground(Image img) {
-        this.gc.drawImage(img, 0, 0, mainView.getGameResolution().getWidth(), mainView.getGameResolution().getHeight());
+    /**
+     * Method to set background of this level.
+     * 
+     * @param img to set as background
+     */
+    public void setBackground(final Image img) {
+        this.canvas.getGraphicsContext2D().drawImage(img, 0, 0, this.getGameRes().getWidth(), this.getGameRes().getHeight());
     }
 
     @Override
@@ -151,7 +156,9 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
                 setChanged();
                 notifyObservers(CameraEvents.ZOOM);
                 break;
-
+            case ESCAPE:
+                this.stack.resize(getGameRes().getWidth(), getGameRes().getHeight());
+                break;
             default:
                 break;
             }

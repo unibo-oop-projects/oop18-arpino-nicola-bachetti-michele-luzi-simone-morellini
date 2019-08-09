@@ -17,7 +17,6 @@ public interface CameraController {
      * this case moves automatically also an hud if present.
      */
     void followEntiy();
-    
     /**
      * Allows to associate camera to a specific entity.
      * 

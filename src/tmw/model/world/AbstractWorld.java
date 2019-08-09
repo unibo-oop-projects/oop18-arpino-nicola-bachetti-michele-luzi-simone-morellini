@@ -74,7 +74,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
             this.enemies.remove(enemy);
             setChanged();
             notifyObservers(WorldEvents.ENEMY_KILLED);
-            notifyObservers(new Integer(enemy.getScore()));
+            notifyObservers(Integer.valueOf(enemy.getScore()));
         }
     }
 

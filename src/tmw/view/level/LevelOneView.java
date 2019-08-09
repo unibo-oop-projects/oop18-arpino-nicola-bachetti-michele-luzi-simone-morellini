@@ -5,23 +5,28 @@ import javafx.scene.image.Image;
 import tmw.view.MainView;
 
 /**
+ * Specific view aspect of LevelOne.
  * 
- * @author Nicola Arpino
- * @version 1.0
+ * @version 1.1
  *
  */
-public class LevelOneView extends AbstractLevelView{
-	
-	private final Image background = new Image("background" + File.separator + "simple.jpg");
-	
-	public LevelOneView(MainView view) {
-		super(view);
-		super.setBackground(background);
-	}
-	
-	@Override
-	public void resetViewStack() {
-		super.mainView.getCanvas().getGraphicsContext2D().clearRect(0, 0, this.getGameRes().getWidth(), this.getGameRes().getHeight());
-		super.setBackground(background);
-	}
+public class LevelOneView extends AbstractLevelView {
+
+    private final Image background = new Image("background" + File.separator + "simple.jpg");
+    /**
+     * Public constructor.
+     * 
+     * @param view main view reference
+     */
+    public LevelOneView(final MainView view) {
+        super(view);
+        super.setBackground(background);
+    }
+
+    @Override
+    public void resetViewStack() {
+        super.mainView.getCanvas().getGraphicsContext2D().clearRect(0, 0, this.getGameRes().getWidth(),
+                this.getGameRes().getHeight());
+        super.setBackground(background);
+    }
 }

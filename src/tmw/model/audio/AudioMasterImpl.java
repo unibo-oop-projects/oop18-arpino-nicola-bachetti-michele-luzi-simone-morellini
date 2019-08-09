@@ -17,8 +17,8 @@ import javafx.scene.media.MediaPlayer.Status;
 
 public class AudioMasterImpl implements AudioMaster {
 
-    private static double MINVOLUME = 0.00;
-    private static double MAXVOLUME = 1.00;
+    private static final double MINVOLUME = 0.00;
+    private static final double MAXVOLUME = 1.00;
     private boolean init = false;
     private static Optional<MediaPlayer> player = Optional.empty();
     private Optional<Double> currentVolume;
@@ -26,6 +26,9 @@ public class AudioMasterImpl implements AudioMaster {
     // Media(getClass().getClassLoader().getResource("audio/menu.mp3").toExternalForm());
     private List<AudioClip> currentSFX = new ArrayList<AudioClip>();
 
+    /**
+     * 
+     */
     public AudioMasterImpl() {
         if (!init) {
             initialize();
@@ -33,7 +36,7 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void initialize() {
+    public final void initialize() {
 
         this.currentVolume = Optional.of(MINVOLUME);
         this.playBackMusic(AudioTracks.MAINMENU_TRACK);
@@ -43,7 +46,7 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void setVoulme(double value) {
+    public final void setVoulme(final double value) {
 
         if (!(value < MINVOLUME || value > MAXVOLUME)) {
             this.currentVolume = Optional.ofNullable(value);
@@ -52,7 +55,7 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void stopPlaying() {
+    public final void stopPlaying() {
 
         if (player.isPresent()) {
             if (!currentSFX.isEmpty()) {
@@ -94,14 +97,14 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void playBackMusic(AudioTracks track) {
+    public final void playBackMusic(final AudioTracks track) {
         stopPlaying();
         player = Optional.of(new MediaPlayer(new Media(track.getPath())));
         player.get().play();
     }
 
     @Override
-    public boolean isPlaying() {
+    public final boolean isPlaying() {
         if (player.isPresent()) {
             return player.get().getStatus() == Status.PLAYING ? true : false;
         }
@@ -109,12 +112,12 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public void mutePlayer() {
+    public final void mutePlayer() {
         player.get().setMute(true);
     }
 
     @Override
-    public void unMute() {
+    public final void unMute() {
         if (player.isPresent()) {
             if (player.get().isMute()) {
                 player.get().setMute(false);
@@ -123,7 +126,7 @@ public class AudioMasterImpl implements AudioMaster {
     }
 
     @Override
-    public MediaPlayer getPlayer() {
+    public final MediaPlayer getPlayer() {
         return player.orElse(null);
     }
 

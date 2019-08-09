@@ -31,7 +31,7 @@ import tmw.view.level.CameraEvents;
  */
 public class WorldControllerImpl implements WorldController {
 
-    private int score = 0;
+    private int score;
     private final AbstractWorld world;
     private final AbstractLevelView levelView;
     private HudController hudController;
@@ -62,7 +62,6 @@ public class WorldControllerImpl implements WorldController {
             this.levelView.setHud(this.hudController.getHud());
             this.cameraController = new CameraControllerImpl(levelView.getCamera(), this.levelView.getHud(),
                     this.levelView.getGameRes());
-
         }
     }
 
@@ -92,6 +91,7 @@ public class WorldControllerImpl implements WorldController {
         this.playerController = new MilkController(this, new P2d(250, 0), new PlayerInputControllerImpl(getView()),
                 new InventoryImpl());
         this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
+        this.cameraController.associtateToEntity(playerController.getEntity());
     }
 
     @Override
@@ -112,7 +112,6 @@ public class WorldControllerImpl implements WorldController {
         });
 
         bullets.forEach(x -> {
-            ;
             x.update(dt);
         });
     }
@@ -126,8 +125,7 @@ public class WorldControllerImpl implements WorldController {
             public void run() {
                 levelView.resetViewStack();
                 playerController.draw();
-
-                cameraController.followEntiy(getGameWorld().getPlayer().get().getCurrentPos());
+                cameraController.followEntiy();
                 bullets.forEach(b -> {
                     b.draw();
                 });
