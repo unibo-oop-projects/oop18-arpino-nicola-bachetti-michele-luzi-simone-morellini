@@ -1,25 +1,22 @@
 package tmw.view.menu;
 
-import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import tmw.view.FxmlFiles;
 
 /**
- * Class of the end level scene
+ * Class of the end level scene.
  * <p>
- * Extension of {@link tmw.view.menu.AbstractMenuView}
- * @author luzzo
+ * Extension of {@link tmw.view.menu.GenericMenuViewImpl}
  */
-public class EndLevelView extends AbstractMenuView {
+public class EndLevelView extends GenericMenuViewImpl {
 
-	private static final String END_LEVEL_VIEW = FxmlFiles.END_LEVEL.getFxmlPath();
+    private static final String END_LEVEL_VIEW = FxmlFiles.END_LEVEL.getFxmlPath();
 
-	public EndLevelView() {
-		this.loader = new FXMLLoader(getClass().getResource(END_LEVEL_VIEW));
-		try {
-			super.init(this.loader.load());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
+    /**
+     * EndLevelView constructor.
+     */
+    public EndLevelView() {
+        super();
+        this.setLoader(new FXMLLoader(getClass().getResource(END_LEVEL_VIEW)));
+    }
 }

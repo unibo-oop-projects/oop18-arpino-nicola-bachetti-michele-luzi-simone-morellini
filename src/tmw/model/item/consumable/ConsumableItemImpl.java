@@ -7,28 +7,25 @@ import tmw.model.item.AbstractItem;
  * A type of item that, when used, restore a percentage of the character's life.
  * <p>
  * Extension of {@link tmw.model.item.AbstractItem}
- * 
- * @author luzzo
  */
-public class ConsumableItemImpl extends AbstractItem{
+public class ConsumableItemImpl extends AbstractItem {
 
-	private final ConsumableItemType type;
-	
-	/**
-	 * @param type	The type of the consumable where all his information is contained
-	 * @param milk	The model of the milk character
-	 */
-	public ConsumableItemImpl(ConsumableItemType type, MilkEntity milk) {
-		super(type.getName(), type.getDescription(), type.getPoints(), milk);
-		this.type=type;
-	}
+    private final ConsumableItemType type;
 
-	/**
-	 * Method to increase character's life when he uses a consumable
-	 */
-	@Override
-	public void useItem() {
-		this.milk.heal((int) (this.milk.getMaxHp()*type.getMultiplier()));
-	}
+    /**
+     * @param type The type of the consumable where all his information is contained
+     * @param milk The model of the milk character
+     */
+    public ConsumableItemImpl(final ConsumableItemType type, final MilkEntity milk) {
+        super(type.getName(), type.getDescription(), type.getPoints(), milk);
+        this.type = type;
+    }
 
+    /**
+     * Method to increase character's life when he uses a consumable.
+     */
+    @Override
+    public void useItem() {
+        this.getMilk().heal((int) Math.round(this.getMilk().getMaxHp() * type.getMultiplier()));
+    }
 }
