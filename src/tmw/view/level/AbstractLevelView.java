@@ -13,9 +13,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Modality;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
@@ -34,7 +32,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
     private final Canvas canvas;
     private final Camera camera;
     private final StackPane stack;
-    protected final MainView mainView;
+    private final MainView mainView;
     private Optional<Parent> hud = Optional.empty();
     private List<CharacterStates> commandList = new LinkedList<>();
 
@@ -57,6 +55,9 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
         view.getStage().maximizedProperty().addListener(e -> {
             if (view.getStage().isMaximized()) {
                 view.getStage().setFullScreen(true);
+                setChanged();
+                notifyObservers(LevelViewEvents.FULLSCREEN);
+                this.canvas.resize(getGameRes().getWidth(), getGameRes().getHeight());
                 this.stack.resize(getGameRes().getWidth(), getGameRes().getHeight());
             }
         }); 
@@ -68,7 +69,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
      * @param img to set as background
      */
     public void setBackground(final Image img) {
-        this.canvas.getGraphicsContext2D().drawImage(img, 0, 0, this.getGameRes().getWidth(), this.getGameRes().getHeight());
+        this.canvas.getGraphicsContext2D().drawImage(img, 0, 0, this.getMainView().getStage().getWidth(), this.getMainView().getStage().getHeight());
     }
 
     @Override
@@ -105,6 +106,11 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
     public List<CharacterStates> getCommandList() {
         return this.commandList;
     }
+    
+    @Override
+    public final MainView getMainView() {
+        return this.mainView;
+    }
 
     /**
      * Method to read user input.
@@ -114,7 +120,6 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
             switch (e.getCode()) {
             case LEFT:
                 this.commandList.add(CharacterStates.SHOOT_LEFT);
-                System.out.println("ASDASD");
                 break;
             case RIGHT:
                 this.commandList.add(CharacterStates.SHOOT_RIGHT);
@@ -154,10 +159,12 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
                 break;
             case ENTER:
                 setChanged();
-                notifyObservers(CameraEvents.ZOOM);
+                notifyObservers(LevelViewEvents.ZOOM);
                 break;
             case ESCAPE:
                 this.stack.resize(getGameRes().getWidth(), getGameRes().getHeight());
+                setChanged();
+                notifyObservers(LevelViewEvents.WINDOWED);
                 break;
             default:
                 break;

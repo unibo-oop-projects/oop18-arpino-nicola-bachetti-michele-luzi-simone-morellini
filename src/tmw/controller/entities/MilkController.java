@@ -1,5 +1,6 @@
 package tmw.controller.entities;
 
+import javafx.geometry.Dimension2D;
 import tmw.common.CharacterStates;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -71,5 +72,9 @@ public class MilkController extends AbstractController {
 
     public Inventory getInventory() {
         return this.inventory;
+    }
+    
+    public void setDim(Dimension2D dim) {
+        this.entity.setDimension(dim);
     }
 }

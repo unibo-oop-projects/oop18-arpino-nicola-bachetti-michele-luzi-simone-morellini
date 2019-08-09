@@ -11,10 +11,10 @@ import tmw.common.P2d;
  * used to make easier the implementation of the other objects. 
  * 
  */
-public class BaseGameObject implements GameObject {
+public abstract class BaseGameObject implements GameObject {
 
     private P2d pos;
-    private final Dimension2D dimension;
+    protected Dimension2D dimension;
 
     /**
      * Construct the base for an object from the two base informations of an object,
@@ -61,5 +61,8 @@ public class BaseGameObject implements GameObject {
     public final boolean intersect(final GameObject object) {
         return this.getBoundary().intersects(object.getBoundary());
     }
+
+    @Override
+    public abstract void setDimension(final Dimension2D dimension);
 
 }

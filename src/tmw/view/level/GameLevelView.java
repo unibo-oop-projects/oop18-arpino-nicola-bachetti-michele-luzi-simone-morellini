@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
+import tmw.view.MainView;
 
 /**
  * Interface for a generic view counterpart of a level. Allows
@@ -47,6 +48,13 @@ public interface GameLevelView {
 	 * @return level scene
 	 */
 	Scene getLevelScene();
+	
+	/**
+	 * Getter for main view of game.
+	 * 
+	 * @return main view reference
+	 */
+	MainView getMainView();
 	
 	/**
 	 * Getter for main game resolution.
