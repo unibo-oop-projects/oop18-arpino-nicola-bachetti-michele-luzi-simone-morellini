@@ -13,13 +13,14 @@ import tmw.controller.world.WorldControllerImpl;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.LevelOne;
 import tmw.view.level.LevelOneView;
+import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.SelectLevelView;
 
 public class SelectLevelControllerImpl implements SelectLevelController{
 	
 	private final StageController stageController;
 	private final MainController mainController;
-	private final SelectLevelView levelView;
+	private final GenericMenuView levelView;
 	private GameController gameController;
 	@FXML
 	private Button TutorialButton;
@@ -42,7 +43,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		this.mainController = controller;
 		levelView = new SelectLevelView();
 		levelView.getLoader().setController(this);
-		levelView.initLevels();
+		levelView.init();;
 	}
 
 	@Override
