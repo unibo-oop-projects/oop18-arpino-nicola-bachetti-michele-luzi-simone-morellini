@@ -6,7 +6,9 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.application.Platform;
+import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
@@ -24,7 +26,7 @@ import tmw.model.entities.MilkEntity;
 import tmw.model.inventory.InventoryImpl;
 import tmw.model.world.AbstractWorld;
 import tmw.view.level.AbstractLevelView;
-import tmw.view.level.CameraEvents;
+import tmw.view.level.LevelViewEvents;
 
 /**
  * This class implements {@link WorldController}.
@@ -74,8 +76,13 @@ public class WorldControllerImpl implements WorldController {
             this.incrementScore(((Integer) arg).intValue());
         }
 
-        if (arg.equals(CameraEvents.ZOOM)) {
+        if (arg.equals(LevelViewEvents.ZOOM)) {
             this.cameraController.zoomOnPlayer(0.5);
+        }
+        
+        if (arg.equals(LevelViewEvents.FULLSCREEN) || arg.equals(LevelViewEvents.WINDOWED)) {
+            this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(), Screen.getPrimary().getBounds().getHeight()));
+            updateEntitiesHitBox(this.getView().getGameRes());
         }
     }
 
@@ -162,19 +169,19 @@ public class WorldControllerImpl implements WorldController {
     }
 
     @Override
-    public void incrementScore(int value) {
+    public void incrementScore(final int value) {
         this.score += value;
         // hud controller should display this new value
     }
 
     @Override
-    public void addBullet(BulletController blt) {
+    public void addBullet(final BulletController blt) {
         this.bullets.add(blt);
         this.getGameWorld().insertBullet((BulletEntity) blt.getEntity());
     }
 
     @Override
-    public void removeBullet(BulletController blt) {
+    public void removeBullet(final BulletController blt) {
         if (this.bullets.contains(blt)) {
             this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
             this.bullets.remove(blt);
@@ -194,5 +201,13 @@ public class WorldControllerImpl implements WorldController {
     @Override
     public MilkController getPlayer() {
         return this.playerController;
+    }
+
+    @Override
+    public final void updateEntitiesHitBox(final Dimension2D dim) {
+        this.playerController.getEntity().setDimension(this.getView().getGameRes());
+        entitiesLoaded.forEach(e -> {
+            e.getEntity().setDimension(this.getView().getGameRes());
+        });
     }
 }

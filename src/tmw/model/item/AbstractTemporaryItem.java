@@ -51,7 +51,7 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
             }
         }.start();
     }
-
+    
     @Override
     public abstract void activeEffect();
 

@@ -6,6 +6,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
@@ -20,7 +21,7 @@ import tmw.model.entities.StelleEntityImpl;
  * that asks to be rendered, this class knows how to do it. It's the only one
  * class which has access to game textures.
  * 
- * @version 1.2
+ * @version 1.3
  */
 
 public class MainViewImpl implements MainView {
@@ -28,7 +29,7 @@ public class MainViewImpl implements MainView {
     private final Stage mainStage;
     private final Canvas canvas;
     private final GraphicsContext gc;
-    private final Dimension2D gameResolution;
+    private Dimension2D gameResolution;
 
     /**
      * Public constructor.
@@ -81,11 +82,6 @@ public class MainViewImpl implements MainView {
         }
     }
 
-//	@Override
-//	public void render(AbstractItemController controller) {
-//		
-//	}
-
     @Override
     public final void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
 
@@ -136,6 +132,11 @@ public class MainViewImpl implements MainView {
         if (entity.getType().equals(GameEntityType.PLAYER_BULLET)) {
             this.render(utilities.ImageUtility.getPlayerBullet(), boundary);
         }
+    }
+    
+    @Override
+    public final void setGameResolution() {
+        this.gameResolution = new Dimension2D(Screen.getPrimary().getBounds().getWidth(), Screen.getPrimary().getBounds().getHeight());
     }
 
 }

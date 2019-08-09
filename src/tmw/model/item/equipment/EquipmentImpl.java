@@ -42,4 +42,9 @@ public class EquipmentImpl extends AbstractTemporaryItem {
     public final int getDuration() {
         return type.getDuration();
     }
+    
+    @Override
+    public void setDimension(final Dimension2D dimension) {
+        this.dimension = new Dimension2D(type.getProportion() * dimension.getWidth(), type.getProportion()* dimension.getWidth());
+    }
 }

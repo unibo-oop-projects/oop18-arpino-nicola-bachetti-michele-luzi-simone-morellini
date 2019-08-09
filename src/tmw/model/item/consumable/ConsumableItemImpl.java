@@ -38,4 +38,9 @@ public class ConsumableItemImpl extends AbstractItem {
         this.setMilk(milk);
         this.getMilk().heal((int) Math.round(this.getMilk().getMaxHp() * type.getMultiplier()));
     }
+
+    @Override
+    public void setDimension(final Dimension2D dimension) {
+        this.dimension = new Dimension2D(type.getProportion() * dimension.getWidth(), type.getProportion()* dimension.getWidth());
+    }
 }

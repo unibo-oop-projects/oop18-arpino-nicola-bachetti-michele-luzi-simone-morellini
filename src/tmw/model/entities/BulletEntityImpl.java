@@ -43,4 +43,14 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 		return false;
 	}
 
+	@Override
+	public int getLife() {
+		return this.hp;
+	}
+
+    @Override
+    public void setDimension(Dimension2D dimension) {
+        this.dimension = new Dimension2D(DIMENSION_PROPORTIONS_BULLET * dimension.getWidth(), DIMENSION_PROPORTIONS_BULLET * dimension.getWidth());
+    }
+
 }

@@ -7,5 +7,4 @@ public interface MilkController extends EntityController {
     Inventory getInventory();
 
     int getHp();
-
 }

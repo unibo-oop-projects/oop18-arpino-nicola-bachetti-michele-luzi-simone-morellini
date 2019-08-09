@@ -8,12 +8,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
+import tmw.view.MainView;
 
 /**
  * Interface for a generic view counterpart of a level. Allows to operate on
  * view aspects of a level such as get the whole scene.
  * 
- * @author Nicola Arpino
  * @version 1.1
  *
  */
@@ -29,7 +29,7 @@ public interface GameLevelView {
     /**
      * Getter for hud in this level.
      * 
-     * @return
+     * @return {@link Optional<Parent>} represents hud
      */
     Optional<Parent> getHud();
 
@@ -78,4 +78,11 @@ public interface GameLevelView {
      * displaying again background.
      */
     void resetViewStack();
+    
+    /**
+     * Getter for main view of game.
+     * 
+     * @return {@link MainView} view of game
+     */
+    MainView getMainView();
 }

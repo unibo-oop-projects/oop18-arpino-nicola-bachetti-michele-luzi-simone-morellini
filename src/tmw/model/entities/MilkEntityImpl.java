@@ -112,4 +112,8 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public void setDefaultSpeed() {
         this.setSpeed(STANDARD_SPEED_MILK);
     }
+
+    public void setDimension(Dimension2D dimension) {
+        this.dimension = new Dimension2D(DIMENSION_PROPORTION_MILK * dimension.getWidth(), DIMENSION_PROPORTION_MILK * dimension.getWidth());
+    }
 }

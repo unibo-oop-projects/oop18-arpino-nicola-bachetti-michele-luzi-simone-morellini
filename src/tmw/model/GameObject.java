@@ -48,7 +48,14 @@ public interface GameObject {
      * @return a {@link Dimension2D} which represents the dimension of the object
      */
     Dimension2D getDimension();
-
+    
+    /**
+     * This method sets a new dimension of the object.
+     * 
+     * @param dimension a {@link Dimension2D} which represents the dimension of the object
+     */
+    void setDimension(Dimension2D dimension);
+    
     /**
      * This method is used to check if the object intersects the one passed as parameter.
      * 

@@ -125,5 +125,4 @@ public class MilkControllerImpl implements MilkController {
         this.worldController.addBullet(new CharacterBulletController(this.worldController,
                 this.milk.getCentralPosition(), shootDirection, this.milk.getDamage()));
     }
-
 }

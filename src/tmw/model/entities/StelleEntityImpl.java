@@ -42,4 +42,9 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
         return SCORE;
     }
 
+    @Override
+    public void setDimension(Dimension2D dimension) {
+        this.dimension = new Dimension2D(DIMENSION_PROPORTION_STELLE * dimension.getWidth(), DIMENSION_PROPORTION_STELLE * dimension.getWidth());
+    }
+
 }

@@ -43,7 +43,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		this.mainController = controller;
 		levelView = new SelectLevelView();
 		levelView.getLoader().setController(this);
-		levelView.init();;
+		levelView.init();
 	}
 
 	@Override
@@ -74,6 +74,7 @@ public class SelectLevelControllerImpl implements SelectLevelController{
 		this.stageController.setScene(worldController.getScene());
 		this.gameController = new GameControllerImpl(worldController);
 		Thread gameLoop = new Thread(gameController);
+		mainController.getAudioController().getAudio().stopPlaying();
 		gameLoop.start();
 	}
 
