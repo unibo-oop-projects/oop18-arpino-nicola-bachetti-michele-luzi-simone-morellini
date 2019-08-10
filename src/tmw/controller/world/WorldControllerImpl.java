@@ -1,5 +1,6 @@
 package tmw.controller.world;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Observable;
 import java.util.Optional;
@@ -20,6 +21,7 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -46,6 +48,8 @@ public class WorldControllerImpl implements WorldController {
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
+    private final List<GameObject> objects = new ArrayList<GameObject>();
+    private CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
 
     /**
      * Public constructor.
@@ -131,6 +135,7 @@ public class WorldControllerImpl implements WorldController {
         this.initializer = Optional.ofNullable(new WorldInitializer(room));
         this.entitiesLoaded = room.getEntities();
         this.items = room.getItems();
+        this.triggers = room.getTriggers();
     }
 
     /**

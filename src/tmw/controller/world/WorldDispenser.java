@@ -1,8 +1,10 @@
 package tmw.controller.world;
 
+import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.GameObject;
 import tmw.model.world.GameWorld;
 
 /**
@@ -34,5 +36,19 @@ public interface WorldDispenser {
      * @return list of items
      */
     CopyOnWriteArrayList<AbstractItemController> getItems();
+
+    /**
+     * Getter for the objects in the world.
+     * 
+     * @return list of {@link GameObject}
+     */
+    List<GameObject> getObstacles();
+
+    /**
+     * Getter for the triggers in the world.
+     * 
+     * @return list of trigger
+     */
+    CopyOnWriteArrayList<GameObject> getTriggers();
 
 }
