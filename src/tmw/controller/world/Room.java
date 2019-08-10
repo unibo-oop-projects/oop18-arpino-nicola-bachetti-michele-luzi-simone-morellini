@@ -48,11 +48,12 @@ public class Room implements WorldDispenser {
                 .createAbbraccio(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
         this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
                 .createAbbraccio(new P2d(700, 0), new V2d(0, 0), worldController.getView().getGameRes())));
-        
-        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK, worldController));
-        
+
+        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK,
+                worldController));
+
         this.items.add(new EquipmentItemControllerImpl(new P2d(300, 300), EquipmentType.COFFEE, worldController));
-        
+
         Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes());
         this.entities.add(new EnemyController(worldController, e));
 

@@ -9,17 +9,17 @@ public enum AudioSfx {
     /**
      * Sound for item picking.
      */
-    ITEMPICK(""),
+    ITEMPICK("file:res/sfx/itemPick.mp3"),
 
     /**
      * Sound for enemy death.
      */
-    ENEMY_KILLED(""),
+    ENEMY_KILLED("file:res/sfx/enemyDeath.mp3"),
 
     /**
      * Sound effect for destroyed obstacle.
      */
-    OBSTACLE_DESTROYED(""),
+    OBSTACLE_DESTROYED("file:res/sfx/enemyDeath.mp3"),
 
     /**
      * Basic bullet hit sound.
@@ -29,7 +29,7 @@ public enum AudioSfx {
     /**
     *  Death player sound.
     */
-    PLAYER_DEATH(""),
+    PLAYER_DEATH("file:res/sfx/playerDeath.mp3"),
 
     /**
      * Shoot sound.
