@@ -65,7 +65,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
 
     @Override
     public final V2d getCurrentVel() {
-        return vel;
+        return new V2d(this.vel.getX(), this.vel.getY());
     }
 
     @Override

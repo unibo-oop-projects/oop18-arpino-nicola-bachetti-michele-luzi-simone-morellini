@@ -15,7 +15,6 @@ public class EnemyController implements EntityController {
     private final WorldController worldController;
     private final Enemy enemy;
     private V2d directionToMilk;
-    private final MilkController milk;
     private final IntersectChecker checker;
 
     private static final int GOING_DOWN = 0;
@@ -26,13 +25,12 @@ public class EnemyController implements EntityController {
     public EnemyController(WorldController worldController, Enemy enemy) {
         this.worldController = worldController;
         this.enemy = enemy;
-        this.milk = this.worldController.getPlayer();
         this.checker = new IntersectChecker(this.enemy.getCurrentPos(), this.enemy.getDimension());
     }
 
     @Override
     public void update(final double dt) {
-        this.directionToMilk = new V2d(this.enemy.getCentralPosition(), this.milk.getEntity().getCentralPosition())
+        this.directionToMilk = new V2d(this.enemy.getCentralPosition(), this.worldController.getPlayer().getEntity().getCentralPosition())
                 .getNormalized();
         this.enemy.setVel(this.directionToMilk);
         final P2d newPosition = this.enemy.getCurrentPos().sum(this.enemy.getCurrentVel().mul(this.enemy.getSpeed()));
@@ -43,8 +41,8 @@ public class EnemyController implements EntityController {
             this.enemy.update(Optional.empty());
         }
 
-        if (this.enemy.intersect(this.milk.getEntity())) {
-            this.milk.getEntity().takeDamage(this.enemy.getContatcDamage());
+        if (this.enemy.intersect(this.worldController.getPlayer().getEntity())) {
+            this.worldController.getPlayer().getEntity().takeDamage(this.enemy.getContatcDamage());
         }
 
         if (this.readyToShoot()) {

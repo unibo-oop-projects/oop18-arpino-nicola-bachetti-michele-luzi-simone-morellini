@@ -112,6 +112,7 @@ public class WorldControllerImpl implements WorldController {
         this.bullets.forEach(b -> {
             b.update(dt);
         });
+        
         entitiesLoaded.forEach(e -> {
             e.update(dt);
         });
