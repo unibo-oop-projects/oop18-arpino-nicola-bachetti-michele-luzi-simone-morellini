@@ -84,18 +84,30 @@ public class WorldControllerImpl implements WorldController {
             this.cameraController.zoomOnPlayer(0.5);
         }
 
-        if (arg.equals(LevelViewEvents.FULLSCREEN) || arg.equals(LevelViewEvents.WINDOWED)) {
+        if (arg.equals(LevelViewEvents.FULLSCREEN)) {
             this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
                     Screen.getPrimary().getBounds().getHeight()));
+            updateEntitiesHitBox(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
+                    Screen.getPrimary().getBounds().getHeight()));
+        }
+
+        if (arg.equals(LevelViewEvents.WINDOWED)) {
+            this.getView().getMainView().getStage().sizeToScene();
+            this.getView().getMainView().getStage().centerOnScreen();
+            this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
         }
     }
 
     @Override
     public final void updateEntitiesHitBox(final Dimension2D dim) {
-        this.playerController.getEntity().setDimension(this.getView().getGameRes());
+        this.playerController.getEntity().setDimension(dim);
         entitiesLoaded.forEach(e -> {
-            e.getEntity().setDimension(this.getView().getGameRes());
+            e.getEntity().setDimension(dim);
+        });
+        
+        bullets.forEach(b->{
+            b.getEntity().setDimension(dim);
         });
     }
 
@@ -149,7 +161,7 @@ public class WorldControllerImpl implements WorldController {
 
             @Override
             public void run() {
-                //levelView.resetViewStack();
+                levelView.resetViewStack();
                 playerController.draw();
                 cameraController.followEntiy();
                 bullets.forEach(b -> {

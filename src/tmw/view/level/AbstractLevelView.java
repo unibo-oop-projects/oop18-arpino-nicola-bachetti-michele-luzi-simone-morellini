@@ -14,6 +14,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Screen;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
@@ -54,11 +55,10 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
 
         view.getStage().maximizedProperty().addListener(e -> {
             if (view.getStage().isMaximized()) {
+                view.getStage().setFullScreen(false);
                 view.getStage().setFullScreen(true);
                 setChanged();
-                notifyObservers(LevelViewEvents.FULLSCREEN);
-                this.canvas.resize(getGameRes().getWidth(), getGameRes().getHeight());
-                this.stack.resize(getGameRes().getWidth(), getGameRes().getHeight());
+                notifyObservers(LevelViewEvents.FULLSCREEN);       
             }
         });
     }
@@ -178,7 +178,6 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
                 notifyObservers(LevelViewEvents.ZOOM);
                 break;
             case ESCAPE:
-                this.stack.resize(getGameRes().getWidth(), getGameRes().getHeight());
                 setChanged();
                 notifyObservers(LevelViewEvents.WINDOWED);
                 break;

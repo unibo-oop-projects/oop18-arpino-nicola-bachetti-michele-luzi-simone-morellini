@@ -100,7 +100,7 @@ public final class ImageUtility {
     public static Image getSugar() {
         return SUGAR;
     }
-    
+
     /**
      * Get the Image of the sugarcane.
      * 
