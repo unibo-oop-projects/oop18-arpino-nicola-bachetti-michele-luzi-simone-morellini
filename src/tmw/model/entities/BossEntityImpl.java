@@ -47,8 +47,8 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
     }
 
     @Override
-    public void setDimension(Dimension2D dimension) {
-        dimension = new Dimension2D(DIMENSION_PROPORTION_BOSS * dimension.getWidth(), DIMENSION_PROPORTION_BOSS * dimension.getHeight());
+    public void setDimension(final Dimension2D dimension) {
+        this.dimension = new Dimension2D(DIMENSION_PROPORTION_BOSS * dimension.getWidth(), DIMENSION_PROPORTION_BOSS * dimension.getHeight());
     }
 
 }
