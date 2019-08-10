@@ -1,33 +1,39 @@
 package tmw.controller.item;
 
 import tmw.common.P2d;
+import tmw.controller.world.WorldController;
 import tmw.model.item.powerup.PowerUpType;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
-import tmw.view.MainView;
 
-public class WhiteSugarControllerImpl extends AbstractItemController implements WhiteSugarController{
+/**
+ * 
+ *
+ */
+public class WhiteSugarControllerImpl extends AbstractItemController implements WhiteSugarController {
 
-	private final WhiteSugarPowerUp whiteSugar;
-	private final P2d pos;
-	
-	/**
-	 * Public constructor.
-	 * @param mainView main view
-	 */
-	public WhiteSugarControllerImpl(final P2d pos, MainView mainView) {
-		super(mainView);
-		this.pos = pos;
-		this.whiteSugar = new WhiteSugarPowerUp(this.pos, mainView.getGameResolution());
-	}
+    private final WhiteSugarPowerUp whiteSugar;
+    private final P2d pos;
 
-	@Override
-	public PowerUpType getType() {
-		return PowerUpType.WHITE_SUGAR;
-	}
+    /**
+     * Public constructor.
+     * 
+     * @param pos             power up position
+     * @param worldController world controller reference
+     */
+    public WhiteSugarControllerImpl(final P2d pos, final WorldController worldController) {
+        super(worldController.getView().getMainView());
+        this.pos = pos;
+        this.whiteSugar = new WhiteSugarPowerUp(this.pos, worldController.getView().getGameRes());
+    }
 
-	@Override
-	public WhiteSugarPowerUp getItem() {
-		return this.whiteSugar;
-	}
+    @Override
+    public PowerUpType getType() {
+        return PowerUpType.WHITE_SUGAR;
+    }
+
+    @Override
+    public WhiteSugarPowerUp getItem() {
+        return this.whiteSugar;
+    }
 
 }

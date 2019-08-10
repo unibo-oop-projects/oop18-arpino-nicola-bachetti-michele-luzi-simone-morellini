@@ -35,9 +35,9 @@ public final class ImageUtility {
      * new Image(""), new Image(""), new Image(""));
      */
 
-    private static final Image ZUCCHERO = new Image(S + "zucchero.png");
+    private static final Image SUGAR = new Image(S + "zolletta.png");
 
-    private static final Image ZOLLETTA = new Image(S + "zolletta.png");
+    private static final Image SUGARCANE = new Image(S + "sugarCane.png");
 
     private static final Image COFFE = new Image(S + "coffe.png");
 
@@ -93,12 +93,21 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Image of the sugar bag.
+     * Get the Image of the sugar.
      * 
-     * @return the Image of the sugar bag
+     * @return the Image of the sugar
      */
-    public static Image getZucchero() {
-        return ZUCCHERO;
+    public static Image getSugar() {
+        return SUGAR;
+    }
+    
+    /**
+     * Get the Image of the sugarcane.
+     * 
+     * @return the Image of the sugarcane
+     */
+    public static Image getSugarCane() {
+        return SUGARCANE;
     }
 
     /**
@@ -126,15 +135,6 @@ public final class ImageUtility {
      */
     public static Image getCoffe() {
         return COFFE;
-    }
-
-    /**
-     * Get the Image of the sugar cube.
-     * 
-     * @return the Image of the sugar cube
-     */
-    public static Image getZolletta() {
-        return ZOLLETTA;
     }
 
     /**

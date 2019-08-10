@@ -2,9 +2,7 @@ package tmw.model.world;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Observable;
 import java.util.Optional;
 
@@ -19,7 +17,6 @@ import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
-import tmw.model.item.consumable.ConsumableItemType;
 
 /**
  * Game world abstract class which implements GameWorld interface. Should be
@@ -30,7 +27,7 @@ import tmw.model.item.consumable.ConsumableItemType;
 public abstract class AbstractWorld extends Observable implements GameWorld {
 
     private final Rectangle worldArea;
-    private final List<GameObject> wolrdItems = new ArrayList<GameObject>();
+    private final List<Item> wolrdItems = new ArrayList<Item>();
     private final List<Enemy> enemies = new ArrayList<Enemy>();
     private final List<BulletEntity> bullets = new ArrayList<BulletEntity>();
     private final List<GameObject> obstacles = new ArrayList<GameObject>();
@@ -53,12 +50,12 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final void insertItem(final GameObject obj) {
+    public final void insertItem(final Item obj) {
         this.wolrdItems.add(obj);
     }
 
     @Override
-    public final void removeItem(final GameObject obj) {
+    public final void removeItem(final Item obj) {
         if (this.wolrdItems.contains(obj)) {
             this.wolrdItems.remove(obj);
             setChanged();
@@ -139,7 +136,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final Optional<P2d> getItemPosition(final GameObject item) {
+    public final Optional<P2d> getItemPosition(final Item item) {
         if (this.wolrdItems.contains(item)) {
             return Optional.of(wolrdItems.get(wolrdItems.indexOf(item)).getCurrentPos());
         }
@@ -152,8 +149,8 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final List<GameObject> getItems() {
-        final List<GameObject> out = new ArrayList<GameObject>(this.wolrdItems);
+    public final List<Item> getItems() {
+        final List<Item> out = new ArrayList<Item>(this.wolrdItems);
         return Collections.unmodifiableList(out);
     }
 

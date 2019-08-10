@@ -3,7 +3,7 @@ package tmw.controller.item;
 import tmw.view.MainView;
 
 /**
- * Abstract controller for powerUp
+ * Abstract controller for items.
  *
  */
 public abstract class AbstractItemController {

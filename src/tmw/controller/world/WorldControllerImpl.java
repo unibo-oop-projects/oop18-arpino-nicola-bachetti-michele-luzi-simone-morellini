@@ -149,20 +149,17 @@ public class WorldControllerImpl implements WorldController {
 
             @Override
             public void run() {
-                levelView.resetViewStack();
+                //levelView.resetViewStack();
                 playerController.draw();
                 cameraController.followEntiy();
                 bullets.forEach(b -> {
                     b.draw();
                 });
-                entitiesLoaded.forEach(e -> {
-                    e.draw();
-                });
-                bullets.forEach(x -> {
-                    x.draw();
-                });
                 items.forEach(i -> {
                     i.draw();
+                });
+                entitiesLoaded.forEach(e -> {
+                    e.draw();
                 });
             }
         });

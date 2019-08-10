@@ -1,5 +1,7 @@
 package tmw.controller.world;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import tmw.common.P2d;
@@ -10,7 +12,7 @@ import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ConsumableItemControllerImpl;
 import tmw.controller.item.EquipmentItemControllerImpl;
 import tmw.model.GameFactory;
-import tmw.model.entities.Enemy;
+import tmw.model.GameObject;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
 import tmw.model.item.equipment.EquipmentType;
@@ -29,6 +31,7 @@ public class Room implements WorldDispenser {
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
+    private final List<GameObject> obstacles = new ArrayList<GameObject>();
 
     /**
      * This method insert entities in world. Each room should have different
@@ -48,13 +51,14 @@ public class Room implements WorldDispenser {
                 .createAbbraccio(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
         this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
                 .createAbbraccio(new P2d(700, 0), new V2d(0, 0), worldController.getView().getGameRes())));
-        
-        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK, worldController));
-        
+
+        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK,
+                worldController));
+
         this.items.add(new EquipmentItemControllerImpl(new P2d(300, 300), EquipmentType.COFFEE, worldController));
-        
-        Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes());
-        this.entities.add(new EnemyController(worldController, e));
+
+        //Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes());
+        this.entities.add(new EnemyController(worldController, new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
 
     }
 
@@ -71,7 +75,7 @@ public class Room implements WorldDispenser {
     }
 
     @Override
-    public CopyOnWriteArrayList<AbstractItemController> getItems() {
+    public final CopyOnWriteArrayList<AbstractItemController> getItems() {
         return this.items;
     }
 

@@ -1,12 +1,13 @@
 package tmw.model.item;
 
+import tmw.model.GameObject;
 import tmw.model.entities.MilkEntity;
 
 /**
  * Interface to represent the items obtainable in the map. The different
  * existing types, if necessary, will extend this interface.
  */
-public interface Item {
+public interface Item extends GameObject {
 
     /**
      * @return the name of the item
