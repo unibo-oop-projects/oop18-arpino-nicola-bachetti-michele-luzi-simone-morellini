@@ -1,7 +1,6 @@
 package tmw.model.world;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 import javafx.geometry.Point2D;
@@ -50,14 +49,14 @@ public interface GameWorld {
      * 
      * @param obj {@link GameObject} item to insert
      */
-    void insertItem(GameObject obj);
+    void insertItem(Item obj);
 
     /**
      * Removes item in world.
      * 
      * @param obj {@link GameObject} item to remove
      */
-    void removeItem(GameObject obj);
+    void removeItem(Item obj);
 
     /**
      * Insert enemy in world.
@@ -129,7 +128,7 @@ public interface GameWorld {
      * @param item {@link GameObject} item reference
      * @return {@link P2d} item position
      */
-    Optional<P2d> getItemPosition(GameObject item);
+    Optional<P2d> getItemPosition(Item item);
 
     /**
      * Gets player position in world.
@@ -143,7 +142,7 @@ public interface GameWorld {
      * 
      * @return {@link List} list of items
      */
-    List<GameObject> getItems();
+    List<Item> getItems();
 
     /**
      * Getter for enemies in world.

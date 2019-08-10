@@ -13,6 +13,8 @@ import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ConsumableItemControllerImpl;
 import tmw.controller.item.EquipmentItemControllerImpl;
+import tmw.controller.item.SugarCaneControllerImpl;
+import tmw.controller.item.WhiteSugarControllerImpl;
 import tmw.model.GameEntity;
 import tmw.model.GameEntity.GameEntityType;
 import tmw.model.entities.AbbraccioEntityImpl;
@@ -163,6 +165,16 @@ public class MainViewImpl implements MainView {
                 this.render(utilities.ImageUtility.getCoffe(),
                         ((EquipmentItemControllerImpl) itemController).getItem().getBoundary());
             }
+        }
+
+        if (itemController instanceof SugarCaneControllerImpl) {
+            this.render(utilities.ImageUtility.getSugar(),
+                    ((SugarCaneControllerImpl) itemController).getItem().getBoundary());
+        }
+
+        if (itemController instanceof WhiteSugarControllerImpl) {
+            this.render(utilities.ImageUtility.getSugarCane(),
+                    ((WhiteSugarControllerImpl) itemController).getItem().getBoundary());
         }
     }
 
