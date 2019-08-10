@@ -168,12 +168,12 @@ public class MainViewImpl implements MainView {
         }
 
         if (itemController instanceof SugarCaneControllerImpl) {
-            this.render(utilities.ImageUtility.getSugar(),
+            this.render(utilities.ImageUtility.getSugarCane(),
                     ((SugarCaneControllerImpl) itemController).getItem().getBoundary());
         }
 
         if (itemController instanceof WhiteSugarControllerImpl) {
-            this.render(utilities.ImageUtility.getSugarCane(),
+            this.render(utilities.ImageUtility.getSugar(),
                     ((WhiteSugarControllerImpl) itemController).getItem().getBoundary());
         }
     }
