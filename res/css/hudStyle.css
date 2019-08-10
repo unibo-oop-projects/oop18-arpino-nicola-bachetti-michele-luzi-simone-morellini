@@ -20,6 +20,7 @@
 Pane {
 	-fx-border-color: black;
 	-fx-border-width: 2.2 2.2 2.2 0;
+	-fx-background-color: white;
 }
 
 #pane1 {
