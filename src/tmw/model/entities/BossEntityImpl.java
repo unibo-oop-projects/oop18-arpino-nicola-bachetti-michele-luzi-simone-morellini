@@ -1,5 +1,7 @@
 package tmw.model.entities;
 
+import java.util.Optional;
+
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -13,6 +15,7 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
     private final static int DEFAULT_RELOAD_TIME = 2;
     private final static double STANDARD_SPEED_BOSS = 0.5;
     private final static int SCORE = 1000;
+    private static final int CONTACT_DAMAGE = 50;
 
     private int timeToShoot;
     private int reloadTime;
@@ -26,8 +29,10 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
     }
 
     @Override
-    public void update(P2d newPosition) {
-        this.setPos(newPosition);
+    public void update(Optional<P2d> newPosition) {
+        if(newPosition.isPresent()) {
+            this.setPos(newPosition.get());
+        }
         this.timeToShoot -= this.reloadTime;
     }
 
@@ -44,6 +49,11 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
     @Override
     public int getScore() {
         return SCORE;
+    }
+
+    @Override
+    public int getContatcDamage() {
+        return CONTACT_DAMAGE;
     }
 
 }

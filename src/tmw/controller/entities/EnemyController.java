@@ -11,6 +11,7 @@ public class EnemyController implements EntityController {
     private final WorldController worldController;
     private final Enemy enemy;
     private V2d directionToMilk;
+    private final MilkController milk;
 
     private static final int GOING_DOWN = 0;
     private static final int GOING_LEFT = 1;
@@ -20,19 +21,19 @@ public class EnemyController implements EntityController {
     public EnemyController(WorldController worldController, Enemy enemy) {
         this.worldController = worldController;
         this.enemy = enemy;
+        this.milk = this.worldController.getPlayer();
     }
 
     @Override
     public void update(final double dt) {
-        this.worldController.getGameWorld().getPlayer().ifPresent(x -> {
-            this.directionToMilk = new V2d(this.enemy.getCentralPosition(), x.getCentralPosition()).getNormalized();
-            this.enemy.setVel(this.directionToMilk.mul(this.enemy.getSpeed()));
-            this.enemy.update(this.enemy.getCurrentPos().sum(this.enemy.getCurrentVel()));
+        this.directionToMilk = new V2d(this.enemy.getCentralPosition(), this.milk.getEntity()
+                .getCentralPosition()).getNormalized();
+        this.enemy.setVel(this.directionToMilk.mul(this.enemy.getSpeed()));
+        this.enemy.update(this.enemy.getCurrentPos().sum(this.enemy.getCurrentVel()));
 
-            if (this.readyToShoot()) {
-                this.shoot();
-            }
-        });
+        if (this.readyToShoot()) {
+            this.shoot();
+        }
     }
 
     @Override
@@ -86,5 +87,4 @@ public class EnemyController implements EntityController {
             this.enemy.shoot();
             this.worldController.addBullet(new EnemyBulletController(this.worldController, this.enemy.getCentralPosition(), this.directionToMilk));
     }
-
 }

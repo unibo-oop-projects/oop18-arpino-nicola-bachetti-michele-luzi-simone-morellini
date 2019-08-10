@@ -1,5 +1,7 @@
 package tmw.model.entities;
 
+import java.util.Optional;
+
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -11,6 +13,7 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     private final static double DIMENSION_PROPORTION_ABBRACCIO = 0.04;
     private final static double STANDARD_SPEED_ABBRACCIO = 2;
     private final static int SCORE = 200;
+    private static final int CONTACT_DAMAGE = 30;
 
     public AbbraccioEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
         super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, STANDARD_SPEED_ABBRACCIO,
@@ -19,8 +22,10 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     }
 
     @Override
-    public void update(P2d newPosition) {
-        this.setPos(newPosition);
+    public void update(Optional<P2d> newPosition) {
+        if (newPosition.isPresent()) {
+            this.setPos(newPosition.get());
+        }
     }
 
     @Override
@@ -35,5 +40,10 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     @Override
     public boolean readyToShoot() {
         return false;
+    }
+
+    @Override
+    public int getContatcDamage() {
+        return CONTACT_DAMAGE;
     }
 }

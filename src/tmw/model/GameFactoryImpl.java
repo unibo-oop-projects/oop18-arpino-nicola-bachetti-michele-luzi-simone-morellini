@@ -14,7 +14,7 @@ import tmw.model.entities.MilkEntityImpl;
 import tmw.model.entities.StelleEntityImpl;
 
 /**
- * Implementation of the GameFActory.
+ * Implementation of the GameFActory interface.
  *
  */
 public class GameFactoryImpl implements GameFactory {

@@ -1,11 +1,13 @@
 package tmw.controller.entities;
 
+import java.util.Optional;
+
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.BulletEntity;
 import tmw.model.GameEntity;
 
-public class BulletController implements EntityController {
+public abstract class BulletController implements EntityController {
 
     private final WorldController worldController;
     private final BulletEntity bullet;
@@ -19,12 +21,17 @@ public class BulletController implements EntityController {
     public void update(final double dt) {
         P2d newPosition = this.bullet.getCurrentPos()
                 .sum(this.bullet.getCurrentVel().getNormalized().mul(this.bullet.getSpeed()));
-        if ((newPosition.getX() + this.bullet.getDimension().getWidth()) > this.worldController.getGameWorld().getWorldArea().getWidth()
-                || (newPosition.getY() + this.bullet.getDimension().getHeight()) > this.worldController.getGameWorld().getWorldArea().getHeight()
+
+        if ((newPosition.getX() + this.bullet.getBoundary().getWidth()) > this.worldController.getGameWorld()
+                .getWorldArea().getWidth()
+                || (newPosition.getY() + this.bullet.getBoundary().getHeight()) > this.worldController.getGameWorld()
+                        .getWorldArea().getHeight()
                 || newPosition.getX() < 0 || newPosition.getY() < 0) {
-            this.delete();
-        } else {
-            this.bullet.update(newPosition);
+            if (this.checkPosition(newPosition)) {
+                this.bullet.update(Optional.of(newPosition));
+            } else {
+                this.delete();
+            }
         }
     }
 
@@ -42,5 +49,15 @@ public class BulletController implements EntityController {
     public GameEntity getEntity() {
         return this.bullet;
     }
+
+    protected BulletEntity getBullet() {
+        return bullet;
+    }
+
+    protected WorldController getWorldController() {
+        return worldController;
+    }
+
+    protected abstract boolean checkPosition(P2d newPosition);
 
 }

@@ -1,5 +1,6 @@
 package tmw.controller.world;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Observable;
 import java.util.Optional;
@@ -18,6 +19,7 @@ import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
+import tmw.model.Obstacle;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -43,6 +45,7 @@ public class WorldControllerImpl implements WorldController {
     private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
     private CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
+    private List<Obstacle> obstacles = new ArrayList<>();
 
     /**
      * Public constructor.
@@ -194,5 +197,10 @@ public class WorldControllerImpl implements WorldController {
     @Override
     public MilkController getPlayer() {
         return this.playerController;
+    }
+
+    @Override
+    public List<Obstacle> getObstacleLoaded() {
+        return this.obstacles;
     }
 }

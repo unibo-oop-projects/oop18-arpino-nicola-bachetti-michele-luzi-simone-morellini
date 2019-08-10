@@ -1,7 +1,9 @@
 package tmw.controller.world;
 
+import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import tmw.controller.entities.EntityController;
+import tmw.model.Obstacle;
 import tmw.model.world.GameWorld;
 
 /**
@@ -26,5 +28,12 @@ public interface WorldDispenser {
      * @return list of entities
      */
     CopyOnWriteArrayList<EntityController> getEntities();
+
+    /**
+     * Getters for the obstacles in the world.
+     * 
+     * @return list of obstacles
+     */
+    List<Obstacle> getObstacles();
 
 }

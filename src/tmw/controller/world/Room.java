@@ -1,6 +1,8 @@
 package tmw.controller.world;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -10,6 +12,7 @@ import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.model.item.Item;
 import tmw.model.GameFactoryImpl;
+import tmw.model.Obstacle;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.world.GameWorld;
@@ -26,6 +29,7 @@ public class Room implements WorldDispenser {
 
     private final WorldController worldController;
     private CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
+    private List<Obstacle> obstacles = new ArrayList<>();
     private Map<Item, P2d> items = new HashMap<Item, P2d>();
 
     /**
@@ -66,6 +70,11 @@ public class Room implements WorldDispenser {
     @Override
     public final CopyOnWriteArrayList<EntityController> getEntities() {
         return this.entities;
+    }
+
+    @Override
+    public final List<Obstacle> getObstacles() {
+        return this.obstacles;
     }
 
 }

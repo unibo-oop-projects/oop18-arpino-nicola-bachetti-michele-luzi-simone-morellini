@@ -9,6 +9,7 @@ import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.view.level.AbstractLevelView;
+import tmw.model.Obstacle;
 import tmw.model.world.AbstractWorld;
 
 /**
@@ -72,13 +73,20 @@ public interface WorldController extends Observer {
 	List<EntityController> getEntitiesLoaded();
 	
 	/**
+         * Getter for obstacles loaded.
+         * 
+         * @return list of obstacles
+         */
+        List<Obstacle> getObstacleLoaded();
+	
+	/**
 	 * This method can remove an entity in world by
 	 * removing first his controller and then his
 	 * GameEntity instance.
 	 * 
-	 * @param an entity to manage
+	 * @param en an entity to manage
 	 */
-	void removeEntityController (EntityController en);
+	void removeEntityController(EntityController en);
 	
 	/**
 	 * Insert a bulletController in world in 
@@ -93,12 +101,12 @@ public interface WorldController extends Observer {
 	 * first his controller and then his model
 	 * in world.
 	 * 
-	 * @param blt
+	 * @param blt the bullet to remove
 	 */
 	void removeBullet(BulletController blt);
 	
 	/**
-	 * Getter for the level view
+	 * Getter for the level view.
 	 * @return level view
 	 */
 	AbstractLevelView getView();
@@ -118,13 +126,13 @@ public interface WorldController extends Observer {
 	int getActualScore();
 	
 	/**
-	 * Getter for Hud controller
+	 * Getter for Hud controller.
 	 * @return Hud controller
 	 */
 	HudController getHud();
 	
 	/**
-	 * Getter for the player controller
+	 * Getter for the player controller.
 	 * @return the player controller
 	 */
 	MilkController getPlayer();

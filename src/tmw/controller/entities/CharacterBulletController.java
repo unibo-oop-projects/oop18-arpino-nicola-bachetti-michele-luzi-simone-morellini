@@ -4,6 +4,7 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
 import tmw.model.GameEntity.GameEntityType;
+import tmw.model.Obstacle;
 import tmw.model.entities.BulletEntityImpl;
 
 public class CharacterBulletController extends BulletController {
@@ -11,5 +12,23 @@ public class CharacterBulletController extends BulletController {
     public CharacterBulletController(WorldController worldController, P2d pos, V2d vel, int damage) {
         super(worldController, new BulletEntityImpl(GameEntityType.PLAYER_BULLET, pos, vel,
                 worldController.getView().getGameRes(), damage));
+    }
+
+    @Override
+    protected boolean checkPosition(final P2d newPosition) {
+        for (EntityController e : this.getWorldController().getEntitiesLoaded()) {
+            if (e.getEntity().intersect(this.getBullet())) {
+                e.getEntity().takeDamage(this.getBullet().getDamage());
+                return false;
+            }
+        }
+
+        for (Obstacle o : this.getWorldController().getObstacleLoaded()) {
+            if (o.intersect(this.getBullet())) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

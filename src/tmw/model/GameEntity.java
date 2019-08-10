@@ -1,5 +1,7 @@
 package tmw.model;
 
+import java.util.Optional;
+
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -107,9 +109,10 @@ public interface GameEntity extends GameObject {
     /**
      * Update the entity.
      * 
-     * @param newPosition - the new position of the entity after the update
+     * @param newPosition - Optional of {@link P2d} which is the new position for
+     *                    the entity, if it is empty the entity didn't move
      */
-    void update(P2d newPosition);
+    void update(Optional<P2d> newPosition);
 
     /**
      * When this method is called the entity shoot and update his information because if this event.

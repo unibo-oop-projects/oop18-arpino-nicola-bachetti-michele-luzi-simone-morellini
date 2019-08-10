@@ -1,5 +1,7 @@
 package tmw.model;
 
+import java.util.Optional;
+
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -82,7 +84,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     }
 
     @Override
-    public abstract void update(P2d newPostion);
+    public abstract void update(Optional<P2d> newPostion);
 
     @Override
     public abstract void shoot();
