@@ -26,8 +26,8 @@ public class Obstacle extends BaseGameObject {
     }
 
     @Override
-    public void setDimension(Dimension2D dimension) {
-       return;
+    public void setDimension(final Dimension2D dimension) {
+       
     }
 
 }

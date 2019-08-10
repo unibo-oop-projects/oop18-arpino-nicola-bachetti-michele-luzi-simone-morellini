@@ -11,6 +11,7 @@ import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ConsumableItemControllerImpl;
 import tmw.controller.item.EquipmentItemControllerImpl;
+import tmw.controller.item.SugarCaneControllerImpl;
 import tmw.model.GameFactory;
 import tmw.model.GameObject;
 import tmw.model.entities.StelleEntityImpl;
@@ -57,8 +58,12 @@ public class Room implements WorldDispenser {
 
         this.items.add(new EquipmentItemControllerImpl(new P2d(300, 300), EquipmentType.COFFEE, worldController));
 
-        //Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes());
-        this.entities.add(new EnemyController(worldController, new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
+        this.items.add(new SugarCaneControllerImpl(new P2d(300, 350), worldController));
+
+        // Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0),
+        // worldController.getView().getGameRes());
+        this.entities.add(new EnemyController(worldController,
+                new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
 
     }
 
