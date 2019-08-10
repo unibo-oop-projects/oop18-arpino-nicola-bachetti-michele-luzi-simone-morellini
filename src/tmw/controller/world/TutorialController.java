@@ -18,16 +18,15 @@ public class TutorialController extends WorldControllerImpl {
      */
     public TutorialController(final AbstractWorld world, final AbstractLevelView levelView) {
         super(world, levelView);
-        // TODO Auto-generated constructor stub
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void update(final Observable o, final Object arg) {
-        super.update(o, arg);
-        // aggiungi eventi scriptati del tutorial
+    public void updateEntities(final double dt) {
+        super.updateEntities(dt);
+        //aggiungi per i trigger
     }
 
 }

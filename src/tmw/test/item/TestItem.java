@@ -47,10 +47,13 @@ public class TestItem {
         assertNotEquals(ConsumableItemType.SKIMMED_MILK.getName(), free.getName());
         MILK.takeDamage(MILK.getMaxHp() / 2);
         free.useItem(MILK);
+        assertNotEquals(MILK.getMaxHp(), MILK.getCurrentHealth());
         MILK.takeDamage(MILK.getMaxHp() / 2);
         skimmed.useItem(MILK);
+        assertNotEquals(MILK.getMaxHp(), MILK.getCurrentHealth());
         MILK.takeDamage(MILK.getMaxHp() / 2);
         whole.useItem(MILK);
+        assertEquals(MILK.getMaxHp(), MILK.getCurrentHealth());
     }
 
     /**
@@ -82,7 +85,7 @@ public class TestItem {
         assertTrue(cane.isTemporary());
         assertEquals(PowerUpType.SUGAR_CANE.getName(), cane.getName());
         cane.useItem(MILK);
-        // assert...
+        assertNotEquals(MILK.getDefaultSpeed(), MILK.getSpeed());
         white.useItem(MILK);
         assertNotEquals(MILK.getDefaultTimeForReload(), MILK.getTimeForReload());
     }

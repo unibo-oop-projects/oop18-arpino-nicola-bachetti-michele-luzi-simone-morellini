@@ -32,6 +32,7 @@ public class Room implements WorldDispenser {
     private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<GameObject> obstacles = new ArrayList<GameObject>();
+    private final CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
 
     /**
      * This method insert entities in world. Each room should have different
@@ -77,6 +78,22 @@ public class Room implements WorldDispenser {
     @Override
     public final CopyOnWriteArrayList<AbstractItemController> getItems() {
         return this.items;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<GameObject> getObstacles() {
+        return this.obstacles;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public CopyOnWriteArrayList<GameObject> getTriggers() {
+        return this.triggers;
     }
 
 }
