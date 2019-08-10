@@ -45,7 +45,7 @@ public interface GameFactory {
      *                  dimension of the main character
      * @return a new instance of the enemy Stelle
      */
-    Enemy creteStelle(P2d pos, V2d vel, Dimension2D fieldSize);
+    Enemy createStelle(P2d pos, V2d vel, Dimension2D fieldSize);
 
     /**
      * Create and returns a new instance of an enemy bullet, meaning a bullet with
