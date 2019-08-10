@@ -8,6 +8,7 @@ import tmw.controller.audio.AudioController;
 import tmw.controller.game.GameController;
 import tmw.controller.game.GameControllerImpl;
 import tmw.controller.world.Room;
+import tmw.controller.world.TutorialRoom;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
 import tmw.model.audio.AudioTracks;
@@ -68,8 +69,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 new TutorialView(mainController.getView()));
         worldController.getGameWorld().addObserver(worldController);
         worldController.getView().addObserver(worldController);
+//        worldController.getPlayer().addObserver(worldController);
         worldController.getGameWorld().addObserver(this.mainController.getAudioController());
-        worldController.loadRoom(new Room(worldController));
+        worldController.loadRoom(new TutorialRoom(worldController));
         worldController.init();
         worldController.createPlayer();
         worldController.getHud().setValue();
