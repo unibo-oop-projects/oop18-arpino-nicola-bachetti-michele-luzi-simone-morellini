@@ -1,9 +1,13 @@
 package tmw.controller.entities;
 
+import java.util.Optional;
+
 import tmw.common.EntityDirection;
+import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
 import tmw.model.GameEntity;
+import tmw.model.Obstacle;
 import tmw.model.entities.Enemy;
 
 public class EnemyController implements EntityController {
@@ -12,6 +16,7 @@ public class EnemyController implements EntityController {
     private final Enemy enemy;
     private V2d directionToMilk;
     private final MilkController milk;
+    private final IntersectChecker checker;
 
     private static final int GOING_DOWN = 0;
     private static final int GOING_LEFT = 1;
@@ -22,14 +27,25 @@ public class EnemyController implements EntityController {
         this.worldController = worldController;
         this.enemy = enemy;
         this.milk = this.worldController.getPlayer();
+        this.checker = new IntersectChecker(this.enemy.getCurrentPos(), this.enemy.getDimension());
     }
 
     @Override
     public void update(final double dt) {
-        this.directionToMilk = new V2d(this.enemy.getCentralPosition(), this.milk.getEntity()
-                .getCentralPosition()).getNormalized();
-        this.enemy.setVel(this.directionToMilk.mul(this.enemy.getSpeed()));
-        this.enemy.update(this.enemy.getCurrentPos().sum(this.enemy.getCurrentVel()));
+        this.directionToMilk = new V2d(this.enemy.getCentralPosition(), this.milk.getEntity().getCentralPosition())
+                .getNormalized();
+        this.enemy.setVel(this.directionToMilk);
+        final P2d newPosition = this.enemy.getCurrentPos().sum(this.enemy.getCurrentVel().mul(this.enemy.getSpeed()));
+
+        if (this.isPositionClear(newPosition)) {
+            this.enemy.update(Optional.of(newPosition));
+        } else {
+            this.enemy.update(Optional.empty());
+        }
+
+        if (this.enemy.intersect(this.milk.getEntity())) {
+            this.milk.getEntity().takeDamage(this.enemy.getContatcDamage());
+        }
 
         if (this.readyToShoot()) {
             this.shoot();
@@ -80,11 +96,25 @@ public class EnemyController implements EntityController {
     }
 
     private boolean readyToShoot() {
-            return this.enemy.readyToShoot();
+        return this.enemy.readyToShoot();
     }
 
     private void shoot() {
-            this.enemy.shoot();
-            this.worldController.addBullet(new EnemyBulletController(this.worldController, this.enemy.getCentralPosition(), this.directionToMilk));
+        this.enemy.shoot();
+        this.worldController.addBullet(
+                new EnemyBulletController(this.worldController, this.enemy.getCentralPosition(), this.directionToMilk));
     }
+
+    private boolean isPositionClear(final P2d position) {
+        this.checker.setPos(position);
+
+        for (Obstacle obs : this.worldController.getObstacleLoaded()) {
+            if (obs.intersect(this.checker)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 }

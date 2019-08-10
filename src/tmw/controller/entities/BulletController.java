@@ -21,17 +21,17 @@ public abstract class BulletController implements EntityController {
     public void update(final double dt) {
         P2d newPosition = this.bullet.getCurrentPos()
                 .sum(this.bullet.getCurrentVel().getNormalized().mul(this.bullet.getSpeed()));
-
-        if ((newPosition.getX() + this.bullet.getBoundary().getWidth()) > this.worldController.getGameWorld()
-                .getWorldArea().getWidth()
-                || (newPosition.getY() + this.bullet.getBoundary().getHeight()) > this.worldController.getGameWorld()
-                        .getWorldArea().getHeight()
-                || newPosition.getX() < 0 || newPosition.getY() < 0) {
-            if (this.checkPosition(newPosition)) {
-                this.bullet.update(Optional.of(newPosition));
-            } else {
-                this.delete();
-            }
+//        if ((newPosition.getX() + this.getBullet().getBoundary().getWidth()) > this.getWorldController().getGameWorld()
+//                .getWorldArea().getWidth()
+//                || (newPosition.getY() + this.getBullet().getBoundary().getHeight()) > this.getWorldController().getGameWorld()
+//                        .getWorldArea().getHeight()
+//                || newPosition.getX() < 0 || newPosition.getY() < 0) {
+//        }
+        
+        if (this.checkPosition(newPosition)) {
+            this.bullet.update(Optional.of(newPosition));
+        } else {
+            this.delete();
         }
     }
 

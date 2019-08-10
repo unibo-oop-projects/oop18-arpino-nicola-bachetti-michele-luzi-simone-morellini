@@ -16,6 +16,14 @@ public class CharacterBulletController extends BulletController {
 
     @Override
     protected boolean checkPosition(final P2d newPosition) {
+        if ((newPosition.getX() + this.getBullet().getBoundary().getWidth()) > this.getWorldController().getGameWorld()
+                .getWorldArea().getWidth()
+                || (newPosition.getY() + this.getBullet().getBoundary().getHeight()) > this.getWorldController().getGameWorld()
+                        .getWorldArea().getHeight()
+                || newPosition.getX() < 0 || newPosition.getY() < 0) {
+            return false;
+        }
+
         for (EntityController e : this.getWorldController().getEntitiesLoaded()) {
             if (e.getEntity().intersect(this.getBullet())) {
                 e.getEntity().takeDamage(this.getBullet().getDamage());
