@@ -85,7 +85,8 @@ public class WorldControllerImpl implements WorldController {
         }
 
         if (arg.equals(LevelViewEvents.FULLSCREEN) || arg.equals(LevelViewEvents.WINDOWED)) {
-            this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(), Screen.getPrimary().getBounds().getHeight()));
+            this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
+                    Screen.getPrimary().getBounds().getHeight()));
             updateEntitiesHitBox(this.getView().getGameRes());
         }
     }
@@ -200,7 +201,6 @@ public class WorldControllerImpl implements WorldController {
         // hud controller should display this new value
     }
 
-
     @Override
     public final void addBullet(final BulletController blt) {
         this.bullets.add(blt);
@@ -212,6 +212,14 @@ public class WorldControllerImpl implements WorldController {
         if (this.bullets.contains(blt)) {
             this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
             this.bullets.remove(blt);
+        }
+    }
+
+    @Override
+    public final void removeItem(final AbstractItemController item) {
+        if (this.items.contains(item)) {
+            // TODO remove from world
+            this.items.remove(item);
         }
     }
 
@@ -239,4 +247,5 @@ public class WorldControllerImpl implements WorldController {
     public final Scene getScene() {
         return this.levelView.getLevelScene();
     }
+
 }

@@ -1,7 +1,5 @@
 package tmw.controller.item;
 
-import com.sun.javafx.binding.SelectBinding.AsBoolean;
-
 import tmw.view.MainView;
 
 /**

@@ -1,6 +1,5 @@
 package tmw.controller.entities;
 
-import javafx.geometry.Dimension2D;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.common.P2d;
@@ -12,7 +11,7 @@ import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
 
-public class MilkControllerImpl implements MilkController {
+public class MilkControllerImpl implements MilkController{
 
     private final WorldController worldController;
     private final MilkEntity milk;

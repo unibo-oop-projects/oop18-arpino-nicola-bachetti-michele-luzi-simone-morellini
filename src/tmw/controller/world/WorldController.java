@@ -9,6 +9,7 @@ import tmw.controller.entities.BulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
+import tmw.controller.item.AbstractItemController;
 import tmw.view.level.AbstractLevelView;
 import tmw.model.world.AbstractWorld;
 
@@ -33,7 +34,7 @@ public interface WorldController extends Observer {
     /**
      * Method to load a specific room.
      * 
-     * @param room  {@link WorldDispenser} represents a room to load
+     * @param room {@link WorldDispenser} represents a room to load
      */
     void loadRoom(WorldDispenser room);
 
@@ -86,6 +87,13 @@ public interface WorldController extends Observer {
     void removeBullet(BulletController blt);
 
     /**
+     * Removes an item from world.
+     * 
+     * @param item {@link AbstractItemController} controller of this item
+     */
+    void removeItem(AbstractItemController item);
+
+    /**
      * Getter for the level view.
      * 
      * @return {@link AbstractLevelView} level view
@@ -109,7 +117,7 @@ public interface WorldController extends Observer {
     /**
      * Getter for hud controller.
      * 
-     * @return {@link HudController}  the hud controller
+     * @return {@link HudController} the hud controller
      */
     HudController getHud();
 

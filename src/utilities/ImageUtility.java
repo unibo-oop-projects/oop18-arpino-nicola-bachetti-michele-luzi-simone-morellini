@@ -51,7 +51,18 @@ public final class ImageUtility {
 
     private static final Image SKIMMED_MILK = new Image(S + "skimmed_milk.png");
 
+    private static final Image CHOCOLATE = new Image(S + "chocolate.png");
+
     private ImageUtility() {
+    }
+
+    /**
+     * Get chocolate image.
+     * 
+     * @return the Image
+     */
+    public static Image getChocolate() {
+        return CHOCOLATE;
     }
 
     /**

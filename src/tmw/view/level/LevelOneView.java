@@ -25,6 +25,7 @@ public class LevelOneView extends AbstractLevelView {
 
     @Override
     public void resetViewStack() {
+        super.getMainView().getCanvas().getGraphicsContext2D().restore();
         super.getMainView().getCanvas().getGraphicsContext2D().clearRect(0, 0, this.getGameRes().getWidth(),
                 this.getGameRes().getHeight());
         super.setBackground(background);

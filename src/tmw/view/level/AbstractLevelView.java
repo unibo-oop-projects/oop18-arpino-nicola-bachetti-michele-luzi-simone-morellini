@@ -125,6 +125,9 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
         return this.mainView;
     }
 
+    @Override
+    public abstract void resetViewStack();
+
     /**
      * Method to read user input.
      */

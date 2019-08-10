@@ -2,6 +2,10 @@ package tmw.controller.game;
 
 import tmw.controller.world.WorldController;
 
+/**
+ * 
+ *
+ */
 public class GameControllerImpl implements GameController, Runnable {
 
     private final WorldController worldController;
@@ -9,7 +13,12 @@ public class GameControllerImpl implements GameController, Runnable {
     private boolean isAlive = true;
     private static final long PERIOD = 20;
 
-    public GameControllerImpl(WorldController worldController) {
+    /**
+     * Public constructor.
+     * 
+     * @param worldController {@link WorldController} controller to update on each loop
+     */
+    public GameControllerImpl(final WorldController worldController) {
         this.worldController = worldController;
 
     }
@@ -26,9 +35,9 @@ public class GameControllerImpl implements GameController, Runnable {
 
     @Override
     public void run() {
-        this.lastNanoTime = new Long(System.nanoTime());
+        this.lastNanoTime = Long.valueOf(System.nanoTime());
         while (isAlive) {
-            final long currentNanoTime = new Long(System.nanoTime());
+            final long currentNanoTime = Long.valueOf(System.nanoTime());
             double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
 
             worldController.updateEntities(elapsedTime);
@@ -52,8 +61,8 @@ public class GameControllerImpl implements GameController, Runnable {
     }
 
     @Override
-    public void waitForNextFrame(long current) {
-        long dt = System.nanoTime() - current;
+    public void waitForNextFrame(final long current) {
+        final long dt = System.nanoTime() - current;
         if (dt < PERIOD) {
             try {
                 Thread.sleep(PERIOD - dt);

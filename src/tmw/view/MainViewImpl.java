@@ -19,6 +19,7 @@ import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
+import tmw.model.item.equipment.EquipmentType;
 
 /**
  * This is the main view of the game. Manages game rendering; for each content
@@ -130,14 +131,38 @@ public class MainViewImpl implements MainView {
     public final void render(final AbstractItemController itemController) {
         if (itemController instanceof ConsumableItemControllerImpl) {
             if (((ConsumableItemControllerImpl) itemController).getItem().getName()
-                    .equals(ConsumableItemType.LACTOSE_FREE_MILK)) {
+                    .equals(ConsumableItemType.LACTOSE_FREE_MILK.getName())) {
                 this.render(utilities.ImageUtility.getLactoseFreeMilk(),
                         ((ConsumableItemControllerImpl) itemController).getItem().getBoundary());
             }
+
+            if (((ConsumableItemControllerImpl) itemController).getItem().getName()
+                    .equals(ConsumableItemType.WHOLE_MILK.getName())) {
+                this.render(utilities.ImageUtility.getWholeMilk(),
+                        ((ConsumableItemControllerImpl) itemController).getItem().getBoundary());
+            }
+
+            if (((ConsumableItemControllerImpl) itemController).getItem().getName()
+                    .equals(ConsumableItemType.SKIMMED_MILK.getName())) {
+                this.render(utilities.ImageUtility.getSkimmedMilk(),
+                        ((ConsumableItemControllerImpl) itemController).getItem().getBoundary());
+            }
+
         }
 
         if (itemController instanceof EquipmentItemControllerImpl) {
 
+            if (((EquipmentItemControllerImpl) itemController).getType().getName()
+                    .equals(EquipmentType.CHOCOLATE.getName())) {
+                this.render(utilities.ImageUtility.getChocolate(),
+                        ((EquipmentItemControllerImpl) itemController).getItem().getBoundary());
+            }
+
+            if (((EquipmentItemControllerImpl) itemController).getType().getName()
+                    .equals(EquipmentType.COFFEE.getName())) {
+                this.render(utilities.ImageUtility.getCoffe(),
+                        ((EquipmentItemControllerImpl) itemController).getItem().getBoundary());
+            }
         }
     }
 
