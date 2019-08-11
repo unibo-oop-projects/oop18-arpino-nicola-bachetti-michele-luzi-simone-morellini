@@ -2,6 +2,7 @@ package tmw.controller.entities;
 
 import java.util.Optional;
 
+import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.BulletEntity;
@@ -21,13 +22,7 @@ public abstract class BulletController implements EntityController {
     public void update(final double dt) {
         P2d newPosition = this.bullet.getCurrentPos()
                 .sum(this.bullet.getCurrentVel().getNormalized().mul(this.bullet.getSpeed()));
-//        if ((newPosition.getX() + this.getBullet().getBoundary().getWidth()) > this.getWorldController().getGameWorld()
-//                .getWorldArea().getWidth()
-//                || (newPosition.getY() + this.getBullet().getBoundary().getHeight()) > this.getWorldController().getGameWorld()
-//                        .getWorldArea().getHeight()
-//                || newPosition.getX() < 0 || newPosition.getY() < 0) {
-//        }
-        
+
         if (this.checkPosition(newPosition)) {
             this.bullet.update(Optional.of(newPosition));
         } else {

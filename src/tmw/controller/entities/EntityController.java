@@ -1,5 +1,6 @@
 package tmw.controller.entities;
 
+import javafx.geometry.Dimension2D;
 import tmw.model.GameEntity;
 
 /**
@@ -8,6 +9,17 @@ import tmw.model.GameEntity;
  */
 
 public interface EntityController {
+
+    /**
+     * This method is called when the window is resized and the entity has to be
+     * resized.
+     * 
+     * @param newDimension - The new dimension of the window that is used to
+     *                     calculate the new dimension for the entity
+     */
+    default void resizeEntity(Dimension2D newDimension) {
+        this.getEntity().setDimension(newDimension);
+    }
 
     /**
      * This method is called to update the entity controlled by the controller.
