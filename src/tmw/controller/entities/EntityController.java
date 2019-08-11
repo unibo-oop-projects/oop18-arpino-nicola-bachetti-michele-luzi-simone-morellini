@@ -34,12 +34,12 @@ public interface EntityController {
      */
     void delete();
 
-    /**
-     * This method is used to check if the entity handled by the controller
-     * intersect with other objects in the game.
-     * 
-     * @return true if the entity is intersecting with another object, false
-     *         otherwise
-     */
-    //boolean checkIntersect();
+//    /**
+//     * This method is used to check if the entity handled by the controller
+//     * intersect with other objects in the game.
+//     * 
+//     * @return true if the entity is intersecting with another object, false
+//     *         otherwise
+//     */
+//    boolean checkIntersect();
 }

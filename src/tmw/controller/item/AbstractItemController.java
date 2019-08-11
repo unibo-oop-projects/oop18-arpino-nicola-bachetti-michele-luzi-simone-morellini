@@ -29,7 +29,9 @@ public abstract class AbstractItemController {
 
     /**
      * Getter for the items.
+     * 
      * @return an item
+     * 
      */
     public abstract Item getItem();
 }

@@ -9,7 +9,7 @@ import tmw.common.P2d;
  * <p>
  * Extension of {@link BaseGameObject}
  */
-public class Trigger extends BaseGameObject {
+public abstract class Trigger extends BaseGameObject implements TriggerInterface {
 
     private static final double DIMENSION_PROPORTION_TRIGGER = 0.04;
 
@@ -30,4 +30,8 @@ public class Trigger extends BaseGameObject {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_TRIGGER * dimension.getWidth(), dimension.getWidth());
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    public abstract void activateTrigger();
 }

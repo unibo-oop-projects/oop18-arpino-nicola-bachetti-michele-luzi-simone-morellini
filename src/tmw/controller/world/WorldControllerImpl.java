@@ -21,7 +21,8 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.GameObject;
+import tmw.model.Obstacle;
+import tmw.model.Trigger;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -48,8 +49,8 @@ public class WorldControllerImpl implements WorldController {
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
-    private final List<GameObject> objects = new ArrayList<GameObject>();
-    private CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
+    private final List<Obstacle> obstacles = new ArrayList<>();
+    private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
 
     /**
      * Public constructor.
@@ -91,6 +92,7 @@ public class WorldControllerImpl implements WorldController {
         if (arg.equals(LevelViewEvents.FULLSCREEN)) {
             this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
                     Screen.getPrimary().getBounds().getHeight()));
+            this.getView().getMainView().updateGameResolution();
             updateEntitiesHitBox(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
                     Screen.getPrimary().getBounds().getHeight()));
         }
@@ -98,6 +100,8 @@ public class WorldControllerImpl implements WorldController {
         if (arg.equals(LevelViewEvents.WINDOWED)) {
             this.getView().getMainView().getStage().sizeToScene();
             this.getView().getMainView().getStage().centerOnScreen();
+
+            //
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
         }
@@ -109,9 +113,9 @@ public class WorldControllerImpl implements WorldController {
         entitiesLoaded.forEach(e -> {
             e.getEntity().setDimension(dim);
         });
-        
-        bullets.forEach(b->{
-            b.getEntity().setDimension(dim);
+
+        this.items.forEach(i -> {
+            i.getItem().setDimension(dim);
         });
     }
 
@@ -147,6 +151,7 @@ public class WorldControllerImpl implements WorldController {
         this.bullets.forEach(b -> {
             b.update(dt);
         });
+
         entitiesLoaded.forEach(e -> {
             e.update(dt);
         });
@@ -262,4 +267,13 @@ public class WorldControllerImpl implements WorldController {
         return this.levelView.getLevelScene();
     }
 
+    @Override
+    public final List<Obstacle> getObstacleLoaded() {
+        return this.obstacles;
+    }
+
+    @Override
+    public final CopyOnWriteArrayList<Trigger> getTriggers() {
+        return this.triggers;
+    }
 }

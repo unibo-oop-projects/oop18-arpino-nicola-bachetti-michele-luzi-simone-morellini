@@ -1,5 +1,7 @@
 package tmw.model.entities;
 
+import java.util.Optional;
+
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -40,8 +42,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     }
 
     @Override
-    public void update(final P2d newPosition) {
-        this.setPos(newPosition);
+    public void update(final Optional<P2d> newPosition) {
+        if (newPosition.isPresent()) {
+            this.setPos(newPosition.get());
+        }
         this.timeToShoot -= this.reloadTime;
     }
 
@@ -92,7 +96,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public int getMaxHp() {
         return DEFAULT_HP_MILK;
     }
-    
+
     @Override
     public double getDefaultSpeed() {
         return STANDARD_SPEED_MILK;
@@ -113,7 +117,9 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         this.setSpeed(STANDARD_SPEED_MILK);
     }
 
+    @Override
     public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(DIMENSION_PROPORTION_MILK * dimension.getWidth(), DIMENSION_PROPORTION_MILK * dimension.getWidth());
+        this.dimension = new Dimension2D(DIMENSION_PROPORTION_MILK * dimension.getWidth(),
+                DIMENSION_PROPORTION_MILK * dimension.getWidth());
     }
 }

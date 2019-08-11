@@ -12,8 +12,9 @@ import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ConsumableItemControllerImpl;
 import tmw.controller.item.EquipmentItemControllerImpl;
 import tmw.controller.item.SugarCaneControllerImpl;
-import tmw.model.GameFactory;
-import tmw.model.GameObject;
+import tmw.model.GameFactoryImpl;
+import tmw.model.Obstacle;
+import tmw.model.Trigger;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
 import tmw.model.item.equipment.EquipmentType;
@@ -32,8 +33,8 @@ public class Room implements WorldDispenser {
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final List<GameObject> obstacles = new ArrayList<GameObject>();
-    private final CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
+    private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
+    private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
 
     /**
      * This method insert entities in world. Each room should have different
@@ -47,11 +48,11 @@ public class Room implements WorldDispenser {
 
     private void createEntities() {
 
-        this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(200, 200), new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactory.getInstance()
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(700, 0), new V2d(0, 0), worldController.getView().getGameRes())));
 
         this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK,
@@ -77,19 +78,19 @@ public class Room implements WorldDispenser {
 
     @Override
     public final CopyOnWriteArrayList<EntityController> getEntities() {
-        return this.entities;
+        return new CopyOnWriteArrayList<EntityController>(this.entities);
     }
 
     @Override
     public final CopyOnWriteArrayList<AbstractItemController> getItems() {
-        return this.items;
+        return new CopyOnWriteArrayList<AbstractItemController>(this.items);
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public List<GameObject> getObstacles() {
+    public List<Obstacle> getObstacles() {
         return this.obstacles;
     }
 
@@ -97,8 +98,7 @@ public class Room implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public CopyOnWriteArrayList<GameObject> getTriggers() {
+    public CopyOnWriteArrayList<Trigger> getTriggers() {
         return this.triggers;
     }
-
 }

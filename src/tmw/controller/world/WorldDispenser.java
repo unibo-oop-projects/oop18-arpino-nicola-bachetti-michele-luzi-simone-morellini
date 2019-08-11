@@ -5,6 +5,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.GameObject;
+import tmw.model.Obstacle;
+import tmw.model.Trigger;
 import tmw.model.world.GameWorld;
 
 /**
@@ -38,17 +40,17 @@ public interface WorldDispenser {
     CopyOnWriteArrayList<AbstractItemController> getItems();
 
     /**
-     * Getter for the objects in the world.
-     * 
-     * @return list of {@link GameObject}
-     */
-    List<GameObject> getObstacles();
-
-    /**
      * Getter for the triggers in the world.
      * 
      * @return list of trigger
      */
-    CopyOnWriteArrayList<GameObject> getTriggers();
+    CopyOnWriteArrayList<Trigger> getTriggers();
+
+    /**
+     * Getters for the obstacles in the world.
+     * 
+     * @return list of obstacles
+     */
+    List<Obstacle> getObstacles();
 
 }

@@ -1,54 +1,75 @@
 package tmw.model;
 
 import javafx.geometry.Dimension2D;
-
-import tmw.common.*;
-import tmw.model.GameEntity.GameEntityType;
-import tmw.model.entities.AbbraccioEntityImpl;
+import tmw.common.P2d;
+import tmw.common.V2d;
 import tmw.model.entities.BulletEntity;
-import tmw.model.entities.BulletEntityImpl;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
-import tmw.model.entities.MilkEntityImpl;
 
-public class GameFactory {
-	
-	static private GameFactory instance;
-	
-	static public GameFactory getInstance() {
-		if (instance == null) {
-			instance = new GameFactory();
-		}
-		return instance;
-	}
-	
+/**
+ * Abstract Factory Class for the creation of the entity of game.
+ */
+public interface GameFactory {
 
-	public MilkEntity createMilk(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-		return new MilkEntityImpl(pos, vel, fieldSize);
-	}
-	
-	public BulletEntity createDefaultBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-		return new BulletEntityImpl(pos, vel, fieldSize);
-	}
-	
+    /**
+     * Create and return a new instance of the main character.
+     * 
+     * @param pos       - the initial position of the main character as a
+     *                  {@link P2d}
+     * @param vel       - the initial velocity for the main character as a
+     *                  {@link V2d}
+     * @param fieldSize - the game resolution that has to be used to compute the
+     *                  dimension of the main character
+     * @return a new instance of the main character
+     */
+    MilkEntity createMilk(P2d pos, V2d vel, Dimension2D fieldSize);
 
-	public GameEntity createPersonalizedBullet(final GameEntityType type,final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
-		return new BulletEntityImpl(type, pos, vel, fieldSize, damage);
-	}
-	
-	public Enemy createAbbraccio(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-	    return new AbbraccioEntityImpl(pos, vel, fieldSize);
-	}
-	
-	/*
-	public GameEntity createStelle(Point2D pos, double radius, V2d vel) {
-		return new 
-	}
-	
-	/*
-	public GameEntity createBoss(Point2D pos, double radius, V2d vel) {
-		return new AbstractGameEntity(GameEntity.Type.BOSS, pos, vel);
-	}
-	*/
-	//DA FINIRE CON IL RESTO DELL'ENUM
+    /**
+     * Create and returns a new instance of the enemy Abbraccio.
+     * 
+     * @param pos       - the initial position of the enemy as a {@link P2d}
+     * @param vel       - the initial velocity of the enemy as a {@link V2d}
+     * @param fieldSize - the game resolution that has to be used to compute the
+     *                  dimension of the main character
+     * @return a new instance of the enemy Abbraccio
+     */
+    Enemy createAbbraccio(P2d pos, V2d vel, Dimension2D fieldSize);
+
+    /**
+     * Create and returns a new instance of the enemy Stelle.
+     * 
+     * @param pos       - the initial position of the enemy as a {@link P2d}
+     * @param vel       - the initial velocity of the enemy as a {@link V2d}
+     * @param fieldSize - the game resolution that has to be used to compute the
+     *                  dimension of the main character
+     * @return a new instance of the enemy Stelle
+     */
+    Enemy createStelle(P2d pos, V2d vel, Dimension2D fieldSize);
+
+    /**
+     * Create and returns a new instance of an enemy bullet, meaning a bullet with
+     * default damage.
+     * 
+     * @param pos       - the initial position of the bullet as a {@link P2d}
+     * @param vel       - the velocity of the bullet as a {@link V2d}
+     * @param fieldSize - the game resolution that has to be used to compute the
+     *                  dimension of the main character
+     * @return a new instance of a bullet
+     */
+    BulletEntity createEnemyBullet(P2d pos, V2d vel, Dimension2D fieldSize);
+
+    /**
+     * Create and returns a new instance of a bullet with a personalized value for
+     * the damage.
+     * 
+     * @param pos       - the initial position of the bullet as a {@link P2d}
+     * @param vel       - the velocity of the bullet as a {@link V2d}
+     * @param fieldSize - the game resolution that has to be used to compute the
+     *                  dimension of the main character
+     * @param damage    - the value of damage of the bullet
+     * @return a new instance of a bullet with a personalized damage
+     */
+    BulletEntity createCharacterBullet(P2d pos, V2d vel, Dimension2D fieldSize, int damage);
+
 }
