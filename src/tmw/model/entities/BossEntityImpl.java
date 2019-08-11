@@ -9,18 +9,19 @@ import tmw.model.AbstractGameEntity;
 
 public class BossEntityImpl extends AbstractGameEntity implements Enemy {
 
-    private final static int DEFAULT_HP_BOSS = 200;
-    private final static int TIME_TO_SHOOT = 60;
-    private final static double DIMENSION_PROPORTION_BOSS = 0.08;
-    private final static int DEFAULT_RELOAD_TIME = 2;
-    private final static double STANDARD_SPEED_BOSS = 0.5;
-    private final static int SCORE = 1000;
+    private static final int DEFAULT_HP_BOSS = 200;
+    private static final int TIME_TO_SHOOT = 60;
+    private static final int TIME_TO_CHARGE = 60;
+    private static final double DIMENSION_PROPORTION_BOSS = 0.08;
+    private static final int DEFAULT_RELOAD_TIME = 2;
+    private static final double STANDARD_SPEED_BOSS = 0.5;
+    private static final int SCORE = 1000;
     private static final int CONTACT_DAMAGE = 50;
 
     private int timeToShoot;
     private int reloadTime;
 
-    public BossEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
+    public BossEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS, new Dimension2D(
                 fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
 
@@ -29,7 +30,7 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
     }
 
     @Override
-    public void update(Optional<P2d> newPosition) {
+    public void update(final Optional<P2d> newPosition) {
         if (newPosition.isPresent()) {
             this.setPos(newPosition.get());
         }

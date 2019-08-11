@@ -22,7 +22,7 @@ public class EnemyBulletController extends BulletController {
             return false;
         }
 
-        for (Obstacle o : this.getWorldController().getObstacleLoaded()) {
+        for (final Obstacle o : this.getWorldController().getObstacleLoaded()) {
             if (o.intersect(this.getBullet())) {
                 return false;
             }

@@ -2,7 +2,6 @@ package tmw.controller.entities;
 
 import java.util.Optional;
 
-import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.BulletEntity;

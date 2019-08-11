@@ -40,10 +40,12 @@ public class MilkControllerImpl implements MilkController {
         case MOVE:
             // CONTROLLO INTERSECT NUOVA POSIZIONE
             this.milk.setVel(this.input.getVel());
-            P2d newPosition = this.milk.getCurrentPos()
+            final P2d newPosition = this.milk.getCurrentPos()
                     .sum(this.milk.getCurrentVel().getNormalized().mul(this.milk.getSpeed()));
-            Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
+
+            final Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
                     : Optional.empty();
+
             this.milk.update(updatePosition);
             break;
 
@@ -125,7 +127,6 @@ public class MilkControllerImpl implements MilkController {
     }
 
     private boolean isPositionClear(final P2d newPosition) {
-        this.checker.setPos(newPosition);
 
         if ((newPosition.getX() + this.milk.getBoundary().getWidth()) > this.worldController.getGameWorld()
                 .getWorldArea().getWidth()
@@ -135,7 +136,9 @@ public class MilkControllerImpl implements MilkController {
             return false;
         }
 
-        for (Obstacle obs : this.worldController.getObstacleLoaded()) {
+        this.checker.setPos(newPosition);
+
+        for (final Obstacle obs : this.worldController.getObstacleLoaded()) {
             if (obs.intersect(this.checker)) {
                 return false;
             }
