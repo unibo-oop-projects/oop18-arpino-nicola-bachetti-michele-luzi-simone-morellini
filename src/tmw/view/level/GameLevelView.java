@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
+import tmw.controller.item.AbstractItemController;
 import tmw.model.GameEntity;
 import tmw.view.MainView;
 
@@ -74,6 +75,13 @@ public interface GameLevelView {
      * @param boundary  - the entity's boundary
      */
     void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
+
+    /**
+     * Allows to render items.
+     * 
+     * @param itemController abstract item controller
+     */
+    void render(AbstractItemController itemController);
 
     /**
      * This method resets the stack view by clearing previous frames and by

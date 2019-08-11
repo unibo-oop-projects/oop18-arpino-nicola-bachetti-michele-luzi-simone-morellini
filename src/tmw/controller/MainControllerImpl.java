@@ -8,58 +8,61 @@ import tmw.controller.menu.StageController;
 import tmw.controller.menu.StageControllerImpl;
 import tmw.view.MainView;
 
+/**
+ * class that handle the elements in the menus.
+ *
+ */
 public class MainControllerImpl implements MainController {
-	
-	private final MainView mainView;
-	private final AudioController audioController;
-	private final StageController stageController;
-	private final MenuControllerImpl menu;
-	private OptionsSettings optionsSettings;
-	
-	/**
-	 * Public constructor
-	 * @param view
-	 */
-	public MainControllerImpl(MainView view) {
-		this.mainView = view;
-		this.audioController = new AudioControllerImpl();
-		this.stageController = new StageControllerImpl(this.mainView.getStage());
-		this.menu = new MenuControllerImpl(this.stageController, this);
-		this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false);
-	}
-	
-	@Override
-	public void init() {
-		this.audioController.setVolume(optionsSettings.getVolume());
-		this.audioController.muteVolume(this.optionsSettings.isMute());
-		this.menu.start();		
-	}
 
+    private final MainView mainView;
+    private final AudioController audioController;
+    private final StageController stageController;
+    private final MenuControllerImpl menu;
+    private OptionsSettings optionsSettings;
 
-	@Override
-	public void exit() {
-		this.mainView.exit();
-	}
+    /**
+     * Public constructor.
+     * 
+     * @param view main view
+     */
+    public MainControllerImpl(final MainView view) {
+        this.mainView = view;
+        this.audioController = new AudioControllerImpl();
+        this.stageController = new StageControllerImpl(this.mainView.getStage());
+        this.menu = new MenuControllerImpl(this.stageController, this);
+        this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false);
+    }
 
-	@Override
-	public AudioController getAudioController() {
-		return this.audioController;
-	}
+    @Override
+    public void init() {
+        this.audioController.setVolume(optionsSettings.getVolume());
+        this.audioController.muteVolume(this.optionsSettings.isMute());
+        this.menu.start();
+    }
 
-	@Override
-	public MainView getView() {
-		return this.mainView;
-	}
+    @Override
+    public void exit() {
+        this.mainView.exit();
+    }
 
-	@Override
-	public void setOptionsSettings(final OptionsSettings settings) {
-		this.optionsSettings = settings;
-	}
+    @Override
+    public AudioController getAudioController() {
+        return this.audioController;
+    }
 
-	@Override
-	public OptionsSettings getOptionsSettings() {
-		return this.optionsSettings;
-	}
+    @Override
+    public MainView getView() {
+        return this.mainView;
+    }
 
+    @Override
+    public void setOptionsSettings(final OptionsSettings settings) {
+        this.optionsSettings = settings;
+    }
+
+    @Override
+    public OptionsSettings getOptionsSettings() {
+        return this.optionsSettings;
+    }
 
 }

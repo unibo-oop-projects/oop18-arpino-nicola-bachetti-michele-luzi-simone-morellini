@@ -26,23 +26,23 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final GenericMenuView levelView;
     private GameController gameController;
     @FXML
-    private Button TutorialButton;
+    private Button tutorialButton;
     @FXML
-    private Button Level1Button;
+    private Button level1Button;
     @FXML
-    private Button Level2Button;
+    private Button level2Button;
     @FXML
-    private Button BossButton;
+    private Button bossButton;
     @FXML
-    private Button BackButton;
+    private Button backButton;
 
     /**
-     * Public constructor
+     * Public constructor.
      * 
-     * @param stage
-     * @param controller
+     * @param stage stage
+     * @param controller main controller
      */
-    public SelectLevelControllerImpl(StageController stage, MainController controller) {
+    public SelectLevelControllerImpl(final StageController stage, final MainController controller) {
         this.stageController = stage;
         this.mainController = controller;
         levelView = new SelectLevelView();
@@ -53,9 +53,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void start() {
         this.stageController.setScene(levelView.getScene());
-//		if(mainController.getOptionsSettings().isFullScreen()) {
-//			stageController.getStage().setFullScreen(true);
-//		}
+        //		if(mainController.getOptionsSettings().isFullScreen()) {
+        //			stageController.getStage().setFullScreen(true);
+        //		}
         setAudioSettings(mainController.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
 
     }
@@ -68,12 +68,12 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 new TutorialView(mainController.getView()));
         worldController.getGameWorld().addObserver(worldController);
         worldController.getView().addObserver(worldController);
-//	        worldController.getPlayer().addObserver(worldController);
+        //	        worldController.getPlayer().addObserver(worldController);
         worldController.getGameWorld().addObserver(this.mainController.getAudioController());
         worldController.loadRoom(new TutorialRoom(worldController));
         worldController.init();
         worldController.createPlayer();
-        worldController.getHud().setValue();
+        worldController.getHud().updateHudValue();
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
         Thread gameLoop = new Thread(gameController);
@@ -92,7 +92,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         worldController.loadRoom(new Room(worldController));
         worldController.init();
         worldController.createPlayer();
-        worldController.getHud().setValue();
+        worldController.getHud().updateHudValue();
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
         Thread gameLoop = new Thread(gameController);
@@ -119,7 +119,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     }
 
-    private void setAudioSettings(OptionsSettings settings, AudioTracks track) {
+    private void setAudioSettings(final OptionsSettings settings, final AudioTracks track) {
         final AudioController audio = this.mainController.getAudioController();
         audio.setBackgroudMusic(track);
         audio.setVolume(settings.getVolume());

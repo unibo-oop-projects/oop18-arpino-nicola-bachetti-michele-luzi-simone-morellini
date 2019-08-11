@@ -7,7 +7,7 @@ import tmw.model.item.consumable.ConsumableItemType;
 
 /**
  * 
- *
+ * Class that control consumable Item.
  */
 public class ConsumableItemControllerImpl extends AbstractItemController implements ConsumableItemController {
 
@@ -18,13 +18,13 @@ public class ConsumableItemControllerImpl extends AbstractItemController impleme
     /**
      * Public constructor.
      * 
-     * @param pos position of item
+     * @param pos             position of item
      * @param type            consumable type
      * @param worldController world controller reference
      */
     public ConsumableItemControllerImpl(final P2d pos, final ConsumableItemType type,
             final WorldController worldController) {
-        super(worldController.getView().getMainView());
+        super(worldController);
         this.type = type;
         this.pos = pos;
         this.consumableItem = new ConsumableItemImpl(this.type, this.pos, worldController.getView().getGameRes());

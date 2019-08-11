@@ -21,7 +21,7 @@ public class WhiteSugarControllerImpl extends AbstractItemController implements 
      * @param worldController world controller reference
      */
     public WhiteSugarControllerImpl(final P2d pos, final WorldController worldController) {
-        super(worldController.getView().getMainView());
+        super(worldController);
         this.pos = pos;
         this.whiteSugar = new WhiteSugarPowerUp(this.pos, worldController.getView().getGameRes());
     }

@@ -5,6 +5,7 @@ import tmw.model.audio.AudioMasterImpl;
 import tmw.model.audio.AudioSfx;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.WorldEvents;
+
 /**
  * 
  */
@@ -12,12 +13,6 @@ public class AudioControllerImpl implements AudioController {
 
     private static final AudioMasterImpl AUDIO_MASTER = new AudioMasterImpl();
     private static final double DEFAULT_VALUE = 0.5;
-
-    /**
-     * Public constructor.
-     */
-    public AudioControllerImpl() {
-    }
 
     @Override
     public AudioMasterImpl getAudio() {
@@ -51,7 +46,7 @@ public class AudioControllerImpl implements AudioController {
     }
 
     @Override
-    public void update(Observable o, Object arg) {
+    public void update(final Observable o, final Object arg) {
 
         if (arg.equals(WorldEvents.BULLET_HIT)) {
             this.getAudio().playSFX(AudioSfx.BULLET_HIT);

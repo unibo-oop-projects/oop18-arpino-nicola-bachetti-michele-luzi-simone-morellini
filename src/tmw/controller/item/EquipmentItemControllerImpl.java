@@ -5,6 +5,10 @@ import tmw.controller.world.WorldController;
 import tmw.model.item.equipment.EquipmentImpl;
 import tmw.model.item.equipment.EquipmentType;
 
+/**
+ * Class that control Equipment Item.
+ *
+ */
 public class EquipmentItemControllerImpl extends AbstractItemController implements EquipmentItemController {
 
     private final EquipmentType type;
@@ -12,13 +16,13 @@ public class EquipmentItemControllerImpl extends AbstractItemController implemen
     private final P2d pos;
 
     /**
-     * Public constructor.
      * 
-     * @param type            equipment type
-     * @param worldController world controller reference
+     * @param pos             position
+     * @param type            type
+     * @param worldController world controller
      */
     public EquipmentItemControllerImpl(final P2d pos, final EquipmentType type, final WorldController worldController) {
-        super(worldController.getView().getMainView());
+        super(worldController);
         this.type = type;
         this.pos = pos;
         this.equipmentItem = new EquipmentImpl(this.type, this.pos, worldController.getView().getGameRes());

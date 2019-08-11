@@ -14,9 +14,9 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Screen;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
+import tmw.controller.item.AbstractItemController;
 import tmw.model.GameEntity;
 import tmw.view.MainView;
 
@@ -58,7 +58,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
                 view.getStage().setFullScreen(false);
                 view.getStage().setFullScreen(true);
                 setChanged();
-                notifyObservers(LevelViewEvents.FULLSCREEN);       
+                notifyObservers(LevelViewEvents.FULLSCREEN);
             }
         });
     }
@@ -108,6 +108,14 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
     @Override
     public void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
         this.mainView.render(entity, direction, boundary);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void render(final AbstractItemController itemController) {
+
     }
 
     @Override
