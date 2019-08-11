@@ -14,7 +14,6 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Screen;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.model.GameEntity;
