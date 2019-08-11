@@ -8,17 +8,19 @@ import tmw.model.item.consumable.ConsumableItemType;
  *
  */
 public interface ConsumableItemController {
-	
-	/**
-	 * Getter for Consumable Type.
-	 * @return consumable type
-	 */
-	ConsumableItemType getType();
-	
-	/**
-	 * Getter for consumable Item.
-	 * @return consumable Item.
-	 */
-	ConsumableItemImpl getItem();
+
+    /**
+     * Getter for Consumable Type.
+     * 
+     * @return consumable type
+     */
+    ConsumableItemType getType();
+
+    /**
+     * Getter for consumable Item.
+     * 
+     * @return consumable Item.
+     */
+    ConsumableItemImpl getItem();
 
 }

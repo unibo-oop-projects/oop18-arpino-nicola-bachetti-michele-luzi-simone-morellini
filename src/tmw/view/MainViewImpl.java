@@ -22,6 +22,7 @@ import tmw.model.entities.MilkEntityImpl;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
 import tmw.model.item.equipment.EquipmentType;
+import tmw.model.item.powerup.PowerUpType;
 
 /**
  * This is the main view of the game. Manages game rendering; for each content
@@ -95,15 +96,15 @@ public class MainViewImpl implements MainView {
     @Override
     public final void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
 
-        if (entity instanceof MilkEntityImpl) {
+        if (entity.getType().equals(GameEntityType.MILK)) {
             this.render(utilities.ImageUtility.getMilkImages().get(this.indexOfImage(direction)), boundary);
         }
 
-        if (entity instanceof AbbraccioEntityImpl) {
+        if (entity.getType().equals(GameEntityType.ABBRACCIO)) {
             this.render(utilities.ImageUtility.getAbbraccioImages().get(this.indexOfImage(direction)), boundary);
         }
 
-        if (entity instanceof StelleEntityImpl) {
+        if (entity.getType().equals(GameEntityType.STELLA)) {
             this.render(utilities.ImageUtility.getStelleImages().get(this.indexOfImage(direction)), boundary);
         }
 
@@ -134,50 +135,42 @@ public class MainViewImpl implements MainView {
 
     @Override
     public final void render(final AbstractItemController itemController) {
-        if (itemController instanceof ConsumableItemControllerImpl) {
-            if (((ConsumableItemControllerImpl) itemController).getItem().getName()
-                    .equals(ConsumableItemType.LACTOSE_FREE_MILK.getName())) {
-                this.render(utilities.ImageUtility.getLactoseFreeMilk(),
-                        ((ConsumableItemControllerImpl) itemController).getItem().getBoundary());
-            }
 
-            if (((ConsumableItemControllerImpl) itemController).getItem().getName()
-                    .equals(ConsumableItemType.WHOLE_MILK.getName())) {
-                this.render(utilities.ImageUtility.getWholeMilk(),
-                        ((ConsumableItemControllerImpl) itemController).getItem().getBoundary());
-            }
-
-            if (((ConsumableItemControllerImpl) itemController).getItem().getName()
-                    .equals(ConsumableItemType.SKIMMED_MILK.getName())) {
-                this.render(utilities.ImageUtility.getSkimmedMilk(),
-                        ((ConsumableItemControllerImpl) itemController).getItem().getBoundary());
-            }
-
+        /**
+         * Checks all consumable items.
+         */
+        if (itemController.getItem().getName().equals(ConsumableItemType.LACTOSE_FREE_MILK.getName())) {
+            this.render(utilities.ImageUtility.getLactoseFreeMilk(), itemController.getItem().getBoundary());
         }
 
-        if (itemController instanceof EquipmentItemControllerImpl) {
-
-            if (((EquipmentItemControllerImpl) itemController).getType().getName()
-                    .equals(EquipmentType.CHOCOLATE.getName())) {
-                this.render(utilities.ImageUtility.getChocolate(),
-                        ((EquipmentItemControllerImpl) itemController).getItem().getBoundary());
-            }
-
-            if (((EquipmentItemControllerImpl) itemController).getType().getName()
-                    .equals(EquipmentType.COFFEE.getName())) {
-                this.render(utilities.ImageUtility.getCoffe(),
-                        ((EquipmentItemControllerImpl) itemController).getItem().getBoundary());
-            }
+        if (itemController.getItem().getName().equals(ConsumableItemType.WHOLE_MILK.getName())) {
+            this.render(utilities.ImageUtility.getWholeMilk(), itemController.getItem().getBoundary());
         }
 
-        if (itemController instanceof SugarCaneControllerImpl) {
-            this.render(utilities.ImageUtility.getSugarCane(),
-                    ((SugarCaneControllerImpl) itemController).getItem().getBoundary());
+        if (itemController.getItem().getName().equals(ConsumableItemType.SKIMMED_MILK.getName())) {
+            this.render(utilities.ImageUtility.getSkimmedMilk(), itemController.getItem().getBoundary());
         }
 
-        if (itemController instanceof WhiteSugarControllerImpl) {
-            this.render(utilities.ImageUtility.getSugar(),
-                    ((WhiteSugarControllerImpl) itemController).getItem().getBoundary());
+        /**
+         * Checks all equipments items.
+         */
+        if (itemController.getItem().getName().equals(EquipmentType.CHOCOLATE.getName())) {
+            this.render(utilities.ImageUtility.getChocolate(), itemController.getItem().getBoundary());
+        }
+
+        if (itemController.getItem().getName().equals(EquipmentType.COFFEE.getName())) {
+            this.render(utilities.ImageUtility.getCoffe(), itemController.getItem().getBoundary());
+        }
+
+        /**
+         * Checks all powerUp items.
+         */
+        if (itemController.getItem().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
+            this.render(utilities.ImageUtility.getSugarCane(), itemController.getItem().getBoundary());
+        }
+
+        if (itemController.getItem().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
+            this.render(utilities.ImageUtility.getSugar(), itemController.getItem().getBoundary());
         }
     }
 
