@@ -1,5 +1,7 @@
 package tmw.model;
 
+import java.util.Optional;
+
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -42,28 +44,86 @@ public interface GameEntity extends GameObject {
         BOSS
     }
 
+    /**
+     * Returns a value of {@link GameEntityType} that is used to identify the entity.
+     * 
+     * @return the GameEntityType of the entity
+     */
     GameEntityType getType();
 
+    /**
+     * Set the vector which represents the velocity of the entity.
+     * 
+     * @param vel - The {@link V2d} vector which represents the velocity of the entity
+     */
     void setVel(V2d vel);
 
+    /**
+     * Set the speed of the entity.
+     * 
+     * @param newSpeed - the new speed of the entity
+     */
     void setSpeed(double newSpeed);
 
+    /**
+     * Get the speed of the entity.
+     * 
+     * @return the speed of the entity
+     */
     double getSpeed();
 
+    /**
+     * Get the health of the entity in that moment.
+     * 
+     * @return the health of the entity
+     */
     int getCurrentHealth();
 
+    /**
+     * Reduce the health of the entity.
+     * 
+     * @param damage - the amount of damage taken by the entity
+     */
     void takeDamage(int damage);
 
+    /**
+     * Returns true if the entity is alive.
+     * 
+     * @return true if the health of the entity is higher than zero, false otherwise
+     */
     boolean isAlive();
 
+    /**
+     * Returns the velocity of the entity.
+     * 
+     * @return a {@link V2d} vector that represents the velocity of the entity
+     */
     V2d getCurrentVel();
 
+    /**
+     * Calling this method kills the entity.
+     * 
+     */
     void destroy();
 
-    void update(P2d newPosition);
+    /**
+     * Update the entity.
+     * 
+     * @param newPosition - Optional of {@link P2d} which is the new position for
+     *                    the entity, if it is empty the entity didn't move
+     */
+    void update(Optional<P2d> newPosition);
 
+    /**
+     * When this method is called the entity shoot and update his information because if this event.
+     */
     void shoot();
 
+    /**
+     * Return true if the entity is ready to shoot.
+     * 
+     * @return true if the entity is ready for shooting, false otherwise
+     */
     boolean readyToShoot();
 
 }

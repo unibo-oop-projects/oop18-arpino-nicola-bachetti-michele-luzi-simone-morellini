@@ -1,5 +1,6 @@
 package tmw.controller.entities;
 
+import java.util.Optional;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.common.P2d;
@@ -7,16 +8,19 @@ import tmw.common.V2d;
 import tmw.controller.input.PlayerInputController;
 import tmw.controller.world.WorldController;
 import tmw.model.GameEntity;
+import tmw.model.GameObject;
+import tmw.model.Obstacle;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
 
-public class MilkControllerImpl implements MilkController{
+public class MilkControllerImpl implements MilkController {
 
     private final WorldController worldController;
     private final MilkEntity milk;
     private final Inventory inventory;
     private final PlayerInputController input;
+    private final GameObject checker;
 
     public MilkControllerImpl(final WorldController worldController, final P2d pos, final PlayerInputController input,
             final Inventory inventory) {
@@ -24,6 +28,7 @@ public class MilkControllerImpl implements MilkController{
         this.inventory = inventory;
         this.input = input;
         this.worldController = worldController;
+        this.checker = new IntersectChecker(pos, milk.getDimension());
     }
 
     @Override
@@ -37,15 +42,9 @@ public class MilkControllerImpl implements MilkController{
             this.milk.setVel(this.input.getVel());
             P2d newPosition = this.milk.getCurrentPos()
                     .sum(this.milk.getCurrentVel().getNormalized().mul(this.milk.getSpeed()));
-
-            if (!((newPosition.getX() + this.milk.getBoundary().getWidth()) 
-                    > this.worldController.getGameWorld().getWorldArea().getWidth()
-                    || (newPosition.getY() + this.milk.getBoundary().getHeight()) 
-                    > this.worldController.getGameWorld().getWorldArea().getHeight()
-                    || newPosition.getX() < 0 || newPosition.getY() < 0)) {
-                this.milk.update(newPosition);
-                System.out.println("PLAYER POS " + this.milk.getCurrentPos());
-            }
+            Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
+                    : Optional.empty();
+            this.milk.update(updatePosition);
             break;
 
         case SHOOT:
@@ -123,5 +122,26 @@ public class MilkControllerImpl implements MilkController{
         this.milk.shoot();
         this.worldController.addBullet(new CharacterBulletController(this.worldController,
                 this.milk.getCentralPosition(), shootDirection, this.milk.getDamage()));
+    }
+
+    private boolean isPositionClear(final P2d newPosition) {
+        this.checker.setPos(newPosition);
+
+        if ((newPosition.getX() + this.milk.getBoundary().getWidth()) > this.worldController.getGameWorld()
+                .getWorldArea().getWidth()
+                || (newPosition.getY() + this.milk.getBoundary().getHeight()) > this.worldController.getGameWorld()
+                        .getWorldArea().getHeight()
+                || newPosition.getX() < 0 || newPosition.getY() < 0) {
+            return false;
+        }
+
+        for (Obstacle obs : this.worldController.getObstacleLoaded()) {
+            if (obs.intersect(this.checker)) {
+                return false;
+            }
+        }
+
+        return true;
+
     }
 }

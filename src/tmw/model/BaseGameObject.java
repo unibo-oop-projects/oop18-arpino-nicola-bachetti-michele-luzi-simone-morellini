@@ -42,7 +42,7 @@ public abstract class BaseGameObject implements GameObject {
 
     @Override
     public final P2d getCurrentPos() {
-        return pos;
+        return new P2d(pos.getX(), pos.getY());
     }
 
     @Override

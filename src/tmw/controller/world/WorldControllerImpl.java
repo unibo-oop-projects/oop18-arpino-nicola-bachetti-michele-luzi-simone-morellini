@@ -22,6 +22,7 @@ import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.GameObject;
+import tmw.model.Obstacle;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -48,8 +49,8 @@ public class WorldControllerImpl implements WorldController {
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
-    private final List<GameObject> objects = new ArrayList<GameObject>();
-    private CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
+    private final List<Obstacle> obstacles = new ArrayList<>();
+    private CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<>();
 
     /**
      * Public constructor.
@@ -147,6 +148,7 @@ public class WorldControllerImpl implements WorldController {
         this.bullets.forEach(b -> {
             b.update(dt);
         });
+        
         entitiesLoaded.forEach(e -> {
             e.update(dt);
         });
@@ -262,4 +264,8 @@ public class WorldControllerImpl implements WorldController {
         return this.levelView.getLevelScene();
     }
 
+    @Override
+    public final List<Obstacle> getObstacleLoaded() {
+        return this.obstacles;
+    }
 }

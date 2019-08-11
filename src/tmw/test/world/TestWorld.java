@@ -8,7 +8,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.GameFactory;
+import tmw.model.GameFactoryImpl;
 import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
 import tmw.model.world.LevelOne;
@@ -50,7 +50,7 @@ public class TestWorld {
     public void testPlayer() {
         final GameWorld w = init();
 
-        w.insertPlayer((MilkEntity) GameFactory.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0),
+        w.insertPlayer((MilkEntity) GameFactoryImpl.getInstance().createMilk(new P2d(0, 0), new V2d(0, 0),
                 new Dimension2D(800, 600)));
 
         assertTrue("player present", w.getPlayer().isPresent());

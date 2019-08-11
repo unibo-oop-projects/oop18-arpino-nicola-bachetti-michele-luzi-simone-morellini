@@ -11,6 +11,7 @@ import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.AbstractLevelView;
+import tmw.model.Obstacle;
 import tmw.model.world.AbstractWorld;
 
 /**
@@ -148,5 +149,12 @@ public interface WorldController extends Observer {
      * @return list of entities
      */
     List<EntityController> getEntitiesLoaded();
+
+    /**
+     * Getter for obstacles loaded.
+     * 
+     * @return list of obstacles
+     */
+    List<Obstacle> getObstacleLoaded();
 
 }
