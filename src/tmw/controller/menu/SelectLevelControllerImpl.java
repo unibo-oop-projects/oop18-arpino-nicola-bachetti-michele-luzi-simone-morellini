@@ -37,7 +37,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private Button BackButton;
 
     /**
-     * Public constructor
+     * Public constructor.
      * 
      * @param stage
      * @param controller
@@ -62,7 +62,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     @Override
     public void toTutorial() {
-        Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth(),
+        Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth() * 2,
                 this.mainController.getView().getGameResolution().getHeight());
         WorldController worldController = new WorldControllerImpl(new Tutorial(dim),
                 new TutorialView(mainController.getView()));

@@ -87,6 +87,7 @@ public class WorldControllerImpl implements WorldController {
         if (arg.equals(LevelViewEvents.FULLSCREEN)) {
             this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
                     Screen.getPrimary().getBounds().getHeight()));
+            this.getView().getMainView().updateGameResolution();
             updateEntitiesHitBox(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
                     Screen.getPrimary().getBounds().getHeight()));
         }
@@ -94,6 +95,8 @@ public class WorldControllerImpl implements WorldController {
         if (arg.equals(LevelViewEvents.WINDOWED)) {
             this.getView().getMainView().getStage().sizeToScene();
             this.getView().getMainView().getStage().centerOnScreen();
+            
+            //
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
         }
@@ -104,10 +107,6 @@ public class WorldControllerImpl implements WorldController {
         this.playerController.getEntity().setDimension(dim);
         entitiesLoaded.forEach(e -> {
             e.getEntity().setDimension(dim);
-        });
-        
-        bullets.forEach(b->{
-            b.getEntity().setDimension(dim);
         });
     }
 

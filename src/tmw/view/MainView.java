@@ -73,9 +73,9 @@ public interface MainView {
     Dimension2D getGameResolution();
 
     /**
-     * Setter for game resolution.
+     * Updates game resolution.
      */
-    void setGameResolution();
+    void updateGameResolution();
 
     /**
      * Closes the game.

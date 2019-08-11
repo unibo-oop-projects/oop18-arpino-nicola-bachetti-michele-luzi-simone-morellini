@@ -76,12 +76,12 @@ public class Room implements WorldDispenser {
 
     @Override
     public final CopyOnWriteArrayList<EntityController> getEntities() {
-        return this.entities;
+        return new CopyOnWriteArrayList<EntityController>(this.entities);
     }
 
     @Override
     public final CopyOnWriteArrayList<AbstractItemController> getItems() {
-        return this.items;
+        return new CopyOnWriteArrayList<AbstractItemController>(this.items);
     }
 
 }

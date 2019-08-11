@@ -49,6 +49,7 @@ public class MainViewImpl implements MainView {
         this.mainStage = anyStage;
         this.gameResolution = gameViewRes;
         this.canvas = new Canvas(this.gameResolution.getWidth(), this.gameResolution.getHeight());
+
         this.canvas.widthProperty().bind(mainStage.widthProperty());
         this.canvas.heightProperty().bind(mainStage.heightProperty());
 
@@ -193,7 +194,7 @@ public class MainViewImpl implements MainView {
     }
 
     @Override
-    public final void setGameResolution() {
+    public final void updateGameResolution() {
         this.gameResolution = new Dimension2D(Screen.getPrimary().getBounds().getWidth(),
                 Screen.getPrimary().getBounds().getHeight());
     }

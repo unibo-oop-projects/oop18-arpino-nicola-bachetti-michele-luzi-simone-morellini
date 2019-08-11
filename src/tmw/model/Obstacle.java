@@ -26,8 +26,8 @@ public class Obstacle extends BaseGameObject {
     }
 
     @Override
-    public void setDimension(final Dimension2D dimension) {
-       
+    public final void setDimension(final Dimension2D dimension) {
+        this.dimension = new Dimension2D(DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth(), DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth());
     }
 
 }
