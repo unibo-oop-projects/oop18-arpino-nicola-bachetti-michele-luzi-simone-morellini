@@ -4,8 +4,6 @@ import tmw.controller.audio.AudioController;
 import tmw.controller.audio.AudioControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;
 import tmw.controller.menu.OptionsSettings;
-import tmw.controller.menu.StageController;
-import tmw.controller.menu.StageControllerImpl;
 import tmw.view.MainView;
 
 /**

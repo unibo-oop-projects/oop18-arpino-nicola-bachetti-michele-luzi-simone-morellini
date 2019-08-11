@@ -1,4 +1,4 @@
-package tmw.controller.menu;
+package tmw.controller.level;
 
 /**
  * Interface that controls action related to each button present in the fxml

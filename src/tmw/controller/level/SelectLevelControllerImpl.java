@@ -1,12 +1,15 @@
-package tmw.controller.menu;
+package tmw.controller.level;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
 import tmw.controller.MainController;
+import tmw.controller.StageController;
 import tmw.controller.audio.AudioController;
 import tmw.controller.game.GameController;
 import tmw.controller.game.GameControllerImpl;
+import tmw.controller.menu.MenuControllerImpl;
+import tmw.controller.menu.OptionsSettings;
 import tmw.controller.world.Room;
 import tmw.controller.world.TutorialRoom;
 import tmw.controller.world.WorldController;

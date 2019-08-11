@@ -276,4 +276,9 @@ public class WorldControllerImpl implements WorldController {
     public final CopyOnWriteArrayList<Trigger> getTriggers() {
         return this.triggers;
     }
+
+    @Override
+    public CopyOnWriteArrayList<AbstractItemController> getItemLoaded() {
+        return this.items;
+    }
 }

@@ -6,6 +6,7 @@ import tmw.common.EntityDirection;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.input.PlayerInputController;
+import tmw.controller.item.AbstractItemController;
 import tmw.controller.world.WorldController;
 import tmw.model.GameEntity;
 import tmw.model.GameObject;
@@ -13,6 +14,7 @@ import tmw.model.Obstacle;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
+import tmw.model.item.Item;
 
 public class MilkControllerImpl implements MilkController {
 
@@ -45,6 +47,7 @@ public class MilkControllerImpl implements MilkController {
             Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
                     : Optional.empty();
             this.milk.update(updatePosition);
+            checkItem();
             break;
 
         case SHOOT:
@@ -143,5 +146,14 @@ public class MilkControllerImpl implements MilkController {
 
         return true;
 
+    }
+
+    private void checkItem() {
+        for (AbstractItemController item : this.worldController.getItemLoaded()) {
+            if (item.getItem().intersect(this.milk)) {
+                this.inventory.addItem(item.getItem());
+                this.worldController.removeItem(item);
+            }
+        }
     }
 }

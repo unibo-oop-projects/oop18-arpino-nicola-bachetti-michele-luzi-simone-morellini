@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import tmw.controller.MainController;
+import tmw.controller.StageController;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.OptionView;
 

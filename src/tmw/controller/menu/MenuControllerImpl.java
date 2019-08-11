@@ -3,6 +3,8 @@ package tmw.controller.menu;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import tmw.controller.MainController;
+import tmw.controller.StageController;
+import tmw.controller.level.SelectLevelControllerImpl;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.MenuView;
 
