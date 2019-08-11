@@ -90,18 +90,16 @@ public class WorldControllerImpl implements WorldController {
         }
 
         if (arg.equals(LevelViewEvents.FULLSCREEN)) {
-            this.cameraController.setResolution(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
-                    Screen.getPrimary().getBounds().getHeight()));
             this.getView().getMainView().updateGameResolution();
-            updateEntitiesHitBox(new Dimension2D(Screen.getPrimary().getVisualBounds().getWidth(),
-                    Screen.getPrimary().getBounds().getHeight()));
+            this.cameraController.setResolution(this.getView().getGameRes());
+            updateEntitiesHitBox(this.getView().getGameRes());
         }
 
         if (arg.equals(LevelViewEvents.WINDOWED)) {
             this.getView().getMainView().getStage().sizeToScene();
             this.getView().getMainView().getStage().centerOnScreen();
+            this.getView().getMainView().updateGameResolution();
 
-            //
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
         }

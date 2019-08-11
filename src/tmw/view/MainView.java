@@ -66,14 +66,22 @@ public interface MainView {
     Canvas getCanvas();
 
     /**
-     * Getter for gameResolution.
+     * Getter for default gameResolution.
      * 
      * @return game-resolution
      */
-    Dimension2D getGameResolution();
+    Dimension2D getDefaultGameResolution();
 
     /**
-     * Updates game resolution.
+     * Getter for actual game resolution, note that this may change.
+     * 
+     * @return {@link Dimension2D} actual game resolution
+     */
+    Dimension2D getActualGameResolution();
+
+    /**
+     * Updates game actual resolution. This method should be called when game screen
+     * resolution changes. For example when user maximizes game window.
      */
     void updateGameResolution();
 

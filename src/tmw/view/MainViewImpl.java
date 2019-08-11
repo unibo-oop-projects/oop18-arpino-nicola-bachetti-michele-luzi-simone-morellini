@@ -6,7 +6,6 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
@@ -30,7 +29,8 @@ public class MainViewImpl implements MainView {
     private final Stage mainStage;
     private final Canvas canvas;
     private final GraphicsContext gc;
-    private Dimension2D gameResolution;
+    private Dimension2D defaultGameResolution;
+    private Dimension2D actualGameResolution;
 
     /**
      * Public constructor.
@@ -41,9 +41,9 @@ public class MainViewImpl implements MainView {
     public MainViewImpl(final Stage anyStage, final Dimension2D gameViewRes) {
 
         this.mainStage = anyStage;
-        this.gameResolution = gameViewRes;
-        this.canvas = new Canvas(this.gameResolution.getWidth(), this.gameResolution.getHeight());
-
+        this.defaultGameResolution = gameViewRes;
+        this.actualGameResolution = defaultGameResolution;
+        this.canvas = new Canvas(this.defaultGameResolution.getWidth(), this.defaultGameResolution.getHeight());
         this.canvas.widthProperty().bind(mainStage.widthProperty());
         this.canvas.heightProperty().bind(mainStage.heightProperty());
 
@@ -122,8 +122,8 @@ public class MainViewImpl implements MainView {
     }
 
     @Override
-    public final Dimension2D getGameResolution() {
-        return this.gameResolution;
+    public final Dimension2D getDefaultGameResolution() {
+        return this.defaultGameResolution;
     }
 
     @Override
@@ -181,8 +181,15 @@ public class MainViewImpl implements MainView {
 
     @Override
     public final void updateGameResolution() {
-        this.gameResolution = new Dimension2D(Screen.getPrimary().getBounds().getWidth(),
-                Screen.getPrimary().getBounds().getHeight());
+        this.defaultGameResolution = new Dimension2D(this.mainStage.getScene().getWindow().getWidth(),
+                this.mainStage.getScene().getWindow().getHeight());
+        
+        System.out.println(this.actualGameResolution);
+    }
+
+    @Override
+    public Dimension2D getActualGameResolution() {
+        return this.actualGameResolution;
     }
 
 }
