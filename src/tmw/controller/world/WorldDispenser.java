@@ -6,6 +6,7 @@ import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.GameObject;
 import tmw.model.Obstacle;
+import tmw.model.Trigger;
 import tmw.model.world.GameWorld;
 
 /**
@@ -43,7 +44,7 @@ public interface WorldDispenser {
      * 
      * @return list of trigger
      */
-    CopyOnWriteArrayList<GameObject> getTriggers();
+    CopyOnWriteArrayList<Trigger> getTriggers();
 
     /**
      * Getters for the obstacles in the world.

@@ -2,6 +2,7 @@ package tmw.controller.world;
 
 import java.util.List;
 import java.util.Observer;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
@@ -11,7 +12,9 @@ import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.AbstractLevelView;
+import tmw.model.GameObject;
 import tmw.model.Obstacle;
+import tmw.model.Trigger;
 import tmw.model.world.AbstractWorld;
 
 /**
@@ -156,5 +159,12 @@ public interface WorldController extends Observer {
      * @return list of obstacles
      */
     List<Obstacle> getObstacleLoaded();
+    
+    /**
+     * Getter for game triggers.
+     * 
+     * @return list of triggers
+     */
+    CopyOnWriteArrayList<Trigger> getTriggers();
 
 }

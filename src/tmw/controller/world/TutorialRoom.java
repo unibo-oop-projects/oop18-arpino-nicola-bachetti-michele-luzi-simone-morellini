@@ -13,9 +13,7 @@ import tmw.controller.item.ConsumableItemControllerImpl;
 import tmw.controller.item.EquipmentItemControllerImpl;
 import tmw.controller.item.SugarCaneControllerImpl;
 import tmw.controller.item.WhiteSugarControllerImpl;
-import tmw.model.GameFactory;
 import tmw.model.GameFactoryImpl;
-import tmw.model.GameObject;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.StelleEntityImpl;
@@ -35,7 +33,7 @@ public class TutorialRoom implements WorldDispenser {
     private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
-    private final CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
+    private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
 
     private static final P2d STELLE_POSITION_1 = new P2d(200, 100);
     private static final P2d STELLE_POSITION_2 = new P2d(100, 400);
@@ -58,10 +56,10 @@ public class TutorialRoom implements WorldDispenser {
     }
 
     private void createEntities() {
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_1,
-                new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_2,
-                new V2d(0, 0), worldController.getView().getGameRes())));
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
+                .createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
+                .createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
         this.entities.add(new EnemyController(worldController,
                 new StelleEntityImpl(STELLE_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
         this.entities.add(new EnemyController(worldController,
@@ -76,7 +74,15 @@ public class TutorialRoom implements WorldDispenser {
         this.items.add(new EquipmentItemControllerImpl(COFFEE_POSITION, EquipmentType.COFFEE, worldController));
         this.items.add(new WhiteSugarControllerImpl(SUGAR_POSITION, worldController));
         this.items.add(new SugarCaneControllerImpl(SUGAR_CANE_POSITION, worldController));
-        this.triggers.add(new Trigger(TRIGGER1, worldController.getView().getGameRes()));
+//        this.triggers.add(new Trigger(TRIGGER1, worldController.getView().getGameRes()));
+
+        this.triggers.add(new Trigger(TRIGGER1, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                return;
+            }
+        });
+
     }
 
     /**
@@ -116,7 +122,7 @@ public class TutorialRoom implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public CopyOnWriteArrayList<GameObject> getTriggers() {
+    public CopyOnWriteArrayList<Trigger> getTriggers() {
         return this.triggers;
     }
 
