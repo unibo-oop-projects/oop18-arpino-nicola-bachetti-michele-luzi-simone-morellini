@@ -115,7 +115,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
      */
     @Override
     public void render(final AbstractItemController itemController) {
-
+        this.mainView.render(itemController);
     }
 
     @Override
