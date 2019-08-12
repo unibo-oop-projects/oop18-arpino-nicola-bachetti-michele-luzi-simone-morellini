@@ -19,6 +19,11 @@ public enum GameStatesList {
     /**
      * Boss level state.
      */
-    LEVELBOSS;
+    LEVELBOSS,
+    
+    /**
+     * 
+     */
+    SWITCH_ROOM;
 
 }

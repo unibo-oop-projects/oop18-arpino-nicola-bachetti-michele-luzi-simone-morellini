@@ -35,6 +35,5 @@ public enum WorldEvents {
     /**
      * Player death event.
      */
-    PLAYER_DEATH,
-
+    PLAYER_DEATH;
 }

@@ -4,7 +4,7 @@ import java.util.List;
 
 import tmw.common.CharacterStates;
 import tmw.common.V2d;
-import tmw.view.level.AbstractLevelView;
+import tmw.view.level.RoomView;
 
 public class PlayerInputControllerImpl implements PlayerInputController {
 
@@ -14,19 +14,19 @@ public class PlayerInputControllerImpl implements PlayerInputController {
     private static final int FOURTH_SLOT_INDEX = 3;
     private static final int FIFTH_SLOT_INDEX = 4;
 
-    private final AbstractLevelView levelView;
+    private final RoomView LevelView;
     private int itemPos;
     private V2d vel;
     private final List<CharacterStates> commandList;
 
     /**
-     * Public constructor.
+     * Public constructor
      * 
      * @param view Level view
      */
-    public PlayerInputControllerImpl(final AbstractLevelView view) {
-        this.levelView = view;
-        this.commandList = levelView.getCommandList();
+    public PlayerInputControllerImpl(RoomView view) {
+        this.LevelView = view;
+        this.commandList = LevelView.getCommandList();
     }
 
     @Override

@@ -18,7 +18,7 @@ import tmw.model.item.Item;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
 
 /**
- * Game world abstract class which implements GameWorld interface. Should be
+ * Game world abstract class which implements {@link GameWorld} interface. Should be
  * extended by each gameLevel.
  * 
  * @version 1.3

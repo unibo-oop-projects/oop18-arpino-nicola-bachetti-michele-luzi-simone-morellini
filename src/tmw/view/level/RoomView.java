@@ -1,33 +1,200 @@
 package tmw.view.level;
 
 import java.io.File;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Observable;
+import java.util.Optional;
+
+import javafx.geometry.Dimension2D;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Camera;
+import javafx.scene.ParallelCamera;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
+import javafx.scene.layout.StackPane;
+import tmw.common.CharacterStates;
+import tmw.common.EntityDirection;
+import tmw.controller.item.AbstractItemController;
+import tmw.model.GameEntity;
 import tmw.view.MainView;
 
 /**
- * Specific view aspect of LevelOne.
+ * Represents the view component of a gameWorld that is not loaded through fxml
+ * classes. This class provides methods common to all levels. It should be
+ * extended to create different view component for each level.
  * 
- * @version 1.1
- *
+ * @version 1.2
  */
-public class RoomView extends AbstractLevelView {
+public class RoomView extends Observable implements GameLevelView {
 
-    private final Image background = new Image("background" + File.separator + "simple.jpg");
+    private final Scene scene;
+    private final Canvas canvas;
+    private final Camera camera;
+    private final StackPane stack;
+    private final MainView mainView;
+    private Optional<Parent> hud = Optional.empty();
+    private final List<CharacterStates> commandList = new LinkedList<>();
+
+    private Image background = new Image("background" + File.separator + "simple.jpg");
+
     /**
      * Public constructor.
      * 
      * @param view main view reference
      */
     public RoomView(final MainView view) {
-        super(view);
-        super.setBackground(background);
+        super();
+        this.mainView = view;
+        this.camera = new ParallelCamera();
+        this.stack = new StackPane();
+        this.scene = new Scene(stack, view.getDefaultGameResolution().getWidth(),
+                view.getDefaultGameResolution().getHeight());
+        this.canvas = view.getCanvas();
+        this.stack.getChildren().addAll(canvas);
+        this.scene.setCamera(camera);
+        listenUserInput();
+
+        view.getStage().maximizedProperty().addListener(e -> {
+            if (view.getStage().isMaximized()) {
+                view.getStage().setFullScreen(false);
+                view.getStage().setFullScreen(true);
+                setChanged();
+                notifyObservers(LevelViewEvents.FULLSCREEN);
+            }
+        });
     }
 
     @Override
-    public void resetViewStack() {
-        super.getMainView().getCanvas().getGraphicsContext2D().restore();
-        super.getMainView().getCanvas().getGraphicsContext2D().clearRect(0, 0, this.getGameRes().getWidth(),
-                this.getGameRes().getHeight());
-        super.setBackground(background);
+    public final void setBackground(final Image img) {
+        this.background = img;
+    }
+
+    @Override
+    public final Scene getLevelScene() {
+        return this.scene;
+    }
+
+    @Override
+    public final Camera getCamera() {
+        return this.camera;
+    }
+
+    @Override
+    public final Optional<Parent> getHud() {
+        return this.hud;
+    }
+
+    @Override
+    public final void setHud(final Parent hud) {
+        this.hud = Optional.ofNullable(hud);
+        this.stack.getChildren().add(this.hud.get());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void render(final GameEntity entity, final Rectangle2D boundary) {
+        this.mainView.render(entity, boundary);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
+        this.mainView.render(entity, direction, boundary);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void render(final AbstractItemController itemController) {
+        this.mainView.render(itemController);
+    }
+
+    @Override
+    public final Dimension2D getGameRes() {
+        return this.mainView.getActualGameResolution();
+    }
+
+    @Override
+    public final List<CharacterStates> getCommandList() {
+        return this.commandList;
+    }
+
+    @Override
+    public final MainView getMainView() {
+        return this.mainView;
+    }
+
+    @Override
+    public final void resetViewStack() {
+        this.canvas.getGraphicsContext2D().clearRect(0, 0, mainView.getActualGameResolution().getWidth(), this.mainView.getActualGameResolution().getHeight());
+        this.canvas.getGraphicsContext2D().drawImage(background, 0, 0, this.getMainView().getStage().getWidth(),
+                this.getMainView().getStage().getHeight());
+    }
+
+    /**
+     * Method to read user input.
+     */
+    private void listenUserInput() {
+        this.scene.setOnKeyPressed(e -> {
+            switch (e.getCode()) {
+            case LEFT:
+                this.commandList.add(CharacterStates.SHOOT_LEFT);
+                break;
+            case RIGHT:
+                this.commandList.add(CharacterStates.SHOOT_RIGHT);
+                break;
+            case UP:
+                this.commandList.add(CharacterStates.SHOOT_UP);
+                break;
+            case DOWN:
+                this.commandList.add(CharacterStates.SHOOT_DOWN);
+                break;
+            case W:
+                this.commandList.add(CharacterStates.MOVE_UP);
+                break;
+            case A:
+                this.commandList.add(CharacterStates.MOVE_LEFT);
+                break;
+            case S:
+                this.commandList.add(CharacterStates.MOVE_DOWN);
+                break;
+            case D:
+                this.commandList.add(CharacterStates.MOVE_RIGHT);
+                break;
+            case DIGIT1:
+                this.commandList.add(CharacterStates.ITEM1);
+                break;
+            case DIGIT2:
+                this.commandList.add(CharacterStates.ITEM2);
+                break;
+            case DIGIT3:
+                this.commandList.add(CharacterStates.ITEM3);
+                break;
+            case DIGIT4:
+                this.commandList.add(CharacterStates.ITEM4);
+                break;
+            case DIGIT5:
+                this.commandList.add(CharacterStates.ITEM5);
+                break;
+            case ENTER:
+                setChanged();
+                notifyObservers(LevelViewEvents.ZOOM);
+                break;
+            case ESCAPE:
+                setChanged();
+                notifyObservers(LevelViewEvents.WINDOWED);
+                break;
+            default:
+                break;
+            }
+        });
     }
 }

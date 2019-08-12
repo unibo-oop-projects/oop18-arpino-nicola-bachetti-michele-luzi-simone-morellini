@@ -10,7 +10,7 @@ import tmw.model.world.GameWorld;
 
 /**
  * This class represents a tool to populate a gameWorld in order to build
- * different levels/gameRooms. It's also the strategy interface.
+ * different levels/gameRooms. It's also the strategy pattern interface.
  * 
  * @version 1.1
  */

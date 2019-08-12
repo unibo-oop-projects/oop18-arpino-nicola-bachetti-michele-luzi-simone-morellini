@@ -1,11 +1,15 @@
 package tmw.controller.level;
 
+import java.util.Optional;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
+import tmw.common.P2d;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
 import tmw.controller.audio.AudioController;
+import tmw.controller.entities.MilkController;
 import tmw.controller.game.GameController;
 import tmw.controller.game.GameControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;
@@ -14,11 +18,11 @@ import tmw.controller.world.Room;
 import tmw.controller.world.TutorialRoom;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
+import tmw.controller.world.WorldDispenser;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.LevelOne;
 import tmw.model.world.Tutorial;
 import tmw.view.level.RoomView;
-import tmw.view.level.TutorialView;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.SelectLevelView;
 
@@ -42,7 +46,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     /**
      * Public constructor.
      * 
-     * @param stage stage
+     * @param stage      stage
      * @param controller main controller
      */
     public SelectLevelControllerImpl(final StageController stage, final MainController controller) {
@@ -56,9 +60,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void start() {
         this.stageController.setScene(levelView.getScene());
-        //		if(mainController.getOptionsSettings().isFullScreen()) {
-        //			stageController.getStage().setFullScreen(true);
-        //		}
+        // if(mainController.getOptionsSettings().isFullScreen()) {
+        // stageController.getStage().setFullScreen(true);
+        // }
         setAudioSettings(mainController.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
 //        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
 //        System.out.println(stageController.getStage().isMaximized());
@@ -69,15 +73,15 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
                 this.mainController.getView().getDefaultGameResolution().getHeight());
         WorldController worldController = new WorldControllerImpl(new Tutorial(dim),
-                new TutorialView(mainController.getView()));
+                new RoomView(mainController.getView()));
         worldController.getGameWorld().addObserver(worldController);
         worldController.getView().addObserver(worldController);
-        //	        worldController.getPlayer().addObserver(worldController);
+        // worldController.getPlayer().addObserver(worldController);
         worldController.getGameWorld().addObserver(this.mainController.getAudioController());
         worldController.loadRoom(new TutorialRoom(worldController));
         worldController.init();
-        worldController.createPlayer();
-//        worldController.getHud().updateHudValue();
+        worldController.createPlayer(Optional.empty());
+        worldController.getHud().updateHudValue();
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
         Thread gameLoop = new Thread(gameController);
@@ -95,12 +99,34 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         worldController.getGameWorld().addObserver(this.mainController.getAudioController());
         worldController.loadRoom(new Room(worldController));
         worldController.init();
-        worldController.createPlayer();
+        worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
         Thread gameLoop = new Thread(gameController);
         mainController.getAudioController().getAudio().stopPlaying();
+        gameLoop.start();
+    }
+
+    @Override
+    public final void changeRoom(final MilkController playerController, final WorldDispenser nextRoom) {
+        Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
+                this.mainController.getView().getDefaultGameResolution().getHeight());
+
+        WorldController worldController = new WorldControllerImpl(new LevelOne(dim),
+                new RoomView(mainController.getView()));
+
+        worldController.getGameWorld().addObserver(worldController);
+        worldController.getView().addObserver(worldController);
+        worldController.getGameWorld().addObserver(this.mainController.getAudioController());
+        worldController.loadRoom(nextRoom);
+        worldController.init();
+        playerController.getEntity().setPos(new P2d(300, 300));
+        worldController.createPlayer(Optional.ofNullable(playerController));
+        worldController.getHud().updateHudValue();
+        this.stageController.setScene(worldController.getScene());
+        this.gameController = new GameControllerImpl(worldController);
+        Thread gameLoop = new Thread(gameController);
         gameLoop.start();
     }
 

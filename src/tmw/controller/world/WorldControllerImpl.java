@@ -9,7 +9,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.application.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
-import javafx.stage.Screen;
+import tmw.common.GameStatesList;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
@@ -28,27 +28,26 @@ import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.inventory.InventoryImpl;
 import tmw.model.world.AbstractWorld;
-import tmw.view.level.AbstractLevelView;
+import tmw.view.level.RoomView;
 import tmw.view.level.LevelViewEvents;
 
 /**
  * This class implements {@link WorldController}.
  * 
- * @version 1.3
+ * @version 1.4
  */
-
-public class WorldControllerImpl implements WorldController {
+public class WorldControllerImpl extends Observable implements WorldController {
 
     private int score;
     private final AbstractWorld world;
-    private final AbstractLevelView levelView;
+    private final RoomView levelView;
     private HudController hudController;
     private CameraController cameraController;
     private MilkController playerController;
     private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
 
@@ -58,7 +57,7 @@ public class WorldControllerImpl implements WorldController {
      * @param world     world reference
      * @param levelView world view reference
      */
-    public WorldControllerImpl(final AbstractWorld world, final AbstractLevelView levelView) {
+    public WorldControllerImpl(final AbstractWorld world, final RoomView levelView) {
         this.world = world;
         this.levelView = levelView;
 
@@ -121,11 +120,15 @@ public class WorldControllerImpl implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public void createPlayer() {
-        this.playerController = new MilkControllerImpl(this, new P2d(100, 100),
-                new PlayerInputControllerImpl(getView()), new InventoryImpl());
-        this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
-        this.cameraController.associtateToEntity(playerController.getEntity());
+    public void createPlayer(final Optional<MilkController> playerController) {
+        if (!playerController.isPresent()) {
+            this.playerController = new MilkControllerImpl(this, new P2d(100, 100),
+                    new PlayerInputControllerImpl(getView()), new InventoryImpl());
+            this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
+            this.cameraController.associtateToEntity(this.playerController.getEntity());
+        } else {
+            this.playerController = playerController.get();
+        }
     }
 
     /**
@@ -209,7 +212,7 @@ public class WorldControllerImpl implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public final AbstractLevelView getView() {
+    public final RoomView getView() {
         return this.levelView;
     }
 
@@ -279,5 +282,24 @@ public class WorldControllerImpl implements WorldController {
     @Override
     public CopyOnWriteArrayList<AbstractItemController> getItemLoaded() {
         return this.items;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void initializeRoomSwitcher() {
+        RoomSwitcherPolicy switcher = () -> {
+            if (this.entitiesLoaded.isEmpty()) {
+                setChanged();
+                notifyObservers(GameStatesList.SWITCH_ROOM);
+            }
+        };
+
+        if (items.isEmpty()) {
+            setChanged();
+            notifyObservers(GameStatesList.SWITCH_ROOM);
+        }
+
     }
 }
