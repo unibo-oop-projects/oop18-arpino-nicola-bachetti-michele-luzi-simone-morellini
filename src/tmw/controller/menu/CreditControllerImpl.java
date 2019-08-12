@@ -5,32 +5,37 @@ import javafx.scene.control.Button;
 import tmw.controller.MainController;
 import tmw.view.menu.CreditView;
 
-public class CreditControllerImpl implements CreditController{
-	
-	private final StageController stageController;
-	private final MainController controller;
-	@FXML
-	private Button backButton;
-	
-	/**
-	 * Public constructor
-	 * @param stageController
-	 * @param controller
-	 */
-	public CreditControllerImpl(StageController stageController , MainController controller) {
-		this.stageController = stageController;
-		this.controller = controller;
-	}
+/**
+ * Class that handle credits display.
+ *
+ */
+public class CreditControllerImpl implements CreditController {
 
-	@Override
-	public void start() {
-		stageController.setScene(new CreditView().getScene());
-	}
+    private final StageController stageController;
+    private final MainController controller;
+    @FXML
+    private Button backButton;
 
-	@Override
-	public void goBack() {
-		new MenuControllerImpl(stageController,controller).start();
-		//new EndLevelControllerImpl(stageController, controller).start();
-	}
+    /**
+     * Public constructor.
+     * 
+     * @param stageController stage controller
+     * @param controller main controller 
+     */
+    public CreditControllerImpl(final StageController stageController, final MainController controller) {
+        this.stageController = stageController;
+        this.controller = controller;
+    }
+
+    @Override
+    public void start() {
+        stageController.setScene(new CreditView().getScene());
+    }
+
+    @Override
+    public void goBack() {
+        new MenuControllerImpl(stageController, controller).start();
+        //new EndLevelControllerImpl(stageController, controller).start();
+    }
 
 }

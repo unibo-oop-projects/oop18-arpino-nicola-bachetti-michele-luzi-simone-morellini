@@ -7,7 +7,7 @@ import tmw.model.item.powerup.SugarCanePowerUp;
 
 /**
  * 
- *
+ * Class that control sugar cane powerUp.
  */
 public class SugarCaneControllerImpl extends AbstractItemController implements SugarCaneController {
 
@@ -17,11 +17,11 @@ public class SugarCaneControllerImpl extends AbstractItemController implements S
     /**
      * Public constructor.
      * 
-     * @param pos power up position
+     * @param pos             power up position
      * @param worldController world controller reference
      */
     public SugarCaneControllerImpl(final P2d pos, final WorldController worldController) {
-        super(worldController.getView().getMainView());
+        super(worldController);
         this.pos = pos;
         this.sugarCanePowerUp = new SugarCanePowerUp(this.pos, worldController.getView().getGameRes());
     }

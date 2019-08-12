@@ -3,44 +3,43 @@ package tmw.controller.menu;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class StageControllerImpl implements StageController{
-	
-	private final Stage stage;
-	
-	/**
-	 * Public constructor
-	 * @param stage
-	 */
-	public StageControllerImpl(Stage stage) {
-		this.stage = stage;
-	}
+public class StageControllerImpl implements StageController {
 
-	@Override
-	public double getWidth() {
-		return this.stage.getMaxWidth();
-	}
+    private final Stage stage;
 
-	@Override
-	public double getHeight() {
-		return this.stage.getHeight();
-	}
+    /**
+     * Public constructor.
+     * 
+     * @param stage stage
+     */
+    public StageControllerImpl(final Stage stage) {
+        this.stage = stage;
+    }
 
-	@Override
-	public Scene getScene() {
-		return this.stage.getScene();
-	}
+    @Override
+    public double getWidth() {
+        return this.stage.getMaxWidth();
+    }
 
-	@Override
-	public void setScene(final Scene scene) {
-		this.stage.setScene(scene);
-		this.stage.centerOnScreen();
-	}
+    @Override
+    public double getHeight() {
+        return this.stage.getHeight();
+    }
 
-	@Override
-	public Stage getStage() {
-		return this.stage;
-	}
+    @Override
+    public Scene getScene() {
+        return this.stage.getScene();
+    }
 
+    @Override
+    public void setScene(final Scene scene) {
+        this.stage.setScene(scene);
+        this.stage.centerOnScreen();
+    }
 
+    @Override
+    public Stage getStage() {
+        return this.stage;
+    }
 
 }

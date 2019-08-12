@@ -9,15 +9,17 @@ import tmw.model.item.equipment.EquipmentType;
  */
 public interface EquipmentItemController {
 
-	/**
-	 * Getter for equipment type.
-	 * @return equipment type
-	 */
-	EquipmentType getType();
-	
-	/**
-	 * Getter for equipment item.
-	 * @return equipment item
-	 */
-	EquipmentImpl getItem();
+    /**
+     * Getter for equipment type.
+     * 
+     * @return equipment type
+     */
+    EquipmentType getType();
+
+    /**
+     * Getter for equipment item.
+     * 
+     * @return equipment item
+     */
+    EquipmentImpl getItem();
 }

@@ -1,7 +1,7 @@
 package tmw.controller.item;
 
+import tmw.controller.world.WorldController;
 import tmw.model.item.Item;
-import tmw.view.MainView;
 
 /**
  * Abstract controller for items.
@@ -9,27 +9,29 @@ import tmw.view.MainView;
  */
 public abstract class AbstractItemController {
 
-    private final MainView mainView;
+    private final WorldController worldController;
 
     /**
      * Public constructor.
      * 
-     * @param mainView main view
+     * @param worldController world controller
      */
-    public AbstractItemController(final MainView mainView) {
-        this.mainView = mainView;
+    public AbstractItemController(final WorldController worldController) {
+        this.worldController = worldController;
     }
 
     /**
-     * draw the item
+     * draw the item.
      */
     public void draw() {
-        this.mainView.render(this);
+        this.worldController.getView().render(this);
     }
 
     /**
+     * Getter for the items.
      * 
-     * @return
+     * @return an item
+     * 
      */
     public abstract Item getItem();
 }

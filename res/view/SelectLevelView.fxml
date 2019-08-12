@@ -39,7 +39,7 @@
             <RowConstraints maxHeight="105.39999999999998" minHeight="10.0" percentHeight="5.0" prefHeight="79.99996337890622" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button fx:id="TutorialButton" minWidth="150.0" mnemonicParsing="false" onAction="#toTutorial" text="Tutorial" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Button fx:id="tutorialButton" minWidth="150.0" mnemonicParsing="false" onAction="#toTutorial" text="Tutorial" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -47,7 +47,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="Level1Button" minWidth="150.0" mnemonicParsing="false" onAction="#toLevelOne" text="Level 1" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Button fx:id="level1Button" minWidth="150.0" mnemonicParsing="false" onAction="#toLevelOne" text="Level 1" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -55,7 +55,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="Level2Button" minWidth="150.0" mnemonicParsing="false" onAction="#toLevelTwo" text="Level 2" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Button fx:id="lvel2Button" minWidth="150.0" mnemonicParsing="false" onAction="#toLevelTwo" text="Level 2" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -63,7 +63,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="BossButton" minWidth="150.0" mnemonicParsing="false" onAction="#toBossLevel" text="Boss" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <Button fx:id="bossButton" minWidth="150.0" mnemonicParsing="false" onAction="#toBossLevel" text="Boss" GridPane.columnIndex="1" GridPane.rowIndex="4">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -71,7 +71,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="BackButton" mnemonicParsing="false" onAction="#goBack" text="Back" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#goBack" text="Back" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
