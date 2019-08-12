@@ -27,7 +27,7 @@ public class HudControllerImpl implements HudController {
 
     private final HudView hudView;
     private final WorldController worldController;
-    private List<Optional<Item>> inventoryList;
+    private List<Optional<Item>> inventoryList = new ArrayList<>();
     private int lifeValue = DEFAULT_LIFE;
     private int score = 0;
     @FXML
@@ -73,8 +73,19 @@ public class HudControllerImpl implements HudController {
 
     @Override
     public void draw() {
+        this.updateHudValue();
         life.setProgress(lifeValue);
         pointsLabel.setText(Integer.toString(score));
+        //        inventoryList.forEach(e -> {
+        //            if (e.isPresent()) {
+        //                System.out.println(e.get().getName());
+        //            }
+        //        });
+        if (inventoryList.get(0).isPresent()) {
+            System.out.println(inventoryList.get(0).get().getName());
+        }else {
+            System.out.println("vuoto");
+        }
         inventoryList.forEach(e -> {
             if (e.isPresent()) {
                 if (e.get().getName().equals(ConsumableItemType.LACTOSE_FREE_MILK.getName())) {

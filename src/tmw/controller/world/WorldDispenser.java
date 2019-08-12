@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.GameObject;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.world.GameWorld;

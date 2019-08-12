@@ -65,7 +65,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     @Override
     public void toTutorial() {
-        Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth() * 2,
+        Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth(),
                 this.mainController.getView().getGameResolution().getHeight());
         WorldController worldController = new WorldControllerImpl(new Tutorial(dim),
                 new TutorialView(mainController.getView()));
@@ -76,7 +76,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         worldController.loadRoom(new TutorialRoom(worldController));
         worldController.init();
         worldController.createPlayer();
-        worldController.getHud().updateHudValue();
+//        worldController.getHud().updateHudValue();
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
         Thread gameLoop = new Thread(gameController);

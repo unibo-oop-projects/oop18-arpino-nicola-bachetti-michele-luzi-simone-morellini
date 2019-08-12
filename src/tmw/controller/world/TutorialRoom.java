@@ -74,7 +74,7 @@ public class TutorialRoom implements WorldDispenser {
         this.items.add(new EquipmentItemControllerImpl(COFFEE_POSITION, EquipmentType.COFFEE, worldController));
         this.items.add(new WhiteSugarControllerImpl(SUGAR_POSITION, worldController));
         this.items.add(new SugarCaneControllerImpl(SUGAR_CANE_POSITION, worldController));
-//        this.triggers.add(new Trigger(TRIGGER1, worldController.getView().getGameRes()));
+        //        this.triggers.add(new Trigger(TRIGGER1, worldController.getView().getGameRes()));
 
         this.triggers.add(new Trigger(TRIGGER1, this.worldController.getView().getGameRes()) {
             @Override

@@ -44,7 +44,6 @@ public class CameraControllerImpl implements CameraController {
         this.posX = entity.getCentralPosition().getX();
         this.posY = entity.getCentralPosition().getY();
 
-        System.out.println(this.getCamPosition());
         this.moveHud();
     }
 

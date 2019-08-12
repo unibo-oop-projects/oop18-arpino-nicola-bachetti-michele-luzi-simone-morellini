@@ -12,11 +12,14 @@ import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ConsumableItemController;
 import tmw.controller.item.EquipmentItemController;
+import tmw.controller.item.SugarCaneController;
+import tmw.controller.item.WhiteSugarController;
 import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
+import tmw.model.item.powerup.WhiteSugarPowerUp;
 
 /**
  * Game world abstract class which implements GameWorld interface. Should be
@@ -192,6 +195,14 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
 
             if (i instanceof EquipmentItemController) {
                 this.insertItem(((EquipmentItemController) i).getItem());
+            }
+
+            if (i instanceof SugarCaneController) {
+                this.insertItem(((SugarCaneController) i).getItem());
+            }
+
+            if (i instanceof WhiteSugarController) {
+                this.insertItem((WhiteSugarPowerUp) (i).getItem());
             }
 
         });

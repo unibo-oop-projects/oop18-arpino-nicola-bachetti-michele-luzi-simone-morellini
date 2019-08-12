@@ -183,6 +183,7 @@ public class WorldControllerImpl implements WorldController {
                 entitiesLoaded.forEach(e -> {
                     e.draw();
                 });
+                hudController.draw();
             }
         });
     }
