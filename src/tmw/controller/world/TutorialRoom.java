@@ -56,14 +56,14 @@ public class TutorialRoom implements WorldDispenser {
     }
 
     private void createEntities() {
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
-                .createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
-                .createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController,
-                new StelleEntityImpl(STELLE_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController,
-                new StelleEntityImpl(STELLE_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
+//        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
+//                .createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
+//        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
+//                .createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
+//        this.entities.add(new EnemyController(worldController,
+//                new StelleEntityImpl(STELLE_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
+//        this.entities.add(new EnemyController(worldController,
+//                new StelleEntityImpl(STELLE_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
         this.items.add(
                 new ConsumableItemControllerImpl(SKIMMED_POSITION, ConsumableItemType.SKIMMED_MILK, worldController));
         this.items.add(new ConsumableItemControllerImpl(LACTOSE_FREE_POSITION, ConsumableItemType.LACTOSE_FREE_MILK,

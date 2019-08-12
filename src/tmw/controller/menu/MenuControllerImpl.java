@@ -11,7 +11,7 @@ import tmw.view.menu.MenuView;
 public class MenuControllerImpl implements MenuController {
 
     private final StageController stageController;
-    private final MainController controller;
+    private final MainController mainController;
     private final GenericMenuView menuView;
     @FXML
     private Button playButton;
@@ -20,15 +20,15 @@ public class MenuControllerImpl implements MenuController {
     @FXML
     private Button exitButton;
 
-/**
- * Public constructor.
- * 
- * @param stageController stage controller
- * @param controller main controller
- */
+    /**
+     * Public constructor.
+     * 
+     * @param stageController stage controller
+     * @param controller      main controller
+     */
     public MenuControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
-        this.controller = controller;
+        this.mainController = controller;
         menuView = new MenuView();
         menuView.getLoader().setController(this);
         menuView.init();
@@ -41,26 +41,28 @@ public class MenuControllerImpl implements MenuController {
         //		if(controller.getOptionsSettings().isFullScreen()) {
         //			stageController.getStage().setFullScreen(true);
         //		}
+//        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
+//        System.out.println(stageController.getStage().isMaximized());
     }
 
     @Override
     public void toLevelMenu() {
-        new SelectLevelControllerImpl(stageController, controller).start();
+        new SelectLevelControllerImpl(stageController, mainController).start();
         //		new EndLevelControllerImpl(stageController, controller).start();
 
     }
 
     @Override
     public void toOption() {
-        final OptionController opC = new OptionControllerImpl(stageController, controller);
+        final OptionController opC = new OptionControllerImpl(stageController, mainController);
         opC.start();
-        opC.resetSettings(controller.getOptionsSettings());
+        opC.resetSettings(mainController.getOptionsSettings());
 
     }
 
     @Override
     public void quit() {
-        this.controller.exit();
+        this.mainController.exit();
     }
 
 }

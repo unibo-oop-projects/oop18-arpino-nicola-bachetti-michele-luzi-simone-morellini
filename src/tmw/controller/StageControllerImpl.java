@@ -42,4 +42,9 @@ public class StageControllerImpl implements StageController {
         return this.stage;
     }
 
+    @Override
+    public void setFullScreen(final boolean bool) {
+        this.stage.setResizable(bool);;
+    }
+
 }

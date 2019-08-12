@@ -23,12 +23,10 @@ import utilities.ImageUtility;
  */
 public class HudControllerImpl implements HudController {
 
-    private static final int DEFAULT_LIFE = 100;
-
     private final HudView hudView;
     private final WorldController worldController;
     private List<Optional<Item>> inventoryList = new ArrayList<>();
-    private int lifeValue = DEFAULT_LIFE;
+    private double lifeValue;
     private int score = 0;
     @FXML
     private ProgressBar life;
@@ -43,15 +41,15 @@ public class HudControllerImpl implements HudController {
     @FXML
     private Pane pane5;
     @FXML
-    private ImageView item1;
+    private ImageView item1 = new ImageView();
     @FXML
-    private ImageView item2;
+    private ImageView item2 = new ImageView();
     @FXML
-    private ImageView item3;
+    private ImageView item3 = new ImageView();
     @FXML
-    private ImageView item4;
+    private ImageView item4 = new ImageView();
     @FXML
-    private ImageView item5;
+    private ImageView item5 = new ImageView();
     @FXML
     private javafx.scene.control.Label pointsLabel;
     @FXML
@@ -67,25 +65,20 @@ public class HudControllerImpl implements HudController {
         hudView = new HudView();
         hudView.getLoader().setController(this);
         this.worldController = worldController;
-        fullImageList();
+        //        fullImageList();
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void draw() {
+        fillImageList();
         this.updateHudValue();
-        life.setProgress(lifeValue);
+        life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
+        System.out.println(life.getProgress());
         pointsLabel.setText(Integer.toString(score));
-        //        inventoryList.forEach(e -> {
-        //            if (e.isPresent()) {
-        //                System.out.println(e.get().getName());
-        //            }
-        //        });
-        if (inventoryList.get(0).isPresent()) {
-            System.out.println(inventoryList.get(0).get().getName());
-        }else {
-            System.out.println("vuoto");
-        }
         inventoryList.forEach(e -> {
             if (e.isPresent()) {
                 if (e.get().getName().equals(ConsumableItemType.LACTOSE_FREE_MILK.getName())) {
@@ -99,25 +92,35 @@ public class HudControllerImpl implements HudController {
                 }
                 if (e.get().getName().equals(EquipmentType.CHOCOLATE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getChocolate());
+                    //                    item1.setImage(ImageUtility.getChocolate());
                 }
                 if (e.get().getName().equals(EquipmentType.COFFEE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getCoffe());
                 }
                 if (e.get().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugarCane());
+                    //                    item1.setImage(null);
                 }
                 if (e.get().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugar());
                 }
+            } else {
+                imagelist.get(inventoryList.indexOf(e)).setImage(null);
             }
         });
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Parent getHud() {
         return this.hudView.getHud();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void updateHudValue() {
         this.score = this.worldController.getActualScore();
@@ -126,7 +129,10 @@ public class HudControllerImpl implements HudController {
 
     }
 
-    private void fullImageList() {
+    /**
+     * Fill the list with the imageView.
+     */
+    private void fillImageList() {
         this.imagelist.add(item1);
         this.imagelist.add(item2);
         this.imagelist.add(item3);

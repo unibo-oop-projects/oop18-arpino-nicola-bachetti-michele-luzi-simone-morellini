@@ -36,5 +36,7 @@ public interface StageController {
      * @return stage
      */
     Stage getStage();
+    
+    void setFullScreen(boolean bool);
 
 }

@@ -57,7 +57,8 @@ public class MilkControllerImpl implements MilkController {
             break;
 
         case INVENTORY:
-            this.inventory.getItem(input.getItem()).ifPresent(x -> x.useItem(this.milk));
+            this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
+            this.inventory.removeItem(input.getItemPos());
             break;
 
         default:
@@ -148,6 +149,10 @@ public class MilkControllerImpl implements MilkController {
 
     }
 
+    /**
+     * private method that check if in the current player position there is a
+     * collectible item.
+     */
     private void checkItem() {
         for (AbstractItemController item : this.worldController.getItemLoaded()) {
             if (item.getItem().intersect(this.milk)) {
@@ -155,6 +160,11 @@ public class MilkControllerImpl implements MilkController {
                 this.worldController.removeItem(item);
             }
         }
+    }
+
+    @Override
+    public int getMaxHp() {
+        return this.milk.getMaxHp();
     }
 
 }

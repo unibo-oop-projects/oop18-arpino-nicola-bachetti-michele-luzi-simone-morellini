@@ -30,9 +30,9 @@ public class OptionControllerImpl implements OptionController {
      * Public constructor.
      * 
      * @param stageController stage controller
-     * @param controller main controller
+     * @param controller      main controller
      */
-    public OptionControllerImpl(StageController stageController, MainController controller) {
+    public OptionControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
         this.mainController = controller;
         optionView = new OptionView();
@@ -49,6 +49,8 @@ public class OptionControllerImpl implements OptionController {
         //		if(mainController.getOptionsSettings().isFullScreen()) {
         //			this.stageController.getStage().setFullScreen(true);
         //		}
+//        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
+//        System.out.println(stageController.getStage().isMaximized());
 
     }
 
@@ -70,10 +72,10 @@ public class OptionControllerImpl implements OptionController {
     @Override
     public void fullScreen() {
         if (fullScreenCheckBox.isSelected()) {
-            stageController.getStage().setFullScreen(true);
+            //            stageController.getStage().setFullScreen(true);
             mainController.getOptionsSettings().setFullScreen(true);
         } else {
-            stageController.getStage().setFullScreen(false);
+            //            stageController.getStage().setFullScreen(false);
             mainController.getOptionsSettings().setFullScreen(false);
         }
     }
@@ -89,7 +91,7 @@ public class OptionControllerImpl implements OptionController {
     public void save() {
         muteVolume();
         setVolume();
-        //		fullScreen();
+        fullScreen();
         this.currentOptions = new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(),
                 fullScreenCheckBox.isSelected(), volumeSlider.isDisable());
     }
