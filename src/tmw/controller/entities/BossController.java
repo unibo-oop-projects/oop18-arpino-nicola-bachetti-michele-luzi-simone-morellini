@@ -8,8 +8,8 @@ import tmw.model.entities.BossEntity;
 
 public class BossController extends AbstractEnemyController<BossEntity> {
 
-    private static final int TIME_TO_CHANGE_DIRECTION = 20;
-    private static final int CHARGING_TIME = 20;
+    private static final int TIME_TO_CHANGE_DIRECTION = 100;
+    private static final int CHARGING_TIME = 100;
 
     private final Random velXGenerator;
     private final Random velYGenerator;
@@ -23,7 +23,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
 
         this.velXGenerator = new Random();
         this.velYGenerator = new Random();
-        this.newDirection = new V2d(this.velXGenerator.nextDouble(), this.velYGenerator.nextDouble());
+        this.changeDirection();
         this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
         this.chargingTime = CHARGING_TIME;
         this.isCharging = false;
@@ -32,8 +32,13 @@ public class BossController extends AbstractEnemyController<BossEntity> {
     @Override
     public void update(double dt) {
         timerForDirection--;
-        if (--this.chargingTime < 0) {
-            this.isCharging = false;
+
+        if (this.isCharging) {
+            this.chargingTime--;
+            if (this.chargingTime < 0) {
+                this.getEntity().stopCharge();
+                this.isCharging = false;
+            }
         }
         super.update(dt);
     }
@@ -43,31 +48,31 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         if (this.isCharging) {
             return this.directionToMilk();
         }
+
         if (timerForDirection <= 0) {
             this.changeDirection();
+            this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
         }
         return this.newDirection;
     }
 
     private void changeDirection() {
-        this.newDirection = new V2d(this.velXGenerator.nextDouble(), this.velYGenerator.nextDouble());
+        this.newDirection = new V2d(this.velXGenerator.nextInt(), this.velYGenerator.nextInt());
     }
 
     @Override
     protected boolean readyToAttack() {
         if (this.getEntity().readyToCharge()) {
             this.isCharging = true;
+            this.chargingTime = CHARGING_TIME;
+            this.getEntity().charge();
         }
         return this.isCharging || this.getEntity().readyToShoot();
     }
 
     @Override
     protected void attack() {
-        if (isCharging) {
-            this.isCharging = true;
-            this.chargingTime = CHARGING_TIME;
-            this.getEntity().charge();
-        } else {
+        if (!isCharging) {
             this.getEntity().shoot();
             this.getWorldController().addBullet(new EnemyBulletController(getWorldController(),
                     this.getEntity().getCentralPosition(), this.directionToMilk()));
@@ -77,7 +82,6 @@ public class BossController extends AbstractEnemyController<BossEntity> {
     private V2d directionToMilk() {
         return new V2d(this.getEntity().getCentralPosition(),
                 this.getWorldController().getPlayer().getEntity().getCentralPosition());
-
     }
 
 }

@@ -30,7 +30,7 @@ public interface WorldDispenser {
      * 
      * @return list of entities
      */
-    CopyOnWriteArrayList<EntityController<Enemy>> getEntities();
+    CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities();
 
     /**
      * Getter for items in world.

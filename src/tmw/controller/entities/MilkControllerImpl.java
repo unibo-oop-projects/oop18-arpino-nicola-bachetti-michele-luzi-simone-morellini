@@ -7,7 +7,6 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.input.PlayerInputController;
 import tmw.controller.world.WorldController;
-import tmw.model.GameEntity;
 import tmw.model.GameObject;
 import tmw.model.Obstacle;
 import tmw.model.entities.MilkEntity;

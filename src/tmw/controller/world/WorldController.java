@@ -149,7 +149,7 @@ public interface WorldController extends Observer {
      * 
      * @return list of entities
      */
-    List<EntityController<Enemy>> getEntitiesLoaded();
+    List<? extends EntityController<? extends Enemy>> getEntitiesLoaded();
 
     /**
      * Getter for obstacles loaded.

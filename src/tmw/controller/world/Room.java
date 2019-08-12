@@ -6,6 +6,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.controller.entities.BossController;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
@@ -15,6 +16,7 @@ import tmw.controller.item.SugarCaneControllerImpl;
 import tmw.model.GameObject;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
+import tmw.model.entities.BossEntityImpl;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
@@ -32,7 +34,7 @@ import tmw.model.world.GameWorld;
 public class Room implements WorldDispenser {
 
     private final WorldController worldController;
-    private final CopyOnWriteArrayList<EntityController<Enemy>> entities = new CopyOnWriteArrayList<EntityController<Enemy>>();
+    private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
     private final CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
@@ -51,23 +53,24 @@ public class Room implements WorldDispenser {
 
         this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(200, 200), new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
-                .createAbbraccio(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
-                .createAbbraccio(new P2d(700, 0), new V2d(0, 0), worldController.getView().getGameRes())));
-
-        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK,
-                worldController));
-
-        this.items.add(new EquipmentItemControllerImpl(new P2d(300, 300), EquipmentType.COFFEE, worldController));
-
-        this.items.add(new SugarCaneControllerImpl(new P2d(300, 350), worldController));
-
-        // Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0),
-        // worldController.getView().getGameRes());
+//        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
+//                .createAbbraccio(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
+//        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
+//                .createAbbraccio(new P2d(700, 0), new V2d(0, 0), worldController.getView().getGameRes())));
+//
+//        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK,
+//                worldController));
+//
+//        this.items.add(new EquipmentItemControllerImpl(new P2d(300, 300), EquipmentType.COFFEE, worldController));
+//
+//        this.items.add(new SugarCaneControllerImpl(new P2d(300, 350), worldController));
+//
+//        Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0),
+//        worldController.getView().getGameRes());
         this.entities.add(new EnemyController(worldController,
                 new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
 
+        this.entities.add(new BossController(worldController, new BossEntityImpl(new P2d(200, 400), new V2d(0,0), worldController.getView().getGameRes())));
     }
 
     @Override
@@ -78,7 +81,7 @@ public class Room implements WorldDispenser {
     }
 
     @Override
-    public final CopyOnWriteArrayList<EntityController<Enemy>> getEntities() {
+    public final CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
         return this.entities;
     }
 

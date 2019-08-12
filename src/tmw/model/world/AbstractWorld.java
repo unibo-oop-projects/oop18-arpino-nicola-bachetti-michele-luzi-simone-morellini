@@ -12,6 +12,7 @@ import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ConsumableItemController;
 import tmw.controller.item.EquipmentItemController;
+import tmw.model.GameEntity;
 import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
@@ -173,7 +174,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
      * {@inheritDoc}
      */
     @Override
-    public void populateWorld(final List<EntityController> entities, final List<AbstractItemController> items) {
+    public void populateWorld(final List<? extends EntityController<?>> entities, final List<AbstractItemController> items) {
         entities.forEach((c) -> {
             if (c.getEntity() instanceof Enemy) {
                 this.insertEnemy((Enemy) c.getEntity());
