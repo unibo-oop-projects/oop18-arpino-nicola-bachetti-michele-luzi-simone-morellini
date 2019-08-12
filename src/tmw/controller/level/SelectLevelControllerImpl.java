@@ -17,7 +17,7 @@ import tmw.controller.world.WorldControllerImpl;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.LevelOne;
 import tmw.model.world.Tutorial;
-import tmw.view.level.LevelOneView;
+import tmw.view.level.RoomView;
 import tmw.view.level.TutorialView;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.SelectLevelView;
@@ -65,8 +65,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     @Override
     public void toTutorial() {
-        Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth(),
-                this.mainController.getView().getGameResolution().getHeight());
+        Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
+                this.mainController.getView().getDefaultGameResolution().getHeight());
         WorldController worldController = new WorldControllerImpl(new Tutorial(dim),
                 new TutorialView(mainController.getView()));
         worldController.getGameWorld().addObserver(worldController);
@@ -85,10 +85,10 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     @Override
     public void toLevelOne() {
-        Rectangle dim = new Rectangle(this.mainController.getView().getGameResolution().getWidth(),
-                this.mainController.getView().getGameResolution().getHeight());
+        Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth(),
+                this.mainController.getView().getDefaultGameResolution().getHeight());
         WorldController worldController = new WorldControllerImpl(new LevelOne(dim),
-                new LevelOneView(mainController.getView()));
+                new RoomView(mainController.getView()));
         worldController.getGameWorld().addObserver(worldController);
         worldController.getView().addObserver(worldController);
         worldController.getGameWorld().addObserver(this.mainController.getAudioController());

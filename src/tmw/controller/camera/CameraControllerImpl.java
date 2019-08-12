@@ -43,15 +43,13 @@ public class CameraControllerImpl implements CameraController {
 
         this.posX = entity.getCentralPosition().getX();
         this.posY = entity.getCentralPosition().getY();
-
         this.moveHud();
     }
 
     @Override
     public final void moveHud() {
         if (this.hud.isPresent()) {
-            this.hud.get()
-                    .setTranslateX(this.getCamPosition().getX() - resolution.getWidth() / 2);
+            this.hud.get().setTranslateX(this.getCamPosition().getX() - resolution.getWidth() / 2);
             this.hud.get().setTranslateY(this.getCamPosition().getY() - resolution.getHeight() / 2);
         }
     }

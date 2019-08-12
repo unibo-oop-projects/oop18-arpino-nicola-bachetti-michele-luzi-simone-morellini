@@ -47,7 +47,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
         this.mainView = view;
         this.camera = new ParallelCamera();
         this.stack = new StackPane();
-        this.scene = new Scene(stack, view.getGameResolution().getWidth(), view.getGameResolution().getHeight());
+        this.scene = new Scene(stack, view.getDefaultGameResolution().getWidth(), view.getDefaultGameResolution().getHeight());
         this.canvas = view.getCanvas();
         this.stack.getChildren().addAll(canvas);
         this.scene.setCamera(camera);
@@ -120,7 +120,7 @@ public abstract class AbstractLevelView extends Observable implements GameLevelV
 
     @Override
     public final Dimension2D getGameRes() {
-        return this.mainView.getGameResolution();
+        return this.mainView.getActualGameResolution();
     }
 
     @Override

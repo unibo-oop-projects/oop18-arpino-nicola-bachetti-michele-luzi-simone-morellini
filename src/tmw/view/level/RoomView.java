@@ -10,7 +10,7 @@ import tmw.view.MainView;
  * @version 1.1
  *
  */
-public class LevelOneView extends AbstractLevelView {
+public class RoomView extends AbstractLevelView {
 
     private final Image background = new Image("background" + File.separator + "simple.jpg");
     /**
@@ -18,7 +18,7 @@ public class LevelOneView extends AbstractLevelView {
      * 
      * @param view main view reference
      */
-    public LevelOneView(final MainView view) {
+    public RoomView(final MainView view) {
         super(view);
         super.setBackground(background);
     }
