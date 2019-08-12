@@ -49,6 +49,7 @@ public class EnemyController implements EntityController {
             if (this.readyToShoot()) {
                 this.shoot();
             }
+
         } else {
             this.delete();
         }
