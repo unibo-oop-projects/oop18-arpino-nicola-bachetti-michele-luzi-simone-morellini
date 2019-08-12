@@ -25,6 +25,8 @@ import tmw.model.world.GameWorld;
  * operation. Multiple gameRooms made up a gameLevel. Each room is different
  * from another one tanks to ceateEntities method.
  * 
+ * This class represents first room of the game.
+ * 
  * @version 1.2
  *
  */
@@ -37,8 +39,7 @@ public class Room implements WorldDispenser {
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
 
     /**
-     * This method insert entities in world. Each room should have different
-     * entities.
+     * Public constructor.
      * 
      * @param worldController {@link WorldController} world controller reference
      */
