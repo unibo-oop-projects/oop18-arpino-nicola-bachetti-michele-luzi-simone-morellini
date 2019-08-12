@@ -14,22 +14,22 @@ public class EnemyBulletController extends BulletController {
 
     @Override
     protected boolean checkPosition(final P2d newPosition) {
-        if ((newPosition.getX() + this.getBullet().getBoundary().getWidth()) > this.getWorldController().getGameWorld()
+        if ((newPosition.getX() + this.getEntity().getBoundary().getWidth()) > this.getWorldController().getGameWorld()
                 .getWorldArea().getWidth()
-                || (newPosition.getY() + this.getBullet().getBoundary().getHeight()) > this.getWorldController()
+                || (newPosition.getY() + this.getEntity().getBoundary().getHeight()) > this.getWorldController()
                         .getGameWorld().getWorldArea().getHeight()
                 || newPosition.getX() < 0 || newPosition.getY() < 0) {
             return false;
         }
 
         for (final Obstacle o : this.getWorldController().getObstacleLoaded()) {
-            if (o.intersect(this.getBullet())) {
+            if (o.intersect(this.getEntity())) {
                 return false;
             }
         }
 
-        if (this.getWorldController().getPlayer().getEntity().intersect(getEntity())) {
-            this.getWorldController().getPlayer().getEntity().takeDamage(this.getBullet().getDamage());
+        if (this.getWorldController().getPlayer().getEntity().intersect(this.getEntity())) {
+            this.getWorldController().getPlayer().getEntity().takeDamage(this.getEntity().getDamage());
             return false;
         }
 

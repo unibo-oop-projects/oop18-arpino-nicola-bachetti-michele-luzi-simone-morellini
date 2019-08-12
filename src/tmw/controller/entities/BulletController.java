@@ -7,7 +7,7 @@ import tmw.controller.world.WorldController;
 import tmw.model.entities.BulletEntity;
 import tmw.model.GameEntity;
 
-public abstract class BulletController implements EntityController {
+public abstract class BulletController implements EntityController<BulletEntity> {
 
     private final WorldController worldController;
     private final BulletEntity bullet;
@@ -40,12 +40,8 @@ public abstract class BulletController implements EntityController {
     }
 
     @Override
-    public GameEntity getEntity() {
+    public BulletEntity getEntity() {
         return this.bullet;
-    }
-
-    protected BulletEntity getBullet() {
-        return bullet;
     }
 
     protected WorldController getWorldController() {

@@ -97,7 +97,7 @@ public class MilkControllerImpl implements MilkController {
     }
 
     @Override
-    public GameEntity getEntity() {
+    public MilkEntity getEntity() {
         return this.milk;
     }
 

@@ -10,7 +10,7 @@ import tmw.model.GameEntity;
 import tmw.model.Obstacle;
 import tmw.model.entities.Enemy;
 
-public class EnemyController implements EntityController {
+public class EnemyController implements EntityController<Enemy> {
 
     private final WorldController worldController;
     private final Enemy enemy;
@@ -88,7 +88,7 @@ public class EnemyController implements EntityController {
     }
 
     @Override
-    public GameEntity getEntity() {
+    public Enemy getEntity() {
         return this.enemy;
     }
 

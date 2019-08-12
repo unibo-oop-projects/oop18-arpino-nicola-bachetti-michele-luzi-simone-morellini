@@ -6,9 +6,9 @@ import tmw.model.GameEntity;
 /**
  * This interface represents the base for any entity controller.
  *
+ * @param <T> - the entity class that the controller handle
  */
-
-public interface EntityController {
+public interface EntityController<T extends GameEntity> {
 
     /**
      * This method is called when the window is resized and the entity has to be
@@ -39,7 +39,7 @@ public interface EntityController {
      * 
      * @return the entity controlled by the controller
      */
-    GameEntity getEntity();
+    T getEntity();
 
     /**
      * This method is called when the entity has to be removed from the game.
