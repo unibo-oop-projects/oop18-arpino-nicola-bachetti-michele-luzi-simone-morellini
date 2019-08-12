@@ -1,5 +1,9 @@
 package tmw.controller.menu;
 
+import tmw.controller.entities.MilkController;
+import tmw.controller.world.WorldController;
+import tmw.controller.world.WorldDispenser;
+
 /**
  * Interface that controls action related to each button present in the fxml
  * file SelectLevelView.
@@ -26,6 +30,12 @@ public interface SelectLevelController {
      * set the level two view and start the game with the second level.
      */
     void toLevelTwo();
+    
+    /**
+     * changes gameRoom, this feature is not linked to any level but it's
+     * general.
+     */
+    void changeRoom(MilkController playerController, WorldDispenser nextRoom);
 
     /**
      * set the boss level view and start the game with the boss and last level.

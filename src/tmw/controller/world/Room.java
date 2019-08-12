@@ -63,8 +63,6 @@ public class Room implements WorldDispenser {
 
         this.items.add(new SugarCaneControllerImpl(new P2d(300, 350), worldController));
 
-        // Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0),
-        // worldController.getView().getGameRes());
         this.entities.add(new EnemyController(worldController,
                 new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0), worldController.getView().getGameRes())));
 

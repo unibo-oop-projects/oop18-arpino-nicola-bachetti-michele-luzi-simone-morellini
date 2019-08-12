@@ -2,6 +2,7 @@ package tmw.controller.world;
 
 import java.util.List;
 import java.util.Observer;
+import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.geometry.Dimension2D;
@@ -11,7 +12,7 @@ import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
-import tmw.view.level.AbstractLevelView;
+import tmw.view.level.RoomView;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.world.AbstractWorld;
@@ -47,9 +48,13 @@ public interface WorldController extends Observer {
     void initializeRoomSwitcher();
 
     /**
-     * Allows to create a player.
+     * Allows to insert a playerController in world. If an empty playerController is
+     * passed this method should create a new one.
+     * 
+     * @param playerController {@link Optional<MilkController>} milk controller
+     *                         reference.
      */
-    void createPlayer();
+    void createPlayer(Optional<MilkController> playerController);
 
     /**
      * Allows to update game entities.
@@ -104,9 +109,9 @@ public interface WorldController extends Observer {
     /**
      * Getter for the level view.
      * 
-     * @return {@link AbstractLevelView} level view
+     * @return {@link RoomView} level view
      */
-    AbstractLevelView getView();
+    RoomView getView();
 
     /**
      * Increments score of specific value.

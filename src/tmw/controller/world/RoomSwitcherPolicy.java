@@ -10,10 +10,10 @@ package tmw.controller.world;
  * 
  */
 @FunctionalInterface
-public interface RoomSwitcher {
+public interface RoomSwitcherPolicy {
 
     /**
      * 
      */
-    public abstract void executeSwitch();
+    void executeSwitch();
 }
