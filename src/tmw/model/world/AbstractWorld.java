@@ -10,10 +10,6 @@ import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.controller.item.ConsumableItemController;
-import tmw.controller.item.EquipmentItemController;
-import tmw.controller.item.SugarCaneController;
-import tmw.controller.item.WhiteSugarController;
 import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
@@ -189,21 +185,23 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
         });
 
         items.forEach(i -> {
-            if (i instanceof ConsumableItemController) {
-                this.insertItem(((ConsumableItemController) i).getItem());
-            }
+            this.insertItem(i.getItem());
 
-            if (i instanceof EquipmentItemController) {
-                this.insertItem(((EquipmentItemController) i).getItem());
-            }
-
-            if (i instanceof SugarCaneController) {
-                this.insertItem(((SugarCaneController) i).getItem());
-            }
-
-            if (i instanceof WhiteSugarController) {
-                this.insertItem((WhiteSugarPowerUp) (i).getItem());
-            }
+            //            if (i instanceof ConsumableItemController) {
+            //                this.insertItem(((ConsumableItemController) i).getItem());
+            //            }
+            //
+            //            if (i instanceof EquipmentItemController) {
+            //                this.insertItem(((EquipmentItemController) i).getItem());
+            //            }
+            //
+            //            if (i instanceof SugarCaneController) {
+            //                this.insertItem(((SugarCaneController) i).getItem());
+            //            }
+            //
+            //            if (i instanceof WhiteSugarController) {
+            //                this.insertItem((WhiteSugarPowerUp) (i).getItem());
+            //            }
 
         });
 

@@ -9,15 +9,9 @@ import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.controller.item.ConsumableItemControllerImpl;
-import tmw.controller.item.EquipmentItemControllerImpl;
-import tmw.controller.item.SugarCaneControllerImpl;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
-import tmw.model.entities.StelleEntityImpl;
-import tmw.model.item.consumable.ConsumableItemType;
-import tmw.model.item.equipment.EquipmentType;
 import tmw.model.world.GameWorld;
 
 /**

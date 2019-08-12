@@ -9,15 +9,10 @@ import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.controller.item.ConsumableItemControllerImpl;
-import tmw.controller.item.EquipmentItemControllerImpl;
-import tmw.controller.item.SugarCaneControllerImpl;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.StelleEntityImpl;
-import tmw.model.item.consumable.ConsumableItemType;
-import tmw.model.item.equipment.EquipmentType;
 import tmw.model.world.GameWorld;
 
 /**
@@ -56,12 +51,12 @@ public class Room implements WorldDispenser {
         this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(700, 0), new V2d(0, 0), worldController.getView().getGameRes())));
 
-        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK,
-                worldController));
-
-        this.items.add(new EquipmentItemControllerImpl(new P2d(300, 300), EquipmentType.COFFEE, worldController));
-
-        this.items.add(new SugarCaneControllerImpl(new P2d(300, 350), worldController));
+//        this.items.add(new ConsumableItemControllerImpl(new P2d(200, 400), ConsumableItemType.LACTOSE_FREE_MILK,
+//                worldController));
+//
+//        this.items.add(new EquipmentItemControllerImpl(new P2d(300, 300), EquipmentType.COFFEE, worldController));
+//
+//        this.items.add(new SugarCaneControllerImpl(new P2d(300, 350), worldController));
 
         // Enemy e = new StelleEntityImpl(new P2d(500, 100), new V2d(0, 0),
         // worldController.getView().getGameRes());
