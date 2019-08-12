@@ -9,7 +9,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.application.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
-import javafx.stage.Screen;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
@@ -34,9 +33,8 @@ import tmw.view.level.LevelViewEvents;
 /**
  * This class implements {@link WorldController}.
  * 
- * @version 1.3
+ * @version 1.4
  */
-
 public class WorldControllerImpl implements WorldController {
 
     private int score;
@@ -45,10 +43,11 @@ public class WorldControllerImpl implements WorldController {
     private HudController hudController;
     private CameraController cameraController;
     private MilkController playerController;
+    private RoomSwitcher roomSwicher;
     private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
 
@@ -273,5 +272,18 @@ public class WorldControllerImpl implements WorldController {
     @Override
     public final CopyOnWriteArrayList<Trigger> getTriggers() {
         return this.triggers;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void initializeRoomSwitcher() {
+        RoomSwitcher switcher = () -> {
+
+            // something
+        };
+
+        this.roomSwicher = switcher;
     }
 }

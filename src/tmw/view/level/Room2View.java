@@ -3,12 +3,12 @@ package tmw.view.level;
 import java.io.File;
 
 import javafx.scene.image.Image;
-import tmw.controller.world.Room2;
 import tmw.view.MainView;
 
 /**
- * This class represents view counterpart of {@link Room2}.
- *
+ * This class represents view counterpart of {@link Room2}, extends {@link AbstractLevelView}.
+ * 
+ * @version 1.0
  */
 public class Room2View extends AbstractLevelView {
 

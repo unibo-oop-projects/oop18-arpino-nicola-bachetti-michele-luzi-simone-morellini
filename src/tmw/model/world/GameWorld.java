@@ -20,7 +20,7 @@ import tmw.model.item.Item;
  * closed in a gameWorldArea which represents the world size. There are multiple
  * methods which allows to interact with game entities. Note that this world is
  * "static", it's intended to be a static container. Allows also to be observed
- * by an observer that'll be aware of changes.
+ * by observers that'll be aware of changes.
  * 
  * @version 1.3
  */

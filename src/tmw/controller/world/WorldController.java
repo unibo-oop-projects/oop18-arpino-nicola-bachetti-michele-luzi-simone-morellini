@@ -42,6 +42,11 @@ public interface WorldController extends Observer {
     void loadRoom(WorldDispenser room);
 
     /**
+     * Initializes a switcher. Allows to define when load another room.
+     */
+    void initializeRoomSwitcher();
+
+    /**
      * Allows to create a player.
      */
     void createPlayer();

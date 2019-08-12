@@ -5,9 +5,9 @@ import javafx.scene.image.Image;
 import tmw.view.MainView;
 
 /**
- * Specific view aspect of LevelOne.
+ * Specific view aspect of LevelOne. This class extends {@link AbstractLevelView}.
  * 
- * @version 1.1
+ * @version 1.2
  *
  */
 public class RoomView extends AbstractLevelView {
@@ -23,6 +23,9 @@ public class RoomView extends AbstractLevelView {
         super.setBackground(background);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void resetViewStack() {
         super.getMainView().getCanvas().getGraphicsContext2D().restore();
