@@ -289,5 +289,10 @@ public class WorldControllerImpl extends Observable implements WorldController {
                 notifyObservers(GameStatesList.SWITCH_ROOM);
             }
         };
+
+        if (items.isEmpty()) {
+            setChanged();
+            notifyObservers(GameStatesList.SWITCH_ROOM);
+        }
     }
 }
