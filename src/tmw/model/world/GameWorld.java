@@ -171,5 +171,5 @@ public interface GameWorld {
      * @param entities {@link EntityController} entities with their positions encapsulated
      * @param items items
      */
-    void populateWorld(List<EntityController> entities, List<AbstractItemController> items);
+    void populateWorld(List<EntityController<Enemy>> entities, List<AbstractItemController> items);
 }

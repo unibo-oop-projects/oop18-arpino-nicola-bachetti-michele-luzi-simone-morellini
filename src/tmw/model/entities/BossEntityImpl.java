@@ -7,7 +7,7 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
-public class BossEntityImpl extends AbstractGameEntity implements Enemy {
+public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 
     private static final int DEFAULT_HP_BOSS = 200;
     private static final int TIME_TO_SHOOT = 60;
@@ -19,6 +19,7 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
     private static final int CONTACT_DAMAGE = 50;
 
     private int timeToShoot;
+    private int timeTocharge;
     private int reloadTime;
 
     public BossEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
@@ -26,6 +27,7 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
                 fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
 
         this.timeToShoot = TIME_TO_SHOOT;
+        this.timeTocharge = TIME_TO_CHARGE;
         this.reloadTime = DEFAULT_RELOAD_TIME;
     }
 
@@ -61,6 +63,27 @@ public class BossEntityImpl extends AbstractGameEntity implements Enemy {
     @Override
     public int getContatcDamage() {
         return CONTACT_DAMAGE;
+    }
+
+    @Override
+    public void setChargeSpeed() {
+        this.setSpeed(STANDARD_SPEED_BOSS * 3);
+    }
+
+    @Override
+    public void setNormalSpeed() {
+        this.setSpeed(STANDARD_SPEED_BOSS);
+    }
+
+    @Override
+    public boolean readyToCharge() {
+        return this.timeTocharge < 0;
+    }
+
+    @Override
+    public void charge() {
+        this.timeTocharge = TIME_TO_CHARGE;
+        this.setChargeSpeed();
     }
 
 }

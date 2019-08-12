@@ -6,6 +6,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.controller.entities.AbstractEnemyController;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
@@ -18,6 +19,7 @@ import tmw.model.GameFactoryImpl;
 import tmw.model.GameObject;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
+import tmw.model.entities.Enemy;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
 import tmw.model.item.equipment.EquipmentType;
@@ -32,7 +34,7 @@ import tmw.model.world.GameWorld;
 public class TutorialRoom implements WorldDispenser {
 
     private final WorldController worldController;
-    private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<EntityController<Enemy>> entities = new CopyOnWriteArrayList<EntityController<Enemy>>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
@@ -92,7 +94,7 @@ public class TutorialRoom implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public CopyOnWriteArrayList<EntityController> getEntities() {
+    public CopyOnWriteArrayList<EntityController<Enemy>> getEntities() {
         return this.entities;
     }
 

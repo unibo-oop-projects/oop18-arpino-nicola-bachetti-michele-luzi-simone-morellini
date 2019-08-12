@@ -1,103 +1,82 @@
 package tmw.controller.entities;
 
-import java.util.Optional;
 import java.util.Random;
 
-import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
-import tmw.model.GameEntity;
-import tmw.model.Obstacle;
 import tmw.model.entities.BossEntity;
 
-public class BossController implements EntityController {
+public class BossController extends AbstractEnemyController<BossEntity> {
 
-    private static final int TIME_TO_CHANGE = 20;
+    private static final int TIME_TO_CHANGE_DIRECTION = 20;
+    private static final int CHARGING_TIME = 20;
 
-    private final BossEntity boss;
-    private final WorldController worldController;
-    private final IntersectChecker checker;
     private final Random velXGenerator;
     private final Random velYGenerator;
-    private V2d newVelocity;
-    private int timer;
+    private V2d newDirection;
+    private int timerForDirection;
+    private int chargingTime;
+    private boolean isCharging;
 
-    public BossController(BossEntity boss, WorldController worldController) {
-        this.boss = boss;
-        this.worldController = worldController;
-        this.checker = new IntersectChecker(this.boss.getCurrentPos(), this.boss.getDimension());
+    public BossController(WorldController worldController, BossEntity enemy) {
+        super(worldController, enemy);
 
         this.velXGenerator = new Random();
         this.velYGenerator = new Random();
-        this.timer = 0;
+        this.newDirection = new V2d(this.velXGenerator.nextDouble(), this.velYGenerator.nextDouble());
+        this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
+        this.chargingTime = CHARGING_TIME;
+        this.isCharging = false;
     }
 
     @Override
     public void update(double dt) {
-        if (this.boss.isAlive()) {
+        timerForDirection--;
+        if (--this.chargingTime < 0) {
+            this.isCharging = false;
+        }
+        super.update(dt);
+    }
 
-            this.boss.setVel(this.newVelocity);
+    @Override
+    protected V2d getNewMovementDirection() {
+        if (this.isCharging) {
+            return this.directionToMilk();
+        }
+        if (timerForDirection <= 0) {
+            this.changeDirection();
+        }
+        return this.newDirection;
+    }
 
-            final P2d newPosition = this.boss.getCurrentPos()
-                    .sum(this.boss.getCurrentVel().getNormalized().mul(this.boss.getSpeed()));
+    private void changeDirection() {
+        this.newDirection = new V2d(this.velXGenerator.nextDouble(), this.velYGenerator.nextDouble());
+    }
 
-            if (this.isPositionClear(newPosition)) {
-                this.boss.update(Optional.of(newPosition));
-            } else {
-                this.setNewVelocity();
-            }
+    @Override
+    protected boolean readyToAttack() {
+        if (this.getEntity().readyToCharge()) {
+            this.isCharging = true;
+        }
+        return this.isCharging || this.getEntity().readyToShoot();
+    }
 
-            if (this.worldController.getPlayer().getEntity().intersect(this.boss)) {
-                this.worldController.getPlayer().getEntity().takeDamage(this.boss.getContatcDamage());
-            }
-
+    @Override
+    protected void attack() {
+        if (isCharging) {
+            this.isCharging = true;
+            this.chargingTime = CHARGING_TIME;
+            this.getEntity().charge();
         } else {
-            this.delete();
+            this.getEntity().shoot();
+            this.getWorldController().addBullet(new EnemyBulletController(getWorldController(),
+                    this.getEntity().getCentralPosition(), this.directionToMilk()));
         }
     }
 
-    @Override
-    public void draw() {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public GameEntity getEntity() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public void delete() {
-        // TODO Auto-generated method stub
-
-    }
-
-    private void setNewVelocity() {
-        this.timer = TIME_TO_CHANGE;
-        this.newVelocity = new V2d(this.velXGenerator.nextDouble(), this.velYGenerator.nextDouble());
-    }
-
-    private boolean isPositionClear(final P2d newPosition) {
-
-        if ((newPosition.getX() + this.boss.getBoundary().getWidth()) > this.worldController.getGameWorld()
-                .getWorldArea().getWidth()
-                || (newPosition.getY() + this.boss.getBoundary().getHeight()) > this.worldController.getGameWorld()
-                        .getWorldArea().getHeight()
-                || newPosition.getX() < 0 || newPosition.getY() < 0) {
-            return false;
-        }
-
-        this.checker.setPos(newPosition);
-
-        for (final Obstacle obs : this.worldController.getObstacleLoaded()) {
-            if (obs.intersect(this.checker)) {
-                return false;
-            }
-        }
-
-        return true;
+    private V2d directionToMilk() {
+        return new V2d(this.getEntity().getCentralPosition(),
+                this.getWorldController().getPlayer().getEntity().getCentralPosition());
 
     }
 

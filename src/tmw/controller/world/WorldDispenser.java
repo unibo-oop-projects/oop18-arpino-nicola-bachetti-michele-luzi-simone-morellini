@@ -6,6 +6,7 @@ import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.GameObject;
 import tmw.model.Obstacle;
+import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
 
 /**
@@ -29,7 +30,7 @@ public interface WorldDispenser {
      * 
      * @return list of entities
      */
-    CopyOnWriteArrayList<EntityController> getEntities();
+    CopyOnWriteArrayList<EntityController<Enemy>> getEntities();
 
     /**
      * Getter for items in world.

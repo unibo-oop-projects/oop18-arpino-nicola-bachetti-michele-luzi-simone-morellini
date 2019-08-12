@@ -12,6 +12,7 @@ import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.AbstractLevelView;
 import tmw.model.Obstacle;
+import tmw.model.entities.Enemy;
 import tmw.model.world.AbstractWorld;
 
 /**
@@ -70,7 +71,7 @@ public interface WorldController extends Observer {
      * 
      * @param en {@link EntityController} controller to remove
      */
-    void removeEntityController(EntityController en);
+    void removeEntityController(EntityController<? extends Enemy> en);
 
     /**
      * Insert a bulletController in world in order to manage bullets.
@@ -148,7 +149,7 @@ public interface WorldController extends Observer {
      * 
      * @return list of entities
      */
-    List<EntityController> getEntitiesLoaded();
+    List<EntityController<Enemy>> getEntitiesLoaded();
 
     /**
      * Getter for obstacles loaded.

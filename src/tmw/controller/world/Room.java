@@ -15,6 +15,7 @@ import tmw.controller.item.SugarCaneControllerImpl;
 import tmw.model.GameObject;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
+import tmw.model.entities.Enemy;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
 import tmw.model.item.equipment.EquipmentType;
@@ -31,7 +32,7 @@ import tmw.model.world.GameWorld;
 public class Room implements WorldDispenser {
 
     private final WorldController worldController;
-    private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<EntityController<Enemy>> entities = new CopyOnWriteArrayList<EntityController<Enemy>>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
     private final CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<GameObject>();
@@ -77,7 +78,7 @@ public class Room implements WorldDispenser {
     }
 
     @Override
-    public final CopyOnWriteArrayList<EntityController> getEntities() {
+    public final CopyOnWriteArrayList<EntityController<Enemy>> getEntities() {
         return this.entities;
     }
 

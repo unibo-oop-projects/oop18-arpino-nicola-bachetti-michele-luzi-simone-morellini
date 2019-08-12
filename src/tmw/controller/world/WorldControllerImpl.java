@@ -46,9 +46,9 @@ public class WorldControllerImpl implements WorldController {
     private CameraController cameraController;
     private MilkController playerController;
     private Optional<WorldInitializer> initializer = Optional.empty();
-    private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
+    private CopyOnWriteArrayList<EntityController<Enemy>> entitiesLoaded = new CopyOnWriteArrayList<EntityController<Enemy>>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final CopyOnWriteArrayList<EntityController> bullets = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<GameObject> triggers = new CopyOnWriteArrayList<>();
 
@@ -188,7 +188,7 @@ public class WorldControllerImpl implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public final List<EntityController> getEntitiesLoaded() {
+    public final List<EntityController<Enemy>> getEntitiesLoaded() {
         return this.entitiesLoaded;
     }
 
@@ -196,7 +196,7 @@ public class WorldControllerImpl implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public final void removeEntityController(final EntityController en) {
+    public final void removeEntityController(final EntityController<? extends Enemy> en) {
         if (this.entitiesLoaded.contains(en) || en.getEntity() instanceof Enemy) {
             this.getGameWorld().removeEnemy((Enemy) en.getEntity());
             this.entitiesLoaded.remove(en);
