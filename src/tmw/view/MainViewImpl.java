@@ -12,7 +12,7 @@ import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.GameEntity;
 import tmw.model.GameEntity.GameEntityType;
-import tmw.model.item.consumable.ConsumableItemType;
+import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.PowerUpType;
 
@@ -109,6 +109,10 @@ public class MainViewImpl implements MainView {
             this.render(utilities.ImageUtility.getPlayerBullet(), boundary);
         }
 
+        if (entity.getType().equals(GameEntityType.BOSS)) {
+            this.render(utilities.ImageUtility.getGoccioleImages().get(this.indexOfImage(direction)), boundary);
+        }
+
     }
 
     @Override
@@ -132,15 +136,15 @@ public class MainViewImpl implements MainView {
         /**
          * Checks all consumable items.
          */
-        if (itemController.getItem().getName().equals(ConsumableItemType.LACTOSE_FREE_MILK.getName())) {
+        if (itemController.getItem().getName().equals(HealingItemType.LACTOSE_FREE_MILK.getName())) {
             this.render(utilities.ImageUtility.getLactoseFreeMilk(), itemController.getItem().getBoundary());
         }
 
-        if (itemController.getItem().getName().equals(ConsumableItemType.WHOLE_MILK.getName())) {
+        if (itemController.getItem().getName().equals(HealingItemType.WHOLE_MILK.getName())) {
             this.render(utilities.ImageUtility.getWholeMilk(), itemController.getItem().getBoundary());
         }
 
-        if (itemController.getItem().getName().equals(ConsumableItemType.SKIMMED_MILK.getName())) {
+        if (itemController.getItem().getName().equals(HealingItemType.SKIMMED_MILK.getName())) {
             this.render(utilities.ImageUtility.getSkimmedMilk(), itemController.getItem().getBoundary());
         }
 

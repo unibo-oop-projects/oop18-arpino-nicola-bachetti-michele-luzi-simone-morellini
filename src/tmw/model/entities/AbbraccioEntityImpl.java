@@ -7,49 +7,60 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
+/**
+ * This Class represents the enemy Abbraccio; this particular entity run across
+ * the map try to catch the main character.
+ */
 public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
 
-    private final static int DEFAULT_HP_ABBRACCIO = 60;
-    private final static double DIMENSION_PROPORTION_ABBRACCIO = 0.04;
-    private final static double STANDARD_SPEED_ABBRACCIO = 2;
-    private final static int SCORE = 200;
+    private static final int DEFAULT_HP_ABBRACCIO = 60;
+    private static final double DIMENSION_PROPORTION_ABBRACCIO = 0.04;
+    private static final double STANDARD_SPEED_ABBRACCIO = 2;
+    private static final int SCORE = 200;
     private static final int CONTACT_DAMAGE = 30;
 
-    public AbbraccioEntityImpl(P2d pos, V2d vel, Dimension2D fieldSize) {
+    /**
+     * Construct a new enemy Abbraccio.
+     * 
+     * @param pos       - the initial position of the enemy as a {@link P2d}
+     * @param vel       - the initial velocity of the enemy as a {@link V2d}
+     * @param fieldSize - the game resolution used to calculate the enemy's
+     *                  dimension
+     */
+    public AbbraccioEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, STANDARD_SPEED_ABBRACCIO,
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO));
     }
 
     @Override
-    public void update(Optional<P2d> newPosition) {
+    public final void update(final Optional<P2d> newPosition) {
         if (newPosition.isPresent()) {
             this.setPos(newPosition.get());
         }
     }
 
     @Override
-    public int getScore() {
+    public final int getScore() {
         return SCORE;
     }
 
     @Override
-    public void shoot() {
-    }
+    public void shoot() { }
 
     @Override
-    public boolean readyToShoot() {
+    public final boolean readyToShoot() {
         return false;
     }
 
     @Override
-    public void setDimension(Dimension2D dimension) {
+    public final void setDimension(final Dimension2D dimension) {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_ABBRACCIO * dimension.getWidth(),
                 DIMENSION_PROPORTION_ABBRACCIO * dimension.getWidth());
     }
 
     @Override
-    public int getContatcDamage() {
+    public final int getContatcDamage() {
         return CONTACT_DAMAGE;
     }
 }

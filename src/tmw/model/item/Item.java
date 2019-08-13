@@ -26,14 +26,14 @@ public interface Item extends GameObject {
     int getPoints();
 
     /**
-     * @return whether the item is a TemporaryItem
-     */
-    boolean isTemporary();
-
-    /**
-     * method to use the item.
+     * Method to use the item.
      * 
      * @param milk The model of the milk character
      */
     void useItem(MilkEntity milk);
+
+    /**
+     * Method to use a specific item implemented by his class.
+     */
+    void useSpecificItem();
 }

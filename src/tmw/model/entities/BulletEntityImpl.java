@@ -7,15 +7,30 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
+/**
+ * This Class represents a bullet in the game.
+ */
 public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity {
 
-    private final static int DEFAULT_LIFE_BULLET = 1;
-    private final static double DIMENSION_PROPORTIONS_BULLET = 0.03;
-    private final static int DEFAULT_DAMAGE = 20;
-    private final static double STANDARD_SPEED_BULLET = 5;
+    private static final int DEFAULT_LIFE_BULLET = 1;
+    private static final double DIMENSION_PROPORTIONS_BULLET = 0.03;
+    private static final int DEFAULT_DAMAGE = 20;
+    private static final double STANDARD_SPEED_BULLET = 5;
 
     private final int damage;
 
+    /**
+     * Construct a new bullet. This constructor is private because has the only
+     * purpose to call the super constructor with the information passed from the
+     * other two public constructors.
+     * 
+     * @param type      - the type of bullet to construct
+     * @param pos       - the initial position of the bullet as a {@link P2d}
+     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param fieldSize - the game resolution used to calculate the dimension of the
+     *                  bullet
+     * @param damage    - the damage that this bullet does when hits an entity
+     */
     public BulletEntityImpl(final GameEntityType type, final P2d pos, final V2d vel, final Dimension2D fieldSize,
             final int damage) {
         super(type, pos, vel, DEFAULT_LIFE_BULLET, STANDARD_SPEED_BULLET,
@@ -24,19 +39,42 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
         this.damage = damage;
     }
 
+    /**
+     * Construct a new bullet with default damage. This type of bullet is used by
+     * the enemy.
+     * 
+     * @param pos       - the initial position of the bullet as a {@link P2d}
+     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param fieldSize - the game resolution used to calculate the dimension of the
+     *                  bullet
+     */
     public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         this(GameEntityType.BULLET, pos, vel, fieldSize, DEFAULT_DAMAGE);
     }
 
+    /**
+     * Construct a new bullet with a certain damage. This type of bullet is used by
+     * the main character.
+     * 
+     * @param pos       - the initial position of the bullet as a {@link P2d}
+     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param fieldSize - the game resolution used to calculate the dimension of the
+     *                  bullet
+     * @param damage    - the damage that this bullet does when hits an entity
+     */
+    public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
+        this(GameEntityType.PLAYER_BULLET, pos, vel, fieldSize, damage);
+    }
+
     @Override
-    public void update(final Optional<P2d> newPosition) {
+    public final void update(final Optional<P2d> newPosition) {
         if (newPosition.isPresent()) {
             this.setPos(newPosition.get());
         }
     }
 
     @Override
-    public int getDamage() {
+    public final int getDamage() {
         return this.damage;
     }
 
@@ -45,13 +83,8 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
     }
 
     @Override
-    public boolean readyToShoot() {
+    public final boolean readyToShoot() {
         return false;
-    }
-
-    @Override
-    public int getLife() {
-        return this.hp;
     }
 
     @Override

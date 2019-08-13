@@ -2,9 +2,15 @@ package tmw.model.entities;
 
 import tmw.model.GameEntity;
 
-public interface BulletEntity extends GameEntity{
-	
-	int getDamage();
+/**
+ * This interface represents a bullet in the game.
+ */
+public interface BulletEntity extends GameEntity {
 
-	int getLife();
+    /**
+     * Returns the damage that the bullet does when hit an entities.
+     * 
+     * @return the damage of the bullet
+     */
+    int getDamage();
 }

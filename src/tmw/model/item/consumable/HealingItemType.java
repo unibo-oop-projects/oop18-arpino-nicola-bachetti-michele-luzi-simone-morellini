@@ -3,7 +3,7 @@ package tmw.model.item.consumable;
 /**
  * List of the different type of consumable with their specific characteristics.
  */
-public enum ConsumableItemType {
+public enum HealingItemType {
 
     /**
      * adds 25% of life to the character and gives 10 points.
@@ -33,7 +33,7 @@ public enum ConsumableItemType {
      * @param points      Points that the item gives
      * @param proportion  Proportion of the item
      */
-    ConsumableItemType(final String name, final String description, final double multiplier, final int points,
+    HealingItemType(final String name, final String description, final double multiplier, final int points,
             final double proportion) {
         this.name = name;
         this.description = description;

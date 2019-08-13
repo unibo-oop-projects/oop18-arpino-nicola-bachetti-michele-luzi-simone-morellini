@@ -45,7 +45,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private CameraController cameraController;
     private MilkController playerController;
     private Optional<WorldInitializer> initializer = Optional.empty();
-    private CopyOnWriteArrayList<EntityController> entitiesLoaded = new CopyOnWriteArrayList<EntityController>();
+    private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
@@ -114,6 +114,10 @@ public class WorldControllerImpl extends Observable implements WorldController {
         this.items.forEach(i -> {
             i.getItem().setDimension(dim);
         });
+
+        bullets.forEach(b -> {
+            b.getEntity().setDimension(dim);
+        });
     }
 
     /**
@@ -156,10 +160,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
         entitiesLoaded.forEach(e -> {
             e.update(dt);
         });
-
-        bullets.forEach(x -> {
-            x.update(dt);
-        });
     }
 
     /**
@@ -193,7 +193,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public final List<EntityController> getEntitiesLoaded() {
+    public final List<EntityController<? extends Enemy>> getEntitiesLoaded() {
         return this.entitiesLoaded;
     }
 
@@ -201,7 +201,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public final void removeEntityController(final EntityController en) {
+    public final void removeEntityController(final EntityController<? extends Enemy> en) {
         if (this.entitiesLoaded.contains(en) || en.getEntity() instanceof Enemy) {
             this.getGameWorld().removeEnemy((Enemy) en.getEntity());
             this.entitiesLoaded.remove(en);
@@ -301,5 +301,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
             notifyObservers(GameStatesList.SWITCH_ROOM);
         }
 
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public CopyOnWriteArrayList<BulletController> getBulletLoaded() {
+        return this.bullets;
     }
 }

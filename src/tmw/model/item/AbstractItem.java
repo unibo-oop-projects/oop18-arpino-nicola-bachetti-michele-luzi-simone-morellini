@@ -47,22 +47,8 @@ public abstract class AbstractItem extends BaseGameObject implements Item {
     }
 
     @Override
-    public final boolean isTemporary() {
-        return this instanceof TemporaryItem;
-    }
-
-    @Override
     public final int getPoints() {
         return this.points;
-    }
-
-    /**
-     * Method to set the model of the character.
-     * 
-     * @param milk Model of the character
-     */
-    protected final void setMilk(final MilkEntity milk) {
-        this.milk = milk;
     }
 
     /**
@@ -74,6 +60,15 @@ public abstract class AbstractItem extends BaseGameObject implements Item {
         return milk;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public abstract void useItem(MilkEntity milk);
+    public void useItem(final MilkEntity milk) {
+        this.milk = milk;
+        this.useSpecificItem();
+    };
+
+    @Override
+    public abstract void useSpecificItem();
 }

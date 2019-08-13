@@ -30,12 +30,11 @@
             <ColumnConstraints hgrow="SOMETIMES" maxWidth="644.5999908447266" minWidth="10.0" percentWidth="35.0" prefWidth="222.4000244140625" />
         </columnConstraints>
         <rowConstraints>
-            <RowConstraints maxHeight="63.800024414062506" minHeight="10.0" percentHeight="5.0" prefHeight="25.400007057189942" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="118.19999160766602" minHeight="10.0" percentHeight="20.0" prefHeight="69.39999294281006" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="111.8000244140625" minHeight="10.0" percentHeight="20.0" prefHeight="71.60000610351564" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="120.19998779296873" minHeight="10.0" percentHeight="20.0" prefHeight="73.39998168945311" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="115.20006408691404" minHeight="10.0" percentHeight="20.0" prefHeight="88.60001831054689" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="105.39999999999998" minHeight="10.0" percentHeight="10.0" prefHeight="79.99996337890622" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="63.800024414062506" minHeight="10.0" percentHeight="11.0" prefHeight="25.400007057189942" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="118.19999160766602" minHeight="10.0" percentHeight="23.0" prefHeight="69.39999294281006" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="111.8000244140625" minHeight="10.0" percentHeight="23.0" prefHeight="71.60000610351564" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="115.20006408691404" minHeight="10.0" percentHeight="23.0" prefHeight="88.60001831054689" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="105.39999999999998" minHeight="10.0" percentHeight="15.0" prefHeight="79.99996337890622" vgrow="SOMETIMES" />
             <RowConstraints maxHeight="105.39999999999998" minHeight="10.0" percentHeight="5.0" prefHeight="79.99996337890622" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
@@ -55,7 +54,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="lvel2Button" minWidth="150.0" mnemonicParsing="false" onAction="#toLevelTwo" text="Level 2" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Button fx:id="bossButton" minWidth="150.0" mnemonicParsing="false" onAction="#toBossLevel" text="Boss" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <font>
                   <Font name="Centaur" size="18.0" />
                </font>
@@ -63,15 +62,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="bossButton" minWidth="150.0" mnemonicParsing="false" onAction="#toBossLevel" text="Boss" GridPane.columnIndex="1" GridPane.rowIndex="4">
-               <font>
-                  <Font name="Centaur" size="18.0" />
-               </font>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-            </Button>
-            <Button fx:id="backButton" mnemonicParsing="false" onAction="#goBack" text="Back" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#goBack" text="Back" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>

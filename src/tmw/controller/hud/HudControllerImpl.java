@@ -10,7 +10,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import tmw.controller.world.WorldController;
 import tmw.model.item.Item;
-import tmw.model.item.consumable.ConsumableItemType;
+import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.PowerUpType;
 import tmw.view.hud.HudView;
@@ -71,13 +71,13 @@ public class HudControllerImpl implements HudController {
         pointsLabel.setText(Integer.toString(score));
         inventoryList.forEach(e -> {
             if (e.isPresent()) {
-                if (e.get().getName().equals(ConsumableItemType.LACTOSE_FREE_MILK.getName())) {
+                if (e.get().getName().equals(HealingItemType.LACTOSE_FREE_MILK.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getLactoseFreeMilk());
                 }
-                if (e.get().getName().equals(ConsumableItemType.SKIMMED_MILK.getName())) {
+                if (e.get().getName().equals(HealingItemType.SKIMMED_MILK.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSkimmedMilk());
                 }
-                if (e.get().getName().equals(ConsumableItemType.WHOLE_MILK.getName())) {
+                if (e.get().getName().equals(HealingItemType.WHOLE_MILK.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getWholeMilk());
                 }
                 if (e.get().getName().equals(EquipmentType.CHOCOLATE.getName())) {

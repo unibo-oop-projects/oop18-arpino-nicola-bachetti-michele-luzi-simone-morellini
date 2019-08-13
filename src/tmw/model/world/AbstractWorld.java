@@ -15,7 +15,6 @@ import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
-import tmw.model.item.powerup.WhiteSugarPowerUp;
 
 /**
  * Game world abstract class which implements {@link GameWorld} interface. Should be
@@ -172,7 +171,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
      * {@inheritDoc}
      */
     @Override
-    public void populateWorld(final List<EntityController> entities, final List<AbstractItemController> items) {
+    public void populateWorld(final List<? extends EntityController<?>> entities, final List<AbstractItemController> items) {
         entities.forEach((c) -> {
             if (c.getEntity() instanceof Enemy) {
                 this.insertEnemy((Enemy) c.getEntity());
