@@ -158,6 +158,7 @@ public class MilkControllerImpl implements MilkController {
             if (item.getItem().intersect(this.milk)) {
                 this.inventory.addItem(item.getItem());
                 this.worldController.removeItem(item);
+                this.worldController.incrementScore(item.getItem().getPoints());
             }
         }
     }

@@ -8,7 +8,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
 import tmw.controller.world.WorldController;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.ConsumableItemType;
@@ -23,38 +22,30 @@ import utilities.ImageUtility;
  */
 public class HudControllerImpl implements HudController {
 
+    private static final int MIN_SCORE = 0;
+
     private final HudView hudView;
     private final WorldController worldController;
     private List<Optional<Item>> inventoryList = new ArrayList<>();
     private double lifeValue;
-    private int score = 0;
+    private int score = MIN_SCORE;
     @FXML
     private ProgressBar life;
     @FXML
-    private Pane pane1;
+    private ImageView item1 = new ImageView();
     @FXML
-    private Pane pane2;
+    private ImageView item2 = new ImageView();
     @FXML
-    private Pane pane3;
+    private ImageView item3 = new ImageView();
     @FXML
-    private Pane pane4;
+    private ImageView item4 = new ImageView();
     @FXML
-    private Pane pane5;
-    @FXML
-    private final ImageView item1 = new ImageView();
-    @FXML
-    private final ImageView item2 = new ImageView();
-    @FXML
-    private final ImageView item3 = new ImageView();
-    @FXML
-    private final ImageView item4 = new ImageView();
-    @FXML
-    private final ImageView item5 = new ImageView();
+    private ImageView item5 = new ImageView();
     @FXML
     private javafx.scene.control.Label pointsLabel;
     @FXML
     private javafx.scene.control.Label dialogLabel;
-    private final List<ImageView> imagelist = new ArrayList<>();
+    private final List<ImageView> imagelist = new ArrayList<ImageView>();
 
     /**
      * Public constructor.
@@ -73,8 +64,9 @@ public class HudControllerImpl implements HudController {
      */
     @Override
     public void draw() {
-        fillImageList();
         this.updateHudValue();
+        fillImageList();
+        clearImage();
         life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
         pointsLabel.setText(Integer.toString(score));
         inventoryList.forEach(e -> {
@@ -100,8 +92,6 @@ public class HudControllerImpl implements HudController {
                 if (e.get().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugar());
                 }
-            } else {
-                imagelist.get(inventoryList.indexOf(e)).setImage(null);
             }
         });
     }
@@ -129,11 +119,21 @@ public class HudControllerImpl implements HudController {
      * Fill the list with the imageView.
      */
     private void fillImageList() {
+        this.imagelist.clear();
         this.imagelist.add(item1);
         this.imagelist.add(item2);
         this.imagelist.add(item3);
         this.imagelist.add(item4);
         this.imagelist.add(item5);
+    }
+
+    /**
+     * Clear all the imageView.
+     */
+    private void clearImage() {
+        this.imagelist.forEach(e -> {
+            e.setImage(null);
+        });
     }
 
 }
