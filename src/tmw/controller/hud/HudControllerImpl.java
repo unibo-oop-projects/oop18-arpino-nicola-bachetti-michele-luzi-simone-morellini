@@ -41,15 +41,15 @@ public class HudControllerImpl implements HudController {
     @FXML
     private Pane pane5;
     @FXML
-    private ImageView item1 = new ImageView();
+    private final ImageView item1 = new ImageView();
     @FXML
-    private ImageView item2 = new ImageView();
+    private final ImageView item2 = new ImageView();
     @FXML
-    private ImageView item3 = new ImageView();
+    private final ImageView item3 = new ImageView();
     @FXML
-    private ImageView item4 = new ImageView();
+    private final ImageView item4 = new ImageView();
     @FXML
-    private ImageView item5 = new ImageView();
+    private final ImageView item5 = new ImageView();
     @FXML
     private javafx.scene.control.Label pointsLabel;
     @FXML
@@ -65,7 +65,6 @@ public class HudControllerImpl implements HudController {
         hudView = new HudView();
         hudView.getLoader().setController(this);
         this.worldController = worldController;
-        //        fullImageList();
 
     }
 
@@ -77,7 +76,6 @@ public class HudControllerImpl implements HudController {
         fillImageList();
         this.updateHudValue();
         life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
-        System.out.println(life.getProgress());
         pointsLabel.setText(Integer.toString(score));
         inventoryList.forEach(e -> {
             if (e.isPresent()) {
@@ -92,14 +90,12 @@ public class HudControllerImpl implements HudController {
                 }
                 if (e.get().getName().equals(EquipmentType.CHOCOLATE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getChocolate());
-                    //                    item1.setImage(ImageUtility.getChocolate());
                 }
                 if (e.get().getName().equals(EquipmentType.COFFEE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getCoffe());
                 }
                 if (e.get().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugarCane());
-                    //                    item1.setImage(null);
                 }
                 if (e.get().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugar());
