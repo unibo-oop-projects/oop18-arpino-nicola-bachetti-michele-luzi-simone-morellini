@@ -47,7 +47,7 @@ public class Room1 implements WorldDispenser {
     public final CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
         return new CopyOnWriteArrayList<>(this.entities);
     }
-    
+
     @Override
     public final void populateWorld(final GameWorld world) {
 

@@ -39,7 +39,6 @@ public class MilkControllerImpl implements MilkController {
         switch (state) {
 
         case MOVE:
-            // CONTROLLO INTERSECT NUOVA POSIZIONE
             this.milk.setVel(this.input.getVel());
             final P2d newPosition = this.milk.getCurrentPos()
                     .sum(this.milk.getCurrentVel().getNormalized().mul(this.milk.getSpeed()));

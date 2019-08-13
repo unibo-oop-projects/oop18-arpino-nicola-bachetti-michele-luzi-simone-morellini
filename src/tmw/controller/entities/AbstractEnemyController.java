@@ -25,6 +25,7 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
         this.worldController = worldController;
         this.enemy = enemy;
         this.checker = new IntersectChecker(this.enemy.getCurrentPos(), this.enemy.getDimension());
+        this.movementDirection = new V2d(0, 0);
     }
 
     @Override
@@ -68,9 +69,9 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
                 dir = GOING_UP;
             }
         } else {
-            if (Math.abs(vx) >= Math.abs(vy)) {
+            if (Math.abs(vx) > Math.abs(vy)) {
                 dir = GOING_LEFT;
-            } else if (vy > 0) {
+            } else if (vy >= 0) {
                 dir = GOING_DOWN;
             } else {
                 dir = GOING_UP;
