@@ -7,6 +7,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
@@ -42,6 +43,13 @@ public interface GameLevelView {
      * @param hud {@link Parent} hud to set
      */
     void setHud(Parent hud);
+    
+    /**
+     * Set background image.
+     * 
+     * @param img {@link Image} image to set
+     */
+    void setBackground(Image img);
 
     /**
      * Getter for this level scene.

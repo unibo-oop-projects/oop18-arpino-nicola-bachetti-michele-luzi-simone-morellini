@@ -132,6 +132,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
             this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
             this.cameraController.associtateToEntity(this.playerController.getEntity());
         } else {
+
             this.playerController = playerController.get();
             this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
             this.cameraController.associtateToEntity(this.playerController.getEntity());

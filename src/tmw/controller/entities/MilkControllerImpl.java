@@ -13,7 +13,6 @@ import tmw.model.Obstacle;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
-import tmw.model.item.Item;
 
 public class MilkControllerImpl implements MilkController {
 

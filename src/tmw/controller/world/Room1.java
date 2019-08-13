@@ -40,7 +40,7 @@ public class Room1 implements WorldDispenser {
     private void createEntities() {
 
         this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
-                .createAbbraccio(new P2d(200, 200), new V2d(0, 0), worldController.getView().getGameRes())));
+                .createAbbraccio(new P2d(2, 200), new V2d(0, 0), worldController.getView().getGameRes())));
     }
 
     @Override

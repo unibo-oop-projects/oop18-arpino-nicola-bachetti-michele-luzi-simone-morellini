@@ -26,7 +26,6 @@ public class GameControllerImpl implements GameController, Runnable {
     @Override
     public void stop() {
         this.isAlive = false;
-        Thread.currentThread().interrupt();
     }
 
     @Override
