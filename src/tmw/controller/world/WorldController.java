@@ -183,5 +183,12 @@ public interface WorldController extends Observer {
      * @return list of items
      */
     CopyOnWriteArrayList<AbstractItemController> getItemLoaded();
+    
+    /**
+     * Getter for the bullets loaded
+     * 
+     * @return list of bullets
+     */
+    CopyOnWriteArrayList<BulletController> getBulletLoaded();
 
 }
