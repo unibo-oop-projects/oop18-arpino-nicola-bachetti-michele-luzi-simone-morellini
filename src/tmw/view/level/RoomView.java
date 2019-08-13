@@ -1,6 +1,5 @@
 package tmw.view.level;
 
-import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Observable;
@@ -142,6 +141,7 @@ public class RoomView extends Observable implements GameLevelView {
      */
     private void listenUserInput() {
         this.scene.setOnKeyPressed(e -> {
+            System.out.println("asd");
             switch (e.getCode()) {
             case LEFT:
                 this.commandList.add(CharacterStates.SHOOT_LEFT);

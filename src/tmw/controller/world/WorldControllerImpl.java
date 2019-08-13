@@ -43,6 +43,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private final RoomView levelView;
     private HudController hudController;
     private CameraController cameraController;
+    private RoomSwitcherPolicy switcher;
     private MilkController playerController;
     private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
@@ -132,6 +133,8 @@ public class WorldControllerImpl extends Observable implements WorldController {
             this.cameraController.associtateToEntity(this.playerController.getEntity());
         } else {
             this.playerController = playerController.get();
+            this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
+            this.cameraController.associtateToEntity(this.playerController.getEntity());
         }
     }
 
@@ -152,6 +155,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      */
     @Override
     public void updateEntities(final double dt) {
+        this.switcher.executeSwitch();
         this.playerController.update(dt);
         this.bullets.forEach(b -> {
             b.update(dt);
@@ -300,10 +304,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
             }
         };
 
-        if (items.isEmpty()) {
-            setChanged();
-            notifyObservers(GameStatesList.SWITCH_ROOM);
-        }
-
+        this.switcher = switcher;
     }
 }

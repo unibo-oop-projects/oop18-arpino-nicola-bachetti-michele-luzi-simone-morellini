@@ -77,7 +77,6 @@ public class HudControllerImpl implements HudController {
         fillImageList();
         this.updateHudValue();
         life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
-        System.out.println(life.getProgress());
         pointsLabel.setText(Integer.toString(score));
         inventoryList.forEach(e -> {
             if (e.isPresent()) {

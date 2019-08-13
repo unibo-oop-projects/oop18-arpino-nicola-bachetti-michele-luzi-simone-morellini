@@ -2,6 +2,7 @@ package tmw.controller.level;
 
 import java.util.Optional;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -16,6 +17,7 @@ import tmw.controller.game.GameControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;
 import tmw.controller.menu.OptionsSettings;
 import tmw.controller.world.Room;
+import tmw.controller.world.RoomSwitcherRoutineImpl;
 import tmw.controller.world.TutorialRoom;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
@@ -34,6 +36,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final MainController mainController;
     private final GenericMenuView levelView;
     private GameController gameController;
+    private Thread gameLoop;
     @FXML
     private Button tutorialButton;
     @FXML
@@ -86,7 +89,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         worldController.getHud().updateHudValue();
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
-        Thread gameLoop = new Thread(gameController);
+
+        this.gameLoop = new Thread(gameController);
         gameLoop.start();
     }
 
@@ -94,7 +98,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public void toLevelOne() {
         Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth(),
                 this.mainController.getView().getDefaultGameResolution().getHeight());
-        WorldController worldController = new WorldControllerImpl(new LevelOne(dim),
+        WorldControllerImpl worldController = new WorldControllerImpl(new LevelOne(dim),
                 new RoomView(mainController.getView(), utilities.ImageUtility.getRoomBackground(Rooms.ROOM)));
         worldController.getGameWorld().addObserver(worldController);
         worldController.getView().addObserver(worldController);
@@ -103,9 +107,12 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         worldController.init();
         worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
+        worldController.initializeRoomSwitcher();
+        worldController.addObserver(new RoomSwitcherRoutineImpl(worldController, this));
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
-        Thread gameLoop = new Thread(gameController);
+
+        this.gameLoop = new Thread(gameController);
         mainController.getAudioController().getAudio().stopPlaying();
         gameLoop.start();
     }
@@ -113,24 +120,34 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public final void changeRoom(final MilkController playerController, final WorldDispenser dispenser,
             final Image levelBackground) {
+
+        this.gameController.stop();
+
         Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
                 this.mainController.getView().getDefaultGameResolution().getHeight());
 
-        WorldController worldController = new WorldControllerImpl(new LevelOne(dim),
-                new RoomView(mainController.getView(), levelBackground));
+        Platform.runLater(new Runnable() {
 
-        worldController.getGameWorld().addObserver(worldController);
-        worldController.getView().addObserver(worldController);
-        worldController.getGameWorld().addObserver(this.mainController.getAudioController());
-        worldController.loadRoom(dispenser);
-        worldController.init();
-        playerController.getEntity().setPos(new P2d(300, 300));
-        worldController.createPlayer(Optional.ofNullable(playerController));
-        worldController.getHud().updateHudValue();
-        this.stageController.setScene(worldController.getScene());
-        this.gameController = new GameControllerImpl(worldController);
-        Thread gameLoop = new Thread(gameController);
-        gameLoop.start();
+            @Override
+            public void run() {
+                WorldControllerImpl worldController = new WorldControllerImpl(new LevelOne(dim),
+                        new RoomView(mainController.getView(), levelBackground));
+
+                worldController.getGameWorld().addObserver(worldController);
+                worldController.getView().addObserver(worldController);
+                worldController.getGameWorld().addObserver(mainController.getAudioController());
+                worldController.loadRoom(dispenser);
+                worldController.init();
+                playerController.getEntity().setPos(new P2d(300, 300));
+                worldController.createPlayer(Optional.ofNullable(playerController));
+                worldController.getHud().updateHudValue();
+                worldController.initializeRoomSwitcher();
+                stageController.setScene(worldController.getScene());
+                gameController = new GameControllerImpl(worldController);
+                gameLoop = new Thread(gameController);
+                gameLoop.start();
+            }
+        });
     }
 
     @Override

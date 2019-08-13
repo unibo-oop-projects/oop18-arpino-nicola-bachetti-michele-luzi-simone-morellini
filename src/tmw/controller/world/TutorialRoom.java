@@ -6,14 +6,18 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
+import tmw.common.V2d;
+import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
+import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.ConsumableItemImpl;
 import tmw.model.entities.Enemy;
+import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.consumable.ConsumableItemType;
 import tmw.model.item.equipment.EquipmentImpl;
 import tmw.model.item.equipment.EquipmentType;
@@ -58,14 +62,9 @@ public class TutorialRoom implements WorldDispenser {
     }
 
     private void createEntities() {
-        //        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
-        //                .createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
-        //        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
-        //                .createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
-        //        this.entities.add(new EnemyController(worldController,
-        //                new StelleEntityImpl(STELLE_POSITION_1, new V2d(0, 0), worldController.getView().getGameRes())));
-        //        this.entities.add(new EnemyController(worldController,
-        //                new StelleEntityImpl(STELLE_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
+
+        this.entities.add(new EnemyController(worldController,
+                new StelleEntityImpl(STELLE_POSITION_2, new V2d(0, 0), worldController.getView().getGameRes())));
         this.items.add(new ItemControllerImpl<ConsumableItemImpl>(
                 new ConsumableItemImpl(ConsumableItemType.SKIMMED_MILK, SKIMMED_POSITION, this.gameRes),
                 worldController));
