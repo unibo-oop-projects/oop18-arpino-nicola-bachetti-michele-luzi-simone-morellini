@@ -19,7 +19,7 @@ import tmw.model.world.GameWorld;
  * Check {@link Room} for better description.
  *
  */
-public class Room2 implements WorldDispenser {
+public class Room1 implements WorldDispenser {
 
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
@@ -32,21 +32,21 @@ public class Room2 implements WorldDispenser {
      * 
      * @param worldController {@link WorldController} world controller reference
      */
-    public Room2(final WorldController worldController) {
+    public Room1(final WorldController worldController) {
         this.worldController = worldController;
-    }
-
-    @Override
-    public void populateWorld(final GameWorld world) {
-
-        this.createEntities();
-        world.populateWorld(entities, items);
     }
 
     private void createEntities() {
 
         this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(200, 200), new V2d(0, 0), worldController.getView().getGameRes())));
+    }
+
+    @Override
+    public final void populateWorld(final GameWorld world) {
+
+        this.createEntities();
+        world.populateWorld(entities, items);
     }
 
     @Override
