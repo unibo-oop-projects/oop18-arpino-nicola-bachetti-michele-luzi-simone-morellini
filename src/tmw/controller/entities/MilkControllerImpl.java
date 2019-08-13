@@ -13,7 +13,6 @@ import tmw.model.Obstacle;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
-import tmw.model.item.Item;
 
 public class MilkControllerImpl implements MilkController {
 
@@ -36,34 +35,30 @@ public class MilkControllerImpl implements MilkController {
     public void update(final double dt) {
         CharacterStates state = this.input.update();
 
-        switch (state) {
+        Optional<P2d> updatePosition = Optional.empty();
 
-        case MOVE:
-            this.milk.setVel(this.input.getVel());
+        if (state.equals(CharacterStates.MOVE)) {
+            this.getEntity().setVel(this.input.getVel());
             final P2d newPosition = this.milk.getCurrentPos()
                     .sum(this.milk.getCurrentVel().getNormalized().mul(this.milk.getSpeed()));
 
-            final Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
-                    : Optional.empty();
+            updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition) : Optional.empty();
 
             this.milk.update(updatePosition);
-            checkItem();
-            break;
+        }
 
-        case SHOOT:
+        if (state.equals(CharacterStates.SHOOT)) {
             if (this.readyToShoot()) {
                 this.shoot(this.input.getVel());
             }
-            break;
+        }
 
-        case INVENTORY:
+        if (state.equals(CharacterStates.INVENTORY)) {
             this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
             this.inventory.removeItem(input.getItemPos());
-            break;
-
-        default:
-            break;
         }
+
+        this.milk.update(updatePosition);
     }
 
     @Override
