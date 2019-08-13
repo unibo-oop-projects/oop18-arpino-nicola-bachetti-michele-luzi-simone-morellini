@@ -7,6 +7,9 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.AbstractGameEntity;
 
+/**
+ * This Class is the implementation of the MilkEntity interface.
+ */
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     private static final int DEFAULT_HP_MILK = 100;
@@ -20,6 +23,16 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     private int reloadTime;
     private int damage;
 
+    /**
+     * Construct a new main character.
+     * 
+     * @param pos       - the initial position of the main character as a
+     *                  {@link P2d}
+     * @param vel       - the initial velocity of the main character as a
+     *                  {@link V2d}
+     * @param fieldSize - the game resolution used to calculate the main character's
+     *                  dimension
+     */
     public MilkEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK, STANDARD_SPEED_MILK, new Dimension2D(
                 fieldSize.getWidth() * DIMENSION_PROPORTION_MILK, fieldSize.getWidth() * DIMENSION_PROPORTION_MILK));
@@ -30,19 +43,19 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     }
 
     @Override
-    public void shoot() {
+    public final void shoot() {
         if (this.readyToShoot()) {
             this.timeToShoot = TIME_TO_SHOOT;
         }
     }
 
     @Override
-    public boolean thisIsTheEnd() {
-        return this.isAlive();
+    public final boolean isThisTheEnd() {
+        return !this.isAlive();
     }
 
     @Override
-    public void update(final Optional<P2d> newPosition) {
+    public final void update(final Optional<P2d> newPosition) {
         if (newPosition.isPresent()) {
             this.setPos(newPosition.get());
         }
@@ -50,7 +63,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     }
 
     @Override
-    public void heal(int amount) {
+    public final void heal(final int amount) {
         this.hp += amount;
         if (this.hp > DEFAULT_HP_MILK) {
             this.hp = DEFAULT_HP_MILK;
@@ -58,67 +71,67 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     }
 
     @Override
-    public boolean readyToShoot() {
+    public final boolean readyToShoot() {
         return this.timeToShoot < 0;
     }
 
     @Override
-    public void setTimeForReload(int timeForReload) {
+    public final void setTimeForReload(final int timeForReload) {
         this.reloadTime = timeForReload;
     }
 
     @Override
-    public void setDefaultTimeForReload() {
+    public final void setDefaultTimeForReload() {
         this.reloadTime = DEFAULT_RELOAD_TIME;
     }
 
     @Override
-    public int getTimeForReload() {
+    public final int getTimeForReload() {
         return this.reloadTime;
     }
 
     @Override
-    public void setDefaultDamage() {
+    public final void setDefaultDamage() {
         this.damage = DEFAULT_DAMAGE;
     }
 
     @Override
-    public void setDamage(int newDamage) {
+    public final void setDamage(final int newDamage) {
         this.damage = newDamage;
     }
 
     @Override
-    public int getDefaultDamage() {
+    public final int getDefaultDamage() {
         return DEFAULT_DAMAGE;
     }
 
     @Override
-    public int getMaxHp() {
+    public final int getMaxHp() {
         return DEFAULT_HP_MILK;
     }
 
     @Override
-    public double getDefaultSpeed() {
+    public final double getDefaultSpeed() {
         return STANDARD_SPEED_MILK;
     }
 
     @Override
-    public int getDamage() {
+    public final int getDamage() {
         return this.damage;
     }
 
     @Override
-    public int getDefaultTimeForReload() {
+    public final int getDefaultTimeForReload() {
         return DEFAULT_RELOAD_TIME;
     }
 
     @Override
-    public void setDefaultSpeed() {
+    public final void setDefaultSpeed() {
         this.setSpeed(STANDARD_SPEED_MILK);
     }
 
     @Override
-    public void setDimension(final Dimension2D dimension) {
+    public final void setDimension(final Dimension2D dimension) {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_MILK * dimension.getWidth(),
                 DIMENSION_PROPORTION_MILK * dimension.getWidth());
     }
