@@ -13,6 +13,7 @@ import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.ConsumableItemImpl;
+import tmw.model.entities.Enemy;
 import tmw.model.item.consumable.ConsumableItemType;
 import tmw.model.item.equipment.EquipmentImpl;
 import tmw.model.item.equipment.EquipmentType;
@@ -29,7 +30,7 @@ import tmw.model.world.GameWorld;
 public class TutorialRoom implements WorldDispenser {
 
     private final WorldController worldController;
-    private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<EntityController<? extends Enemy>>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
@@ -104,7 +105,7 @@ public class TutorialRoom implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public CopyOnWriteArrayList<EntityController> getEntities() {
+    public CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
         return this.entities;
     }
 

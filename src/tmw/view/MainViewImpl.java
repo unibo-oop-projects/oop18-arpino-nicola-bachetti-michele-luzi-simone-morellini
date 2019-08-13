@@ -109,6 +109,10 @@ public class MainViewImpl implements MainView {
             this.render(utilities.ImageUtility.getPlayerBullet(), boundary);
         }
 
+        if (entity.getType().equals(GameEntityType.BOSS)) {
+            this.render(utilities.ImageUtility.getGoccioleImages().get(this.indexOfImage(direction)), boundary);
+        }
+
     }
 
     @Override

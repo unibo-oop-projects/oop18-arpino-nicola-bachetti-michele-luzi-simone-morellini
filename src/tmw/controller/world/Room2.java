@@ -12,6 +12,7 @@ import tmw.controller.item.AbstractItemController;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
+import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
 
 /**
@@ -22,7 +23,7 @@ import tmw.model.world.GameWorld;
 public class Room2 implements WorldDispenser {
 
     private final WorldController worldController;
-    private final CopyOnWriteArrayList<EntityController> entities = new CopyOnWriteArrayList<EntityController>();
+    private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
@@ -50,8 +51,8 @@ public class Room2 implements WorldDispenser {
     }
 
     @Override
-    public final CopyOnWriteArrayList<EntityController> getEntities() {
-        return new CopyOnWriteArrayList<EntityController>(this.entities);
+    public final CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
+        return new CopyOnWriteArrayList<>(this.entities);
     }
 
     @Override
