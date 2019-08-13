@@ -8,6 +8,12 @@ import tmw.controller.level.SelectLevelControllerImpl;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.MenuView;
 
+/**
+ * Class that manage the main menu.
+ * <p>
+ * implemnets {@link MenuController}
+ *
+ */
 public class MenuControllerImpl implements MenuController {
 
     private final StageController stageController;
@@ -34,6 +40,9 @@ public class MenuControllerImpl implements MenuController {
         menuView.init();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void start() {
         this.stageController.setScene(menuView.getScene());
@@ -41,10 +50,13 @@ public class MenuControllerImpl implements MenuController {
         //		if(controller.getOptionsSettings().isFullScreen()) {
         //			stageController.getStage().setFullScreen(true);
         //		}
-//        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
-//        System.out.println(stageController.getStage().isMaximized());
+        //        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
+        //        System.out.println(stageController.getStage().isMaximized());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void toLevelMenu() {
         new SelectLevelControllerImpl(stageController, mainController).start();
@@ -52,6 +64,9 @@ public class MenuControllerImpl implements MenuController {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void toOption() {
         final OptionController opC = new OptionControllerImpl(stageController, mainController);
@@ -60,6 +75,9 @@ public class MenuControllerImpl implements MenuController {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void quit() {
         this.mainController.exit();

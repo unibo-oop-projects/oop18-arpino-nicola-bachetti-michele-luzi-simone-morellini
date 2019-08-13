@@ -1,8 +1,8 @@
 package tmw.controller.menu;
 
 /**
- * Interface that controls action related to each button present in the fxml
- * file MenuView.
+ * Interface that controls action related to the fxml file MenuView.
+ * 
  *
  */
 public interface MenuController {

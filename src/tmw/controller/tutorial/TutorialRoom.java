@@ -96,7 +96,6 @@ public class TutorialRoom implements WorldDispenser {
                 // this.hud.setText("trigger");
             }
         });
-
     }
 
     /**

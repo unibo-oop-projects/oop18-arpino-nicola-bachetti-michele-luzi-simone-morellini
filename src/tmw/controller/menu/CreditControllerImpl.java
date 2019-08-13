@@ -28,11 +28,17 @@ public class CreditControllerImpl implements CreditController {
         this.controller = controller;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void start() {
         stageController.setScene(new CreditView().getScene());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void goBack() {
         new MenuControllerImpl(stageController, controller).start();

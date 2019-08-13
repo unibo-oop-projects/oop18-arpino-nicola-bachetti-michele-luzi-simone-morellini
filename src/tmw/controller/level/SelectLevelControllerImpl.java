@@ -29,6 +29,12 @@ import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.SelectLevelView;
 import utilities.Rooms;
 
+/**
+ * Class witch permit to chose between levels.
+ * <p>
+ * Implementation of {@link SelectLevelController}
+ *
+ */
 public class SelectLevelControllerImpl implements SelectLevelController {
 
     private final StageController stageController;
@@ -49,17 +55,20 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     /**
      * Public constructor.
      * 
-     * @param stage      stage
-     * @param controller main controller
+     * @param stage          {@link StageController}
+     * @param maincontroller {@link MainController}
      */
-    public SelectLevelControllerImpl(final StageController stage, final MainController controller) {
+    public SelectLevelControllerImpl(final StageController stage, final MainController maincontroller) {
         this.stageController = stage;
-        this.mainController = controller;
+        this.mainController = maincontroller;
         levelView = new SelectLevelView();
         levelView.getLoader().setController(this);
         levelView.init();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void start() {
         this.stageController.setScene(levelView.getScene());
@@ -67,10 +76,13 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         // stageController.getStage().setFullScreen(true);
         // }
         setAudioSettings(mainController.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
-//        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
-//        System.out.println(stageController.getStage().isMaximized());
+        //        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
+        //        System.out.println(stageController.getStage().isMaximized());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void toTutorial() {
         Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
@@ -90,6 +102,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         gameLoop.start();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void toLevelOne() {
         Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth(),
@@ -134,17 +149,14 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     }
 
     @Override
-    public void toLevelTwo() {
-        // parte il secondo livello
-
-    }
-
-    @Override
     public void toBossLevel() {
         // va al livello del boss
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void goBack() {
         new MenuControllerImpl(stageController, mainController).start();
@@ -152,6 +164,12 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     }
 
+    /**
+     * Setter for audio settings.
+     * 
+     * @param settings {@link OptionsSettings}
+     * @param track    {@link AudioTracks}
+     */
     private void setAudioSettings(final OptionsSettings settings, final AudioTracks track) {
         final AudioController audio = this.mainController.getAudioController();
         audio.setBackgroudMusic(track);

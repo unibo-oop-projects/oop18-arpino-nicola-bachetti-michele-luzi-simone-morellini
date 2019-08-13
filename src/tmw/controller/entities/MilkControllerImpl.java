@@ -13,7 +13,6 @@ import tmw.model.Obstacle;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
-import tmw.model.item.Item;
 
 public class MilkControllerImpl implements MilkController {
 
@@ -158,9 +157,11 @@ public class MilkControllerImpl implements MilkController {
     private void checkItem() {
         for (AbstractItemController item : this.worldController.getItemLoaded()) {
             if (item.getItem().intersect(this.milk)) {
-                this.inventory.addItem(item.getItem());
-                this.worldController.removeItem(item);
-                this.worldController.incrementScore(item.getItem().getPoints());
+                if (!this.inventory.isFull()) {
+                    this.inventory.addItem(item.getItem());
+                    this.worldController.removeItem(item);
+                    this.worldController.incrementScore(item.getItem().getPoints());
+                }
             }
         }
     }

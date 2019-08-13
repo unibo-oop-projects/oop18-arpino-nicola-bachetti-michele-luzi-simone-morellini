@@ -1,14 +1,12 @@
 package tmw.controller.level;
 
-import java.util.Optional;
-
 import javafx.scene.image.Image;
 import tmw.controller.entities.MilkController;
 import tmw.controller.world.WorldDispenser;
 
 /**
- * Interface that controls action related to each button present in the fxml
- * file SelectLevelView.
+ * Interface that controls action related to the fxml file
+ * {@link SelectLevelView}.
  *
  */
 public interface SelectLevelController {
@@ -29,18 +27,13 @@ public interface SelectLevelController {
     void toLevelOne();
 
     /**
-     * set the level two view and start the game with the second level.
-     */
-    void toLevelTwo();
-
-    /**
      * 
      * Changes gameRoom, this feature is not linked to any level but it's general.
      *
      * 
-     * @param playerController
-     * @param dispenser
-     * @param roomBackground
+     * @param playerController {@link MilkController}
+     * @param dispenser        {@link WorldDispenser}
+     * @param roomBackground   {@link Image}
      */
     void changeRoom(MilkController playerController, WorldDispenser dispenser, Image roomBackground);
 

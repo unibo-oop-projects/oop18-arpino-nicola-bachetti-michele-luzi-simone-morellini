@@ -26,5 +26,8 @@ public class TutorialController extends WorldControllerImpl {
         this.getBulletLoaded().forEach(e -> {
             e.update(dt);
         });
+        this.getEntitiesLoaded().forEach(a -> {
+            a.update(dt);
+        });
     }
 }

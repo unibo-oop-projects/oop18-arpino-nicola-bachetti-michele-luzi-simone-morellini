@@ -1,9 +1,8 @@
 package tmw.controller.menu;
 
 /**
- * Interface that controls action related to each button present in the fxml
- * file OptionView.
- *
+ * Interface that controls action related to the fxml file {@link OptionView}.
+ * 
  */
 public interface OptionController {
 
@@ -28,6 +27,11 @@ public interface OptionController {
     void fullScreen();
 
     /**
+     * Set all the possible resolution.
+     */
+    void setresolution();
+
+    /**
      * Return to the main menu.
      */
     void goBack();
@@ -40,7 +44,7 @@ public interface OptionController {
     /**
      * Set the option settings inherited from the previous scene.
      * 
-     * @param settings Option settings
+     * @param settings {@link OptionSettings}
      */
     void resetSettings(OptionsSettings settings);
 
