@@ -1,10 +1,38 @@
 package utilities;
 
+import java.util.Optional;
+
+import tmw.controller.world.Room;
+import tmw.controller.world.Room1;
+import tmw.controller.world.WorldController;
+import tmw.controller.world.WorldDispenser;
+
 /**
  * Utilities class that contains all available rooms. Provides methods to get a
  * random room to load.
  *
+ * @version 1.1
  */
-public class AvailableRooms {
+public final class AvailableRooms {
 
+    /**
+     * 
+     * @param room       {@link Rooms} room to load
+     * @param controller {@link WorldController} world controller to which
+     *                   communicate changes
+     * @return {@link WorldDispenser} the specific dispenser for the room
+     */
+    public static Optional<WorldDispenser> getRoom(final Rooms room, final WorldController controller) {
+
+        switch (room) {
+        case ROOM:
+            return Optional.ofNullable(new Room(controller));
+
+        case ROOM1:
+            return Optional.ofNullable(new Room1(controller));
+
+        default:
+            return Optional.empty();
+        }
+    }
 }

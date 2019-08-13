@@ -13,6 +13,7 @@ import javafx.scene.image.Image;
 public final class ImageUtility {
 
     private static final String S = "texture/";
+    private static final String B = "background/";
 
     private static final List<Image> MILK_IMAGES = Arrays.asList(new Image(S + "milk_down.png"),
             new Image(S + "milk_left.png"), new Image(S + "milk_up.png"), new Image(S + "milk_right.png"));
@@ -35,6 +36,9 @@ public final class ImageUtility {
      * new Image(""), new Image(""), new Image(""));
      */
 
+    /**
+     * Items textures.
+     */
     private static final Image SUGAR = new Image(S + "zolletta.png");
 
     private static final Image SUGARCANE = new Image(S + "sugarCane.png");
@@ -52,6 +56,12 @@ public final class ImageUtility {
     private static final Image SKIMMED_MILK = new Image(S + "skimmed_milk.png");
 
     private static final Image CHOCOLATE = new Image(S + "chocolate.png");
+
+    /**
+     * Rooms background.
+     */
+
+    private static final Image ROOM = new Image(B + "simple.jpg");
 
     private ImageUtility() {
     }
@@ -182,6 +192,23 @@ public final class ImageUtility {
         return GOCCIOLA_IMAGES;
     }
 
+    /**
+     * Get the right image of background based on which room
+     * is requested.
+     * 
+     * @return the image
+     */
+    public static Image getRoomBackground(final Rooms room) {
+
+        switch (room) {
+        case ROOM:
+            return ROOM;
+        case ROOM1:
+            return ROOM;
+        default:
+            return ROOM;
+        }
+    }
 //
 //	/**
 //	 * Get the Images for the Boss

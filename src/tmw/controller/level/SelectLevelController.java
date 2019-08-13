@@ -1,7 +1,9 @@
 package tmw.controller.level;
 
+import java.util.Optional;
+
+import javafx.scene.image.Image;
 import tmw.controller.entities.MilkController;
-import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldDispenser;
 
 /**
@@ -30,12 +32,17 @@ public interface SelectLevelController {
      * set the level two view and start the game with the second level.
      */
     void toLevelTwo();
-    
+
     /**
-     * changes gameRoom, this feature is not linked to any level but it's
-     * general.
+     * 
+     * Changes gameRoom, this feature is not linked to any level but it's general.
+     *
+     * 
+     * @param playerController
+     * @param dispenser
+     * @param roomBackground
      */
-    void changeRoom(MilkController playerController, WorldDispenser nextRoom);
+    void changeRoom(MilkController playerController, WorldDispenser dispenser, Image roomBackground);
 
     /**
      * set the boss level view and start the game with the boss and last level.

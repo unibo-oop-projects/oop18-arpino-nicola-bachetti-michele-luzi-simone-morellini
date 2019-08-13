@@ -38,14 +38,15 @@ public class RoomView extends Observable implements GameLevelView {
     private Optional<Parent> hud = Optional.empty();
     private final List<CharacterStates> commandList = new LinkedList<>();
 
-    private Image background = new Image("background" + File.separator + "simple.jpg");
+    private final Image background;
 
     /**
      * Public constructor.
      * 
-     * @param view main view reference
+     * @param view       {@link MainView} main view reference
+     * @param background {@link Image} background image
      */
-    public RoomView(final MainView view) {
+    public RoomView(final MainView view, final Image background) {
         super();
         this.mainView = view;
         this.camera = new ParallelCamera();
@@ -55,6 +56,7 @@ public class RoomView extends Observable implements GameLevelView {
         this.canvas = view.getCanvas();
         this.stack.getChildren().addAll(canvas);
         this.scene.setCamera(camera);
+        this.background = background;
         listenUserInput();
 
         view.getStage().maximizedProperty().addListener(e -> {
@@ -65,11 +67,6 @@ public class RoomView extends Observable implements GameLevelView {
                 notifyObservers(LevelViewEvents.FULLSCREEN);
             }
         });
-    }
-
-    @Override
-    public final void setBackground(final Image img) {
-        this.background = img;
     }
 
     @Override
@@ -134,7 +131,8 @@ public class RoomView extends Observable implements GameLevelView {
 
     @Override
     public final void resetViewStack() {
-        this.canvas.getGraphicsContext2D().clearRect(0, 0, mainView.getActualGameResolution().getWidth(), this.mainView.getActualGameResolution().getHeight());
+        this.canvas.getGraphicsContext2D().clearRect(0, 0, mainView.getActualGameResolution().getWidth(),
+                this.mainView.getActualGameResolution().getHeight());
         this.canvas.getGraphicsContext2D().drawImage(background, 0, 0, this.getMainView().getStage().getWidth(),
                 this.getMainView().getStage().getHeight());
     }

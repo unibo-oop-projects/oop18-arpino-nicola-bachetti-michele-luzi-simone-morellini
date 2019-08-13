@@ -1,10 +1,15 @@
 package tmw.controller.world;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Observable;
+import java.util.Optional;
+import java.util.Random;
 
 import tmw.common.GameStatesList;
 import tmw.controller.entities.MilkController;
 import tmw.controller.level.SelectLevelController;
+import utilities.Rooms;
 
 
 /**
@@ -16,6 +21,8 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
 
     private final WorldController worldController;
     private final SelectLevelController levelController;
+
+    private final List<Rooms> availableRooms = Arrays.asList(Rooms.values());
 
     /**
      * Public constructor.
@@ -39,7 +46,14 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
 
     @Override
     public void loadNextRoom(final MilkController playerController) {
-        this.levelController.changeRoom(playerController, new Room2(worldController));
+
+        final Rooms randomRoom = availableRooms.get(new Random().nextInt(availableRooms.size()));
+        final Optional<WorldDispenser> randomDispenser = utilities.AvailableRooms.getRoom(randomRoom, worldController);
+        if (randomDispenser.isPresent()) {
+
+            this.levelController.changeRoom(playerController, randomDispenser.get(),
+                    utilities.ImageUtility.getRoomBackground(randomRoom));
+        }
     }
 
 }
