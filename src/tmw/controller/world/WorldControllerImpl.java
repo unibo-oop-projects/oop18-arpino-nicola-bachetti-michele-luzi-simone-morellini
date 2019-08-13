@@ -46,7 +46,7 @@ public class WorldControllerImpl implements WorldController {
     private CameraController cameraController;
     private MilkController playerController;
     private Optional<WorldInitializer> initializer = Optional.empty();
-    private CopyOnWriteArrayList<? extends EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
+    private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
@@ -188,7 +188,7 @@ public class WorldControllerImpl implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public final List<? extends EntityController<? extends Enemy>> getEntitiesLoaded() {
+    public final List<EntityController<? extends Enemy>> getEntitiesLoaded() {
         return this.entitiesLoaded;
     }
 
