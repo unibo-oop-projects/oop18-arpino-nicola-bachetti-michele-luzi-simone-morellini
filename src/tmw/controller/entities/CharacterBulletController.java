@@ -3,7 +3,6 @@ package tmw.controller.entities;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
-import tmw.model.GameEntity.GameEntityType;
 import tmw.model.Obstacle;
 import tmw.model.entities.BulletEntityImpl;
 
@@ -11,8 +10,7 @@ public class CharacterBulletController extends BulletController {
 
     public CharacterBulletController(final WorldController worldController, final P2d pos, final V2d vel,
             final int damage) {
-        super(worldController, new BulletEntityImpl(GameEntityType.PLAYER_BULLET, pos, vel,
-                worldController.getView().getGameRes(), damage));
+        super(worldController, new BulletEntityImpl(pos, vel, worldController.getView().getGameRes(), damage));
     }
 
     @Override
