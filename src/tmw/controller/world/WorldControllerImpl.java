@@ -156,10 +156,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
         entitiesLoaded.forEach(e -> {
             e.update(dt);
         });
-
-        bullets.forEach(x -> {
-            x.update(dt);
-        });
     }
 
     /**
@@ -301,5 +297,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
             notifyObservers(GameStatesList.SWITCH_ROOM);
         }
 
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public CopyOnWriteArrayList<BulletController> getBulletLoaded() {
+        return this.bullets;
     }
 }

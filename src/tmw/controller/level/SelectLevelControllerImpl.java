@@ -14,8 +14,9 @@ import tmw.controller.game.GameController;
 import tmw.controller.game.GameControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;
 import tmw.controller.menu.OptionsSettings;
+import tmw.controller.tutorial.TutorialController;
+import tmw.controller.tutorial.TutorialRoom;
 import tmw.controller.world.Room;
-import tmw.controller.world.TutorialRoom;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
 import tmw.controller.world.WorldDispenser;
@@ -72,11 +73,10 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public void toTutorial() {
         Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
                 this.mainController.getView().getDefaultGameResolution().getHeight());
-        WorldController worldController = new WorldControllerImpl(new Tutorial(dim),
+        WorldController worldController = new TutorialController(new Tutorial(dim),
                 new RoomView(mainController.getView()));
         worldController.getGameWorld().addObserver(worldController);
         worldController.getView().addObserver(worldController);
-        // worldController.getPlayer().addObserver(worldController);
         worldController.getGameWorld().addObserver(this.mainController.getAudioController());
         worldController.loadRoom(new TutorialRoom(worldController));
         worldController.init();

@@ -1,5 +1,6 @@
 package tmw.controller.input;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import tmw.common.CharacterStates;
@@ -17,7 +18,7 @@ public class PlayerInputControllerImpl implements PlayerInputController {
     private final RoomView LevelView;
     private int itemPos;
     private V2d vel;
-    private final List<CharacterStates> commandList;
+    private List<CharacterStates> commandList = new ArrayList<CharacterStates>();
 
     /**
      * Public constructor

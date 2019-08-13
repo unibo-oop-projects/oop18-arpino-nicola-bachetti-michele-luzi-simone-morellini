@@ -2,7 +2,6 @@ package tmw.model.item;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
-import tmw.model.entities.MilkEntity;
 
 /**
  * Abstract class to implements the use of the temporary item using a thread to
@@ -32,12 +31,9 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
     /**
      * the use of a {@link TemporaryItem} consists in the activation of its effect
      * and, once its duration is over, cancel that effect.
-     * 
-     * @param milk Model of the character
      */
     @Override
-    public final void useItem(final MilkEntity milk) {
-        this.setMilk(milk);
+    public final void useSpecificItem() {
         activeEffect();
         new Thread() {
             @Override
@@ -51,7 +47,7 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
             }
         }.start();
     }
-    
+
     @Override
     public abstract void activeEffect();
 

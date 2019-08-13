@@ -21,7 +21,7 @@ public class InventoryImpl implements Inventory {
      * The constructor of InventoryImpl which initializes empty slot.
      */
     public InventoryImpl() {
-        this.items = new ArrayList<>();
+        this.items = new ArrayList<>(MAX_SLOT);
         for (int i = 0; i < MAX_SLOT; i++) {
             items.add(Optional.empty());
         }
@@ -32,12 +32,7 @@ public class InventoryImpl implements Inventory {
      */
     @Override
     public boolean isFull() {
-        for (int i = 0; i < MAX_SLOT; i++) {
-            if (!items.get(i).isPresent()) {
-                return false;
-            }
-        }
-        return true;
+        return this.items.stream().filter(e -> !e.isPresent()).count() > 0 ? false : true;
     }
 
     /**
