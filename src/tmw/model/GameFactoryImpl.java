@@ -6,6 +6,8 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.GameEntity.GameEntityType;
 import tmw.model.entities.AbbraccioEntityImpl;
+import tmw.model.entities.BossEntity;
+import tmw.model.entities.BossEntityImpl;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.BulletEntityImpl;
 import tmw.model.entities.Enemy;
@@ -35,30 +37,52 @@ public class GameFactoryImpl implements GameFactory {
         return instance;
     }
 
+    /**
+     * {@inheritDoc}.
+     */
     @Override
-    public final MilkEntity createMilk(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public MilkEntity createMilk(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         return new MilkEntityImpl(pos, vel, fieldSize);
     }
 
+    /**
+     * {@inheritDoc}.
+     */
     @Override
-    public final BulletEntity createEnemyBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public BulletEntity createEnemyBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         return new BulletEntityImpl(pos, vel, fieldSize);
     }
 
+    /**
+     * {@inheritDoc}.
+     */
     @Override
-    public final BulletEntity createCharacterBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize,
+    public BulletEntity createCharacterBullet(final P2d pos, final V2d vel, final Dimension2D fieldSize,
             final int damage) {
-        return new BulletEntityImpl(GameEntityType.PLAYER_BULLET, pos, vel, fieldSize, damage);
+        return new BulletEntityImpl(pos, vel, fieldSize, damage);
     }
 
+    /**
+     * {@inheritDoc}.
+     */
     @Override
-    public final Enemy createAbbraccio(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public Enemy createAbbraccio(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         return new AbbraccioEntityImpl(pos, vel, fieldSize);
     }
 
+    /**
+     * {@inheritDoc}.
+     */
     @Override
-    public final Enemy createStelle(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public Enemy createStelle(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         return new StelleEntityImpl(pos, vel, fieldSize);
     }
-    // DA FINIRE CON IL RESTO DELL'ENUM
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public BossEntity createBoss(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+        return new BossEntityImpl(pos, vel, fieldSize);
+    }
 }
