@@ -1,12 +1,14 @@
 package tmw.controller.input;
 
-import java.util.ArrayList;
 import java.util.List;
-
 import tmw.common.CharacterStates;
 import tmw.common.V2d;
 import tmw.view.level.RoomView;
 
+/**
+ * Class that handle interaction between playerEntity and user.
+ *
+ */
 public class PlayerInputControllerImpl implements PlayerInputController {
 
     private static final int FIRST_SLOT_INDEX = 0;
@@ -14,22 +16,22 @@ public class PlayerInputControllerImpl implements PlayerInputController {
     private static final int THIRD_SLOT_INDEX = 2;
     private static final int FOURTH_SLOT_INDEX = 3;
     private static final int FIFTH_SLOT_INDEX = 4;
-
-    private final RoomView LevelView;
     private int itemPos;
     private V2d vel;
-    private List<CharacterStates> commandList = new ArrayList<CharacterStates>();
+    private final List<CharacterStates> commandList;
 
     /**
-     * Public constructor
+     * Public constructor.
      * 
      * @param view Level view
      */
-    public PlayerInputControllerImpl(RoomView view) {
-        this.LevelView = view;
-        this.commandList = LevelView.getCommandList();
+    public PlayerInputControllerImpl(final RoomView view) {
+        this.commandList = view.getCommandList();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public CharacterStates update() {
         final CharacterStates state = commandList.isEmpty() ? CharacterStates.EMPTY_COMMAND : commandList.get(0);
@@ -81,16 +83,25 @@ public class PlayerInputControllerImpl implements PlayerInputController {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public V2d getVel() {
         return this.vel;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getItemPos() {
         return this.itemPos;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void cleanCommand() {
         if (!this.commandList.isEmpty()) {

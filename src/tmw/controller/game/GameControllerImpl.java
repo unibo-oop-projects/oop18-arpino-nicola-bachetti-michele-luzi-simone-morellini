@@ -3,18 +3,18 @@ package tmw.controller.game;
 import tmw.controller.world.WorldController;
 
 /**
- * 
+ * Class that handle the gameloop.
  *
  */
 public class GameControllerImpl implements GameController, Runnable {
 
     private final WorldController worldController;
-    private Long lastNanoTime;
     private boolean isAlive = true;
     private static final long PERIOD = 20;
+    private static final long NANO_TO_SEC = 1000000000;
 
     /**
-     * Public constructor.
+     * Public constructor GameController(worldController worldController).
      * 
      * @param worldController {@link WorldController} controller to update on each loop
      */
@@ -23,22 +23,31 @@ public class GameControllerImpl implements GameController, Runnable {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void stop() {
         this.isAlive = false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void start() {
         run();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void run() {
-        this.lastNanoTime = Long.valueOf(System.nanoTime());
+        Long lastNanoTime = Long.valueOf(System.nanoTime());
         while (isAlive) {
             final long currentNanoTime = Long.valueOf(System.nanoTime());
-            double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
+            final double elapsedTime = (currentNanoTime - lastNanoTime) / NANO_TO_SEC;
 
             this.worldController.toString();
             worldController.updateEntities(elapsedTime);
@@ -61,6 +70,9 @@ public class GameControllerImpl implements GameController, Runnable {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void waitForNextFrame(final long current) {
         final long dt = System.nanoTime() - current;

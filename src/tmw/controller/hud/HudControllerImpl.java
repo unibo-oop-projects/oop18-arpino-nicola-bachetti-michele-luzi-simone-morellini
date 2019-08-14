@@ -34,15 +34,15 @@ public class HudControllerImpl implements HudController {
     @FXML
     private ProgressBar life;
     @FXML
-    private ImageView item1 = new ImageView();
+    private ImageView item1;
     @FXML
-    private ImageView item2 = new ImageView();
+    private ImageView item2;
     @FXML
-    private ImageView item3 = new ImageView();
+    private ImageView item3;
     @FXML
-    private ImageView item4 = new ImageView();
+    private ImageView item4;
     @FXML
-    private ImageView item5 = new ImageView();
+    private ImageView item5;
     @FXML
     private javafx.scene.control.Label pointsLabel;
     @FXML
@@ -57,6 +57,11 @@ public class HudControllerImpl implements HudController {
         this.hudView = new HudView();
         this.hudView.getLoader().setController(this);
         this.worldController = worldController;
+        this.item1 = new ImageView();
+        this.item2 = new ImageView();
+        this.item3 = new ImageView();
+        this.item4 = new ImageView();
+        this.item5 = new ImageView();
 
     }
 

@@ -40,8 +40,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final MainController mainController;
     private final GenericMenuView levelView;
     private GameController gameController;
-    private WorldControllerImpl worldController;
-    private RoomView roomView;
+    private final WorldControllerImpl worldController;
+    private final RoomView roomView;
 
     private Thread gameLoop;
     @FXML
@@ -185,6 +185,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void initializeWorldProperties() {
 

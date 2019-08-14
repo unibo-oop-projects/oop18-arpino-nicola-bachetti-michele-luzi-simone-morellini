@@ -7,18 +7,24 @@ import tmw.model.audio.AudioTracks;
 import tmw.model.world.WorldEvents;
 
 /**
- * 
+ * Class that manage audio feature in game.
  */
 public class AudioControllerImpl implements AudioController {
 
     private static final AudioMasterImpl AUDIO_MASTER = new AudioMasterImpl();
     private static final double DEFAULT_VALUE = 0.5;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public AudioMasterImpl getAudio() {
         return AUDIO_MASTER;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void muteVolume(final boolean bool) {
         if (bool) {
@@ -29,22 +35,34 @@ public class AudioControllerImpl implements AudioController {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void setVolume(final double value) {
         AUDIO_MASTER.setVoulme(value);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void setBackgroudMusic(final AudioTracks track) {
         AUDIO_MASTER.playBackMusic(track);
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public double getDefaultVolume() {
         return DEFAULT_VALUE;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void update(final Observable o, final Object arg) {
 

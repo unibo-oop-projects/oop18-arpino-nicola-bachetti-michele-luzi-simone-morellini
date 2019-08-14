@@ -4,7 +4,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * Interface that handle the scene.
+ * Interface that handle the stage.
  *
  */
 public interface StageController {
@@ -33,10 +33,16 @@ public interface StageController {
 
     /**
      * Getter for the stage.
+     * 
      * @return stage
      */
     Stage getStage();
-    
+
+    /**
+     * Setter for full screen.
+     * 
+     * @param bool true if needed to set full screen, false otherwise
+     */
     void setFullScreen(boolean bool);
 
 }

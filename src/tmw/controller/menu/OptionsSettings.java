@@ -7,10 +7,10 @@ package tmw.controller.menu;
 public class OptionsSettings {
 
     private double volume;
-    private boolean isMute = false;
-    private boolean isFullScreen = false;
-    private boolean isDisable = false;
-    private String resolution;
+    private boolean isMuted;
+    private boolean isFullScreened;
+    private boolean isDisabled;
+    private final String resolution;
 
     /**
      * Public constructor.
@@ -19,13 +19,14 @@ public class OptionsSettings {
      * @param isMute       true if is mute, false otherwise
      * @param isFullScreen true if is in fullScreen, false otherwise
      * @param isDisable    true if volume slider is disable, false otherwise
+     * @param resolution   screen resolution
      */
     public OptionsSettings(final double volume, final boolean isMute, final boolean isFullScreen,
             final boolean isDisable, final String resolution) {
         this.volume = volume;
-        this.isMute = isMute;
-        this.isFullScreen = isFullScreen;
-        this.isDisable = isDisable;
+        this.isMuted = isMute;
+        this.isFullScreened = isFullScreen;
+        this.isDisabled = isDisable;
         this.resolution = resolution;
 
     }
@@ -45,7 +46,7 @@ public class OptionsSettings {
      * @return true if is mute
      */
     public boolean isMute() {
-        return this.isMute;
+        return this.isMuted;
     }
 
     /**
@@ -54,7 +55,7 @@ public class OptionsSettings {
      * @return true if full screen
      */
     public boolean isFullScreen() {
-        return this.isFullScreen;
+        return this.isFullScreened;
     }
 
     /**
@@ -63,7 +64,7 @@ public class OptionsSettings {
      * @return true if the slider is disabled
      */
     public boolean isDisable() {
-        return this.isDisable;
+        return this.isDisabled;
     }
 
     /**
@@ -81,7 +82,7 @@ public class OptionsSettings {
      * @param value true if mute, false otherwise
      */
     public void setMute(final boolean value) {
-        this.isMute = value;
+        this.isMuted = value;
     }
 
     /**
@@ -90,7 +91,7 @@ public class OptionsSettings {
      * @param value value true if is fullScreen, false otherwise
      */
     public void setFullScreen(final boolean value) {
-        this.isFullScreen = value;
+        this.isFullScreened = value;
     }
 
     /**
@@ -99,7 +100,7 @@ public class OptionsSettings {
      * @param value true if is disable, false otherwise
      */
     public void setDisable(final boolean value) {
-        this.isDisable = value;
+        this.isDisabled = value;
     }
 
     /**

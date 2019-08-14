@@ -5,7 +5,7 @@ import tmw.common.V2d;
 
 /**
  * Interface that handle the interactions between the playerEntity and the
- * keyboard.
+ * user.
  *
  */
 public interface PlayerInputController {

@@ -165,8 +165,8 @@ public class OptionControllerImpl implements OptionController {
         final String[] splittedValues = this.resolution.getValue().split("x");
         final Dimension2D resolution = new Dimension2D(Double.parseDouble(splittedValues[0]),
                 Double.parseDouble(splittedValues[1]));
-//        this.stageController.getStage().setWidth(resolution.getWidth());
-//        this.stageController.getStage().setHeight(resolution.getHeight());
+        this.stageController.getStage().setWidth(resolution.getWidth());
+        this.stageController.getStage().setHeight(resolution.getHeight());
     }
 
 }

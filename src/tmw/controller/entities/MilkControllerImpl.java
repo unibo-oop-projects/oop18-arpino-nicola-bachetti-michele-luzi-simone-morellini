@@ -179,7 +179,7 @@ public class MilkControllerImpl implements MilkController {
      * collectible item.
      */
     private void checkItem() {
-        for (AbstractItemController item : this.worldController.getItemLoaded()) {
+        for (final AbstractItemController item : this.worldController.getItemLoaded()) {
             if (item.getItem().intersect(this.milk)) {
                 if (!this.inventory.isFull()) {
                     this.inventory.addItem(item.getItem());
