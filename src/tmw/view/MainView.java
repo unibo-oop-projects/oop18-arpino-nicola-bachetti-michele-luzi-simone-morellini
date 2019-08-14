@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.BaseGameObject;
 import tmw.model.GameEntity;
 
 /**
@@ -26,6 +27,13 @@ public interface MainView {
     void render(Image objImage, Rectangle2D box);
 
     /**
+     * Renders a baseGameObject.
+     * 
+     * @param obj {@link BaseGameObject} gameObj to render
+     */
+    void render(BaseGameObject obj);
+
+    /**
      * Render an item in the view through its controller.
      * 
      * @param itemController item controller
@@ -33,7 +41,7 @@ public interface MainView {
     void render(AbstractItemController itemController);
 
     /**
-     * Renders an object in the view.
+     * Renders a gameEntity.
      * 
      * @param entity   - the entity to render
      * @param boundary - the boundary of the entity

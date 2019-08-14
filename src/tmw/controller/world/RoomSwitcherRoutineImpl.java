@@ -47,6 +47,7 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
     @Override
     public void loadNextRoom(final MilkController playerController) {
 
+        this.worldController.resetEntities();
         final Rooms randomRoom = availableRooms.get(new Random().nextInt(availableRooms.size()));
         final Optional<WorldDispenser> randomDispenser = utilities.AvailableRooms.getRoom(randomRoom, worldController);
         if (randomDispenser.isPresent()) {
