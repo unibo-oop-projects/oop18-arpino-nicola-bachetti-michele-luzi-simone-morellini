@@ -45,13 +45,4 @@ public interface EntityController<T extends GameEntity> {
      * This method is called when the entity has to be removed from the game.
      */
     void delete();
-
-//    /**
-//     * This method is used to check if the entity handled by the controller
-//     * intersect with other objects in the game.
-//     * 
-//     * @return true if the entity is intersecting with another object, false
-//     *         otherwise
-//     */
-//    boolean checkIntersect();
 }

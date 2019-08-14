@@ -9,6 +9,15 @@ import tmw.controller.world.WorldController;
 import tmw.model.Obstacle;
 import tmw.model.entities.Enemy;
 
+/**
+ * This abstract class is the controller for an enemy and already implements
+ * those which are the same for every enemy controller; the methods left to
+ * implements are the one that determinate the movement direction of the enemy
+ * and those relative to the attack action of the enemy.
+ *
+ * @param <T> - The entity class that this controller can handle. It must
+ *        extends Enemy.
+ */
 public abstract class AbstractEnemyController<T extends Enemy> implements EntityController<T> {
 
     private final WorldController worldController;
@@ -21,13 +30,23 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
     private static final int GOING_UP = 2;
     private static final int GOING_RIGHT = 3;
 
-    public AbstractEnemyController(WorldController worldController, T enemy) {
+    /**
+     * Construct an enemy controller.
+     * 
+     * @param worldController - The WorldController that is used by the controller
+     *                        to communicate with the rest of the game
+     * @param enemy           - The enemy that this controller has to handle
+     */
+    public AbstractEnemyController(final WorldController worldController, final T enemy) {
         this.worldController = worldController;
         this.enemy = enemy;
         this.checker = new IntersectChecker(this.enemy.getCurrentPos(), this.enemy.getDimension());
         this.movementDirection = new V2d(0, 0);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void update(final double dt) {
         if (this.enemy.isAlive()) {
@@ -36,7 +55,7 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
             final P2d newPosition = this.enemy.getCurrentPos()
                     .sum(this.enemy.getCurrentVel().mul(this.enemy.getSpeed()));
 
-            Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
+            final Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
                     : Optional.empty();
 
             this.enemy.update(updatePosition);
@@ -54,6 +73,9 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void draw() {
         final double vx = this.movementDirection.getX();
@@ -86,6 +108,9 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public T getEntity() {
         return this.enemy;
@@ -98,6 +123,9 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
         return worldController;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void delete() {
         this.getWorldController().removeEntityController(this);
@@ -125,10 +153,23 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
         return true;
     }
 
+    /**
+     * This method has to be implemented and it's used to understand if the enemy is ready to attack.
+     * 
+     * @return true if the enemy is ready to perform an attack action, false otherwise
+     */
     protected abstract boolean readyToAttack();
 
+    /**
+     * This method is used to perform the attack action.
+     */
     protected abstract void attack();
 
+    /**
+     * This method is used the movement direction of the entity.
+     * 
+     * @return the new movement direction as a {@link V2d}
+     */
     protected abstract V2d getNewMovementDirection();
 
 }
