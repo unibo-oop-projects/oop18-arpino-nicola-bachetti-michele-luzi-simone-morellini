@@ -65,6 +65,7 @@ public class MilkControllerImpl implements MilkController {
                     : Optional.empty();
 
             this.milk.update(updatePosition);
+            this.checkItem();
         }
 
         if (state.equals(CharacterStates.SHOOT)) {

@@ -27,7 +27,7 @@ public class HudControllerImpl implements HudController {
     private final WorldController worldController;
     private List<Optional<Item>> inventoryList = new ArrayList<>();
     private double lifeValue;
-    private int score = 0;
+    private int score;
     @FXML
     private ProgressBar life;
     @FXML
@@ -65,8 +65,17 @@ public class HudControllerImpl implements HudController {
         hudView = new HudView();
         hudView.getLoader().setController(this);
         this.worldController = worldController;
-        //        fullImageList();
+        // fullImageList();
 
+    }
+
+    /**
+     * 
+     */
+    private void clearImage() {
+        this.imagelist.forEach(e -> {
+            e.setImage(null);
+        });
     }
 
     /**
@@ -74,8 +83,9 @@ public class HudControllerImpl implements HudController {
      */
     @Override
     public void draw() {
-        fillImageList();
+        this.clearImage();
         this.updateHudValue();
+        fillImageList();
         life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
         pointsLabel.setText(Integer.toString(score));
         inventoryList.forEach(e -> {
@@ -91,14 +101,14 @@ public class HudControllerImpl implements HudController {
                 }
                 if (e.get().getName().equals(EquipmentType.CHOCOLATE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getChocolate());
-                    //                    item1.setImage(ImageUtility.getChocolate());
+                    // item1.setImage(ImageUtility.getChocolate());
                 }
                 if (e.get().getName().equals(EquipmentType.COFFEE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getCoffe());
                 }
                 if (e.get().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugarCane());
-                    //                    item1.setImage(null);
+                    // item1.setImage(null);
                 }
                 if (e.get().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
                     imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugar());
@@ -132,6 +142,7 @@ public class HudControllerImpl implements HudController {
      * Fill the list with the imageView.
      */
     private void fillImageList() {
+        this.imagelist.clear();
         this.imagelist.add(item1);
         this.imagelist.add(item2);
         this.imagelist.add(item3);
