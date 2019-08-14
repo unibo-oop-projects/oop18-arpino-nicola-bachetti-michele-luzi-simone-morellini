@@ -15,7 +15,8 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
 
     private static final int DEFAULT_HP_ABBRACCIO = 60;
     private static final double DIMENSION_PROPORTION_ABBRACCIO = 0.04;
-    private static final double STANDARD_SPEED_ABBRACCIO = 2;
+    private static final double STANDARD_SPEED_ABBRACCIO = 1.7;
+    private static final int STANDARD_SIZE = 800;
     private static final int SCORE = 200;
     private static final int CONTACT_DAMAGE = 30;
 
@@ -28,7 +29,8 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
      *                  dimension
      */
     public AbbraccioEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO, STANDARD_SPEED_ABBRACCIO,
+        super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO,
+                ((STANDARD_SPEED_ABBRACCIO * fieldSize.getWidth()) / STANDARD_SIZE),
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO));
     }
@@ -46,7 +48,8 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     }
 
     @Override
-    public void shoot() { }
+    public void shoot() {
+    }
 
     @Override
     public final boolean readyToShoot() {
