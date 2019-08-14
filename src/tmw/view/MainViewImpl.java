@@ -1,5 +1,6 @@
 package tmw.view;
 
+
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
@@ -46,7 +47,6 @@ public class MainViewImpl implements MainView {
         this.canvas = new Canvas(this.defaultGameResolution.getWidth(), this.defaultGameResolution.getHeight());
         this.canvas.widthProperty().bind(mainStage.widthProperty());
         this.canvas.heightProperty().bind(mainStage.heightProperty());
-
         this.gc = canvas.getGraphicsContext2D();
         mainStage.show();
 
@@ -64,6 +64,7 @@ public class MainViewImpl implements MainView {
     @Override
     public void render(final Image objImage, final Rectangle2D box) {
         this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
+        //this.gc.fillRect(box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
     }
 
     @Override

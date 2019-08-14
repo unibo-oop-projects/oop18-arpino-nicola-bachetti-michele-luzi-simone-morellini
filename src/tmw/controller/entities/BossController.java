@@ -6,6 +6,9 @@ import tmw.common.V2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.BossEntity;
 
+/**
+ * This Class represents the controller for the boss of the game.
+ */
 public class BossController extends AbstractEnemyController<BossEntity> {
 
     private static final int TIME_TO_CHANGE_DIRECTION = 100;
@@ -18,7 +21,14 @@ public class BossController extends AbstractEnemyController<BossEntity> {
     private int chargingTime;
     private boolean isCharging;
 
-    public BossController(WorldController worldController, BossEntity enemy) {
+    /**
+     * Construct a new boss controller.
+     * 
+     * @param worldController - The WorldController that is used by the controller
+     *                        to communicate with the rest of the game
+     * @param enemy           - The enemy that this controller has to handle
+     */
+    public BossController(final WorldController worldController, final BossEntity enemy) {
         super(worldController, enemy);
 
         this.velXGenerator = new Random();
@@ -29,8 +39,12 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         this.isCharging = false;
     }
 
+    /**
+     * This class override the method update in {@link AbstractEnemyController}
+     * because it needs to handle the charge phase of the boss.
+     */
     @Override
-    public void update(double dt) {
+    public void update(final double dt) {
         timerForDirection--;
 
         if (this.isCharging) {
@@ -43,6 +57,11 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         super.update(dt);
     }
 
+    /**
+     * Returns the movement direction that the boss has to follow. If the boss is
+     * charging the main character this returns the direction to reach it, otherwise
+     * a random direction is returned.
+     */
     @Override
     protected V2d getNewMovementDirection() {
         if (this.isCharging) {
@@ -60,6 +79,9 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         this.newDirection = new V2d(this.velXGenerator.nextInt(), this.velYGenerator.nextInt());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected boolean readyToAttack() {
         if (this.getEntity().readyToCharge()) {
@@ -70,6 +92,9 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         return this.isCharging || this.getEntity().readyToShoot();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void attack() {
         if (!isCharging) {

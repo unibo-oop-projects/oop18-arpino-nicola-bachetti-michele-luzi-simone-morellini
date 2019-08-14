@@ -1,9 +1,6 @@
 package tmw.controller.world;
 
 import java.util.Observer;
-import java.util.Optional;
-
-import javafx.scene.image.Image;
 import tmw.controller.entities.MilkController;
 
 /**

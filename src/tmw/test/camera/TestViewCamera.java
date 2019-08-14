@@ -1,53 +1,53 @@
-//package tmw.test.camera;
-//
-//
-//import java.util.Optional;
-//
-//import javafx.application.Platform;
-//import javafx.event.EventHandler;
-//import javafx.geometry.Dimension2D;
-//
-//import javafx.scene.Camera;
-//
-//import javafx.scene.ParallelCamera;
-//import javafx.scene.Parent;
-//import javafx.scene.Scene;
-//import javafx.scene.canvas.Canvas;
-//import javafx.scene.canvas.GraphicsContext;
-//
-//import javafx.scene.image.Image;
-//import javafx.scene.input.KeyCode;
-//
-//import javafx.scene.layout.StackPane;
-//import javafx.scene.paint.Color;
-//import javafx.scene.shape.Rectangle;
-//
-//import javafx.stage.Stage;
-//import javafx.stage.WindowEvent;
-//import tmw.common.P2d;
-//import tmw.common.V2d;
-//import tmw.controller.camera.CameraControllerImpl;
-//import tmw.controller.hud.HudControllerImpl;
-//import tmw.controller.world.WorldController;
-//import tmw.controller.world.WorldControllerImpl;
-//import tmw.model.GameFactory;
-//
-//import tmw.model.entities.MilkEntity;
-//import tmw.model.world.GameWorld;
-//import tmw.model.world.LevelOne;
-//import utilities.ImageUtility;
-//
-//
-///**
-// * This class is a simple view in which there is a camera.
-// * It's goal is to check, by starting this view in the game,
-// * if the camera follows an object moving.
-// * 
-// * @author Nicola Arpino
-// * @version 1.1
-// */
-//public class TestViewCamera {
-//
+package tmw.test.camera;
+
+
+import java.util.Optional;
+
+import javafx.application.Platform;
+import javafx.event.EventHandler;
+import javafx.geometry.Dimension2D;
+
+import javafx.scene.Camera;
+
+import javafx.scene.ParallelCamera;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+
+import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
+
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+
+import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
+import tmw.common.P2d;
+import tmw.common.V2d;
+import tmw.controller.camera.CameraControllerImpl;
+import tmw.controller.hud.HudControllerImpl;
+import tmw.controller.world.WorldController;
+import tmw.controller.world.WorldControllerImpl;
+import tmw.model.GameFactory;
+
+import tmw.model.entities.MilkEntity;
+import tmw.model.world.GameWorld;
+import tmw.model.world.LevelOne;
+import utilities.ImageUtility;
+
+
+/**
+ * This class is a simple view in which there is a camera.
+ * It's goal is to check, by starting this view in the game,
+ * if the camera follows an object moving.
+ * 
+ * @author Nicola Arpino
+ * @version 1.1
+ */
+public class TestViewCamera {
+
 //	private final Stage mainStage;
 //	private final Scene scene;
 //	private final Canvas canvas;
@@ -171,4 +171,4 @@
 //		    	this.camera.setLayoutY(((1 - scaleFactor) * 0.5 * mainStage.getHeight()));
 //		    }});
 //	}
-//}
+}

@@ -7,8 +7,8 @@ import tmw.common.P2d;
 /**
  * This Class is the base for every object in the game and contains information
  * about the position of an object and its boundary. This Class cannot be
- * instantiated because it represents only a skeleton for the game's object and it's
- * used to make easier the implementation of the other objects. 
+ * instantiated because it represents only a skeleton for the game's object and
+ * it's used to make easier the implementation of the other objects.
  * 
  */
 public abstract class BaseGameObject implements GameObject {
@@ -49,7 +49,8 @@ public abstract class BaseGameObject implements GameObject {
     public final P2d getCentralPosition() {
         final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
         final P2d lowerRightCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
-        return new P2d((upperLeftCorner.getX() + lowerRightCorner.getX()) / 2, (upperLeftCorner.getY() + lowerRightCorner.getY()) / 2);
+        return new P2d((upperLeftCorner.getX() + lowerRightCorner.getX()) / 2,
+                (upperLeftCorner.getY() + lowerRightCorner.getY()) / 2);
     }
 
     @Override
@@ -63,6 +64,6 @@ public abstract class BaseGameObject implements GameObject {
     }
 
     @Override
-    public abstract void setDimension(final Dimension2D dimension);
+    public abstract void setDimension(Dimension2D dimension);
 
 }

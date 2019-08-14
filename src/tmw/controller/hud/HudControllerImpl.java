@@ -71,6 +71,7 @@ public class HudControllerImpl implements HudController {
         this.life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
         this.pointsLabel.setText(Integer.toString(score));
         this.inventoryList.forEach(e -> {
+
             if (e.isPresent()) {
                 if (e.get().getName().equals(HealingItemType.LACTOSE_FREE_MILK.getName())) {
                     this.setImage(this.inventoryList.indexOf(e), ImageUtility.getLactoseFreeMilk());
@@ -83,12 +84,14 @@ public class HudControllerImpl implements HudController {
                 }
                 if (e.get().getName().equals(EquipmentType.CHOCOLATE.getName())) {
                     this.setImage(this.inventoryList.indexOf(e), ImageUtility.getChocolate());
+
                 }
                 if (e.get().getName().equals(EquipmentType.COFFEE.getName())) {
                     this.setImage(this.inventoryList.indexOf(e), ImageUtility.getCoffe());
                 }
                 if (e.get().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
                     this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSugarCane());
+
                 }
                 if (e.get().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
                     this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSugar());
@@ -121,20 +124,11 @@ public class HudControllerImpl implements HudController {
      */
     private void fillImageList() {
         this.imagelist.clear();
-        this.imagelist.add(this.item1);
-        this.imagelist.add(this.item2);
-        this.imagelist.add(this.item3);
-        this.imagelist.add(this.item4);
-        this.imagelist.add(this.item5);
-    }
-
-    /**
-     * Clear all the imageView.
-     */
-    private void clearImage() {
-        this.imagelist.forEach(e -> {
-            e.setImage(null);
-        });
+        this.imagelist.add(item1);
+        this.imagelist.add(item2);
+        this.imagelist.add(item3);
+        this.imagelist.add(item4);
+        this.imagelist.add(item5);
     }
 
     /**
@@ -146,5 +140,11 @@ public class HudControllerImpl implements HudController {
     private void setImage(final int index, final Image image) {
         this.imagelist.get(index).setImage(image);
 
+    }
+
+    private void clearImage() {
+        this.imagelist.forEach(e -> {
+            e.setImage(null);
+        });
     }
 }
