@@ -2,11 +2,11 @@ package tmw.controller.entities;
 
 import java.util.Optional;
 
+import javafx.geometry.Dimension2D;
 import tmw.common.EntityDirection;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
-import tmw.model.Obstacle;
 import tmw.model.entities.Enemy;
 
 /**
@@ -55,7 +55,7 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
             final P2d newPosition = this.enemy.getCurrentPos()
                     .sum(this.enemy.getCurrentVel().mul(this.enemy.getSpeed()));
 
-            final Optional<P2d> updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition)
+            final Optional<P2d> updatePosition = this.checker.isPositionClear(newPosition, this.worldController) ? Optional.of(newPosition)
                     : Optional.empty();
 
             this.enemy.update(updatePosition);
@@ -100,12 +100,8 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
             }
         }
 
-        try {
-            this.getWorldController().getView().render(this.enemy, EntityDirection.getDirection(dir),
-                    this.enemy.getBoundary());
-        } catch (IllegalArgumentException e) {
-            // AGGIUNGERE LA GESTIONE DELL'ERRORE
-        }
+        this.getWorldController().getView().render(this.enemy, EntityDirection.getDirection(dir),
+                this.enemy.getBoundary());
     }
 
     /**
@@ -132,31 +128,21 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
         this.getWorldController().incrementScore(this.enemy.getScore());
     }
 
-    private boolean isPositionClear(final P2d newPosition) {
-
-        if ((newPosition.getX() + this.getEntity().getBoundary().getWidth()) > this.getWorldController().getGameWorld()
-                .getWorldArea().getWidth()
-                || (newPosition.getY() + this.getEntity().getBoundary().getHeight()) > this.getWorldController()
-                        .getGameWorld().getWorldArea().getHeight()
-                || newPosition.getX() < 0 || newPosition.getY() < 0) {
-            return false;
-        }
-
-        this.checker.setPos(newPosition);
-
-        for (final Obstacle obs : this.getWorldController().getObstacleLoaded()) {
-            if (obs.intersect(this.checker)) {
-                return false;
-            }
-        }
-
-        return true;
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void resizeEntity(final Dimension2D dimension) {
+        this.getEntity().setDimension(dimension);
+        this.checker.setDimension(this.getEntity().getDimension());
     }
 
     /**
-     * This method has to be implemented and it's used to understand if the enemy is ready to attack.
+     * This method has to be implemented and it's used to understand if the enemy is
+     * ready to attack.
      * 
-     * @return true if the enemy is ready to perform an attack action, false otherwise
+     * @return true if the enemy is ready to perform an attack action, false
+     *         otherwise
      */
     protected abstract boolean readyToAttack();
 

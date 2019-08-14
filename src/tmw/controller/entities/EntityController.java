@@ -11,17 +11,6 @@ import tmw.model.GameEntity;
 public interface EntityController<T extends GameEntity> {
 
     /**
-     * This method is called when the window is resized and the entity has to be
-     * resized.
-     * 
-     * @param newDimension - The new dimension of the window that is used to
-     *                     calculate the new dimension for the entity
-     */
-    default void resizeEntity(Dimension2D newDimension) {
-        this.getEntity().setDimension(newDimension);
-    }
-
-    /**
      * This method is called to update the entity controlled by the controller.
      * 
      * @param dt - The time passed from the last update
@@ -45,4 +34,13 @@ public interface EntityController<T extends GameEntity> {
      * This method is called when the entity has to be removed from the game.
      */
     void delete();
+
+    /**
+     * This method is called when the window is resized and the entity has to be
+     * resized.
+     * 
+     * @param newDimension - The new dimension of the window that is used to
+     *                     calculate the new dimension for the entity
+     */
+    void resizeEntity(Dimension2D newDimension);
 }

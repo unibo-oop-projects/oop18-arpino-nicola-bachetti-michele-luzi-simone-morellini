@@ -1,6 +1,8 @@
 package tmw.controller.entities;
 
 import java.util.Optional;
+
+import javafx.geometry.Dimension2D;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.common.P2d;
@@ -8,20 +10,34 @@ import tmw.common.V2d;
 import tmw.controller.input.PlayerInputController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.world.WorldController;
-import tmw.model.GameObject;
-import tmw.model.Obstacle;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
 
+/**
+ * This class represents a controller for the main character.
+ */
 public class MilkControllerImpl implements MilkController {
 
     private final WorldController worldController;
     private final MilkEntity milk;
     private final Inventory inventory;
     private final PlayerInputController input;
-    private final GameObject checker;
+    private final IntersectChecker checker;
 
+    /**
+     * Construct a new controller for the main character.
+     * 
+     * @param worldController - The WorldController that is used by the controller
+     *                        to communicate with the rest of the game
+     * @param pos             - the initial position of the main character as a
+     *                        {@link P2d}
+     * @param input           - the input class that is used to read the input of
+     *                        the user to update the information pf the main
+     *                        controller
+     * @param inventory       - the inventory class that handle the storing and
+     *                        using of the items
+     */
     public MilkControllerImpl(final WorldController worldController, final P2d pos, final PlayerInputController input,
             final Inventory inventory) {
         this.milk = new MilkEntityImpl(pos, new V2d(0, 0), worldController.getView().getGameRes());
@@ -31,9 +47,12 @@ public class MilkControllerImpl implements MilkController {
         this.checker = new IntersectChecker(pos, milk.getDimension());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void update(final double dt) {
-        CharacterStates state = this.input.update();
+        final CharacterStates state = this.input.update();
 
         Optional<P2d> updatePosition = Optional.empty();
 
@@ -42,7 +61,8 @@ public class MilkControllerImpl implements MilkController {
             final P2d newPosition = this.milk.getCurrentPos()
                     .sum(this.milk.getCurrentVel().getNormalized().mul(this.milk.getSpeed()));
 
-            updatePosition = this.isPositionClear(newPosition) ? Optional.of(newPosition) : Optional.empty();
+            updatePosition = this.checker.isPositionClear(newPosition, this.worldController) ? Optional.of(newPosition)
+                    : Optional.empty();
 
             this.milk.update(updatePosition);
         }
@@ -61,6 +81,9 @@ public class MilkControllerImpl implements MilkController {
         this.milk.update(updatePosition);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void draw() {
         final double vx = this.milk.getCurrentVel().getX();
@@ -85,64 +108,69 @@ public class MilkControllerImpl implements MilkController {
             }
         }
 
-        try {
-            this.worldController.getView().render(this.milk, EntityDirection.getDirection(dir),
-                    this.milk.getBoundary());
-        } catch (IllegalArgumentException e) {
-            // AGGIUNGERE LA GESTIONE DELL'ERRORE
-        }
+        this.worldController.getView().render(this.milk, EntityDirection.getDirection(dir), this.milk.getBoundary());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public MilkEntity getEntity() {
         return this.milk;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void delete() {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void resizeEntity(final Dimension2D dimension) {
+        this.getEntity().setDimension(dimension);
+        this.checker.setDimension(this.getEntity().getDimension());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Inventory getInventory() {
         return this.inventory;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getHp() {
         return this.milk.getCurrentHealth();
     }
 
+    /**
+     * Private method used to understand if the main character is ready to shoot.
+     * 
+     * @return true if the entity is ready to shoot, false otherwise
+     */
     private boolean readyToShoot() {
         return this.milk.readyToShoot();
     }
 
+    /**
+     * This method perform the shoot action of the entity.
+     * 
+     * @param shootDirection - the direction that the bullet shot has to follow as a
+     *                       {@link V2d}
+     */
     private void shoot(final V2d shootDirection) {
         this.milk.shoot();
         this.worldController.addBullet(new CharacterBulletController(this.worldController,
                 this.milk.getCentralPosition(), shootDirection, this.milk.getDamage()));
-    }
-
-    private boolean isPositionClear(final P2d newPosition) {
-
-        if ((newPosition.getX() + this.milk.getBoundary().getWidth()) > this.worldController.getGameWorld()
-                .getWorldArea().getWidth()
-                || (newPosition.getY() + this.milk.getBoundary().getHeight()) > this.worldController.getGameWorld()
-                        .getWorldArea().getHeight()
-                || newPosition.getX() < 0 || newPosition.getY() < 0) {
-            return false;
-        }
-
-        this.checker.setPos(newPosition);
-
-        for (final Obstacle obs : this.worldController.getObstacleLoaded()) {
-            if (obs.intersect(this.checker)) {
-                return false;
-            }
-        }
-
-        return true;
-
     }
 
     /**
@@ -158,6 +186,9 @@ public class MilkControllerImpl implements MilkController {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getMaxHp() {
         return this.milk.getMaxHp();
