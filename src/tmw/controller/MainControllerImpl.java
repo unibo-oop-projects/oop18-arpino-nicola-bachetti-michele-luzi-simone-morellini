@@ -1,5 +1,6 @@
 package tmw.controller;
 
+import javafx.stage.Screen;
 import tmw.controller.audio.AudioController;
 import tmw.controller.audio.AudioControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;
@@ -17,6 +18,8 @@ public class MainControllerImpl implements MainController {
     private final StageController stageController;
     private final MenuControllerImpl menu;
     private OptionsSettings optionsSettings;
+    private String gameRes = String.valueOf(
+            (int) Screen.getPrimary().getBounds().getWidth() + "x" + (int) Screen.getPrimary().getBounds().getHeight());
 
     /**
      * Public constructor.
@@ -28,7 +31,7 @@ public class MainControllerImpl implements MainController {
         this.audioController = new AudioControllerImpl();
         this.stageController = new StageControllerImpl(this.mainView.getStage());
         this.menu = new MenuControllerImpl(this.stageController, this);
-        this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false);
+        this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false,gameRes);
     }
 
     @Override

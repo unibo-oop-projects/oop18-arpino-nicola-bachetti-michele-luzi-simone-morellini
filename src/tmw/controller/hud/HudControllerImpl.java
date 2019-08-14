@@ -7,6 +7,7 @@ import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import tmw.controller.world.WorldController;
 import tmw.model.item.Item;
@@ -29,6 +30,7 @@ public class HudControllerImpl implements HudController {
     private List<Optional<Item>> inventoryList = new ArrayList<>();
     private double lifeValue;
     private int score = MIN_SCORE;
+    private final List<ImageView> imagelist = new ArrayList<ImageView>();
     @FXML
     private ProgressBar life;
     @FXML
@@ -45,7 +47,6 @@ public class HudControllerImpl implements HudController {
     private javafx.scene.control.Label pointsLabel;
     @FXML
     private javafx.scene.control.Label dialogLabel;
-    private final List<ImageView> imagelist = new ArrayList<ImageView>();
 
     /**
      * Public constructor.
@@ -53,8 +54,8 @@ public class HudControllerImpl implements HudController {
      * @param worldController world controller
      */
     public HudControllerImpl(final WorldController worldController) {
-        hudView = new HudView();
-        hudView.getLoader().setController(this);
+        this.hudView = new HudView();
+        this.hudView.getLoader().setController(this);
         this.worldController = worldController;
 
     }
@@ -65,32 +66,32 @@ public class HudControllerImpl implements HudController {
     @Override
     public void draw() {
         this.updateHudValue();
-        fillImageList();
-        clearImage();
-        life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
-        pointsLabel.setText(Integer.toString(score));
-        inventoryList.forEach(e -> {
+        this.fillImageList();
+        this.clearImage();
+        this.life.setProgress(lifeValue >= 0 ? lifeValue / this.worldController.getPlayer().getMaxHp() : 0);
+        this.pointsLabel.setText(Integer.toString(score));
+        this.inventoryList.forEach(e -> {
             if (e.isPresent()) {
                 if (e.get().getName().equals(HealingItemType.LACTOSE_FREE_MILK.getName())) {
-                    imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getLactoseFreeMilk());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getLactoseFreeMilk());
                 }
                 if (e.get().getName().equals(HealingItemType.SKIMMED_MILK.getName())) {
-                    imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSkimmedMilk());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSkimmedMilk());
                 }
                 if (e.get().getName().equals(HealingItemType.WHOLE_MILK.getName())) {
-                    imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getWholeMilk());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getWholeMilk());
                 }
                 if (e.get().getName().equals(EquipmentType.CHOCOLATE.getName())) {
-                    imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getChocolate());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getChocolate());
                 }
                 if (e.get().getName().equals(EquipmentType.COFFEE.getName())) {
-                    imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getCoffe());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getCoffe());
                 }
                 if (e.get().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
-                    imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugarCane());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSugarCane());
                 }
                 if (e.get().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
-                    imagelist.get(inventoryList.indexOf(e)).setImage(ImageUtility.getSugar());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSugar());
                 }
             }
         });
@@ -120,11 +121,11 @@ public class HudControllerImpl implements HudController {
      */
     private void fillImageList() {
         this.imagelist.clear();
-        this.imagelist.add(item1);
-        this.imagelist.add(item2);
-        this.imagelist.add(item3);
-        this.imagelist.add(item4);
-        this.imagelist.add(item5);
+        this.imagelist.add(this.item1);
+        this.imagelist.add(this.item2);
+        this.imagelist.add(this.item3);
+        this.imagelist.add(this.item4);
+        this.imagelist.add(this.item5);
     }
 
     /**
@@ -136,4 +137,14 @@ public class HudControllerImpl implements HudController {
         });
     }
 
+    /**
+     * Set the image in the imageList.
+     * 
+     * @param index list index
+     * @param image item image
+     */
+    private void setImage(final int index, final Image image) {
+        this.imagelist.get(index).setImage(image);
+
+    }
 }

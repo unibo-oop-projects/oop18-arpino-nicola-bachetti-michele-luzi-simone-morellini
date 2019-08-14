@@ -10,6 +10,7 @@ public class OptionsSettings {
     private boolean isMute = false;
     private boolean isFullScreen = false;
     private boolean isDisable = false;
+    private String resolution;
 
     /**
      * Public constructor.
@@ -20,11 +21,12 @@ public class OptionsSettings {
      * @param isDisable    true if volume slider is disable, false otherwise
      */
     public OptionsSettings(final double volume, final boolean isMute, final boolean isFullScreen,
-            final boolean isDisable) {
+            final boolean isDisable, final String resolution) {
         this.volume = volume;
         this.isMute = isMute;
         this.isFullScreen = isFullScreen;
         this.isDisable = isDisable;
+        this.resolution = resolution;
 
     }
 
@@ -98,5 +100,14 @@ public class OptionsSettings {
      */
     public void setDisable(final boolean value) {
         this.isDisable = value;
+    }
+
+    /**
+     * Getter for the resolution.
+     * 
+     * @return resolution in the format "width + x + height"
+     */
+    public String getResolution() {
+        return this.resolution;
     }
 }
