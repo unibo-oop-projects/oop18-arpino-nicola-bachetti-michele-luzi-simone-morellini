@@ -30,10 +30,10 @@ public class EnemyBulletController extends BulletController {
 
         if (this.getWorldController().getPlayer().getEntity().intersect(this.getEntity())) {
             this.getWorldController().getPlayer().getEntity().takeDamage(this.getEntity().getDamage());
-            return false;
+            return true;
         }
 
-        return true;
+        return false;
     }
 
 }
