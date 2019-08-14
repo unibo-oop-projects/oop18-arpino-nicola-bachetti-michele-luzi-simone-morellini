@@ -4,15 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
+import tmw.controller.item.ItemControllerImpl;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
+import tmw.model.item.Item;
+import tmw.model.item.equipment.EquipmentImpl;
+import tmw.model.item.equipment.EquipmentType;
 import tmw.model.world.GameWorld;
 
 /**
@@ -27,6 +32,7 @@ public class Room1 implements WorldDispenser {
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
+    private final Dimension2D gameRes;
 
     /**
      * Public constructor.
@@ -35,12 +41,17 @@ public class Room1 implements WorldDispenser {
      */
     public Room1(final WorldController worldController) {
         this.worldController = worldController;
+
+        this.gameRes = worldController.getView().getGameRes();
     }
 
     private void createEntities() {
 
         this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(2, 200), new V2d(0, 0), worldController.getView().getGameRes())));
+
+        this.items.add(new ItemControllerImpl<Item>(
+                new EquipmentImpl(EquipmentType.CHOCOLATE, new P2d(290, 100), this.gameRes), worldController));
     }
 
     @Override

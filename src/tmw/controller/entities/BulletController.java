@@ -5,7 +5,6 @@ import java.util.Optional;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.BulletEntity;
-import tmw.model.GameEntity;
 
 public abstract class BulletController implements EntityController<BulletEntity> {
 

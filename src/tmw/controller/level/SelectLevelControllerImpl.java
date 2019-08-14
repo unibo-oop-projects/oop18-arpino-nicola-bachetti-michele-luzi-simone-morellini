@@ -23,12 +23,16 @@ import tmw.controller.world.WorldControllerImpl;
 import tmw.controller.world.WorldDispenser;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.LevelOne;
-import tmw.model.world.Tutorial;
 import tmw.view.level.RoomView;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.SelectLevelView;
 import utilities.Rooms;
 
+/**
+ * 
+ * @author Nico
+ *
+ */
 public class SelectLevelControllerImpl implements SelectLevelController {
 
     private final StageController stageController;
@@ -37,7 +41,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private GameController gameController;
     private WorldControllerImpl worldController;
     private RoomView roomView;
-    
+
     private Thread gameLoop;
     @FXML
     private Button tutorialButton;
@@ -60,13 +64,15 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         this.stageController = stage;
         this.mainController = controller;
         this.roomView = new RoomView(this.mainController.getView());
-        Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
+
+        final Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth(),
                 this.mainController.getView().getDefaultGameResolution().getHeight());
+
         this.worldController = new WorldControllerImpl(new LevelOne(dim), roomView);
         levelView = new SelectLevelView();
         levelView.getLoader().setController(this);
         levelView.init();
-        
+
     }
 
     @Override
@@ -82,15 +88,11 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     @Override
     public void toTutorial() {
-        Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
-                this.mainController.getView().getDefaultGameResolution().getHeight());
-        WorldControllerImpl worldController = new WorldControllerImpl(new Tutorial(dim), roomView);
-        worldController.getGameWorld().addObserver(worldController);
-        worldController.getView().addObserver(worldController);
-        // worldController.getPlayer().addObserver(worldController);
-        worldController.getGameWorld().addObserver(this.mainController.getAudioController());
+
+        this.initializeWorldProperties();
+
+        this.roomView.setBackground(utilities.ImageUtility.getRoomBackground(Rooms.ROOM));
         worldController.loadRoom(new TutorialRoom(worldController));
-        worldController.init();
         worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
         this.stageController.setScene(worldController.getScene());
@@ -102,19 +104,14 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     @Override
     public void toLevelOne() {
-        Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth(),
-                this.mainController.getView().getDefaultGameResolution().getHeight());
-//        WorldControllerImpl worldController = new WorldControllerImpl(new LevelOne(dim), roomView);
+
+        this.initializeWorldProperties();
+
         this.roomView.setBackground(utilities.ImageUtility.getRoomBackground(Rooms.ROOM));
-        worldController.getGameWorld().addObserver(worldController);
-        worldController.getView().addObserver(worldController);
-        worldController.getGameWorld().addObserver(this.mainController.getAudioController());
         worldController.loadRoom(new Room(worldController));
-        worldController.init();
         worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
-        worldController.initializeRoomSwitcher();
-        worldController.addObserver(new RoomSwitcherRoutineImpl(worldController, this));
+
         this.stageController.setScene(worldController.getScene());
         this.gameController = new GameControllerImpl(worldController);
 
@@ -129,21 +126,12 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         this.gameController.stop();
 
-        Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth() * 2,
-                this.mainController.getView().getDefaultGameResolution().getHeight());
-
         Platform.runLater(new Runnable() {
 
             @Override
             public void run() {
-                //WorldControllerImpl worldController = new WorldControllerImpl(new LevelOne(dim), roomView);
-
                 roomView.setBackground(utilities.ImageUtility.getRoomBackground(Rooms.ROOM));
-//                worldController.getGameWorld().addObserver(worldController);
-//                worldController.getView().addObserver(worldController);
-//                worldController.getGameWorld().addObserver(mainController.getAudioController());
                 worldController.loadRoom(dispenser);
-                worldController.init();
                 worldController.createPlayer(Optional.ofNullable(playerController));
                 playerController.getEntity().setPos(new P2d(300, 300));
                 worldController.getHud().updateHudValue();
@@ -182,6 +170,17 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         if (settings.isMute()) {
             audio.muteVolume(true);
         }
+    }
+
+    @Override
+    public void initializeWorldProperties() {
+
+        worldController.init();
+        worldController.getGameWorld().addObserver(worldController);
+        worldController.getView().addObserver(worldController);
+        worldController.getGameWorld().addObserver(this.mainController.getAudioController());
+        worldController.initializeRoomSwitcher();
+        worldController.addObserver(new RoomSwitcherRoutineImpl(worldController, this));
     }
 
 }

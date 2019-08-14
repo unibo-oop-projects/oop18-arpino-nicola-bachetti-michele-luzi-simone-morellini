@@ -67,13 +67,11 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public final void init() {
 
-        if (this.initializer.isPresent()) {
-            this.initializer.get().execute(getGameWorld());
-            this.hudController = new HudControllerImpl(this);
-            this.levelView.setHud(this.hudController.getHud());
-            this.cameraController = new CameraControllerImpl(levelView.getCamera(), this.levelView.getHud(),
-                    this.levelView.getGameRes());
-        }
+        this.hudController = new HudControllerImpl(this);
+        this.levelView.setHud(this.hudController.getHud());
+        this.cameraController = new CameraControllerImpl(levelView.getCamera(), this.levelView.getHud(),
+                this.levelView.getGameRes());
+
     }
 
     /**
@@ -129,14 +127,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
         if (!playerController.isPresent()) {
             this.playerController = new MilkControllerImpl(this, new P2d(100, 100),
                     new PlayerInputControllerImpl(getView()), new InventoryImpl());
-            this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
-            this.cameraController.associtateToEntity(this.playerController.getEntity());
         } else {
 
             this.playerController = playerController.get();
-            this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
-            this.cameraController.associtateToEntity(this.playerController.getEntity());
         }
+
+        this.world.insertPlayer((MilkEntity) this.playerController.getEntity());
+        this.cameraController.associtateToEntity(this.playerController.getEntity());
     }
 
     /**
@@ -149,6 +146,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         this.entitiesLoaded = room.getEntities();
         this.items = room.getItems();
         this.triggers = room.getTriggers();
+        this.initializer.get().execute(getGameWorld());
     }
 
     /**
@@ -298,13 +296,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
      */
     @Override
     public void initializeRoomSwitcher() {
-        RoomSwitcherPolicy switcher = () -> {
+        RoomSwitcherPolicy sw = ()->{
             if (this.entitiesLoaded.isEmpty()) {
                 setChanged();
                 notifyObservers(GameStatesList.SWITCH_ROOM);
             }
         };
-
-        this.switcher = switcher;
+        
+        this.switcher = sw;
     }
 }

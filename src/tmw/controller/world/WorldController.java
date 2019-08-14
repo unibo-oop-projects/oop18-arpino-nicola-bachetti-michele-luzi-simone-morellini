@@ -45,6 +45,7 @@ public interface WorldController extends Observer {
 
     /**
      * Initializes a switcher. Allows to define when load another room.
+     *
      */
     void initializeRoomSwitcher();
 

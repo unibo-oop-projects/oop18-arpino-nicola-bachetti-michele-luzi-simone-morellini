@@ -15,7 +15,10 @@ import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.Enemy;
+import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.Item;
+import tmw.model.item.equipment.EquipmentImpl;
+import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.world.GameWorld;
 
@@ -55,6 +58,10 @@ public class Room implements WorldDispenser {
 
         this.entities.add(new EnemyController(this.worldController,
                 new AbbraccioEntityImpl(new P2d(550, 500), new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(worldController, new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
+        
+        this.items.add(new ItemControllerImpl<Item>(
+                new EquipmentImpl(EquipmentType.CHOCOLATE, new P2d(400, 450), this.gameRes), worldController));
     }
 
     @Override

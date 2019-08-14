@@ -11,7 +11,6 @@ import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
-import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.item.Item;
