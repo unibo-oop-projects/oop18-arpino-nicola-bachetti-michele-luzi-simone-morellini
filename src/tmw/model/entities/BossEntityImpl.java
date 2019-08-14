@@ -18,6 +18,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     private static final int TIME_TO_SHOOT = 60;
     private static final int TIME_TO_CHARGE = 800;
     private static final double DIMENSION_PROPORTION_BOSS = 0.08;
+    private static final int STANDARD_SIZE = 800;
     private static final int DEFAULT_RELOAD_TIME = 2;
     private static final double STANDARD_SPEED_BOSS = 2;
     private static final int SCORE = 1000;
@@ -37,7 +38,8 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      *                  boss
      */
     public BossEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS, new Dimension2D(
+        super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS, 
+                STANDARD_SPEED_BOSS * fieldSize.getWidth() / STANDARD_SIZE, new Dimension2D(
                 fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
 
         this.timeToShoot = TIME_TO_SHOOT;

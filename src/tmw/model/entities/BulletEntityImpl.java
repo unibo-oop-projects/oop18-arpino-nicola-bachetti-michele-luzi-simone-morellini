@@ -14,6 +14,7 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 
     private static final int DEFAULT_LIFE_BULLET = 1;
     private static final double DIMENSION_PROPORTIONS_BULLET = 0.03;
+    private static final int STANDARD_SIZE = 800;
     private static final int DEFAULT_DAMAGE = 20;
     private static final double STANDARD_SPEED_BULLET = 5;
 
@@ -36,7 +37,7 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
         super(type,
                 new P2d(pos.getX() - ((fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET) / 2),
                         pos.getY() - ((fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET) / 2)),
-                vel, DEFAULT_LIFE_BULLET, STANDARD_SPEED_BULLET,
+                vel, DEFAULT_LIFE_BULLET, STANDARD_SPEED_BULLET * fieldSize.getWidth() / STANDARD_SIZE,
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET,
                         fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET));
         this.damage = damage;
