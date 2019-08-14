@@ -31,6 +31,7 @@ public class SugarCanePowerUp extends AbstractPowerUp {
     public void activeEffect() {
         this.getMilk()
                 .setSpeed((this.getMilk().getDefaultSpeed() * PowerUpType.SUGAR_CANE.getMultiplier()));
+
     }
 
     /**

@@ -15,17 +15,16 @@ import tmw.model.AbstractGameEntity;
 public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 
     private static final int DEFAULT_HP_BOSS = 200;
-    private static final int TIME_TO_SHOOT = 60;
+    private static final int TIME_TO_SHOOT = 200;
     private static final int TIME_TO_CHARGE = 800;
     private static final double DIMENSION_PROPORTION_BOSS = 0.08;
-    private static final int DEFAULT_RELOAD_TIME = 2;
+    private static final int STANDARD_SIZE = 800;
     private static final double STANDARD_SPEED_BOSS = 2;
     private static final int SCORE = 1000;
     private static final int CONTACT_DAMAGE = 50;
 
     private int timeToShoot;
     private int timeTocharge;
-    private int reloadTime;
     private boolean isCharging;
 
     /**
@@ -37,12 +36,13 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      *                  boss
      */
     public BossEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS, STANDARD_SPEED_BOSS, new Dimension2D(
-                fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS, fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
+        super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS,
+                STANDARD_SPEED_BOSS * fieldSize.getWidth() / STANDARD_SIZE,
+                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS,
+                        fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
 
         this.timeToShoot = TIME_TO_SHOOT;
         this.timeTocharge = TIME_TO_CHARGE;
-        this.reloadTime = DEFAULT_RELOAD_TIME;
         this.isCharging = false;
     }
 
@@ -54,7 +54,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
         if (newPosition.isPresent()) {
             this.setPos(newPosition.get());
         }
-        this.timeToShoot -= this.reloadTime;
+        this.timeToShoot--;
 
         if (!this.isCharging) {
             this.timeTocharge--;
@@ -133,14 +133,14 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * Set the speed for the charge of the boss.
      */
     private void setChargeSpeed() {
-        this.setSpeed(STANDARD_SPEED_BOSS * 2);
+        this.setSpeed((STANDARD_SPEED_BOSS * this.getDimension().getWidth() / STANDARD_SIZE) * 2);
     }
 
     /**
      * Set the speed to the normal value for the boss.
      */
     private void setNormalSpeed() {
-        this.setSpeed(STANDARD_SPEED_BOSS);
+        this.setSpeed(STANDARD_SPEED_BOSS * this.getDimension().getWidth() / STANDARD_SIZE);
     }
 
 }

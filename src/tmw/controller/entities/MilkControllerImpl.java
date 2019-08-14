@@ -33,7 +33,7 @@ public class MilkControllerImpl implements MilkController {
      * @param pos             - the initial position of the main character as a
      *                        {@link P2d}
      * @param input           - the input class that is used to read the input of
-     *                        the user to update the information pf the main
+     *                        the user to update the information of the main
      *                        controller
      * @param inventory       - the inventory class that handle the storing and
      *                        using of the items
@@ -52,34 +52,40 @@ public class MilkControllerImpl implements MilkController {
      */
     @Override
     public void update(final double dt) {
-        final CharacterStates state = this.input.update();
+        if (!this.getEntity().isThisTheEnd()) {
+            final CharacterStates state = this.input.update();
 
-        Optional<P2d> updatePosition = Optional.empty();
+            Optional<P2d> updatePosition = Optional.empty();
 
-        if (state.equals(CharacterStates.MOVE)) {
-            this.getEntity().setVel(this.input.getVel());
-            final P2d newPosition = this.milk.getCurrentPos()
-                    .sum(this.milk.getCurrentVel().getNormalized().mul(this.milk.getSpeed()));
+            if (state.equals(CharacterStates.MOVE)) {
+                this.getEntity().setVel(this.input.getVel());
+                final P2d newPosition = this.milk.getCurrentPos()
+                        .sum(this.milk.getCurrentVel().getNormalized().mul(this.milk.getSpeed()));
 
-            updatePosition = this.checker.isPositionClear(newPosition, this.worldController) ? Optional.of(newPosition)
-                    : Optional.empty();
+                updatePosition = this.checker.isPositionClear(newPosition, this.worldController)
+                        ? Optional.of(newPosition)
+                        : Optional.empty();
 
-            this.milk.update(updatePosition);
-            this.checkItem();
-        }
+                this.milk.update(updatePosition);
+                
+                this.checkItem();
 
-        if (state.equals(CharacterStates.SHOOT)) {
-            if (this.readyToShoot()) {
-                this.shoot(this.input.getVel());
+                if (state.equals(CharacterStates.SHOOT)) {
+                    if (this.readyToShoot()) {
+                        this.shoot(this.input.getVel());
+                    }
+                }
+
+                if (state.equals(CharacterStates.INVENTORY)) {
+                    this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
+                    this.inventory.removeItem(input.getItemPos());
+                }
+
+                this.milk.update(updatePosition);
+            } else {
+                this.delete();
             }
         }
-
-        if (state.equals(CharacterStates.INVENTORY)) {
-            this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
-            this.inventory.removeItem(input.getItemPos());
-        }
-
-        this.milk.update(updatePosition);
     }
 
     /**
@@ -125,7 +131,6 @@ public class MilkControllerImpl implements MilkController {
      */
     @Override
     public void delete() {
-
     }
 
     /**

@@ -15,6 +15,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     private static final int DEFAULT_HP_MILK = 100;
     private static final int TIME_TO_SHOOT = 10;
     private static final double DIMENSION_PROPORTION_MILK = 0.04;
+    private static final int STANDARD_SIZE = 800;
     private static final int DEFAULT_RELOAD_TIME = 2;
     private static final int DEFAULT_DAMAGE = 20;
     private static final double STANDARD_SPEED_MILK = 5;
@@ -34,8 +35,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
      *                  dimension
      */
     public MilkEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK, STANDARD_SPEED_MILK, new Dimension2D(
-                fieldSize.getWidth() * DIMENSION_PROPORTION_MILK, fieldSize.getWidth() * DIMENSION_PROPORTION_MILK));
+        super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK, 
+                STANDARD_SPEED_MILK * fieldSize.getWidth() / STANDARD_SIZE,
+                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK,
+                        fieldSize.getWidth() * DIMENSION_PROPORTION_MILK));
 
         this.timeToShoot = TIME_TO_SHOOT;
         this.reloadTime = DEFAULT_RELOAD_TIME;
