@@ -43,6 +43,13 @@ public interface GameLevelView {
      * @param hud {@link Parent} hud to set
      */
     void setHud(Parent hud);
+    
+    /**
+     * Set background image.
+     * 
+     * @param img {@link Image} image to set
+     */
+    void setBackground(Image img);
 
     /**
      * Getter for this level scene.

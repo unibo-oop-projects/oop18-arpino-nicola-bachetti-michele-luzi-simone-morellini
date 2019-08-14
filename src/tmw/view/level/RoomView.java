@@ -1,6 +1,5 @@
 package tmw.view.level;
 
-import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Observable;
@@ -38,15 +37,14 @@ public class RoomView extends Observable implements GameLevelView {
     private Optional<Parent> hud = Optional.empty();
     private final List<CharacterStates> commandList = new LinkedList<>();
 
-    private final Image background;
+    private Image background;
 
     /**
      * Public constructor.
      * 
-     * @param view       {@link MainView} main view reference
-     * @param background {@link Image} background image
+     * @param view {@link MainView} main view reference
      */
-    public RoomView(final MainView view, final Image background) {
+    public RoomView(final MainView view) {
         super();
         this.mainView = view;
         this.camera = new ParallelCamera();
@@ -56,7 +54,6 @@ public class RoomView extends Observable implements GameLevelView {
         this.canvas = view.getCanvas();
         this.stack.getChildren().addAll(canvas);
         this.scene.setCamera(camera);
-        this.background = background;
         listenUserInput();
 
         view.getStage().maximizedProperty().addListener(e -> {
@@ -142,6 +139,7 @@ public class RoomView extends Observable implements GameLevelView {
      */
     private void listenUserInput() {
         this.scene.setOnKeyPressed(e -> {
+            System.out.println("asd");
             switch (e.getCode()) {
             case LEFT:
                 this.commandList.add(CharacterStates.SHOOT_LEFT);
@@ -194,5 +192,10 @@ public class RoomView extends Observable implements GameLevelView {
                 break;
             }
         });
+    }
+
+    @Override
+    public void setBackground(Image img) {
+        this.background = img;
     }
 }

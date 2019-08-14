@@ -40,6 +40,7 @@ public class GameControllerImpl implements GameController, Runnable {
             final long currentNanoTime = Long.valueOf(System.nanoTime());
             double elapsedTime = (currentNanoTime - lastNanoTime) / 1000000000.0;
 
+            this.worldController.toString();
             worldController.updateEntities(elapsedTime);
 
             worldController.renderEntites();
@@ -55,7 +56,7 @@ public class GameControllerImpl implements GameController, Runnable {
                 e.printStackTrace();
             }
 
-            // System.out.printf("FPS: %f\n", 1/elapsedTime);
+            //System.out.printf("FPS: %f\n", 1/elapsedTime);
         }
 
     }

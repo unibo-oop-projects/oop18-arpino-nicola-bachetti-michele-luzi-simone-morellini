@@ -1,17 +1,17 @@
-//package tmw.test.entities;
-//
-//import static org.junit.Assert.assertTrue;
-//
-//import org.junit.Test;
-//
-//import javafx.geometry.Dimension2D;
-//import tmw.common.P2d;
-//import tmw.common.V2d;
-//import tmw.model.entities.MilkEntity;
-//import tmw.model.entities.MilkEntityImpl;
-//
-//public class TestEntities {
-//	
+package tmw.test.entities;
+
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
+import tmw.common.V2d;
+import tmw.model.entities.MilkEntity;
+import tmw.model.entities.MilkEntityImpl;
+
+public class TestEntities {
+	
 //	private static final Dimension2D FIELD_DIMENSION = new Dimension2D(1000, 1000);
 //	private static final P2d POS = new P2d(250, 0);
 //	private static final V2d VEL  = new V2d(0, -1);
@@ -42,4 +42,4 @@
 //		
 //	}
 //	
-//}
+}

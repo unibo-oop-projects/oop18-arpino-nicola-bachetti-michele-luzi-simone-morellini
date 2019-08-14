@@ -64,6 +64,6 @@ public abstract class BaseGameObject implements GameObject {
     }
 
     @Override
-    public abstract void setDimension(final Dimension2D dimension);
+    public abstract void setDimension(Dimension2D dimension);
 
 }
