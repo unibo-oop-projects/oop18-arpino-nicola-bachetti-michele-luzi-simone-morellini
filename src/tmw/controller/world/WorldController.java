@@ -203,7 +203,7 @@ public interface WorldController extends Observer {
     CopyOnWriteArrayList<AbstractItemController> getItemLoaded();
 
     /**
-     * Getter for the bullets loaded
+     * Getter for the bullets loaded.
      * 
      * @return list of bullets
      */
