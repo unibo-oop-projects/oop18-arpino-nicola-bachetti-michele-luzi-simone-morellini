@@ -17,6 +17,7 @@ import tmw.controller.game.GameControllerImpl;
 import tmw.controller.menu.MenuControllerImpl;
 import tmw.controller.menu.OptionsSettings;
 import tmw.controller.tutorial.TutorialRoom;
+import tmw.controller.world.BossRoom;
 import tmw.controller.world.Room;
 import tmw.controller.world.RoomSwitcherRoutineImpl;
 import tmw.controller.world.WorldControllerImpl;
@@ -155,9 +156,29 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         });
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void toBossLevel() {
-        // va al livello del boss
+
+        this.initializeWorldProperties();
+
+        Optional<MilkController> player = Optional.ofNullable(worldController.getPlayer());
+        this.roomView.setBackground(utilities.ImageUtility.getRoomBackground(Rooms.ROOM));
+        worldController.loadRoom(new BossRoom(worldController));
+        if (player.isPresent()) {
+            worldController.createPlayer(player);
+        } else {
+            worldController.createPlayer(Optional.empty());
+        }
+        worldController.getHud().updateHudValue();
+        this.stageController.setScene(worldController.getScene());
+        this.gameController = new GameControllerImpl(worldController);
+
+        this.gameLoop = new Thread(gameController);
+        mainController.getAudioController().getAudio().stopPlaying();
+        gameLoop.start();
     }
 
     /**
