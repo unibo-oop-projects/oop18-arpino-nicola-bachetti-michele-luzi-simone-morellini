@@ -118,7 +118,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final double getDefaultSpeed() {
-        return STANDARD_SPEED_MILK;
+        return this.normalSpeed;
     }
 
     @Override
