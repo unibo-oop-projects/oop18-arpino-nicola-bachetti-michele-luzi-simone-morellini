@@ -7,6 +7,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.controller.entities.BossController;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
@@ -49,6 +50,9 @@ public class Room1 implements WorldDispenser {
 
         this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
                 .createAbbraccio(new P2d(2, 200), new V2d(0, 0), worldController.getView().getGameRes())));
+
+        this.entities.add(new BossController(worldController, GameFactoryImpl.getInstance()
+                .createBoss(new P2d(100, 200), new V2d(0, 0), worldController.getView().getGameRes())));
 
         this.items.add(new ItemControllerImpl<Item>(
                 new Equipment(EquipmentType.CHOCOLATE, new P2d(290, 100), this.gameRes), worldController));
