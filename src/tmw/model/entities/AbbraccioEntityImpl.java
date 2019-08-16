@@ -60,6 +60,7 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     public final void setDimension(final Dimension2D dimension) {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_ABBRACCIO * dimension.getWidth(),
                 DIMENSION_PROPORTION_ABBRACCIO * dimension.getWidth());
+        this.setSpeed((STANDARD_SPEED_ABBRACCIO * dimension.getWidth()) / STANDARD_SIZE);
     }
 
     @Override

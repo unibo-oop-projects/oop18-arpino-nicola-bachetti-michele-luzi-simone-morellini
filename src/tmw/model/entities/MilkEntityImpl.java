@@ -23,6 +23,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     private int timeToShoot;
     private int reloadTime;
     private int damage;
+    private double normalSpeed;
 
     /**
      * Construct a new main character.
@@ -43,6 +44,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         this.timeToShoot = TIME_TO_SHOOT;
         this.reloadTime = DEFAULT_RELOAD_TIME;
         this.damage = DEFAULT_DAMAGE;
+        this.normalSpeed = this.getSpeed();
     }
 
     @Override
@@ -67,9 +69,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final void heal(final int amount) {
-        this.hp += amount;
-        if (this.hp > DEFAULT_HP_MILK) {
+        if (this.hp + amount > DEFAULT_HP_MILK) {
             this.hp = DEFAULT_HP_MILK;
+        } else {
+            this.hp += amount;
         }
     }
 
@@ -130,12 +133,13 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final void setDefaultSpeed() {
-        this.setSpeed(STANDARD_SPEED_MILK * this.getDimension().getWidth() / STANDARD_SIZE);
+        this.setSpeed(this.normalSpeed);
     }
 
     @Override
     public final void setDimension(final Dimension2D dimension) {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_MILK * dimension.getWidth(),
                 DIMENSION_PROPORTION_MILK * dimension.getWidth());
+        this.normalSpeed = STANDARD_SPEED_MILK * dimension.getWidth() / STANDARD_SIZE;
     }
 }
