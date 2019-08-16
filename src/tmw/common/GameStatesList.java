@@ -20,10 +20,15 @@ public enum GameStatesList {
      * Boss level state.
      */
     LEVELBOSS,
-    
+
     /**
-     * 
+     * Switch room state.
      */
-    SWITCH_ROOM;
+    SWITCH_ROOM,
+
+    /**
+     * Tutorial finished.
+     */
+    TUTORIAL_DONE;
 
 }

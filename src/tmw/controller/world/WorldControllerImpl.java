@@ -306,20 +306,25 @@ public class WorldControllerImpl extends Observable implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public void initializeRoomSwitcher() {
-        final RoomSwitcherPolicy sw = () -> {
-            if (this.entitiesLoaded.isEmpty()) {
-                setChanged();
-                notifyObservers(GameStatesList.SWITCH_ROOM);
-            }
+    public void initializeRoomSwitcher(final Optional<RoomSwitcherPolicy> switcher) {
 
-            if (!this.getGameWorld().getPlayer().isPresent()) {
-                setChanged();
-                notifyObservers(WorldEvents.PLAYER_DEATH);
-            }
-        };
+        if (!switcher.isPresent()) {
+            final RoomSwitcherPolicy sw = () -> {
+                if (this.entitiesLoaded.isEmpty()) {
+                    setChanged();
+                    notifyObservers(GameStatesList.SWITCH_ROOM);
+                }
 
-        this.switcher = sw;
+                if (!this.getGameWorld().getPlayer().isPresent()) {
+                    setChanged();
+                    notifyObservers(WorldEvents.PLAYER_DEATH);
+                }
+            };
+
+            this.switcher = sw;
+        } else {
+            this.switcher = switcher.get();
+        }
     }
 
     /**

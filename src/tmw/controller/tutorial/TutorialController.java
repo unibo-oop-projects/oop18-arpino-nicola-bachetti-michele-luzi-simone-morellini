@@ -1,7 +1,12 @@
 package tmw.controller.tutorial;
 
+import java.util.Optional;
+
+import tmw.controller.world.RoomSwitcherPolicy;
+import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
 import tmw.model.world.AbstractWorld;
+import tmw.model.world.GameWorld;
 import tmw.view.level.RoomView;
 
 /**
@@ -9,12 +14,15 @@ import tmw.view.level.RoomView;
  */
 public class TutorialController extends WorldControllerImpl {
 
+    private final GameWorld world;
+
     /**
      * @param world     world reference
      * @param levelView world view reference
      */
     public TutorialController(final AbstractWorld world, final RoomView levelView) {
         super(world, levelView);
+        this.world = world;
     }
 
     /**
@@ -29,5 +37,29 @@ public class TutorialController extends WorldControllerImpl {
         this.getEntitiesLoaded().forEach(a -> {
             a.update(dt);
         });
+        this.getTriggers().forEach(t -> {
+            t.intersect(world.getPlayer().get());
+        });
+    }
+
+    /**
+     * In this case tutorial is done when player has activated all triggers and when
+     * also all enemies are dead. Switcher is locally implemented, the parameter
+     * passed is not used in this case.
+     */
+    @Override
+    public void initializeRoomSwitcher(final Optional<RoomSwitcherPolicy> switcher) {
+        if (!switcher.isPresent()) {
+            final RoomSwitcherPolicy sw = () -> {
+                if (this.getTriggers().isEmpty() && this.getEntitiesLoaded().isEmpty()) {
+                    this.setChanged();
+                    this.notifyObservers();
+                }
+            };
+
+            super.initializeRoomSwitcher(Optional.ofNullable(sw));
+        } else {
+            super.initializeRoomSwitcher(switcher);
+        }
     }
 }

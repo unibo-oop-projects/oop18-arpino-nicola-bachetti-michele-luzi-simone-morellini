@@ -14,10 +14,12 @@ import tmw.controller.item.ItemControllerImpl;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldDispenser;
 import tmw.model.GameFactoryImpl;
+import tmw.model.GameObject;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.item.Item;
 import tmw.model.entities.Enemy;
+import tmw.model.entities.MilkEntity;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
@@ -63,14 +65,14 @@ public class TutorialRoom implements WorldDispenser {
     }
 
     private void createEntities() {
-        this.entities.add(new EnemyController(worldController,
-                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(worldController,
-                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(worldController,
-                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_1, new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(worldController,
-                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_2, new V2d(0, 0), this.gameRes)));
+//        this.entities.add(new EnemyController(worldController,
+//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), this.gameRes)));
+//        this.entities.add(new EnemyController(worldController,
+//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), this.gameRes)));
+//        this.entities.add(new EnemyController(worldController,
+//                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_1, new V2d(0, 0), this.gameRes)));
+//        this.entities.add(new EnemyController(worldController,
+//                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_2, new V2d(0, 0), this.gameRes)));
         this.items.add(new ItemControllerImpl<HealingItem>(
                 new HealingItem(HealingItemType.SKIMMED_MILK, SKIMMED_POSITION, this.gameRes), worldController));
         this.items.add(new ItemControllerImpl<Item>(
@@ -88,9 +90,10 @@ public class TutorialRoom implements WorldDispenser {
                 new ItemControllerImpl<Item>(new SugarCanePowerUp(SUGAR_CANE_POSITION, this.gameRes), worldController));
 
         this.triggers.add(new Trigger(TRIGGER1, this.worldController.getView().getGameRes()) {
+
             @Override
             public void activateTrigger() {
-                // this.hud.setText("trigger");
+                System.out.println("TRIGGGGETTTTTTTTTTTTTT");
             }
         });
     }
