@@ -66,25 +66,23 @@ public class MilkControllerImpl implements MilkController {
                         ? Optional.of(newPosition)
                         : Optional.empty();
 
-                this.milk.update(updatePosition);
-                
                 this.checkItem();
-
-                if (state.equals(CharacterStates.SHOOT)) {
-                    if (this.readyToShoot()) {
-                        this.shoot(this.input.getVel());
-                    }
-                }
-
-                if (state.equals(CharacterStates.INVENTORY)) {
-                    this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
-                    this.inventory.removeItem(input.getItemPos());
-                }
-
-                this.milk.update(updatePosition);
-            } else {
-                this.delete();
             }
+
+            if (state.equals(CharacterStates.SHOOT)) {
+                if (this.readyToShoot()) {
+                    this.shoot(this.input.getVel());
+                }
+            }
+
+            if (state.equals(CharacterStates.INVENTORY)) {
+                this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
+                this.inventory.removeItem(input.getItemPos());
+            }
+
+            this.milk.update(updatePosition);
+        } else {
+            this.delete();
         }
     }
 
