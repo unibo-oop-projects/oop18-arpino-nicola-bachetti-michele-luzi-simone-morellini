@@ -9,8 +9,8 @@ import java.util.Random;
 import tmw.common.GameStatesList;
 import tmw.controller.entities.MilkController;
 import tmw.controller.level.SelectLevelController;
+import tmw.model.world.WorldEvents;
 import utilities.Rooms;
-
 
 /**
  * This class implements {@link RoomSwitcherRoutine}. Listens to "switch" event
@@ -41,6 +41,10 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
     public void update(final Observable o, final Object arg) {
         if (arg.equals(GameStatesList.SWITCH_ROOM)) {
             this.loadNextRoom(worldController.getPlayer());
+        }
+
+        if (arg.equals(WorldEvents.PLAYER_DEATH)) {
+            this.levelController.goToGamerOver();
         }
     }
 

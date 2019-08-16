@@ -27,6 +27,7 @@ import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.inventory.InventoryImpl;
+import tmw.model.item.Item;
 import tmw.model.world.AbstractWorld;
 import tmw.model.world.WorldEvents;
 import tmw.view.level.RoomView;
@@ -100,15 +101,14 @@ public class WorldControllerImpl extends Observable implements WorldController {
         if (arg.equals(LevelViewEvents.WINDOWED)) {
             this.getView().getMainView().getStage().sizeToScene();
             this.getView().getMainView().getStage().centerOnScreen();
-            this.getView().getMainView().updateGameResolution();
 
-            this.cameraController.setResolution(this.getView().getGameRes());
-            updateEntitiesHitBox(this.getView().getGameRes());
+            this.cameraController.setResolution(this.getView().getMainView().getDefaultGameResolution());
+            updateEntitiesHitBox(this.getView().getMainView().getDefaultGameResolution());
             return;
         }
-        
-        if(arg.equals(WorldEvents.PLAYER_DEATH)) {
-            
+
+        if (arg.equals(WorldEvents.PLAYER_DEATH)) {
+            this.switcher.executeSwitch();
         }
     }
 
@@ -125,6 +125,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
         bullets.forEach(b -> {
             b.getEntity().setDimension(dim);
+        });
+        obstacles.forEach(o -> {
+            o.setDimension(dim);
         });
     }
 
@@ -254,6 +257,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public final void removeItem(final AbstractItemController item) {
         if (this.items.contains(item)) {
+            this.getGameWorld().removeItem(item.getItem());
             this.items.remove(item);
         }
     }
@@ -307,6 +311,11 @@ public class WorldControllerImpl extends Observable implements WorldController {
             if (this.entitiesLoaded.isEmpty()) {
                 setChanged();
                 notifyObservers(GameStatesList.SWITCH_ROOM);
+            }
+
+            if (!this.getGameWorld().getPlayer().isPresent()) {
+                setChanged();
+                notifyObservers(WorldEvents.PLAYER_DEATH);
             }
         };
 
