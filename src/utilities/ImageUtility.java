@@ -63,6 +63,12 @@ public final class ImageUtility {
 
     private static final Image ROOM = new Image(B + "simple.jpg");
 
+    /**
+     * Obstacles textures.
+     */
+
+    private static final Image OBSTACLE = new Image(S + "obstacle_wood.png");
+
     private ImageUtility() {
     }
 
@@ -193,11 +199,19 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the right image of background based on which room
-     * is requested.
+     * Get the right image of background based on which room is requested.
      * 
      * @return the image
      */
+    
+    /**
+     * Get the obstacle image.
+     * 
+     * @return the image
+     */
+    public static Image getObstacle() {
+        return OBSTACLE;
+    }
     public static Image getRoomBackground(final Rooms room) {
 
         switch (room) {

@@ -4,7 +4,6 @@ import javafx.geometry.Dimension2D;
 
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.GameEntity.GameEntityType;
 import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.BossEntity;
 import tmw.model.entities.BossEntityImpl;

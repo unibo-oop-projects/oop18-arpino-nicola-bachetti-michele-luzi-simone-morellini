@@ -58,8 +58,11 @@ public abstract class BaseGameObject implements GameObject {
         return dimension;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final boolean intersect(final GameObject object) {
+    public boolean intersect(final GameObject object) {
         return this.getBoundary().intersects(object.getBoundary());
     }
 
