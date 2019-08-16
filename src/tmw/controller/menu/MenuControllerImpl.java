@@ -53,7 +53,6 @@ public class MenuControllerImpl implements MenuController {
     public void start() {
         this.stageController.setScene(menuView.getScene());
         this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
-        this.stageController.getStage().sizeToScene();
     }
 
     /**

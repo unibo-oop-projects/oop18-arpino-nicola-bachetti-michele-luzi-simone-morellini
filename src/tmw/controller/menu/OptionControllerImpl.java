@@ -30,14 +30,15 @@ public class OptionControllerImpl implements OptionController {
     private static final String FOURTH_RES = 1280 + "x" + 720;
     private static final String FIFTH_RES = 1980 + "x" + 1080;
     private static final String SIXTH_RES = 3840 + "x" + 2160;
+    private static final String VISUAL_RES = String.valueOf((int) Screen.getPrimary().getVisualBounds().getWidth() + "x"
+            + (int) Screen.getPrimary().getVisualBounds().getHeight());
     private static final ObservableList<String> LIST = FXCollections.observableArrayList(FIRST_RES, SECOND_RES,
-            THIRD_RES, FOURTH_RES, FIFTH_RES, SIXTH_RES);;
+            THIRD_RES, FOURTH_RES, FIFTH_RES, SIXTH_RES, VISUAL_RES);
 
     private final StageController stageController;
     private final MainController mainController;
     private final GenericMenuView optionView;
     private OptionsSettings currentOptions;
-    private final String[] res;
     @FXML
     private BorderPane borderPane;
     @FXML
@@ -62,7 +63,6 @@ public class OptionControllerImpl implements OptionController {
     public OptionControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
         this.mainController = controller;
-        this.res = mainController.getOptionsSettings().getResolution().split("x");
         optionView = new OptionView();
         optionView.getLoader().setController(this);
         optionView.init();
@@ -77,8 +77,8 @@ public class OptionControllerImpl implements OptionController {
         this.stageController.setScene(optionView.getScene());
         resetSettings(currentOptions);
         this.resolution.setItems(LIST);
+        this.resolution.setValue(VISUAL_RES);
         this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
-//        this.stageController.getStage().setMaximized(true);
 
     }
 
@@ -162,18 +162,20 @@ public class OptionControllerImpl implements OptionController {
      */
     @Override
     public void setResolution() {
+        final Dimension2D resolution;
         final Rectangle2D screenRes = Screen.getPrimary().getVisualBounds();
-        final String[] splittedValues = this.resolution.getValue().split("x");
-        final Dimension2D resolution = new Dimension2D(Double.parseDouble(splittedValues[0]),
-                Double.parseDouble(splittedValues[1]));
-        if (resolution.getWidth() > screenRes.getWidth() || resolution.getHeight() > screenRes.getHeight()) {
-            this.stageController.setWidth(screenRes.getWidth());
-            this.stageController.setHeight(screenRes.getHeight());
-            this.mainController.getOptionsSettings().setResolution(String.valueOf(screenRes.getWidth() + "x" + screenRes.getHeight()));
+        if (!this.resolution.getValue().isEmpty()) {
+            final String[] splittedValues = this.resolution.getValue().split("x");
+            resolution = new Dimension2D(Double.parseDouble(splittedValues[0]), Double.parseDouble(splittedValues[1]));
         } else {
-            this.stageController.setWidth(resolution.getWidth());
-            this.stageController.setHeight(resolution.getHeight());
-            this.mainController.getOptionsSettings().setResolution(String.valueOf(resolution.getWidth() + "x" + resolution.getHeight()));
+            resolution = new Dimension2D(screenRes.getWidth(), screenRes.getHeight());
+        }
+        if (resolution.getWidth() > screenRes.getWidth() || resolution.getHeight() > screenRes.getHeight()) {
+            this.mainController.getOptionsSettings()
+                    .setResolution(String.valueOf(screenRes.getWidth() + "x" + screenRes.getHeight()));
+        } else {
+            this.mainController.getOptionsSettings()
+                    .setResolution(String.valueOf(resolution.getWidth() + "x" + resolution.getHeight()));
 
         }
     }
