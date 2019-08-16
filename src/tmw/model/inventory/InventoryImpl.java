@@ -61,7 +61,7 @@ public class InventoryImpl implements Inventory {
      */
     @Override
     public Optional<Item> getItem(final int index) {
-        if (index < MAX_SLOT && index > 0) {
+        if (index < MAX_SLOT) {
             return items.get(index);
         }
         return Optional.empty();

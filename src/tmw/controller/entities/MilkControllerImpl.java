@@ -66,9 +66,9 @@ public class MilkControllerImpl implements MilkController {
                         ? Optional.of(newPosition)
                         : Optional.empty();
 
-                this.milk.update(updatePosition);
                 this.checkItem();
             }
+
             if (state.equals(CharacterStates.INVENTORY)) {
                 this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
                 this.inventory.removeItem(input.getItemPos());
@@ -80,6 +80,7 @@ public class MilkControllerImpl implements MilkController {
                 }
             }
 
+            this.milk.update(updatePosition);
         } else {
             this.delete();
 
@@ -129,6 +130,7 @@ public class MilkControllerImpl implements MilkController {
      */
     @Override
     public void delete() {
+        this.worldController.killPlayer();
     }
 
     /**

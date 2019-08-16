@@ -18,7 +18,7 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     private static final double STANDARD_SPEED_ABBRACCIO = 1.7;
     private static final int STANDARD_SIZE = 800;
     private static final int SCORE = 200;
-    private static final int CONTACT_DAMAGE = 30;
+    private static final int CONTACT_DAMAGE = 10;
 
     /**
      * Construct a new enemy Abbraccio.

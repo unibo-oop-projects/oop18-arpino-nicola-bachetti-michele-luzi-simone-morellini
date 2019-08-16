@@ -114,6 +114,12 @@ public interface WorldController extends Observer {
     void resetEntities();
 
     /**
+     * This method deletes the player in world causing room exit and switch to
+     * gameOver.
+     */
+    void killPlayer();
+
+    /**
      * Getter for the level view.
      * 
      * @return {@link RoomView} level view
