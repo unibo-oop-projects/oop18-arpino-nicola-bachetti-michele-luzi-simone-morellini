@@ -66,12 +66,12 @@ public class TutorialRoom implements WorldDispenser {
     }
 
     private void createEntities() {
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_1, new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(worldController,
+                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(worldController,
+                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(worldController,
+                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_1, new V2d(0, 0), this.gameRes)));
         this.entities.add(new EnemyController(worldController,
                 GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_2, new V2d(0, 0), this.gameRes)));
         this.items.add(new ItemControllerImpl<HealingItem>(
