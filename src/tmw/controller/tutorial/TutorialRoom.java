@@ -9,7 +9,6 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
-import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
 import tmw.controller.world.WorldController;
@@ -41,7 +40,6 @@ public class TutorialRoom implements WorldDispenser {
     private final List<Obstacle> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private final Dimension2D gameRes;
-    private final HudController hud;
 
     private static final P2d STELLE_POSITION_1 = new P2d(200, 100);
     private static final P2d STELLE_POSITION_2 = new P2d(100, 400);
@@ -62,7 +60,6 @@ public class TutorialRoom implements WorldDispenser {
     public TutorialRoom(final WorldController worldController) {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
-        this.hud = worldController.getHud();
     }
 
     private void createEntities() {
