@@ -130,7 +130,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final void setDefaultSpeed() {
-        this.setSpeed(STANDARD_SPEED_MILK);
+        this.setSpeed(STANDARD_SPEED_MILK * this.getDimension().getWidth() / STANDARD_SIZE);
     }
 
     @Override
