@@ -1,6 +1,8 @@
 package tmw.controller;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 /**
@@ -66,6 +68,9 @@ public class StageControllerImpl implements StageController {
      */
     @Override
     public void setFullScreen(final boolean bool) {
+        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+        this.stage.setWidth(screenBounds.getWidth());
+        this.stage.setHeight(screenBounds.getHeight());
         this.stage.setFullScreen(true);
     }
 

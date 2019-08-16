@@ -106,9 +106,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
             updateEntitiesHitBox(this.getView().getGameRes());
             return;
         }
-        
-        if(arg.equals(WorldEvents.PLAYER_DEATH)) {
-            
+
+        if (arg.equals(WorldEvents.PLAYER_DEATH)) {
+            this.switcher.executeSwitch();
         }
     }
 
@@ -307,6 +307,11 @@ public class WorldControllerImpl extends Observable implements WorldController {
             if (this.entitiesLoaded.isEmpty()) {
                 setChanged();
                 notifyObservers(GameStatesList.SWITCH_ROOM);
+            }
+
+            if (!this.getGameWorld().getPlayer().isPresent()) {
+                setChanged();
+                notifyObservers(WorldEvents.PLAYER_DEATH);
             }
         };
 

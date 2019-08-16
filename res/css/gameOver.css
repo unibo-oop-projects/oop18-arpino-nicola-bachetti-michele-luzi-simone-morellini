@@ -1,5 +1,5 @@
 .root{
-    -fx-background-image: url("/images/Menu.jpg");
+    -fx-background-color:black;
     -fx-background-size: 100% 100%;
 }
 
@@ -40,7 +40,7 @@
 }
 
 #backMenuButton:pressed {
-	-fx-font-size: 28pt;
+	-fx-font-size: 20pt;
     -fx-font-weight: bold;
     -fx-background-color: linear-gradient(deepskyblue 0%, royalblue 50%, #3661de 51%, royalblue 100%)
 }

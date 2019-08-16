@@ -24,6 +24,7 @@ import tmw.controller.world.WorldDispenser;
 import tmw.model.audio.AudioTracks;
 import tmw.model.world.LevelOne;
 import tmw.view.level.RoomView;
+import tmw.view.menu.GameOverView;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.SelectLevelView;
 import utilities.Rooms;
@@ -39,6 +40,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final StageController stageController;
     private final MainController mainController;
     private final GenericMenuView levelView;
+    private final GenericMenuView gameOverView;
     private GameController gameController;
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
@@ -73,6 +75,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         levelView = new SelectLevelView();
         levelView.getLoader().setController(this);
         levelView.init();
+        gameOverView = new GameOverView();
+        gameOverView.getLoader().setController(this);
+        gameOverView.init();
 
     }
 
@@ -200,7 +205,15 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
     @Override
     public void goToGamerOver() {
-        
+        this.gameController.stop();
+        Platform.runLater(new Runnable() {
+
+            @Override
+            public void run() {
+                stageController.setScene(gameOverView.getScene());
+
+            }
+        });
     }
 
 }
