@@ -1,6 +1,5 @@
 package tmw.view;
 
-
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
@@ -11,7 +10,9 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.BaseGameObject;
 import tmw.model.GameEntity;
+import tmw.model.Obstacle;
 import tmw.model.GameEntity.GameEntityType;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.EquipmentType;
@@ -64,7 +65,17 @@ public class MainViewImpl implements MainView {
     @Override
     public void render(final Image objImage, final Rectangle2D box) {
         this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
-        //this.gc.fillRect(box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void render(final BaseGameObject obj) {
+
+        if (obj instanceof Obstacle) {
+            this.render(utilities.ImageUtility.getObstacle(), obj.getBoundary());
+        }
     }
 
     @Override
@@ -188,7 +199,7 @@ public class MainViewImpl implements MainView {
     public final void updateGameResolution() {
         this.defaultGameResolution = new Dimension2D(this.mainStage.getScene().getWindow().getWidth(),
                 this.mainStage.getScene().getWindow().getHeight());
-        
+
         System.out.println(this.actualGameResolution);
     }
 
@@ -196,5 +207,4 @@ public class MainViewImpl implements MainView {
     public Dimension2D getActualGameResolution() {
         return this.actualGameResolution;
     }
-
 }

@@ -49,7 +49,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
-    private final List<Obstacle> obstacles = new ArrayList<>();
+    private List<Obstacle> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
 
     /**
@@ -146,6 +146,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         this.entitiesLoaded = room.getEntities();
         this.items = room.getItems();
         this.triggers = room.getTriggers();
+        this.obstacles = room.getObstacles();
         this.initializer.get().execute(getGameWorld());
     }
 
@@ -188,6 +189,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
                     e.draw();
                 });
                 hudController.draw();
+                obstacles.forEach(o -> {
+                    getView().getMainView().render(o);
+                });
             }
         });
     }
@@ -292,13 +296,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
      */
     @Override
     public void initializeRoomSwitcher() {
-        RoomSwitcherPolicy sw = ()->{
+        RoomSwitcherPolicy sw = () -> {
             if (this.entitiesLoaded.isEmpty()) {
                 setChanged();
                 notifyObservers(GameStatesList.SWITCH_ROOM);
             }
         };
-        
+
         this.switcher = sw;
     }
 
@@ -308,5 +312,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public CopyOnWriteArrayList<BulletController> getBulletLoaded() {
         return this.bullets;
+    }
+
+    @Override
+    public void resetEntities() {
+        entitiesLoaded.clear();
+        items.clear();
+        bullets.clear();
+        obstacles.clear();
     }
 }

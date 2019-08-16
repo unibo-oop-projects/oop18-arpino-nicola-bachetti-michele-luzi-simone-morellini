@@ -57,12 +57,9 @@ public class Room implements WorldDispenser {
                 new ItemControllerImpl<Item>(new SugarCanePowerUp(new P2d(500, 300), this.gameRes), worldController));
 
         this.entities.add(new EnemyController(this.worldController,
-                new AbbraccioEntityImpl(
-                        new P2d(550 * this.gameRes.getWidth() / 800, 500 * this.gameRes.getHeight() / 800),
-                        new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(worldController,
-                new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
-
+                new AbbraccioEntityImpl(new P2d(550, 500), new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(worldController, new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
+        this.obstacles.add(new Obstacle(new P2d(250, 250), this.gameRes));
         this.items.add(new ItemControllerImpl<Item>(
                 new Equipment(EquipmentType.CHOCOLATE, new P2d(400, 450), this.gameRes), worldController));
     }

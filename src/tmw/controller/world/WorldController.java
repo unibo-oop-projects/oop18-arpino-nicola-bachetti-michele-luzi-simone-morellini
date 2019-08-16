@@ -109,6 +109,11 @@ public interface WorldController extends Observer {
     void removeItem(AbstractItemController item);
 
     /**
+     * Method that clear all entities loaded in world.
+     */
+    void resetEntities();
+
+    /**
      * Getter for the level view.
      * 
      * @return {@link RoomView} level view
@@ -184,7 +189,7 @@ public interface WorldController extends Observer {
      * @return list of items
      */
     CopyOnWriteArrayList<AbstractItemController> getItemLoaded();
-    
+
     /**
      * Getter for the bullets loaded
      * 

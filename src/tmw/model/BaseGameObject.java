@@ -37,7 +37,7 @@ public abstract class BaseGameObject implements GameObject {
 
     @Override
     public final Rectangle2D getBoundary() {
-        return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getHeight());
+        return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getWidth());
     }
 
     @Override
@@ -58,8 +58,11 @@ public abstract class BaseGameObject implements GameObject {
         return dimension;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final boolean intersect(final GameObject object) {
+    public boolean intersect(final GameObject object) {
         return this.getBoundary().intersects(object.getBoundary());
     }
 
