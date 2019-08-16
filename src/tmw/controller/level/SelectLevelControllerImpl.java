@@ -157,7 +157,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toBossLevel() {
         // va al livello del boss
-
     }
 
     /**
@@ -197,6 +196,11 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         worldController.getGameWorld().addObserver(this.mainController.getAudioController());
         worldController.initializeRoomSwitcher();
         worldController.addObserver(new RoomSwitcherRoutineImpl(worldController, this));
+    }
+
+    @Override
+    public void goToGamerOver() {
+        
     }
 
 }

@@ -28,6 +28,7 @@ import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.inventory.InventoryImpl;
 import tmw.model.world.AbstractWorld;
+import tmw.model.world.WorldEvents;
 import tmw.view.level.RoomView;
 import tmw.view.level.LevelViewEvents;
 
@@ -59,6 +60,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      * @param levelView world view reference
      */
     public WorldControllerImpl(final AbstractWorld world, final RoomView levelView) {
+        super();
         this.world = world;
         this.levelView = levelView;
 
@@ -71,7 +73,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
         this.levelView.setHud(this.hudController.getHud());
         this.cameraController = new CameraControllerImpl(levelView.getCamera(), this.levelView.getHud(),
                 this.levelView.getGameRes());
-
     }
 
     /**
@@ -81,16 +82,19 @@ public class WorldControllerImpl extends Observable implements WorldController {
     public void update(final Observable o, final Object arg) {
         if (arg instanceof Integer) {
             this.incrementScore(((Integer) arg).intValue());
+            return;
         }
 
         if (arg.equals(LevelViewEvents.ZOOM)) {
             this.cameraController.zoomOnPlayer(0.5);
+            return;
         }
 
         if (arg.equals(LevelViewEvents.FULLSCREEN)) {
             this.getView().getMainView().updateGameResolution();
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
+            return;
         }
 
         if (arg.equals(LevelViewEvents.WINDOWED)) {
@@ -100,6 +104,11 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
+            return;
+        }
+        
+        if(arg.equals(WorldEvents.PLAYER_DEATH)) {
+            
         }
     }
 
@@ -226,7 +235,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public final void incrementScore(final int value) {
         this.score += value;
-        // hud controller should display this new value
     }
 
     @Override
@@ -246,7 +254,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public final void removeItem(final AbstractItemController item) {
         if (this.items.contains(item)) {
-            // TODO remove from world
             this.items.remove(item);
         }
     }
@@ -287,7 +294,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     }
 
     @Override
-    public CopyOnWriteArrayList<AbstractItemController> getItemLoaded() {
+    public final CopyOnWriteArrayList<AbstractItemController> getItemLoaded() {
         return this.items;
     }
 
@@ -296,7 +303,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      */
     @Override
     public void initializeRoomSwitcher() {
-        RoomSwitcherPolicy sw = () -> {
+        final RoomSwitcherPolicy sw = () -> {
             if (this.entitiesLoaded.isEmpty()) {
                 setChanged();
                 notifyObservers(GameStatesList.SWITCH_ROOM);
@@ -314,11 +321,22 @@ public class WorldControllerImpl extends Observable implements WorldController {
         return this.bullets;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void resetEntities() {
         entitiesLoaded.clear();
         items.clear();
         bullets.clear();
         obstacles.clear();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void killPlayer() {
+        this.getGameWorld().killPlayer(this.playerController.getEntity());
     }
 }

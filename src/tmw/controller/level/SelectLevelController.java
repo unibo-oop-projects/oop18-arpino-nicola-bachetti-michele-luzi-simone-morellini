@@ -47,6 +47,11 @@ public interface SelectLevelController {
     void changeRoom(MilkController playerController, WorldDispenser dispenser, Image roomBackground);
 
     /**
+     * Allows to go to gameOver.
+     */
+    void goToGamerOver();
+
+    /**
      * This method sets up worldController {@link WorldController} in order to make
      * it ready to manage any room. For example some listeners are added
      * {@link Observer} to make worldController reactive.

@@ -23,7 +23,7 @@ public class TheMilkWay extends Application {
         //        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         //        double width = screenSize.getWidth();
         //        double height = screenSize.getHeight();
-        final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(1280, 720));
+        final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(640, 480));
         new MainControllerImpl(view).init();
 
         //		//devNicola
