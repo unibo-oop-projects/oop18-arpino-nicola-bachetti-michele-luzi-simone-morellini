@@ -31,6 +31,11 @@ public enum FxmlFiles {
     END_LEVEL("EndLevelView.fxml"),
 
     /**
+     * gameOver scene.
+     */
+    GAME_OVER("GameOverView.fxml"),
+
+    /**
      * credit scene.
      */
     CREDIT("CreditView.fxml");

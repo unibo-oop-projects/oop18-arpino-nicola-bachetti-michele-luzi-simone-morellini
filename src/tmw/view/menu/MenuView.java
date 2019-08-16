@@ -6,7 +6,7 @@ import tmw.view.FxmlFiles;
 /**
  * Class of the menu scene.
  * <p>
- * Extension of {@link tmw.view.menu.GenericMenuViewImpl}
+ * Extension of {@link GenericMenuViewImpl}
  */
 public class MenuView extends GenericMenuViewImpl {
 
