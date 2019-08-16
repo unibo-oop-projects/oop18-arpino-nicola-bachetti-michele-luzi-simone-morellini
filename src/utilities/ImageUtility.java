@@ -69,6 +69,10 @@ public final class ImageUtility {
 
     private static final Image OBSTACLE = new Image(S + "obstacle_wood.png");
 
+    private static final Image DOOR_CLOSED = new Image(S + "door_closed.png");
+
+    private static final Image DOOR_OPENED = new Image(S + "door_opened.png");
+
     private ImageUtility() {
     }
 
@@ -203,7 +207,7 @@ public final class ImageUtility {
      * 
      * @return the image
      */
-    
+
     /**
      * Get the obstacle image.
      * 
@@ -212,6 +216,30 @@ public final class ImageUtility {
     public static Image getObstacle() {
         return OBSTACLE;
     }
+
+    /**
+     * Get opened door image.
+     * 
+     * @return the image
+     */
+    public static Image getDoorOpened() {
+        return DOOR_OPENED;
+    }
+
+    /**
+     * Get closed door image.
+     * 
+     * @return the image
+     */
+    public static Image getDoorClosed() {
+        return DOOR_CLOSED;
+    }
+
+    /**
+     * 
+     * @param room
+     * @return
+     */
     public static Image getRoomBackground(final Rooms room) {
 
         switch (room) {

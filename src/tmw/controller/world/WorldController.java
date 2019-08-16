@@ -208,5 +208,5 @@ public interface WorldController extends Observer {
      * @return list of bullets
      */
     CopyOnWriteArrayList<BulletController> getBulletLoaded();
-
+    
 }

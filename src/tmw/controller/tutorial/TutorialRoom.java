@@ -13,6 +13,7 @@ import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldDispenser;
+import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
 import tmw.model.GameObject;
 import tmw.model.Obstacle;
@@ -41,6 +42,7 @@ public class TutorialRoom implements WorldDispenser {
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
+    private EscapeDoor door;
     private final Dimension2D gameRes;
 
     private static final P2d STELLE_POSITION_1 = new P2d(200, 100);
@@ -137,6 +139,11 @@ public class TutorialRoom implements WorldDispenser {
     @Override
     public CopyOnWriteArrayList<Trigger> getTriggers() {
         return this.triggers;
+    }
+
+    @Override
+    public EscapeDoor getEscapeDoor() {
+        return this.door;
     }
 
 }

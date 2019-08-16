@@ -21,13 +21,13 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.EscapeDoor;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.inventory.InventoryImpl;
-import tmw.model.item.Item;
 import tmw.model.world.AbstractWorld;
 import tmw.model.world.WorldEvents;
 import tmw.view.level.RoomView;
@@ -43,6 +43,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private int score;
     private final AbstractWorld world;
     private final RoomView levelView;
+    private EscapeDoor door;
     private HudController hudController;
     private CameraController cameraController;
     private RoomSwitcherPolicy switcher;
@@ -101,6 +102,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         if (arg.equals(LevelViewEvents.WINDOWED)) {
             this.getView().getMainView().getStage().sizeToScene();
             this.getView().getMainView().getStage().centerOnScreen();
+            this.getView().getMainView().updateGameResolution();
 
             this.cameraController.setResolution(this.getView().getMainView().getDefaultGameResolution());
             updateEntitiesHitBox(this.getView().getMainView().getDefaultGameResolution());
@@ -159,6 +161,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         this.items = room.getItems();
         this.triggers = room.getTriggers();
         this.obstacles = room.getObstacles();
+        this.door = room.getEscapeDoor();
         this.initializer.get().execute(getGameWorld());
     }
 
@@ -310,7 +313,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
         if (!switcher.isPresent()) {
             final RoomSwitcherPolicy sw = () -> {
-                if (this.entitiesLoaded.isEmpty()) {
+                if (this.entitiesLoaded.isEmpty() && this.door.isOpend()) {
                     setChanged();
                     notifyObservers(GameStatesList.SWITCH_ROOM);
                 }

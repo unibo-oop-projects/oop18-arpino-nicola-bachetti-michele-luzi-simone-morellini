@@ -88,7 +88,7 @@ public interface MainView {
     Dimension2D getActualGameResolution();
 
     /**
-     * Updates game actual resolution. This method should be called when game screen
+     * Updates automatically game actual resolution. This method should be called when game screen
      * resolution changes. For example when user maximizes game window.
      */
     void updateGameResolution();

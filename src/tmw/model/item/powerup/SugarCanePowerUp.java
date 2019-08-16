@@ -21,7 +21,7 @@ public class SugarCanePowerUp extends AbstractPowerUp {
     public SugarCanePowerUp(final P2d pos, final Dimension2D fieldSize) {
         super(PowerUpType.SUGAR_CANE, pos,
                 new Dimension2D(fieldSize.getWidth() * PowerUpType.SUGAR_CANE.getProportion(),
-                        fieldSize.getHeight() * PowerUpType.SUGAR_CANE.getProportion()));
+                        fieldSize.getWidth() * PowerUpType.SUGAR_CANE.getProportion()));
     }
 
     /**
