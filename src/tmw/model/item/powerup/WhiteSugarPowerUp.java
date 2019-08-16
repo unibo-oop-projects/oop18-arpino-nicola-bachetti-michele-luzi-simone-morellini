@@ -21,7 +21,7 @@ public class WhiteSugarPowerUp extends AbstractPowerUp {
     public WhiteSugarPowerUp(final P2d pos, final Dimension2D fieldSize) {
         super(PowerUpType.WHITE_SUGAR, pos,
                 new Dimension2D(fieldSize.getWidth() * PowerUpType.WHITE_SUGAR.getProportion(),
-                        fieldSize.getHeight() * PowerUpType.WHITE_SUGAR.getProportion()));
+                        fieldSize.getWidth() * PowerUpType.WHITE_SUGAR.getProportion()));
     }
 
     /**

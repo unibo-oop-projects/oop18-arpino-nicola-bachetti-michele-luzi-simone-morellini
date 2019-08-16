@@ -2,6 +2,7 @@ package tmw.model;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
+import tmw.model.entities.MilkEntity;
 
 /**
  * Class to represent an invisible element which has an height equal to the
@@ -12,6 +13,7 @@ import tmw.common.P2d;
 public abstract class Trigger extends BaseGameObject implements TriggerInterface {
 
     private static final double DIMENSION_PROPORTION_TRIGGER = 0.04;
+    private boolean triggered;
 
     /**
      * @param x         The coordinate of the x axis where the trigger is positioned
@@ -34,4 +36,18 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
      * {@inheritDoc}
      */
     public abstract void activateTrigger();
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean intersect(final GameObject object) {
+
+        if (object instanceof MilkEntity && super.intersect(object) && !this.triggered) {
+            this.activateTrigger();
+            this.triggered = true;
+            return true;
+        }
+        return false;
+    }
 }

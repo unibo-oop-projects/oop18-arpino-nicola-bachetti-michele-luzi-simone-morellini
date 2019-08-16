@@ -10,6 +10,7 @@ import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
@@ -29,6 +30,7 @@ public class BossRoom implements WorldDispenser {
     private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private final Dimension2D gameRes;
+    private final EscapeDoor door;
     private static final P2d BOSS_POS = new P2d(2, 200);
 
     /**
@@ -39,6 +41,8 @@ public class BossRoom implements WorldDispenser {
     public BossRoom(final WorldController worldController) {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
+        this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
+        this.obstacles.add(door);
     }
 
     /**
@@ -87,6 +91,11 @@ public class BossRoom implements WorldDispenser {
         this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance().createBoss(BOSS_POS,
                 new V2d(0, 0), this.gameRes)));
 
+    }
+
+    @Override
+    public EscapeDoor getEscapeDoor() {
+        return this.door;
     }
 
 }

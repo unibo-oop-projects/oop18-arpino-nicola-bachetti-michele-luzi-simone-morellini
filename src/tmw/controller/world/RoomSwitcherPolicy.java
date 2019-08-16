@@ -7,7 +7,7 @@ package tmw.controller.world;
  * 
  * For example a simple strategy could be: when all enemies are dead spawn a
  * door, collision with this door switches to another room.
- * 
+ * This is a {@link FunctionalInterface}
  */
 @FunctionalInterface
 public interface RoomSwitcherPolicy {

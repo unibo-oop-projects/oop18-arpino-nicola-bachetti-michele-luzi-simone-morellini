@@ -23,7 +23,7 @@ public class HealingItem extends AbstractItem {
      */
     public HealingItem(final HealingItemType type, final P2d pos, final Dimension2D fieldSize) {
         super(type.getName(), type.getDescription(), type.getPoints(), pos, new Dimension2D(
-                fieldSize.getWidth() * type.getProportion(), fieldSize.getHeight() * type.getProportion()));
+                fieldSize.getWidth() * type.getProportion(), fieldSize.getWidth()* type.getProportion()));
         this.type = type;
     }
 

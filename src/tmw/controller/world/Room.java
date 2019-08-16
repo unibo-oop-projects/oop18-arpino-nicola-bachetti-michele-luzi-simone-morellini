@@ -11,6 +11,7 @@ import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
+import tmw.model.EscapeDoor;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.AbbraccioEntityImpl;
@@ -39,6 +40,7 @@ public class Room implements WorldDispenser {
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
+    private EscapeDoor door;
     private final Dimension2D gameRes;
 
     /**
@@ -49,6 +51,8 @@ public class Room implements WorldDispenser {
     public Room(final WorldController worldController) {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
+        this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
+        this.obstacles.add(door);
     }
 
     private void createEntities() {
@@ -58,8 +62,10 @@ public class Room implements WorldDispenser {
 
         this.entities.add(new EnemyController(this.worldController,
                 new AbbraccioEntityImpl(new P2d(550, 500), new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(worldController, new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(worldController,
+                new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
         this.obstacles.add(new Obstacle(new P2d(250, 250), this.gameRes));
+       
         this.items.add(new ItemControllerImpl<Item>(
                 new Equipment(EquipmentType.CHOCOLATE, new P2d(400, 450), this.gameRes), worldController));
     }
@@ -96,4 +102,10 @@ public class Room implements WorldDispenser {
     public CopyOnWriteArrayList<Trigger> getTriggers() {
         return this.triggers;
     }
+
+    @Override
+    public EscapeDoor getEscapeDoor() {
+        return this.door;
+    }
+
 }

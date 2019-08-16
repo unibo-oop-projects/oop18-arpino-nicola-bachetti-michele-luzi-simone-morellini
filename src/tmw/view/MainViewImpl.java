@@ -11,6 +11,7 @@ import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.BaseGameObject;
+import tmw.model.EscapeDoor;
 import tmw.model.GameEntity;
 import tmw.model.Obstacle;
 import tmw.model.GameEntity.GameEntityType;
@@ -72,6 +73,16 @@ public class MainViewImpl implements MainView {
      */
     @Override
     public void render(final BaseGameObject obj) {
+
+        if (obj instanceof EscapeDoor) {
+            if (((EscapeDoor) obj).isOpend()) {
+                this.render(utilities.ImageUtility.getDoorOpened(), obj.getBoundary());
+            } else {
+                this.render(utilities.ImageUtility.getDoorClosed(), obj.getBoundary());
+            }
+
+            return;
+        }
 
         if (obj instanceof Obstacle) {
             this.render(utilities.ImageUtility.getObstacle(), obj.getBoundary());
@@ -197,8 +208,11 @@ public class MainViewImpl implements MainView {
 
     @Override
     public final void updateGameResolution() {
-        this.actualGameResolution = new Dimension2D(this.mainStage.getWidth(),
-                this.mainStage.getHeight());
+        if (this.mainStage.isMaximized()) {
+            this.actualGameResolution = new Dimension2D(this.mainStage.getWidth(), this.mainStage.getHeight());
+        } else {
+            this.actualGameResolution = defaultGameResolution;
+        }
 
         System.out.println(this.actualGameResolution);
     }

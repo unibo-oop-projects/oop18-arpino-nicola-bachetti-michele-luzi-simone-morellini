@@ -44,10 +44,16 @@ public interface WorldController extends Observer {
     void loadRoom(WorldDispenser room);
 
     /**
-     * Initializes a switcher. Allows to define when load another room.
-     *
+     * Method to call to set on which action world controller should change room.
+     * <p>
+     * An optional {@link RoomSwitcherPolicy} parameter is passed, if this is an
+     * empty parameter default behavior'll be implemented so when all enemies are
+     * dead room is changed. Instead, if switcher parameter is not null, it'll be
+     * set as switcher controller. Note that switcher can be scripted as needed.
+     * 
+     * @param switcher {@link RoomSwitcherPolicy} scripted switcher controller
      */
-    void initializeRoomSwitcher();
+    void initializeRoomSwitcher(Optional<RoomSwitcherPolicy> switcher);
 
     /**
      * Allows to insert a playerController in world. If an empty playerController is
@@ -202,5 +208,5 @@ public interface WorldController extends Observer {
      * @return list of bullets
      */
     CopyOnWriteArrayList<BulletController> getBulletLoaded();
-
+    
 }
