@@ -4,11 +4,13 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Dimension2D;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Screen;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
 import tmw.view.menu.GenericMenuView;
@@ -24,8 +26,8 @@ public class OptionControllerImpl implements OptionController {
 
     private static final String FIRST_RES = 640 + "x" + 480;
     private static final String SECOND_RES = 800 + "x" + 600;
-    private static final String THIRD_RES = 1280 + "x" + 720;
-    private static final String FOURTH_RES = 1024 + "x" + 760;
+    private static final String THIRD_RES = 1024 + "x" + 760;
+    private static final String FOURTH_RES = 1280 + "x" + 720;
     private static final String FIFTH_RES = 1980 + "x" + 1080;
     private static final String SIXTH_RES = 3840 + "x" + 2160;
     private static final ObservableList<String> LIST = FXCollections.observableArrayList(FIRST_RES, SECOND_RES,
@@ -35,6 +37,7 @@ public class OptionControllerImpl implements OptionController {
     private final MainController mainController;
     private final GenericMenuView optionView;
     private OptionsSettings currentOptions;
+    private final String[] res;
     @FXML
     private BorderPane borderPane;
     @FXML
@@ -59,6 +62,7 @@ public class OptionControllerImpl implements OptionController {
     public OptionControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
         this.mainController = controller;
+        this.res = mainController.getOptionsSettings().getResolution().split("x");
         optionView = new OptionView();
         optionView.getLoader().setController(this);
         optionView.init();
@@ -73,12 +77,8 @@ public class OptionControllerImpl implements OptionController {
         this.stageController.setScene(optionView.getScene());
         resetSettings(currentOptions);
         this.resolution.setItems(LIST);
-        //        use for full screen 
-        //        if (mainController.getOptionsSettings().isFullScreen()) {
-        //            this.stageController.getStage().setFullScreen(true);
-        //        }
-        //        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
-        //        System.out.println(stageController.getStage().isMaximized());
+        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
+//        this.stageController.getStage().setMaximized(true);
 
     }
 
@@ -106,11 +106,11 @@ public class OptionControllerImpl implements OptionController {
     @Override
     public void fullScreen() {
         if (fullScreenCheckBox.isSelected()) {
-            //            stageController.getStage().setFullScreen(true);
             mainController.getOptionsSettings().setFullScreen(true);
+            stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
         } else {
-            //            stageController.getStage().setFullScreen(false);
             mainController.getOptionsSettings().setFullScreen(false);
+            stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
         }
     }
 
@@ -119,7 +119,7 @@ public class OptionControllerImpl implements OptionController {
      */
     @Override
     public void goBack() {
-        new MenuControllerImpl(stageController, mainController).start();
+        new MenuControllerImpl(this.stageController, this.mainController).start();
         mainController.setOptionsSettings(currentOptions);
 
     }
@@ -132,7 +132,7 @@ public class OptionControllerImpl implements OptionController {
         muteVolume();
         setVolume();
         fullScreen();
-        setresolution();
+        setResolution();
         this.currentOptions = new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(),
                 fullScreenCheckBox.isSelected(), volumeSlider.isDisable(), this.resolution.getValue());
     }
@@ -154,19 +154,28 @@ public class OptionControllerImpl implements OptionController {
         muteCheckBox.setSelected(settings.isMute());
         fullScreenCheckBox.setSelected(settings.isFullScreen());
         volumeSlider.setDisable(settings.isDisable());
-        resolution.setValue(settings.getResolution());
+
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void setresolution() {
+    public void setResolution() {
+        final Rectangle2D screenRes = Screen.getPrimary().getVisualBounds();
         final String[] splittedValues = this.resolution.getValue().split("x");
         final Dimension2D resolution = new Dimension2D(Double.parseDouble(splittedValues[0]),
                 Double.parseDouble(splittedValues[1]));
-        this.stageController.getStage().setWidth(resolution.getWidth());
-        this.stageController.getStage().setHeight(resolution.getHeight());
+        if (resolution.getWidth() > screenRes.getWidth() || resolution.getHeight() > screenRes.getHeight()) {
+            this.stageController.setWidth(screenRes.getWidth());
+            this.stageController.setHeight(screenRes.getHeight());
+            this.mainController.getOptionsSettings().setResolution(String.valueOf(screenRes.getWidth() + "x" + screenRes.getHeight()));
+        } else {
+            this.stageController.setWidth(resolution.getWidth());
+            this.stageController.setHeight(resolution.getHeight());
+            this.mainController.getOptionsSettings().setResolution(String.valueOf(resolution.getWidth() + "x" + resolution.getHeight()));
+
+        }
     }
 
 }

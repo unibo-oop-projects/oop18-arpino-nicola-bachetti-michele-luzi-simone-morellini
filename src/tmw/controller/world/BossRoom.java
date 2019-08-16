@@ -1,0 +1,92 @@
+package tmw.controller.world;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
+import tmw.common.V2d;
+import tmw.controller.entities.EnemyController;
+import tmw.controller.entities.EntityController;
+import tmw.controller.item.AbstractItemController;
+import tmw.model.GameFactoryImpl;
+import tmw.model.Obstacle;
+import tmw.model.Trigger;
+import tmw.model.entities.Enemy;
+import tmw.model.world.GameWorld;
+
+/**
+ * This Class implements {@link WorldDispenser}, represent the boss room of the
+ * game. Check {@link Room} for better description.
+ *
+ */
+public class BossRoom implements WorldDispenser {
+
+    private final WorldController worldController;
+    private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
+    private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
+    private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
+    private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
+    private final Dimension2D gameRes;
+    private static final P2d BOSS_POS = new P2d(2, 200);
+
+    /**
+     * Public constructor.
+     * 
+     * @param worldController {@link WorldController} world controller reference
+     */
+    public BossRoom(final WorldController worldController) {
+        this.worldController = worldController;
+        this.gameRes = worldController.getView().getGameRes();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void populateWorld(final GameWorld world) {
+        this.createEntities();
+        world.populateWorld(entities, items);
+
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
+        return this.entities;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public CopyOnWriteArrayList<AbstractItemController> getItems() {
+        return this.items;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public CopyOnWriteArrayList<Trigger> getTriggers() {
+        return this.triggers;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Obstacle> getObstacles() {
+        return this.obstacles;
+    }
+
+    private void createEntities() {
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance().createBoss(BOSS_POS,
+                new V2d(0, 0), this.gameRes)));
+
+    }
+
+}

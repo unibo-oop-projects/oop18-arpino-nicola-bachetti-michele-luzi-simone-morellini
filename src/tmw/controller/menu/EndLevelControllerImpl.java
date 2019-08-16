@@ -43,6 +43,7 @@ public class EndLevelControllerImpl implements EndLevelController {
     @Override
     public void start() {
         this.stageController.setScene(new EndLevelView().getScene());
+        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
     }
 
     /**

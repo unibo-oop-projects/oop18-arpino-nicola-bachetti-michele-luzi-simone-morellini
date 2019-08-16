@@ -10,7 +10,7 @@ public class OptionsSettings {
     private boolean isMuted;
     private boolean isFullScreened;
     private boolean isDisabled;
-    private final String resolution;
+    private String resolution;
 
     /**
      * Public constructor.
@@ -110,5 +110,9 @@ public class OptionsSettings {
      */
     public String getResolution() {
         return this.resolution;
+    }
+    
+    public void setResolution(String res) {
+        this.resolution = res;
     }
 }

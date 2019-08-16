@@ -29,7 +29,7 @@ public interface OptionController {
     /**
      * Set all the possible resolution.
      */
-    void setresolution();
+    void setResolution();
 
     /**
      * Return to the main menu.

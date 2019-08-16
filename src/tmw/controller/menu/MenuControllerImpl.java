@@ -2,6 +2,8 @@ package tmw.controller.menu;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Screen;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
 import tmw.controller.level.SelectLevelControllerImpl;
@@ -11,7 +13,7 @@ import tmw.view.menu.MenuView;
 /**
  * Class that manage the main menu.
  * <p>
- * implemnets {@link MenuController}
+ * implements {@link MenuController}
  *
  */
 public class MenuControllerImpl implements MenuController {
@@ -19,12 +21,15 @@ public class MenuControllerImpl implements MenuController {
     private final StageController stageController;
     private final MainController mainController;
     private final GenericMenuView menuView;
+    private final String[] resolution;
     @FXML
     private Button playButton;
     @FXML
     private Button optionButton;
     @FXML
     private Button exitButton;
+    @FXML
+    private GridPane gridPane;
 
     /**
      * Public constructor.
@@ -35,6 +40,7 @@ public class MenuControllerImpl implements MenuController {
     public MenuControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
         this.mainController = controller;
+        this.resolution = mainController.getOptionsSettings().getResolution().split("x");
         menuView = new MenuView();
         menuView.getLoader().setController(this);
         menuView.init();
@@ -46,12 +52,8 @@ public class MenuControllerImpl implements MenuController {
     @Override
     public void start() {
         this.stageController.setScene(menuView.getScene());
-        //		use for fullScreen
-        //		if(controller.getOptionsSettings().isFullScreen()) {
-        //			stageController.getStage().setFullScreen(true);
-        //		}
-        //        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
-        //        System.out.println(stageController.getStage().isMaximized());
+        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
+        this.stageController.getStage().sizeToScene();
     }
 
     /**
@@ -60,7 +62,6 @@ public class MenuControllerImpl implements MenuController {
     @Override
     public void toLevelMenu() {
         new SelectLevelControllerImpl(stageController, mainController).start();
-        //		new EndLevelControllerImpl(stageController, controller).start();
 
     }
 

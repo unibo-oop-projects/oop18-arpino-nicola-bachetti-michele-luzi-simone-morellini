@@ -19,7 +19,7 @@ public class MainControllerImpl implements MainController {
     private final StageController stageController;
     private OptionsSettings optionsSettings;
     private final String gameRes = String.valueOf(
-            (int) Screen.getPrimary().getBounds().getWidth() + "x" + (int) Screen.getPrimary().getBounds().getHeight());
+            (int) Screen.getPrimary().getVisualBounds().getWidth() + "x" + (int) Screen.getPrimary().getVisualBounds().getHeight());
 
     /**
      * Public constructor.
@@ -40,10 +40,9 @@ public class MainControllerImpl implements MainController {
      */
     @Override
     public void init() {
-        final MenuController menu = new MenuControllerImpl(this.stageController, this);
         this.audioController.setVolume(optionsSettings.getVolume());
         this.audioController.muteVolume(this.optionsSettings.isMute());
-        menu.start();
+        new MenuControllerImpl(this.stageController, this).start();
     }
 
     /**

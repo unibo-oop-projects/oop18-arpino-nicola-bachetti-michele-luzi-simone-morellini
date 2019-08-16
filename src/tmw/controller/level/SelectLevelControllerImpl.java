@@ -87,12 +87,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void start() {
         this.stageController.setScene(levelView.getScene());
-        // if(mainController.getOptionsSettings().isFullScreen()) {
-        // stageController.getStage().setFullScreen(true);
-        // }
+        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
         setAudioSettings(mainController.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
-        //        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen() ? true : false);
-        //        System.out.println(stageController.getStage().isMaximized());
     }
 
     /**
