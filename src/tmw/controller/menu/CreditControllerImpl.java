@@ -13,7 +13,7 @@ import tmw.view.menu.CreditView;
 public class CreditControllerImpl implements CreditController {
 
     private final StageController stageController;
-    private final MainController controller;
+    private final MainController mainController;
     @FXML
     private Button backButton;
 
@@ -25,7 +25,7 @@ public class CreditControllerImpl implements CreditController {
      */
     public CreditControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
-        this.controller = controller;
+        this.mainController = controller;
     }
 
     /**
@@ -33,7 +33,8 @@ public class CreditControllerImpl implements CreditController {
      */
     @Override
     public void start() {
-        stageController.setScene(new CreditView().getScene());
+        this.stageController.setScene(new CreditView().getScene());
+        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
     }
 
     /**
@@ -41,8 +42,7 @@ public class CreditControllerImpl implements CreditController {
      */
     @Override
     public void goBack() {
-        new MenuControllerImpl(stageController, controller).start();
-        //new EndLevelControllerImpl(stageController, controller).start();
+        new MenuControllerImpl(stageController, mainController).start();
     }
 
 }

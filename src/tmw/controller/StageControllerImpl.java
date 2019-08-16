@@ -20,6 +20,8 @@ public class StageControllerImpl implements StageController {
      */
     public StageControllerImpl(final Stage stage) {
         this.stage = stage;
+//        this.stage.setWidth(Screen.getPrimary().getVisualBounds().getWidth());
+//        this.stage.setHeight(Screen.getPrimary().getVisualBounds().getHeight());
     }
 
     /**
@@ -27,7 +29,7 @@ public class StageControllerImpl implements StageController {
      */
     @Override
     public double getWidth() {
-        return this.stage.getMaxWidth();
+        return this.stage.getWidth();
     }
 
     /**
@@ -68,10 +70,32 @@ public class StageControllerImpl implements StageController {
      */
     @Override
     public void setFullScreen(final boolean bool) {
-        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-        this.stage.setWidth(screenBounds.getWidth());
-        this.stage.setHeight(screenBounds.getHeight());
-        this.stage.setFullScreen(true);
+        if (bool) {
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            this.stage.setWidth(screenBounds.getWidth());
+            this.stage.setHeight(screenBounds.getHeight());
+            this.stage.setFullScreen(true);
+        } else {
+            this.stage.setFullScreen(false);
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setWidth(final double width) {
+        this.stage.setWidth(width);
+
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setHeight(final double height) {
+        this.stage.setHeight(height);
+
     }
 
 }

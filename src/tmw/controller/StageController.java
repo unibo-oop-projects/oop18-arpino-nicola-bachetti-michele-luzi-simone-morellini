@@ -10,14 +10,28 @@ import javafx.stage.Stage;
 public interface StageController {
 
     /**
-     * @return the width of the scene.
+     * @return the width of the stage.
      */
     double getWidth();
 
     /**
-     * @return the height of the scene.
+     * Setter for stage width.
+     * 
+     * @param width width of the stage
+     */
+    void setWidth(double width);
+
+    /**
+     * @return the height of the stage.
      */
     double getHeight();
+
+    /**
+     * Setter for stage height.
+     * 
+     * @param height height of the stage
+     */
+    void setHeight(double height);
 
     /**
      * @return the current scene.
