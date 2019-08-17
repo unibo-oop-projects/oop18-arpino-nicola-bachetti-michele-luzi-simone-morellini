@@ -56,7 +56,6 @@ public class Room implements WorldDispenser {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
         this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
-        this.obstacles.add(door);
     }
 
     private void createEntities() {
@@ -107,6 +106,9 @@ public class Room implements WorldDispenser {
         return this.triggers;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;

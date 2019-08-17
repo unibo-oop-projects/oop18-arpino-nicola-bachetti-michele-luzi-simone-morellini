@@ -20,11 +20,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<<<<<<< HEAD
 <GridPane fx:id="grid" cache="true" prefHeight="600.0" prefWidth="900.0" stylesheets="@../css/hudStyle.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
-=======
-<GridPane fx:id="grid" cache="true" focusTraversable="true" prefHeight="600.0" prefWidth="900.0" stylesheets="@../css/hudStyle.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
->>>>>>> 33d4780f0f70003b98bf2223bebafaa1432b4ed2
    <rowConstraints>
       <RowConstraints maxHeight="60.8" minHeight="10.0" percentHeight="10.0" prefHeight="30.0" />
       <RowConstraints maxHeight="60.8" minHeight="10.0" percentHeight="25.0" prefHeight="21.60001220703125" />

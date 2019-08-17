@@ -95,11 +95,4 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
 
     @Override
     public abstract boolean readyToShoot();
-
-    /*
-     * DA VEDERE L'UTILITA' public void flipVelOnY(){ this.vel = new V2d(vel.x,
-     * -vel.y); }
-     * 
-     * public void flipVelOnX(){ this.vel = new V2d(-vel.x, vel.y); }
-     */
 }

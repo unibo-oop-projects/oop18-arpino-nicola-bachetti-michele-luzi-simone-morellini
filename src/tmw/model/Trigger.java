@@ -16,12 +16,14 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
     private boolean triggered;
 
     /**
-     * @param x         The coordinate of the x axis where the trigger is positioned
+     * Public constructor.
+     * 
+     * @param position  trigger position
      * @param fieldSize The dimension of the field
      */
-    public Trigger(final int x, final Dimension2D fieldSize) {
-        super(new P2d(x, 0), new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_TRIGGER,
-                fieldSize.getHeight() * DIMENSION_PROPORTION_TRIGGER));
+    public Trigger(final P2d position, final Dimension2D fieldSize) {
+        super(position, new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_TRIGGER,
+                fieldSize.getWidth() * DIMENSION_PROPORTION_TRIGGER));
     }
 
     /**
@@ -44,11 +46,22 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
     @Override
     public boolean intersect(final GameObject object) {
 
-        if (object instanceof MilkEntity && super.intersect(object) && !this.triggered) {
-            this.activateTrigger();
-            this.triggered = true;
+        if (object instanceof MilkEntity && super.intersect(object)) {
+            if (!this.isTriggered()) {
+                this.activateTrigger();
+                this.setTriggered(true);
+            }
+
             return true;
         }
         return false;
+    }
+
+    public boolean isTriggered() {
+        return this.triggered;
+    }
+
+    public void setTriggered(boolean triggered) {
+        this.triggered = triggered;
     }
 }
