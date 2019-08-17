@@ -44,14 +44,14 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="68.0" prefWidth="477.0" text="Final score: " textFill="WHITE" GridPane.rowIndex="1">
+                  <Label fx:id="pointsLabel" prefHeight="67.0" prefWidth="316.0" text="123456789" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <font>
-                        <Font name="Bodoni MT" size="55.0" />
+                        <Font name="Calibri" size="55.0" />
                      </font>
                   </Label>
-                  <Label fx:id="pointsLabel" prefHeight="67.0" prefWidth="316.0" text="000" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Label alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="59.0" prefWidth="463.0" text="Final score:" textFill="#fffffffc" GridPane.rowIndex="1">
                      <font>
-                        <Font name="Bodoni MT Condensed" size="55.0" />
+                        <Font name="Calibri" size="55.0" />
                      </font>
                   </Label>
                </children>

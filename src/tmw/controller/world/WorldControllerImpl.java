@@ -48,6 +48,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private CameraController cameraController;
     private RoomSwitcherPolicy switcher;
     private MilkController playerController;
+    private WorldDispenser room;
     private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
@@ -157,6 +158,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public final void loadRoom(final WorldDispenser room) {
 
+        this.room = room;
         this.initializer = Optional.ofNullable(new WorldInitializer(room));
         this.entitiesLoaded = room.getEntities();
         this.items = room.getItems();
@@ -361,5 +363,18 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public void killPlayer() {
         this.getGameWorld().killPlayer(this.playerController.getEntity());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public WorldDispenser getRoom() {
+        return this.room;
+    }
+
+    @Override
+    public EscapeDoor getEscapeDoor() {
+        return this.door;
     }
 }

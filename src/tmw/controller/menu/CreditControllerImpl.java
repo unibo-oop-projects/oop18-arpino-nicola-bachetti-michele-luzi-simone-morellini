@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
 import tmw.view.menu.CreditView;
+import tmw.view.menu.GenericMenuView;
 
 /**
  * Class that handle credits display.
@@ -14,6 +15,7 @@ public class CreditControllerImpl implements CreditController {
 
     private final StageController stageController;
     private final MainController mainController;
+    private final GenericMenuView creditView;
     @FXML
     private Button backButton;
 
@@ -26,6 +28,9 @@ public class CreditControllerImpl implements CreditController {
     public CreditControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
         this.mainController = controller;
+        creditView = new CreditView();
+        creditView.getLoader().setController(this);
+        creditView.init();
     }
 
     /**
@@ -33,7 +38,7 @@ public class CreditControllerImpl implements CreditController {
      */
     @Override
     public void start() {
-        this.stageController.setScene(new CreditView().getScene());
+        this.stageController.setScene(creditView.getScene());
         this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
     }
 

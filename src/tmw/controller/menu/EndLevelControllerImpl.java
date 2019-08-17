@@ -4,6 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
+import tmw.controller.level.SelectLevelController;
+import tmw.controller.world.BossRoom;
 import tmw.controller.world.WorldController;
 import tmw.view.menu.EndLevelView;
 import tmw.view.menu.GenericMenuView;
@@ -17,7 +19,8 @@ public class EndLevelControllerImpl implements EndLevelController {
     private final StageController stageController;
     private final WorldController worldController;
     private final MainController mainController;
-    private GenericMenuView endlevelView;
+    private final SelectLevelController selectLevel;
+    private final GenericMenuView endlevelView;
     @FXML
     private Button nextButton;
     @FXML
@@ -30,13 +33,15 @@ public class EndLevelControllerImpl implements EndLevelController {
      * 
      * @param stageController the stage controller {@link StageController}
      * @param worldController the world controller {@link WorldController}
-     * @param mainController      the main controller {@link MainController}
+     * @param mainController  the main controller {@link MainController}
+     * @param selectLevel the select level controller {@link SelectLevelController}
      */
     public EndLevelControllerImpl(final StageController stageController, final WorldController worldController,
-            final MainController mainController) {
+            final MainController mainController, final SelectLevelController selectLevel) {
         this.stageController = stageController;
         this.worldController = worldController;
         this.mainController = mainController;
+        this.selectLevel = selectLevel;
         this.endlevelView = new EndLevelView();
         this.endlevelView.getLoader().setController(this);
         this.endlevelView.init();
@@ -49,6 +54,7 @@ public class EndLevelControllerImpl implements EndLevelController {
     public void start() {
         this.stageController.setScene(endlevelView.getScene());
         this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
+        finalScore();
     }
 
     /**
@@ -67,9 +73,16 @@ public class EndLevelControllerImpl implements EndLevelController {
         new MenuControllerImpl(stageController, mainController).start();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void next() {
-
+        if (worldController.getRoom().getClass().equals(new BossRoom(worldController).getClass())) {
+            new CreditControllerImpl(stageController, mainController).start();
+        } else {
+            this.selectLevel.toBossLevel();
+        }
     }
 
 }

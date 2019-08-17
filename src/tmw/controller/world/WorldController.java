@@ -14,6 +14,7 @@ import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.RoomView;
 import tmw.model.BaseGameObject;
+import tmw.model.EscapeDoor;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
@@ -209,5 +210,18 @@ public interface WorldController extends Observer {
      * @return list of bullets
      */
     CopyOnWriteArrayList<BulletController> getBulletLoaded();
+
+    /**
+     * Getter for the current Room.
+     * 
+     * @return current room
+     */
+    WorldDispenser getRoom();
     
+    /**
+     * Getter for the escape door.
+     * @return the ecsape door
+     */
+    EscapeDoor getEscapeDoor();
+
 }

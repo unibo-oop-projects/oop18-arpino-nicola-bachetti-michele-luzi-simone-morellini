@@ -55,7 +55,7 @@ public class TutorialController extends WorldControllerImpl {
             final RoomSwitcherPolicy sw = () -> {
                 if (this.getTriggers().isEmpty() && this.getEntitiesLoaded().isEmpty()) {
                     this.setChanged();
-                    this.notifyObservers(GameStatesList.SWITCH_ROOM);
+                    this.notifyObservers(GameStatesList.TUTORIAL_DONE);
                 }
             };
 

@@ -46,6 +46,10 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
         if (arg.equals(WorldEvents.PLAYER_DEATH)) {
             this.levelController.goToGamerOver();
         }
+        
+        if(arg.equals(GameStatesList.TUTORIAL_DONE)) {
+            this.levelController.goBack();
+        }
     }
 
     @Override
