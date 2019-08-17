@@ -65,6 +65,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
     public final void setDimension(final Dimension2D dimension) {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_STELLE * dimension.getWidth(),
                 DIMENSION_PROPORTION_STELLE * dimension.getWidth());
+        this.setSpeed(STANDARD_SPEED_STELLE * dimension.getWidth() / STANDARD_SIZE);
     }
 
     @Override

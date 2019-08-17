@@ -13,8 +13,8 @@ public class Obstacle extends BaseGameObject {
     private static final double DIMENSION_PROPORTION_OBSTACLE = 0.04;
 
     /**
-     * Construct an Obstacle in certain position and a dimension that depends by the
-     * resolution of the game.
+     * Construct an Obstacle in certain position and with a certain dimension that
+     * depends by the resolution of the game.
      * 
      * @param pos       - the {@link P2d} which represents the position where the
      *                  obstacle is located
