@@ -32,3 +32,8 @@
 #backButton {
 	-fx-font-size: 16pt;
 }
+
+#optionPane {
+    -fx-background-image: url("/images/options.png");
+    -fx-background-size: 100% 100%;
+}
