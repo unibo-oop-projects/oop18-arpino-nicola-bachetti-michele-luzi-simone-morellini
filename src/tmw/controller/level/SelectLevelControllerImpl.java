@@ -190,10 +190,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         if (!player.isPresent()) {
             this.initializeWorldProperties();
-//        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
-//        worldController.loadRoom(new BossRoom(worldController));
-//        if (player.isPresent()) {
-//            worldController.createPlayer(player);
         } else {
             this.gameController.stop();
         }
