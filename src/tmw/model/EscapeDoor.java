@@ -47,9 +47,9 @@ public class EscapeDoor extends Obstacle {
      */
     @Override
     public boolean intersect(final GameObject object) {
-        if (object instanceof MilkEntity && this.getBoundary().intersects(object.getBoundary())) {
+        if (this.getBoundary().intersects(object.getBoundary())) {
             this.setOpend(true);
-            return false;
+            return true;
         }
         return false;
     }

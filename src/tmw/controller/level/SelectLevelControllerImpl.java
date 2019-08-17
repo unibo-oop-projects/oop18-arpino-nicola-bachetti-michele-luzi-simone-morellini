@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Dimension2D;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
@@ -68,7 +69,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public SelectLevelControllerImpl(final StageController stage, final MainController maincontroller) {
         this.stageController = stage;
         this.mainController = maincontroller;
-        this.roomView = new RoomView(this.mainController.getView());
+        this.roomView = new RoomView(this.mainController.getView(), this.mainController.getView().getDefaultGameResolution());
 
         final Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth(),
                 this.mainController.getView().getDefaultGameResolution().getHeight());
@@ -99,9 +100,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toTutorial() {
 
-        final RoomView tutorialView = new RoomView(this.mainController.getView());
+        final RoomView tutorialView = new RoomView(this.mainController.getView(), new Dimension2D(1500, 500));
 
-        final TutorialController tutorialController = new TutorialController(new LevelOne(new Rectangle(2000, 720)),
+        final TutorialController tutorialController = new TutorialController(new LevelOne(new Rectangle(1500, 500)),
                 tutorialView);
 
         tutorialView.setBackground(utilities.ImageUtility.getRoomBackground(Rooms.ROOM));

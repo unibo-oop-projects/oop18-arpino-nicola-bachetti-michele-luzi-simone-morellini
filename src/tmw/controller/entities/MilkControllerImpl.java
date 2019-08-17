@@ -96,7 +96,6 @@ public class MilkControllerImpl implements MilkController {
 
         } else {
             this.delete();
-
         }
     }
 

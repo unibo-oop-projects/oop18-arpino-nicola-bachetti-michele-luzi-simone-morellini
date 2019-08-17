@@ -26,6 +26,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     private int timeToShoot;
     private int timeTocharge;
     private boolean isCharging;
+    private double normalSpeed;
 
     /**
      * Construct a new boss.
@@ -43,6 +44,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 
         this.timeToShoot = TIME_TO_SHOOT;
         this.timeTocharge = TIME_TO_CHARGE;
+        this.normalSpeed = this.getSpeed();
         this.isCharging = false;
     }
 
@@ -92,6 +94,14 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     public void setDimension(final Dimension2D dimension) {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_BOSS * dimension.getWidth(),
                 DIMENSION_PROPORTION_BOSS * dimension.getHeight());
+
+        this.normalSpeed = STANDARD_SPEED_BOSS * dimension.getWidth() / STANDARD_SIZE;
+
+        if (this.isCharging) {
+            this.setSpeed(normalSpeed);
+        } else {
+            this.setSpeed(normalSpeed * 2);
+        }
     }
 
     /**
@@ -133,14 +143,14 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * Set the speed for the charge of the boss.
      */
     private void setChargeSpeed() {
-        this.setSpeed((STANDARD_SPEED_BOSS * this.getDimension().getWidth() / STANDARD_SIZE) * 2);
+        this.setSpeed(this.normalSpeed * 2);
     }
 
     /**
      * Set the speed to the normal value for the boss.
      */
     private void setNormalSpeed() {
-        this.setSpeed(STANDARD_SPEED_BOSS * this.getDimension().getWidth() / STANDARD_SIZE);
+        this.setSpeed(this.normalSpeed);
     }
 
 }
