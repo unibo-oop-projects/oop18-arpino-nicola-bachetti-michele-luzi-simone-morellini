@@ -10,7 +10,7 @@ import javafx.scene.image.Image;
  *
  */
 
-public final class ImageUtility {
+public final class ImageUtils {
 
     private static final String S = "texture/";
     private static final String B = "background/";
@@ -26,15 +26,8 @@ public final class ImageUtility {
             new Image(S + "pandistelle_left.png"), new Image(S + "pandistelle_up.png"),
             new Image(S + "pandistelle_right.png"));
 
-    private static final List<Image> COOKIE_IMAGES = Arrays.asList(new Image(S + "cookie_down.png"),
-            new Image(S + "cookie_left.png"), new Image(S + "cookie_up.png"), new Image(S + "cookie_right.png"));
-
     private static final List<Image> GOCCIOLA_IMAGES = Arrays.asList(new Image(S + "gocciola_down.png"),
             new Image(S + "gocciola_left.png"), new Image(S + "gocciola_up.png"), new Image(S + "gocciola_right.png"));
-    /*
-     * private final static List<Image> BOSS_IMAGES = Arrays.asList( new Image(""),
-     * new Image(""), new Image(""), new Image(""));
-     */
 
     /**
      * Items textures.
@@ -73,7 +66,7 @@ public final class ImageUtility {
 
     private static final Image DOOR_OPENED = new Image(S + "door_opened.png");
 
-    private ImageUtility() {
+    private ImageUtils() {
     }
 
     /**
@@ -185,15 +178,6 @@ public final class ImageUtility {
     }
 
     /**
-     * Get the Images for the Cookie.
-     * 
-     * @return the List of Image for the Cookie
-     */
-    public static List<Image> getCookieImages() {
-        return COOKIE_IMAGES;
-    }
-
-    /**
      * Get the Images for the Gocciole.
      * 
      * @return the List of Image for the Gocciole
@@ -251,14 +235,5 @@ public final class ImageUtility {
             return ROOM;
         }
     }
-//
-//	/**
-//	 * Get the Images for the Boss
-//	 * 
-//	 * @return the List of Image for the Boss
-//	 */
-//	public static List<Image> getBossImages() {
-//		return null;//BOSS_IMAGES; 
-//	}
 
 }

@@ -117,9 +117,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
     @Override
     public final void updateEntitiesHitBox(final Dimension2D dim) {
-        this.playerController.getEntity().setDimension(dim);
+        this.playerController.resizeEntity(dim);
         entitiesLoaded.forEach(e -> {
-            e.getEntity().setDimension(dim);
+            e.resizeEntity(dim);
         });
 
         this.items.forEach(i -> {
@@ -127,8 +127,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
         });
 
         bullets.forEach(b -> {
-            b.getEntity().setDimension(dim);
+            b.resizeEntity(dim);
         });
+        
         obstacles.forEach(o -> {
             o.setDimension(dim);
         });

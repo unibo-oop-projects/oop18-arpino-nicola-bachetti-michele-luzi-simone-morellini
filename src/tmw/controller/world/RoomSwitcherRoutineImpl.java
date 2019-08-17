@@ -61,7 +61,7 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
         if (randomDispenser.isPresent()) {
 
             this.levelController.changeRoom(playerController, randomDispenser.get(),
-                    utilities.ImageUtility.getRoomBackground(randomRoom));
+                    utilities.ImageUtils.getRoomBackground(randomRoom));
         }
     }
 

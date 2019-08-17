@@ -40,9 +40,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 
     @Override
     public final void update(final Optional<P2d> newPosition) {
-        if (newPosition.isPresent()) {
-            this.setPos(newPosition.get());
-        }
+        super.update(newPosition);
         this.timeToShoot--;
     }
 
@@ -63,9 +61,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 
     @Override
     public final void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(DIMENSION_PROPORTION_STELLE * dimension.getWidth(),
-                DIMENSION_PROPORTION_STELLE * dimension.getWidth());
-        this.setSpeed(STANDARD_SPEED_STELLE * dimension.getWidth() / STANDARD_SIZE);
+        this.resizeUpdate(dimension, STANDARD_SPEED_STELLE, DIMENSION_PROPORTION_STELLE);
     }
 
     @Override

@@ -15,7 +15,7 @@ import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.PowerUpType;
 import tmw.view.hud.HudView;
-import utilities.ImageUtility;
+import utilities.ImageUtils;
 
 /**
  * Class that handle hud.
@@ -79,27 +79,27 @@ public class HudControllerImpl implements HudController {
 
             if (e.isPresent()) {
                 if (e.get().getName().equals(HealingItemType.LACTOSE_FREE_MILK.getName())) {
-                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getLactoseFreeMilk());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtils.getLactoseFreeMilk());
                 }
                 if (e.get().getName().equals(HealingItemType.SKIMMED_MILK.getName())) {
-                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSkimmedMilk());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtils.getSkimmedMilk());
                 }
                 if (e.get().getName().equals(HealingItemType.WHOLE_MILK.getName())) {
-                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getWholeMilk());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtils.getWholeMilk());
                 }
                 if (e.get().getName().equals(EquipmentType.CHOCOLATE.getName())) {
-                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getChocolate());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtils.getChocolate());
 
                 }
                 if (e.get().getName().equals(EquipmentType.COFFEE.getName())) {
-                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getCoffe());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtils.getCoffe());
                 }
                 if (e.get().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
-                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSugarCane());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtils.getSugarCane());
 
                 }
                 if (e.get().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
-                    this.setImage(this.inventoryList.indexOf(e), ImageUtility.getSugar());
+                    this.setImage(this.inventoryList.indexOf(e), ImageUtils.getSugar());
                 }
             }
         });

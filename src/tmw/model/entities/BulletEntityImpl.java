@@ -1,7 +1,5 @@
 package tmw.model.entities;
 
-import java.util.Optional;
-
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -71,13 +69,6 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
     }
 
     @Override
-    public final void update(final Optional<P2d> newPosition) {
-        if (newPosition.isPresent()) {
-            this.setPos(newPosition.get());
-        }
-    }
-
-    @Override
     public final int getDamage() {
         return this.damage;
     }
@@ -93,9 +84,7 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
 
     @Override
     public final void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(DIMENSION_PROPORTIONS_BULLET * dimension.getWidth(),
-                DIMENSION_PROPORTIONS_BULLET * dimension.getWidth());
-        this.setPos(new P2d(this.getCurrentPos().getX() * dimension.getWidth() / STANDARD_SIZE, this.getCurrentPos().getY() * dimension.getWidth() / STANDARD_SIZE));
+        this.resizeUpdate(dimension, STANDARD_SPEED_BULLET, DIMENSION_PROPORTIONS_BULLET);
     }
 
 }
