@@ -61,18 +61,16 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final void update(final Optional<P2d> newPosition) {
-        if (newPosition.isPresent()) {
-            this.setPos(newPosition.get());
-        }
+        super.update(newPosition);
         this.timeToShoot -= this.reloadTime;
     }
 
     @Override
     public final void heal(final int amount) {
-        if (this.hp + amount > DEFAULT_HP_MILK) {
-            this.hp = DEFAULT_HP_MILK;
+        if (this.getCurrentHealth() + amount > DEFAULT_HP_MILK) {
+            this.setHp(DEFAULT_HP_MILK);
         } else {
-            this.hp += amount;
+            this.setHp(this.getCurrentHealth() + amount);
         }
     }
 
@@ -138,8 +136,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(DIMENSION_PROPORTION_MILK * dimension.getWidth(),
-                DIMENSION_PROPORTION_MILK * dimension.getWidth());
-        this.normalSpeed = STANDARD_SPEED_MILK * dimension.getWidth() / STANDARD_SIZE;
+        this.resizeUpdate(dimension, STANDARD_SPEED_MILK, DIMENSION_PROPORTION_MILK);
+        this.normalSpeed = this.getSpeed();
     }
 }

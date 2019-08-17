@@ -6,10 +6,8 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 
 /**
- * This interface represents the base for every object in the game that needs
- * to move and has a position in the GameWorld.
- * 
- * @version 1.0
+ * This interface represents the base for every object in the game that needs to
+ * move and has a position in the GameWorld.
  */
 public interface GameEntity extends GameObject {
 
@@ -25,19 +23,20 @@ public interface GameEntity extends GameObject {
         /**
          * This value represents the enemy Stella.
          */
-        STELLA, 
+        STELLA,
         /**
          * This value represents the enemy Abbraccio.
          */
-        ABBRACCIO, 
+        ABBRACCIO,
         /**
-         * This value represents an enemy bullet, or generally a bullet that damage the main character.
+         * This value represents an enemy bullet, or generally a bullet that damage the
+         * main character.
          */
-        BULLET, 
+        BULLET,
         /**
          * This value represents the the bullets shoot from the main character.
          */
-        PLAYER_BULLET, 
+        PLAYER_BULLET,
         /**
          * This value represents the boss of the game.
          */
@@ -45,7 +44,8 @@ public interface GameEntity extends GameObject {
     }
 
     /**
-     * Returns a value of {@link GameEntityType} that is used to identify the entity.
+     * Returns a value of {@link GameEntityType} that is used to identify the
+     * entity.
      * 
      * @return the GameEntityType of the entity
      */
@@ -54,7 +54,8 @@ public interface GameEntity extends GameObject {
     /**
      * Set the vector which represents the velocity of the entity.
      * 
-     * @param vel - The {@link V2d} vector which represents the velocity of the entity
+     * @param vel - The {@link V2d} vector which represents the velocity of the
+     *            entity
      */
     void setVel(V2d vel);
 
@@ -78,6 +79,13 @@ public interface GameEntity extends GameObject {
      * @return the health of the entity
      */
     int getCurrentHealth();
+
+    /**
+     * Set the health of the entity.
+     * 
+     * @param hp - the amount to set in th entity
+     */
+    void setHp(int hp);
 
     /**
      * Reduce the health of the entity.
@@ -115,7 +123,8 @@ public interface GameEntity extends GameObject {
     void update(Optional<P2d> newPosition);
 
     /**
-     * When this method is called the entity shoot and update his information because if this event.
+     * When this method is called the entity shoot and update his information
+     * because if this event.
      */
     void shoot();
 

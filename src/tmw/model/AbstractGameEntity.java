@@ -14,10 +14,12 @@ import tmw.common.V2d;
  */
 public abstract class AbstractGameEntity extends BaseGameObject implements GameEntity {
 
+    private static final int STANDARD_SIZE = 800;
+
     private final GameEntityType type;
     private V2d vel;
     private double speed;
-    protected int hp;
+    private int hp;
 
     /**
      * Base Constructor for every entity.
@@ -36,6 +38,23 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         this.vel = vel;
         this.hp = hp;
         this.speed = speed;
+    }
+
+    /**
+     * This method should be called when the game is resized to resize the entity
+     * itself.
+     * 
+     * @param newDimension        - the new size of the game
+     * @param speedMultiplier     - the multiplier for the speed
+     * @param dimensionMultiplier - the multiplier for the dimension
+     */
+    protected void resizeUpdate(final Dimension2D newDimension, final double speedMultiplier,
+            final double dimensionMultiplier) {
+        this.dimension = new Dimension2D(dimensionMultiplier * newDimension.getWidth(),
+                dimensionMultiplier * newDimension.getWidth());
+        this.setSpeed((speedMultiplier * newDimension.getWidth()) / STANDARD_SIZE);
+        this.setPos(new P2d(this.getCurrentPos().getX() * newDimension.getWidth() / STANDARD_SIZE,
+                this.getCurrentPos().getY() * newDimension.getWidth() / STANDARD_SIZE));
     }
 
     @Override
@@ -64,6 +83,11 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     }
 
     @Override
+    public final void setHp(final int hp) {
+        this.hp = hp;
+    }
+
+    @Override
     public final V2d getCurrentVel() {
         return new V2d(this.vel.getX(), this.vel.getY());
     }
@@ -87,19 +111,19 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         this.hp = 0;
     }
 
+    /**
+     * Update the position of the entity.
+     */
     @Override
-    public abstract void update(Optional<P2d> newPostion);
+    public void update(final Optional<P2d> newPostion) {
+        if (newPostion.isPresent()) {
+            this.setPos(newPostion.get());
+        }
+    }
 
     @Override
     public abstract void shoot();
 
     @Override
     public abstract boolean readyToShoot();
-
-    /*
-     * DA VEDERE L'UTILITA' public void flipVelOnY(){ this.vel = new V2d(vel.x,
-     * -vel.y); }
-     * 
-     * public void flipVelOnX(){ this.vel = new V2d(-vel.x, vel.y); }
-     */
 }

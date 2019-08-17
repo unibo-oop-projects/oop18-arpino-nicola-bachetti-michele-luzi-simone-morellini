@@ -53,9 +53,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public void update(final Optional<P2d> newPosition) {
-        if (newPosition.isPresent()) {
-            this.setPos(newPosition.get());
-        }
+        super.update(newPosition);
         this.timeToShoot--;
 
         if (!this.isCharging) {
@@ -92,14 +90,10 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(DIMENSION_PROPORTION_BOSS * dimension.getWidth(),
-                DIMENSION_PROPORTION_BOSS * dimension.getHeight());
-
-        this.normalSpeed = STANDARD_SPEED_BOSS * dimension.getWidth() / STANDARD_SIZE;
+        this.resizeUpdate(dimension, STANDARD_SPEED_BOSS, DIMENSION_PROPORTION_BOSS);
+        this.normalSpeed = this.getSpeed();
 
         if (this.isCharging) {
-            this.setSpeed(normalSpeed);
-        } else {
             this.setSpeed(normalSpeed * 2);
         }
     }

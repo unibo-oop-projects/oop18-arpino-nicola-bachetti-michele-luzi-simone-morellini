@@ -1,7 +1,5 @@
 package tmw.model.entities;
 
-import java.util.Optional;
-
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -68,13 +66,6 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      */
     public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
         this(GameEntityType.PLAYER_BULLET, pos, vel, fieldSize, damage);
-    }
-
-    @Override
-    public final void update(final Optional<P2d> newPosition) {
-        if (newPosition.isPresent()) {
-            this.setPos(newPosition.get());
-        }
     }
 
     @Override
