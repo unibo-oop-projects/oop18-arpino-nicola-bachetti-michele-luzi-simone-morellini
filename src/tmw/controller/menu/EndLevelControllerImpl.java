@@ -6,6 +6,7 @@ import tmw.controller.MainController;
 import tmw.controller.StageController;
 import tmw.controller.world.WorldController;
 import tmw.view.menu.EndLevelView;
+import tmw.view.menu.GenericMenuView;
 
 /**
  * Class that manage end level.
@@ -16,6 +17,7 @@ public class EndLevelControllerImpl implements EndLevelController {
     private final StageController stageController;
     private final WorldController worldController;
     private final MainController mainController;
+    private GenericMenuView endlevelView;
     @FXML
     private Button nextButton;
     @FXML
@@ -35,6 +37,9 @@ public class EndLevelControllerImpl implements EndLevelController {
         this.stageController = stageController;
         this.worldController = worldController;
         this.mainController = mainController;
+        this.endlevelView = new EndLevelView();
+        this.endlevelView.getLoader().setController(this);
+        this.endlevelView.init();
     }
 
     /**
@@ -42,7 +47,7 @@ public class EndLevelControllerImpl implements EndLevelController {
      */
     @Override
     public void start() {
-        this.stageController.setScene(new EndLevelView().getScene());
+        this.stageController.setScene(endlevelView.getScene());
         this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
     }
 

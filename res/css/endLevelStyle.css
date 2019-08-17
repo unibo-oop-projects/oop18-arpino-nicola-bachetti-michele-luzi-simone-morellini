@@ -33,3 +33,8 @@
 	-fx-font-weight: bold;
 	-fx-pref-width: 200;
 }
+
+#winPane {
+    -fx-background-image: url("/images/youWin.png");
+    -fx-background-size: 100% 100%;
+}
