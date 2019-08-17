@@ -13,17 +13,25 @@ import tmw.controller.world.WorldController;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
+import tmw.model.item.Item;
+import tmw.model.item.equipment.EquipmentType;
+import tmw.model.item.powerup.PowerUpType;
 
 /**
  * This class represents a controller for the main character.
  */
 public class MilkControllerImpl implements MilkController {
 
+    private static final int SECOND_IN_MILLIS = 1000;
+
     private final WorldController worldController;
     private final MilkEntity milk;
     private final Inventory inventory;
     private final PlayerInputController input;
     private final IntersectChecker checker;
+    private boolean isEquipmentUsed = false;
+    private boolean isSugarCaneUsed = false;
+    private boolean isWhiteSugarUsed = false;
 
     /**
      * Construct a new controller for the main character.
@@ -76,8 +84,12 @@ public class MilkControllerImpl implements MilkController {
             }
 
             if (state.equals(CharacterStates.INVENTORY)) {
-                this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
-                this.inventory.removeItem(input.getItemPos());
+                if (this.inventory.getItem(input.getItemPos()).isPresent()) {
+                    if (!isItemUsed(this.inventory.getItem(input.getItemPos()).get())) {
+                        this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
+                        this.inventory.removeItem(input.getItemPos());
+                    }
+                }
             }
 
             this.milk.update(updatePosition);
@@ -160,6 +172,14 @@ public class MilkControllerImpl implements MilkController {
     }
 
     /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getMaxHp() {
+        return this.milk.getMaxHp();
+    }
+
+    /**
      * Private method used to understand if the main character is ready to shoot.
      * 
      * @return true if the entity is ready to shoot, false otherwise
@@ -181,8 +201,8 @@ public class MilkControllerImpl implements MilkController {
     }
 
     /**
-     * private method that check if in the current player position there is a
-     * collectible item.
+     * this method check if in the current player position there is a collectible
+     * item.
      */
     private void checkItem() {
         for (final AbstractItemController item : this.worldController.getItemLoaded()) {
@@ -197,11 +217,72 @@ public class MilkControllerImpl implements MilkController {
     }
 
     /**
-     * {@inheritDoc}
+     * This method check if there is already an item in use of the same type of the
+     * parameter type.
+     * 
+     * @param item item that player want to use
+     * @return true if there is an object in use, false otherwise
      */
-    @Override
-    public int getMaxHp() {
-        return this.milk.getMaxHp();
+    private boolean isItemUsed(final Item item) {
+        if (item.getName().equals(EquipmentType.CHOCOLATE.getName())
+                || item.getName().equals(EquipmentType.COFFEE.getName())) {
+            if (!isEquipmentUsed) {
+                this.isEquipmentUsed = true;
+                new Thread() {
+                    @Override
+                    public void run() {
+                        try {
+                            sleep(Math.max(EquipmentType.CHOCOLATE.getDuration(), EquipmentType.COFFEE.getDuration())
+                                    * SECOND_IN_MILLIS);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        isEquipmentUsed = false;
+                    }
+                }.start();
+                return false;
+            } else {
+                return true;
+            }
+        }
+        if (item.getName().equals(PowerUpType.SUGAR_CANE.getName())) {
+            if (!isSugarCaneUsed) {
+                this.isSugarCaneUsed = true;
+                new Thread() {
+                    @Override
+                    public void run() {
+                        try {
+                            sleep(PowerUpType.SUGAR_CANE.getDuration() * SECOND_IN_MILLIS);
+                            isSugarCaneUsed = false;
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }.start();
+                return false;
+            } else {
+                return true;
+            }
+        }
+        if (item.getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
+            if (!isWhiteSugarUsed) {
+                this.isWhiteSugarUsed = true;
+                new Thread() {
+                    @Override
+                    public void run() {
+                        try {
+                            sleep(PowerUpType.WHITE_SUGAR.getDuration() * SECOND_IN_MILLIS);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        isWhiteSugarUsed = false;
+                    }
+                }.start();
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return false;
     }
-
 }
