@@ -152,4 +152,13 @@ public class HudControllerImpl implements HudController {
             e.setImage(null);
         });
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setInfoLabel(final String log) {
+        this.dialogLabel.setText(log);
+
+    }
 }
