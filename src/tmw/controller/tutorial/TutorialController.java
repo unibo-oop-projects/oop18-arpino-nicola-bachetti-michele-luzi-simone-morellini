@@ -2,11 +2,13 @@ package tmw.controller.tutorial;
 
 import java.util.Optional;
 
+import tmw.common.GameStatesList;
 import tmw.controller.world.RoomSwitcherPolicy;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
 import tmw.model.world.AbstractWorld;
 import tmw.model.world.GameWorld;
+import tmw.view.level.LevelViewEvents;
 import tmw.view.level.RoomView;
 
 /**
@@ -53,7 +55,7 @@ public class TutorialController extends WorldControllerImpl {
             final RoomSwitcherPolicy sw = () -> {
                 if (this.getTriggers().isEmpty() && this.getEntitiesLoaded().isEmpty()) {
                     this.setChanged();
-                    this.notifyObservers();
+                    this.notifyObservers(GameStatesList.SWITCH_ROOM);
                 }
             };
 
