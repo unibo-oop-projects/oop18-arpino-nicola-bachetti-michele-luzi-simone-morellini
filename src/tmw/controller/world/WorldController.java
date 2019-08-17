@@ -13,6 +13,7 @@ import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.RoomView;
+import tmw.model.BaseGameObject;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
@@ -186,7 +187,7 @@ public interface WorldController extends Observer {
      * 
      * @return list of obstacles
      */
-    List<Obstacle> getObstacleLoaded();
+    List<BaseGameObject> getObstacleLoaded();
 
     /**
      * Getter for game triggers.

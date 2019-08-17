@@ -12,6 +12,7 @@ import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
+import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
 import tmw.model.Obstacle;
@@ -32,7 +33,7 @@ public class Room1 implements WorldDispenser {
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
+    private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private final EscapeDoor door;
     private final Dimension2D gameRes;
@@ -83,7 +84,7 @@ public class Room1 implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public List<Obstacle> getObstacles() {
+    public List<BaseGameObject> getObstacles() {
         return this.obstacles;
     }
 

@@ -51,7 +51,7 @@ public class IntersectChecker extends BaseGameObject {
 
         this.setPos(newPosition);
 
-        for (final Obstacle obs : worldController.getObstacleLoaded()) {
+        for (final BaseGameObject obs : worldController.getObstacleLoaded()) {
             if (this.intersect(obs)) {
                 return false;
             }

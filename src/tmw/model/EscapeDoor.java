@@ -5,10 +5,11 @@ import tmw.common.P2d;
 import tmw.model.entities.MilkEntity;
 
 /**
- * This class represents the game door which, on contact with player,allows to go to next room {@link WorldDispenser}.
+ * This class represents the game door which, on contact with player,allows to
+ * go to next room {@link WorldDispenser}.
  * 
  */
-public class EscapeDoor extends Obstacle {
+public class EscapeDoor extends BaseGameObject {
 
     private static final double PROPORTION_DOOR = 0.08;
     private boolean opend;
@@ -30,7 +31,7 @@ public class EscapeDoor extends Obstacle {
      *                  the object
      */
     public EscapeDoor(final P2d pos, final Dimension2D dimension) {
-        super(pos, dimension);
+        super(pos, new Dimension2D(PROPORTION_DOOR * dimension.getWidth(), PROPORTION_DOOR * dimension.getWidth()));
     }
 
     /**
@@ -47,7 +48,7 @@ public class EscapeDoor extends Obstacle {
      */
     @Override
     public boolean intersect(final GameObject object) {
-        if (this.getBoundary().intersects(object.getBoundary())) {
+        if (object instanceof MilkEntity && this.getBoundary().intersects(object.getBoundary())) {
             this.setOpend(true);
             return true;
         }

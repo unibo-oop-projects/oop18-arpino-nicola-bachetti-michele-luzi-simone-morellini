@@ -21,8 +21,8 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
@@ -52,7 +52,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
-    private List<Obstacle> obstacles = new ArrayList<>();
+    private List<BaseGameObject> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
 
     /**
@@ -131,6 +131,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         obstacles.forEach(o -> {
             o.setDimension(dim);
         });
+        door.setDimension(dim);
     }
 
     /**
@@ -171,6 +172,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public void updateEntities(final double dt) {
         this.switcher.executeSwitch();
+        if (this.entitiesLoaded.isEmpty()) {
+            this.door.setOpend(true);
+        }
         this.playerController.update(dt);
         this.bullets.forEach(b -> {
             b.update(dt);
@@ -291,7 +295,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     }
 
     @Override
-    public final List<Obstacle> getObstacleLoaded() {
+    public final List<BaseGameObject> getObstacleLoaded() {
         return this.obstacles;
     }
 
@@ -313,7 +317,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
         if (!switcher.isPresent()) {
             final RoomSwitcherPolicy sw = () -> {
-                if (this.entitiesLoaded.isEmpty() && this.door.isOpend()) {
+                if (this.door.isOpend() && this.door.intersect(this.playerController.getEntity())) {
                     setChanged();
                     notifyObservers(GameStatesList.SWITCH_ROOM);
                 }

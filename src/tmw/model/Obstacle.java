@@ -33,5 +33,4 @@ public class Obstacle extends BaseGameObject {
         this.dimension = new Dimension2D(DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth(),
                 DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth());
     }
-
 }

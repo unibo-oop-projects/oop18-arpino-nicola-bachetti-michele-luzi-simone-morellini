@@ -11,6 +11,7 @@ import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
+import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
@@ -38,10 +39,13 @@ public class Room implements WorldDispenser {
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
+    private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private EscapeDoor door;
     private final Dimension2D gameRes;
+
+    private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
+    private static final P2d ABBRACCIO = new P2d(350, 500);
 
     /**
      * Public constructor.
@@ -61,7 +65,7 @@ public class Room implements WorldDispenser {
                 new ItemControllerImpl<Item>(new SugarCanePowerUp(new P2d(500, 300), this.gameRes), worldController));
 
         this.entities.add(new EnemyController(this.worldController,
-                new AbbraccioEntityImpl(new P2d(550, 500), new V2d(0, 0), this.gameRes)));
+                new AbbraccioEntityImpl(new P2d(ABBRACCIO.getX() * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(), ABBRACCIO.getY() * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight()) , new V2d(0, 0), this.gameRes)));
         this.entities.add(new EnemyController(worldController,
                 new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
         this.obstacles.add(new Obstacle(new P2d(250, 250), this.gameRes));
@@ -91,7 +95,7 @@ public class Room implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public List<Obstacle> getObstacles() {
+    public List<BaseGameObject> getObstacles() {
         return this.obstacles;
     }
 

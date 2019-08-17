@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
@@ -52,7 +52,7 @@ public interface WorldDispenser {
      * 
      * @return list of obstacles
      */
-    List<Obstacle> getObstacles();
+    List<BaseGameObject> getObstacles();
 
     /**
      * Getter for escape door in game.

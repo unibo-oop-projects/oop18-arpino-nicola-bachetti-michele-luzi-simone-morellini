@@ -208,7 +208,7 @@ public class MainViewImpl implements MainView {
 
     @Override
     public final void updateGameResolution() {
-        if (this.mainStage.isMaximized()) {
+        if (this.mainStage.isFullScreen()) {
             this.actualGameResolution = new Dimension2D(this.mainStage.getWidth(), this.mainStage.getHeight());
         } else {
             this.actualGameResolution = defaultGameResolution;
