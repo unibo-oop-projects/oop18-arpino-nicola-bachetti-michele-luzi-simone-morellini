@@ -21,8 +21,8 @@ public class Obstacle extends BaseGameObject {
      * @param fieldSize - the size used to compute the dimension of the object
      */
     public Obstacle(final P2d pos, final Dimension2D fieldSize) {
-        super(pos, new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_OBSTACLE,
-                fieldSize.getWidth() * DIMENSION_PROPORTION_OBSTACLE));
+        super(pos, new Dimension2D(DIMENSION_PROPORTION_OBSTACLE * fieldSize.getWidth(),
+                DIMENSION_PROPORTION_OBSTACLE * fieldSize.getWidth()));
     }
 
     /**

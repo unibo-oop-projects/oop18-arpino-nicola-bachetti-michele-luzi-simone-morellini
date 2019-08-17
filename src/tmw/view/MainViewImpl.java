@@ -65,7 +65,8 @@ public class MainViewImpl implements MainView {
      */
     @Override
     public void render(final Image objImage, final Rectangle2D box) {
-        this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
+        //this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
+        this.gc.fillRect(box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
     }
 
     /**

@@ -51,7 +51,7 @@ public class Room implements WorldDispenser {
     public Room(final WorldController worldController) {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
-        this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
+        this.door = new EscapeDoor(new P2d(200, 200), this.gameRes);
         this.obstacles.add(door);
     }
 
