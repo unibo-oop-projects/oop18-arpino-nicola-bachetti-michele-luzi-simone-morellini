@@ -2,7 +2,6 @@ package tmw.model;
 
 /**
  * Interface that provides an activateTrigger method.
- *
  */
 @FunctionalInterface
 public interface TriggerInterface {

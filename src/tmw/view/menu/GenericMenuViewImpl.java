@@ -16,11 +16,10 @@ public class GenericMenuViewImpl implements GenericMenuView {
     private FXMLLoader loader;
     private static final int MIN_WIDHT = 450;
     private static final int MIN_HEIGHT = 450;
-    /*
-     * private static final int PREF_WIDHT = 750;
-     * private static final int PREF_HEIGHT = 500;
-     */
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void init() {
         try {
