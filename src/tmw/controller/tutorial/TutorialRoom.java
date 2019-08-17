@@ -13,11 +13,13 @@ import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldDispenser;
+import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
 import tmw.model.GameObject;
 import tmw.model.Obstacle;
 import tmw.model.Trigger;
+import tmw.model.VerticalTrigger;
 import tmw.model.item.Item;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -40,7 +42,7 @@ public class TutorialRoom implements WorldDispenser {
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<EntityController<? extends Enemy>>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final List<Obstacle> obstacles = new ArrayList<>();
+    private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private EscapeDoor door;
     private final Dimension2D gameRes;
@@ -64,6 +66,7 @@ public class TutorialRoom implements WorldDispenser {
     public TutorialRoom(final WorldController worldController) {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
+        this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
     }
 
     private void createEntities() {
@@ -91,11 +94,11 @@ public class TutorialRoom implements WorldDispenser {
         this.items.add(
                 new ItemControllerImpl<Item>(new SugarCanePowerUp(SUGAR_CANE_POSITION, this.gameRes), worldController));
 
-        this.triggers.add(new Trigger(TRIGGER1, this.worldController.getView().getGameRes()) {
+        this.triggers.add(new VerticalTrigger(TRIGGER1, this.worldController.getView().getGameRes()) {
 
             @Override
             public void activateTrigger() {
-                System.out.println("TRIGGGGETTTTTTTTTTTTTT");
+                System.out.println("TRIGGER!");
             }
         });
     }
@@ -129,7 +132,7 @@ public class TutorialRoom implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public List<Obstacle> getObstacles() {
+    public List<BaseGameObject> getObstacles() {
         return this.obstacles;
     }
 

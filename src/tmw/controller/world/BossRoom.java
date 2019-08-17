@@ -10,9 +10,9 @@ import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
@@ -27,7 +27,7 @@ public class BossRoom implements WorldDispenser {
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final List<Obstacle> obstacles = new ArrayList<Obstacle>();
+    private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private final Dimension2D gameRes;
     private final EscapeDoor door;
@@ -42,7 +42,6 @@ public class BossRoom implements WorldDispenser {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
         this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
-        this.obstacles.add(door);
     }
 
     /**
@@ -83,7 +82,7 @@ public class BossRoom implements WorldDispenser {
      * {@inheritDoc}
      */
     @Override
-    public List<Obstacle> getObstacles() {
+    public List<BaseGameObject> getObstacles() {
         return this.obstacles;
     }
 

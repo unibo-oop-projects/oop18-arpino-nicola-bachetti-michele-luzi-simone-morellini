@@ -1,6 +1,7 @@
 package tmw.model;
 
 import javafx.geometry.Dimension2D;
+import tmw.common.P2d;
 
 /**
  * Class to represent a trigger high like the whole room.
@@ -12,7 +13,7 @@ public abstract class VerticalTrigger extends Trigger {
      * @param fieldSize The dimension of the field
      */
     public VerticalTrigger(final int x, final Dimension2D fieldSize) {
-        super(x, fieldSize);
+        super(new P2d(x,0), fieldSize);
     }
 
 }

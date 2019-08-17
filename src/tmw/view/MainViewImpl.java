@@ -75,7 +75,7 @@ public class MainViewImpl implements MainView {
     public void render(final BaseGameObject obj) {
 
         if (obj instanceof EscapeDoor) {
-            if (((EscapeDoor) obj).isOpend()) {
+            if (((EscapeDoor) obj).isTriggered()) {
                 this.render(utilities.ImageUtility.getDoorOpened(), obj.getBoundary());
             } else {
                 this.render(utilities.ImageUtility.getDoorClosed(), obj.getBoundary());

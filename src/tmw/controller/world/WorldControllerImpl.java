@@ -173,7 +173,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     public void updateEntities(final double dt) {
         this.switcher.executeSwitch();
         if (this.entitiesLoaded.isEmpty()) {
-            this.door.setOpend(true);
+            this.door.setTriggered(true);
         }
         this.playerController.update(dt);
         this.bullets.forEach(b -> {
@@ -211,6 +211,8 @@ public class WorldControllerImpl extends Observable implements WorldController {
                 obstacles.forEach(o -> {
                     getView().getMainView().render(o);
                 });
+
+                getView().getMainView().render(door);
             }
         });
     }
@@ -317,7 +319,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
         if (!switcher.isPresent()) {
             final RoomSwitcherPolicy sw = () -> {
-                if (this.door.isOpend() && this.door.intersect(this.playerController.getEntity())) {
+                if (this.door.isTriggered() && this.door.intersect(this.playerController.getEntity())) {
                     setChanged();
                     notifyObservers(GameStatesList.SWITCH_ROOM);
                 }

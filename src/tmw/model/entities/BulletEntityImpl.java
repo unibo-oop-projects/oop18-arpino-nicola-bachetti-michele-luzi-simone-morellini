@@ -95,6 +95,7 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
     public final void setDimension(final Dimension2D dimension) {
         this.dimension = new Dimension2D(DIMENSION_PROPORTIONS_BULLET * dimension.getWidth(),
                 DIMENSION_PROPORTIONS_BULLET * dimension.getWidth());
+        this.setPos(new P2d(this.getCurrentPos().getX() * dimension.getWidth() / STANDARD_SIZE, this.getCurrentPos().getY() * dimension.getWidth() / STANDARD_SIZE));
     }
 
 }

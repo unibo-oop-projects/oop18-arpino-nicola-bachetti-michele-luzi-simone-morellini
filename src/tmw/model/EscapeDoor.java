@@ -6,32 +6,21 @@ import tmw.model.entities.MilkEntity;
 
 /**
  * This class represents the game door which, on contact with player,allows to
- * go to next room {@link WorldDispenser}.
+ * go to next room {@link WorldDispenser}. It's an extension of {@link Trigger}.
  * 
  */
-public class EscapeDoor extends BaseGameObject {
+public class EscapeDoor extends Trigger {
 
     private static final double PROPORTION_DOOR = 0.08;
-    private boolean opend;
-
-    public boolean isOpend() {
-        return this.opend;
-    }
-
-    public void setOpend(boolean opend) {
-        this.opend = opend;
-    }
 
     /**
-     * Public constructor for {@link EscapeDoor}.
+     * Public constructor for an EscapeDoor.
      * 
-     * @param pos       - the {@link P2d} which represents the position of the
-     *                  object
-     * @param dimension - the {@link Dimension2D} which represents the dimensions of
-     *                  the object
+     * @param position  {@link P2d} door position
+     * @param fieldSize {@link Dimension2D} game resolution
      */
-    public EscapeDoor(final P2d pos, final Dimension2D dimension) {
-        super(pos, new Dimension2D(PROPORTION_DOOR * dimension.getWidth(), PROPORTION_DOOR * dimension.getWidth()));
+    public EscapeDoor(final P2d position, final Dimension2D fieldSize) {
+        super(position, fieldSize);
     }
 
     /**
@@ -48,10 +37,21 @@ public class EscapeDoor extends BaseGameObject {
      */
     @Override
     public boolean intersect(final GameObject object) {
-        if (object instanceof MilkEntity && this.getBoundary().intersects(object.getBoundary())) {
-            this.setOpend(true);
+
+        if (object instanceof MilkEntity && super.intersect(object)) {
+            if (this.isTriggered()) {
+                activateTrigger();
+            }
             return true;
         }
         return false;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void activateTrigger() {
+        return;
     }
 }
