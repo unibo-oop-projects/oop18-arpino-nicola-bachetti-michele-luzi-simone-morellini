@@ -81,15 +81,9 @@ public class MilkControllerImpl implements MilkController {
             }
 
             this.milk.update(updatePosition);
-<<<<<<< HEAD
 
         } else {
             this.delete();
-
-=======
-        } else {
-            this.delete();
->>>>>>> bacovelop
         }
     }
 
