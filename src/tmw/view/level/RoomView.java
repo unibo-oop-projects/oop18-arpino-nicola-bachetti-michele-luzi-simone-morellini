@@ -43,7 +43,8 @@ public class RoomView extends Observable implements GameLevelView {
     /**
      * Public constructor.
      * 
-     * @param view {@link MainView} main view reference
+     * @param view      {@link MainView} main view reference
+     * @param sceneSize {@link Dimension2D} world area dimension
      */
     public RoomView(final MainView view, final Dimension2D sceneSize) {
         super();
@@ -129,10 +130,8 @@ public class RoomView extends Observable implements GameLevelView {
 
     @Override
     public final void resetViewStack() {
-        this.canvas.getGraphicsContext2D().clearRect(0, 0, this.canvas.getWidth(),
-                this.canvas.getHeight());
-        this.canvas.getGraphicsContext2D().drawImage(background, 0, 0, this.canvas.getWidth(),
-                this.canvas.getHeight());
+        this.canvas.getGraphicsContext2D().clearRect(0, 0, this.canvas.getWidth(), this.canvas.getHeight());
+        this.canvas.getGraphicsContext2D().drawImage(background, 0, 0, this.canvas.getWidth(), this.canvas.getHeight());
     }
 
     /**
@@ -140,7 +139,6 @@ public class RoomView extends Observable implements GameLevelView {
      */
     private void listenUserInput() {
         this.scene.setOnKeyPressed(e -> {
-            System.out.println("asd");
             switch (e.getCode()) {
             case LEFT:
                 this.commandList.add(CharacterStates.SHOOT_LEFT);
