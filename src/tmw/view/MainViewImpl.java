@@ -30,8 +30,8 @@ import tmw.model.item.powerup.PowerUpType;
 public class MainViewImpl implements MainView {
 
     private final Stage mainStage;
-    private final Canvas canvas;
-    private final GraphicsContext gc;
+    private Canvas canvas;
+    private GraphicsContext gc;
     private Dimension2D defaultGameResolution;
     private Dimension2D actualGameResolution;
 
@@ -220,5 +220,11 @@ public class MainViewImpl implements MainView {
     @Override
     public Dimension2D getActualGameResolution() {
         return this.actualGameResolution;
+    }
+
+    @Override
+    public void setCanvas(Canvas canvas) {
+        this.canvas = canvas;
+        this.gc = canvas.getGraphicsContext2D();
     }
 }

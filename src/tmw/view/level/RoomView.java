@@ -14,6 +14,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
@@ -44,14 +45,14 @@ public class RoomView extends Observable implements GameLevelView {
      * 
      * @param view {@link MainView} main view reference
      */
-    public RoomView(final MainView view) {
+    public RoomView(final MainView view, final Dimension2D sceneSize) {
         super();
         this.mainView = view;
         this.camera = new ParallelCamera();
         this.stack = new StackPane();
-        this.scene = new Scene(stack, view.getDefaultGameResolution().getWidth(),
-                view.getDefaultGameResolution().getHeight());
-        this.canvas = view.getCanvas();
+        this.scene = new Scene(stack, sceneSize.getWidth(), sceneSize.getHeight());
+        this.canvas = new Canvas(sceneSize.getWidth(), sceneSize.getHeight());
+        view.setCanvas(canvas);
         this.stack.getChildren().addAll(canvas);
         this.scene.setCamera(camera);
         listenUserInput();
@@ -128,10 +129,10 @@ public class RoomView extends Observable implements GameLevelView {
 
     @Override
     public final void resetViewStack() {
-        this.canvas.getGraphicsContext2D().clearRect(0, 0, mainView.getActualGameResolution().getWidth(),
-                this.mainView.getActualGameResolution().getHeight());
-        this.canvas.getGraphicsContext2D().drawImage(background, 0, 0, this.getMainView().getStage().getWidth(),
-                this.getMainView().getStage().getHeight());
+        this.canvas.getGraphicsContext2D().clearRect(0, 0, this.canvas.getWidth(),
+                this.canvas.getHeight());
+        this.canvas.getGraphicsContext2D().drawImage(background, 0, 0, this.canvas.getWidth(),
+                this.canvas.getHeight());
     }
 
     /**
