@@ -25,4 +25,11 @@ public interface HudController {
      */
     void updateHudValue();
 
+    /**
+     * Setter for the information label.
+     * 
+     * @param log the message to be displayed
+     */
+    void setInfoLabel(String log);
+
 }
