@@ -3,7 +3,6 @@ package tmw.controller.menu;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Screen;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
 import tmw.controller.level.SelectLevelControllerImpl;
@@ -21,7 +20,6 @@ public class MenuControllerImpl implements MenuController {
     private final StageController stageController;
     private final MainController mainController;
     private final GenericMenuView menuView;
-    private final String[] resolution;
     @FXML
     private Button playButton;
     @FXML
@@ -40,7 +38,6 @@ public class MenuControllerImpl implements MenuController {
     public MenuControllerImpl(final StageController stageController, final MainController controller) {
         this.stageController = stageController;
         this.mainController = controller;
-        this.resolution = mainController.getOptionsSettings().getResolution().split("x");
         menuView = new MenuView();
         menuView.getLoader().setController(this);
         menuView.init();

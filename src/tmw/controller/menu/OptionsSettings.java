@@ -111,8 +111,13 @@ public class OptionsSettings {
     public String getResolution() {
         return this.resolution;
     }
-    
-    public void setResolution(String res) {
+
+    /**
+     * Setter for the resolution.
+     * 
+     * @param res current resolution
+     */
+    public void setResolution(final String res) {
         this.resolution = res;
     }
 }
