@@ -18,6 +18,7 @@ public class StageControllerImpl implements StageController {
      */
     public StageControllerImpl(final Stage stage) {
         this.stage = stage;
+        this.stage.setResizable(false);
     }
 
     /**
