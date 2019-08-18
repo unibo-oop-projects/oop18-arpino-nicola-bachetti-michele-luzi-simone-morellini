@@ -9,6 +9,7 @@ import tmw.model.EscapeDoor;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
+import utilities.Rooms;
 
 /**
  * This class represents a tool to populate a gameWorld in order to build
@@ -60,4 +61,11 @@ public interface WorldDispenser {
      * @return {@link EscapeDoor} escape door.
      */
     EscapeDoor getEscapeDoor();
+
+    /**
+     * Getter for room type.
+     * 
+     * @return {@link Rooms} actual type
+     */
+    Rooms getRoomType();
 }

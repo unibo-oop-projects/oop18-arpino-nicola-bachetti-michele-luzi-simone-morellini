@@ -23,6 +23,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.world.GameWorld;
+import utilities.Rooms;
 
 /**
  * This class implements {@link WorldDispenser} so it's a specific strategy
@@ -43,6 +44,7 @@ public class Room1 implements WorldDispenser {
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private final EscapeDoor door;
     private final Dimension2D gameRes;
+    private final Rooms type = Rooms.ROOM1;
 
     private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
     private static final P2d ABBRACCIO = new P2d(350, 500);
@@ -64,11 +66,14 @@ public class Room1 implements WorldDispenser {
                 new ItemControllerImpl<Item>(new SugarCanePowerUp(new P2d(500, 300), this.gameRes), worldController));
 
         this.entities.add(new EnemyController(this.worldController,
-                new AbbraccioEntityImpl(new P2d(ABBRACCIO.getX() * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(), ABBRACCIO.getY() * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight()) , new V2d(0, 0), this.gameRes)));
+                new AbbraccioEntityImpl(
+                        new P2d(ABBRACCIO.getX() * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(),
+                                ABBRACCIO.getY() * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight()),
+                        new V2d(0, 0), this.gameRes)));
         this.entities.add(new EnemyController(worldController,
                 new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
         this.obstacles.add(new Obstacle(new P2d(250, 250), this.gameRes));
-       
+
         this.items.add(new ItemControllerImpl<Item>(
                 new Equipment(EquipmentType.CHOCOLATE, new P2d(400, 450), this.gameRes), worldController));
     }

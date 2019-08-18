@@ -54,7 +54,15 @@ public final class ImageUtils {
      * Rooms background.
      */
 
-    private static final Image ROOM = new Image(B + "simple.jpg");
+    private static final Image TUTORIAL = new Image(B + "simple.jpg");
+
+    private static final Image ROOM1 = new Image(B + "room1.jpg");
+
+    private static final Image ROOM2 = new Image(B + "room2.jpg");
+
+    private static final Image ROOM3 = new Image(B + "room3.jpg");
+
+    private static final Image BOSS_ROOM = new Image(B + "boss_back.png");
 
     /**
      * Obstacles textures.
@@ -220,19 +228,24 @@ public final class ImageUtils {
     }
 
     /**
+     * Method to get right background based on room received as parameter.
      * 
-     * @param room
-     * @return
+     * @param room {@link Rooms} room parameter
+     * @return {@link Image} right background
      */
     public static Image getRoomBackground(final Rooms room) {
 
         switch (room) {
         case ROOM1:
-            return ROOM;
+            return ROOM1;
         case ROOM2:
-            return ROOM;
+            return ROOM2;
+        case ROOM3:
+            return ROOM3;
+        case BOSS_ROOM:
+            return BOSS_ROOM;
         default:
-            return ROOM;
+            return TUTORIAL;
         }
     }
 

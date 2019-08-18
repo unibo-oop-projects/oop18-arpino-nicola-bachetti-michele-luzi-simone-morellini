@@ -18,5 +18,10 @@ public enum Rooms {
     /**
      * Third room.
      */
-    ROOM3;
+    ROOM3,
+    
+    /**
+     * Boos room.
+     */
+    BOSS_ROOM;
 }

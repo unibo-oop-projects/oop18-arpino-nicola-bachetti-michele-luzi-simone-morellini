@@ -9,6 +9,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.application.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
+import javafx.scene.shape.Rectangle;
 import tmw.common.GameStatesList;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
@@ -94,6 +95,8 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
         if (arg.equals(LevelViewEvents.FULLSCREEN)) {
             this.getView().getMainView().updateGameResolution();
+            this.world.setWorldArea(new Rectangle(this.getView().getMainView().getStage().getScene().getWidth(),
+                    this.getView().getMainView().getStage().getScene().getHeight()));
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
 
@@ -101,8 +104,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
         }
 
         if (arg.equals(LevelViewEvents.WINDOWED)) {
-            this.getView().getMainView().getStage().centerOnScreen();
             this.getView().getMainView().updateGameResolution();
+            this.world.setWorldArea(new Rectangle(this.getView().getMainView().getStage().getScene().getWidth(),
+                    this.getView().getMainView().getStage().getScene().getHeight()));
 
             this.cameraController.setResolution(this.getView().getMainView().getDefaultGameResolution());
             updateEntitiesHitBox(this.getView().getMainView().getDefaultGameResolution());

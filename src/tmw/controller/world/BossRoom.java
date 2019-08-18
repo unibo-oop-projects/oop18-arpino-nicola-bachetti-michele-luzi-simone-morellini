@@ -16,6 +16,7 @@ import tmw.model.GameFactoryImpl;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
+import utilities.Rooms;
 
 /**
  * This Class implements {@link WorldDispenser}, represent the boss room of the
@@ -95,6 +96,12 @@ public class BossRoom implements WorldDispenser {
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;
+    }
+
+    @Override
+    public Rooms getRoomType() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }

@@ -201,7 +201,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
             @Override
             public void run() {
-                roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
+                roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.BOSS_ROOM));
                 worldController.loadRoom(new BossRoom(worldController));
                 worldController.createPlayer(player);
                 worldController.getHud().updateHudValue();
