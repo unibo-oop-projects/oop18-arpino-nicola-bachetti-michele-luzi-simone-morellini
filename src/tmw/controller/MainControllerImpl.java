@@ -27,7 +27,7 @@ public class MainControllerImpl implements MainController {
         this.mainView = view;
         this.audioController = new AudioControllerImpl();
         this.stageController = new StageControllerImpl(this.mainView.getStage());
-        this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false,
+        this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false,
                 Screen.getPrimary().getVisualBounds().getWidth(), Screen.getPrimary().getVisualBounds().getHeight());
 
     }

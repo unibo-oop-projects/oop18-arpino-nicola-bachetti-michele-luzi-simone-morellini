@@ -39,13 +39,6 @@ public interface StageController {
     Stage getStage();
 
     /**
-     * Setter for full screen.
-     * 
-     * @param bool true if needed to set full screen, false otherwise
-     */
-    void setFullScreen(boolean bool);
-
-    /**
      * Setter for the dimension.
      * 
      * @param width  stage width

@@ -50,8 +50,6 @@ public class OptionControllerImpl implements OptionController {
     @FXML
     private CheckBox muteCheckBox;
     @FXML
-    private CheckBox fullScreenCheckBox;
-    @FXML
     private Slider volumeSlider;
     @FXML
     private ChoiceBox<String> resolution;
@@ -80,7 +78,6 @@ public class OptionControllerImpl implements OptionController {
         resetSettings(currentOptions);
         this.resolution.setItems(LIST);
         this.resolution.setValue(VISUAL_RES);
-        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
 
     }
 
@@ -106,20 +103,6 @@ public class OptionControllerImpl implements OptionController {
      * {@inheritDoc}
      */
     @Override
-    public void fullScreen() {
-        if (fullScreenCheckBox.isSelected()) {
-            mainController.getOptionsSettings().setFullScreen(true);
-            stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
-        } else {
-            mainController.getOptionsSettings().setFullScreen(false);
-            stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
-        }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public void goBack() {
         new MenuControllerImpl(this.stageController, this.mainController).start();
         mainController.setOptionsSettings(currentOptions);
@@ -133,11 +116,9 @@ public class OptionControllerImpl implements OptionController {
     public void save() {
         muteVolume();
         setVolume();
-        fullScreen();
         setResolution();
         this.currentOptions = new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(),
-                fullScreenCheckBox.isSelected(), volumeSlider.isDisable(), currentWidth,
-                currentHeight);
+                volumeSlider.isDisable(), currentWidth, currentHeight);
         this.mainController.getView().setGameResolution(currentWidth, currentHeight);
     }
 
@@ -156,7 +137,6 @@ public class OptionControllerImpl implements OptionController {
     public void resetSettings(final OptionsSettings settings) {
         volumeSlider.setValue(settings.getVolume());
         muteCheckBox.setSelected(settings.isMute());
-        fullScreenCheckBox.setSelected(settings.isFullScreen());
         volumeSlider.setDisable(settings.isDisable());
 
     }

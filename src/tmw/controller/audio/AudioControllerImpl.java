@@ -12,7 +12,7 @@ import tmw.model.world.WorldEvents;
 public class AudioControllerImpl implements AudioController {
 
     private static final AudioMasterImpl AUDIO_MASTER = new AudioMasterImpl();
-    private static final double DEFAULT_VALUE = 0.5;
+    private static final double DEFAULT_VALUE = 0.1;
 
     /**
      * {@inheritDoc}

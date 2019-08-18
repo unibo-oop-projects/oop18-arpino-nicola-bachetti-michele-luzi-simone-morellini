@@ -7,6 +7,7 @@ import tmw.controller.StageController;
 import tmw.controller.level.SelectLevelController;
 import tmw.controller.world.BossRoom;
 import tmw.controller.world.WorldController;
+import tmw.model.audio.AudioTracks;
 import tmw.view.menu.EndLevelView;
 import tmw.view.menu.GenericMenuView;
 import utilities.Rooms;
@@ -35,7 +36,8 @@ public class EndLevelControllerImpl implements EndLevelController {
      * @param stageController the stage controller {@link StageController}
      * @param worldController the world controller {@link WorldController}
      * @param mainController  the main controller {@link MainController}
-     * @param selectLevel the select level controller {@link SelectLevelController}
+     * @param selectLevel     the select level controller
+     *                        {@link SelectLevelController}
      */
     public EndLevelControllerImpl(final StageController stageController, final WorldController worldController,
             final MainController mainController, final SelectLevelController selectLevel) {
@@ -54,7 +56,6 @@ public class EndLevelControllerImpl implements EndLevelController {
     @Override
     public void start() {
         this.stageController.setScene(endlevelView.getScene());
-        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
         finalScore();
     }
 
@@ -72,6 +73,8 @@ public class EndLevelControllerImpl implements EndLevelController {
     @Override
     public void goToMenu() {
         new MenuControllerImpl(stageController, mainController).start();
+        mainController.getAudioController().setBackgroudMusic(AudioTracks.MAINMENU_TRACK);
+        mainController.getAudioController().setVolume(mainController.getOptionsSettings().getVolume());
     }
 
     /**

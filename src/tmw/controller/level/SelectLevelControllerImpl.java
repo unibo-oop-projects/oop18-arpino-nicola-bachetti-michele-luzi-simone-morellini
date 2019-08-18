@@ -50,7 +50,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final SelectLevelController selectLevel = this;
     private final GenericMenuView levelView;
     private final GenericMenuView gameOverView;
-    private Optional<GameController> gameController;
+    private Optional<GameController> gameController = Optional.empty();
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
     private int roomSwitched = 1;
@@ -99,7 +99,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void start() {
         this.stageController.setScene(levelView.getScene());
-        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
     }
 
     /**
@@ -115,7 +114,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         final TutorialController tutorialController = new TutorialController(
                 new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
 
-        tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
+        tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.TUTORIAL));
         tutorialController.init();
         tutorialController.getGameWorld().addObserver(tutorialController);
         tutorialController.getView().addObserver(tutorialController);
@@ -151,7 +150,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         this.gameController = Optional.ofNullable(new GameControllerImpl(worldController));
 
         this.gameLoop = new Thread(gameController.get());
-        mainController.getAudioController().getAudio().stopPlaying();
         gameLoop.start();
 
     }
@@ -161,6 +159,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
             final Image levelBackground) {
 
         this.gameController.get().stop();
+        this.gameController = Optional.empty();
         if (roomSwitched == LEVELS_NUM) {
             this.goToEndLevel();
         } else {
@@ -170,7 +169,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 @Override
                 public void run() {
 
-                    roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
+                    roomView.setBackground(utilities.ImageUtils.getRoomBackground(dispenser.getRoomType()));
                     worldController.loadRoom(dispenser);
                     worldController.createPlayer(Optional.ofNullable(playerController));
                     playerController.getEntity().setPos(PLAYER_POS);
@@ -199,6 +198,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
             this.initializeWorldProperties();
         } else {
             this.gameController.get().stop();
+            this.gameController = Optional.empty();
         }
         Platform.runLater(new Runnable() {
 
@@ -213,13 +213,19 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 final RoomSwitcherPolicy sw = () -> {
                     if (worldController.getEscapeDoor().isTriggered()
                             && worldController.getEscapeDoor().intersect(worldController.getPlayer().getEntity())) {
+                        if (gameController.isPresent()) {
+                            gameController.get().stop();
+                            gameController = Optional.empty();
+                        }
                         goToEndLevel();
+                    }
+                    if (!worldController.getGameWorld().getPlayer().isPresent()) {
+                        goToGamerOver();
                     }
                 };
                 worldController.initializeRoomSwitcher(Optional.ofNullable(sw));
 
                 gameLoop = new Thread(gameController.get());
-                mainController.getAudioController().getAudio().stopPlaying();
                 gameLoop.start();
 
             }
@@ -237,8 +243,10 @@ public class SelectLevelControllerImpl implements SelectLevelController {
             public void run() {
                 if (gameController.isPresent()) {
                     gameController.get().stop();
+                    gameController = Optional.empty();
                 }
                 new MenuControllerImpl(stageController, mainController).start();
+                setAudioSettings(mainController.getOptionsSettings(), AudioTracks.MAINMENU_TRACK);
 
             }
         });
@@ -265,6 +273,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void goToGamerOver() {
         this.gameController.get().stop();
+        this.gameController = Optional.empty();
         Platform.runLater(new Runnable() {
 
             @Override

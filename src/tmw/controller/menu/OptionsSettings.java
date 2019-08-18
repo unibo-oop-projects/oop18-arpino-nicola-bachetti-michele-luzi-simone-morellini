@@ -8,7 +8,6 @@ public class OptionsSettings {
 
     private double volume;
     private boolean isMuted;
-    private boolean isFullScreened;
     private boolean isDisabled;
     private double width;
     private double height;
@@ -16,18 +15,16 @@ public class OptionsSettings {
     /**
      * Public constructor.
      * 
-     * @param volume       volume
-     * @param isMute       true if is mute, false otherwise
-     * @param isFullScreen true if is in fullScreen, false otherwise
-     * @param isDisable    true if volume slider is disable, false otherwise
-     * @param stageWidth   stage width
-     * @param stageHeight  stage height
+     * @param volume      volume
+     * @param isMute      true if is mute, false otherwise
+     * @param isDisable   true if volume slider is disable, false otherwise
+     * @param stageWidth  stage width
+     * @param stageHeight stage height
      */
-    public OptionsSettings(final double volume, final boolean isMute, final boolean isFullScreen,
-            final boolean isDisable, final double stageWidth, final double stageHeight) {
+    public OptionsSettings(final double volume, final boolean isMute, final boolean isDisable, final double stageWidth,
+            final double stageHeight) {
         this.volume = volume;
         this.isMuted = isMute;
-        this.isFullScreened = isFullScreen;
         this.isDisabled = isDisable;
         this.width = stageWidth;
         this.height = stageHeight;
@@ -50,15 +47,6 @@ public class OptionsSettings {
      */
     public boolean isMute() {
         return this.isMuted;
-    }
-
-    /**
-     * Getter for fullScreen state.
-     * 
-     * @return true if full screen
-     */
-    public boolean isFullScreen() {
-        return this.isFullScreened;
     }
 
     /**
@@ -86,15 +74,6 @@ public class OptionsSettings {
      */
     public void setMute(final boolean value) {
         this.isMuted = value;
-    }
-
-    /**
-     * Setter for full screen option.
-     * 
-     * @param value value true if is fullScreen, false otherwise
-     */
-    public void setFullScreen(final boolean value) {
-        this.isFullScreened = value;
     }
 
     /**
