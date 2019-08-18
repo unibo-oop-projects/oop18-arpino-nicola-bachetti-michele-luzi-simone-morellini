@@ -24,7 +24,7 @@ import tmw.model.item.Item;
  */
 public abstract class AbstractWorld extends Observable implements GameWorld {
 
-    private final Rectangle worldArea;
+    private Rectangle worldArea;
     private final List<Item> wolrdItems = new ArrayList<Item>();
     private final List<Enemy> enemies = new ArrayList<Enemy>();
     private final List<BulletEntity> bullets = new ArrayList<BulletEntity>();
@@ -66,9 +66,20 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
         });
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final Rectangle getWorldArea() {
+    public Rectangle getWorldArea() {
         return this.worldArea;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setWorldArea(final Rectangle area) {
+        this.worldArea = area;
     }
 
     @Override

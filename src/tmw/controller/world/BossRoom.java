@@ -19,7 +19,7 @@ import tmw.model.world.GameWorld;
 
 /**
  * This Class implements {@link WorldDispenser}, represent the boss room of the
- * game. Check {@link Room} for better description.
+ * game. Check {@link Room1} for better description.
  *
  */
 public class BossRoom implements WorldDispenser {

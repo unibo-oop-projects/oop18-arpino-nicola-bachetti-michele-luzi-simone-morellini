@@ -2,8 +2,8 @@ package utilities;
 
 import java.util.Optional;
 
-import tmw.controller.world.Room;
 import tmw.controller.world.Room1;
+import tmw.controller.world.Room2;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldDispenser;
 
@@ -11,7 +11,7 @@ import tmw.controller.world.WorldDispenser;
  * Utilities class that contains all available rooms. Provides methods to get a
  * random room to load.
  *
- * @version 1.2
+ * @version 1.3
  */
 public final class AvailableRooms {
 
@@ -29,11 +29,11 @@ public final class AvailableRooms {
     public static Optional<WorldDispenser> getRoom(final Rooms room, final WorldController controller) {
 
         switch (room) {
-        case ROOM:
-            return Optional.ofNullable(new Room(controller));
-
         case ROOM1:
             return Optional.ofNullable(new Room1(controller));
+
+        case ROOM2:
+            return Optional.ofNullable(new Room2(controller));
 
         default:
             return Optional.empty();

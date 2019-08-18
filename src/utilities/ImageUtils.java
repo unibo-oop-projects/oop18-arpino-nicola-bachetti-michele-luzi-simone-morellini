@@ -227,9 +227,9 @@ public final class ImageUtils {
     public static Image getRoomBackground(final Rooms room) {
 
         switch (room) {
-        case ROOM:
-            return ROOM;
         case ROOM1:
+            return ROOM;
+        case ROOM2:
             return ROOM;
         default:
             return ROOM;

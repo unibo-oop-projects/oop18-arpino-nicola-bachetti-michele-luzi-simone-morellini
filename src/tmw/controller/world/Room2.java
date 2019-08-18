@@ -7,34 +7,27 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.controller.entities.BossController;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
 import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
-import tmw.model.Obstacle;
+import tmw.model.GameFactoryImpl;
 import tmw.model.Trigger;
-import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.Enemy;
-import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.Item;
 import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
-import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.world.GameWorld;
 
 /**
- * This class implements {@link WorldDispenser} so it's a specific strategy
- * operation. Multiple gameRooms made up a gameLevel. Each room is different
- * from another one tanks to ceateEntities method.
- * 
- * This class represents first room of the game.
- * 
- * @version 1.2
+ * This class implements {@link WorldDispenser}, represents the second room of the game.
+ * Check {@link Room1} for better description.
  *
  */
-public class Room implements WorldDispenser {
+public class Room2 implements WorldDispenser {
 
     private final WorldController worldController;
     private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
@@ -44,33 +37,33 @@ public class Room implements WorldDispenser {
     private final EscapeDoor door;
     private final Dimension2D gameRes;
 
-    private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
-    private static final P2d ABBRACCIO = new P2d(350, 500);
-
     /**
      * Public constructor.
      * 
      * @param worldController {@link WorldController} world controller reference
      */
-    public Room(final WorldController worldController) {
+    public Room2(final WorldController worldController) {
         this.worldController = worldController;
+
         this.gameRes = worldController.getView().getGameRes();
         this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
     }
 
     private void createEntities() {
 
-        this.items.add(
-                new ItemControllerImpl<Item>(new SugarCanePowerUp(new P2d(500, 300), this.gameRes), worldController));
+        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance()
+                .createAbbraccio(new P2d(2, 200), new V2d(0, 0), worldController.getView().getGameRes())));
 
-        this.entities.add(new EnemyController(this.worldController,
-                new AbbraccioEntityImpl(new P2d(ABBRACCIO.getX() * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(), ABBRACCIO.getY() * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight()) , new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(worldController,
-                new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
-        this.obstacles.add(new Obstacle(new P2d(250, 250), this.gameRes));
-       
+        this.entities.add(new BossController(worldController, GameFactoryImpl.getInstance()
+                .createBoss(new P2d(100, 200), new V2d(0, 0), worldController.getView().getGameRes())));
+
         this.items.add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.CHOCOLATE, new P2d(400, 450), this.gameRes), worldController));
+                new Equipment(EquipmentType.CHOCOLATE, new P2d(290, 100), this.gameRes), worldController));
+    }
+
+    @Override
+    public final CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
+        return this.entities;
     }
 
     @Override
@@ -78,11 +71,6 @@ public class Room implements WorldDispenser {
 
         this.createEntities();
         world.populateWorld(entities, items);
-    }
-
-    @Override
-    public final CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
-        return this.entities;
     }
 
     @Override
@@ -105,10 +93,7 @@ public class Room implements WorldDispenser {
     public CopyOnWriteArrayList<Trigger> getTriggers() {
         return this.triggers;
     }
-
-    /**
-     * {@inheritDoc}
-     */
+    
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;
