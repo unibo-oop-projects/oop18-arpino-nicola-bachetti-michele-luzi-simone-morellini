@@ -1,7 +1,6 @@
 package tmw.controller.level;
 
 import java.util.Optional;
-
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Dimension2D;
