@@ -9,6 +9,7 @@ import tmw.controller.world.BossRoom;
 import tmw.controller.world.WorldController;
 import tmw.view.menu.EndLevelView;
 import tmw.view.menu.GenericMenuView;
+import utilities.Rooms;
 
 /**
  * Class that manage end level.
@@ -78,7 +79,7 @@ public class EndLevelControllerImpl implements EndLevelController {
      */
     @Override
     public void next() {
-        if (worldController.getRoom().getClass().equals(new BossRoom(worldController).getClass())) {
+        if (worldController.getRoom().getClass().equals(new BossRoom(worldController, Rooms.BOSS_ROOM).getClass())) {
             new CreditControllerImpl(stageController, mainController).start();
         } else {
             this.selectLevel.toBossLevel();

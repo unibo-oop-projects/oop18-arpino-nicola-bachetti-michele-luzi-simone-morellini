@@ -32,4 +32,10 @@ public interface HudController {
      */
     void setInfoLabel(String log);
 
+    /**
+     * Getter for the information label.
+     * 
+     * @return the content of the label
+     */
+    String getInfoLabel();
 }

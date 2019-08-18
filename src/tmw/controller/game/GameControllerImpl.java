@@ -11,12 +11,13 @@ public class GameControllerImpl implements GameController, Runnable {
     private final WorldController worldController;
     private boolean isAlive = true;
     private static final long PERIOD = 20;
-    private static final long NANO_TO_SEC = 1000000000;
+    private static final long MILLIS_TO_SEC = 1000;
 
     /**
      * Public constructor GameController(worldController worldController).
      * 
-     * @param worldController {@link WorldController} controller to update on each loop
+     * @param worldController {@link WorldController} controller to update on each
+     *                        loop
      */
     public GameControllerImpl(final WorldController worldController) {
         this.worldController = worldController;
@@ -44,28 +45,17 @@ public class GameControllerImpl implements GameController, Runnable {
      */
     @Override
     public void run() {
-        Long lastNanoTime = Long.valueOf(System.nanoTime());
+        Long lastMilisTime = Long.valueOf(System.currentTimeMillis());
         while (isAlive) {
-            final long currentNanoTime = Long.valueOf(System.nanoTime());
-            final double elapsedTime = (currentNanoTime - lastNanoTime) / NANO_TO_SEC;
+            final long currentMillisTime = Long.valueOf(System.currentTimeMillis());
+            final double elapsedTime = (currentMillisTime - lastMilisTime) / MILLIS_TO_SEC;
 
             this.worldController.toString();
             worldController.updateEntities(elapsedTime);
-
             worldController.renderEntites();
-
-            // Needs a rework
-            // waitForNextFrame(currentNanoTime);
-            lastNanoTime = currentNanoTime;
-
-            try {
-                Thread.sleep(15);
-            } catch (InterruptedException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-            }
-
-            //System.out.printf("FPS: %f\n", 1/elapsedTime);
+            
+            waitForNextFrame(currentMillisTime);
+            lastMilisTime = currentMillisTime;
         }
 
     }
@@ -75,12 +65,11 @@ public class GameControllerImpl implements GameController, Runnable {
      */
     @Override
     public void waitForNextFrame(final long current) {
-        final long dt = System.nanoTime() - current;
+        final long dt = System.currentTimeMillis() - current;
         if (dt < PERIOD) {
             try {
                 Thread.sleep(PERIOD - dt);
             } catch (InterruptedException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
         }

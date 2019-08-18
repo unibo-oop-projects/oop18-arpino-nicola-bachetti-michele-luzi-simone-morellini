@@ -19,7 +19,8 @@ public final class AvailableRooms {
     }
 
     /**
-     * Static method usefully to get a specific roomDispenser based on a room parameter.
+     * Static method usefully to get a specific roomDispenser based on a room
+     * parameter.
      * 
      * @param room       {@link Rooms} room to load
      * @param controller {@link WorldController} world controller to which
@@ -29,14 +30,16 @@ public final class AvailableRooms {
     public static Optional<WorldDispenser> getRoom(final Rooms room, final WorldController controller) {
 
         switch (room) {
+
         case ROOM1:
-            return Optional.ofNullable(new Room1(controller));
+            return Optional.ofNullable(new Room1(controller, Rooms.ROOM1));
 
         case ROOM2:
-            return Optional.ofNullable(new Room2(controller));
+            return Optional.ofNullable(new Room2(controller, Rooms.ROOM2));
 
         default:
             return Optional.empty();
         }
     }
 }
+

@@ -43,6 +43,7 @@ import utilities.Rooms;
 public class SelectLevelControllerImpl implements SelectLevelController {
 
     private static final int LEVELS_NUM = 3;
+    private static final P2d PLAYER_POS = new P2d(180, 50);
 
     private final StageController stageController;
     private final MainController mainController;
@@ -53,6 +54,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
     private int roomSwitched = 1;
+
+    private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1800, 500);
 
     private Thread gameLoop;
     @FXML
@@ -83,9 +86,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         this.worldController = new WorldControllerImpl(new Level(dim), roomView);
         levelView = new SelectLevelView();
+        gameOverView = new GameOverView();
         levelView.getLoader().setController(this);
         levelView.init();
-        gameOverView = new GameOverView();
         gameOverView.getLoader().setController(this);
         gameOverView.init();
     }
@@ -106,21 +109,21 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toTutorial() {
 
-        final RoomView tutorialView = new RoomView(this.mainController.getView(), new Dimension2D(1500, 500));
+        final RoomView tutorialView = new RoomView(this.mainController.getView(), TUTORIAL_DIMENSION);
 
-        final TutorialController tutorialController = new TutorialController(new Level(new Rectangle(1500, 500)),
-                tutorialView);
+        final TutorialController tutorialController = new TutorialController(
+                new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
 
         tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
         tutorialController.init();
         tutorialController.getGameWorld().addObserver(tutorialController);
         tutorialController.getView().addObserver(tutorialController);
         tutorialController.getGameWorld().addObserver(this.mainController.getAudioController());
-        tutorialController.initializeRoomSwitcher(Optional.empty());
         tutorialController.addObserver(new RoomSwitcherRoutineImpl(tutorialController, this));
         this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
-        tutorialController.loadRoom(new TutorialRoom(tutorialController));
+        tutorialController.loadRoom(new TutorialRoom(tutorialController, Rooms.TUTORIAL));
         tutorialController.createPlayer(Optional.empty());
+        tutorialController.initializeRoomSwitcher(Optional.empty());
         tutorialController.getHud().updateHudValue();
         this.stageController.setScene(tutorialController.getScene());
         this.gameController = new GameControllerImpl(tutorialController);
@@ -138,7 +141,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         this.initializeWorldProperties();
 
         this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
-        worldController.loadRoom(new Room1(worldController));
+        worldController.loadRoom(new Room1(worldController, Rooms.ROOM1));
         worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
 
@@ -164,10 +167,11 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
                 @Override
                 public void run() {
+
                     roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
                     worldController.loadRoom(dispenser);
                     worldController.createPlayer(Optional.ofNullable(playerController));
-                    playerController.getEntity().setPos(new P2d(300, 300));
+                    playerController.getEntity().setPos(PLAYER_POS);
                     worldController.getHud().updateHudValue();
                     worldController.initializeRoomSwitcher(Optional.empty());
                     stageController.setScene(worldController.getScene());
@@ -190,10 +194,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         if (!player.isPresent()) {
             this.initializeWorldProperties();
-//        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
-//        worldController.loadRoom(new BossRoom(worldController));
-//        if (player.isPresent()) {
-//            worldController.createPlayer(player);
         } else {
             this.gameController.stop();
         }
@@ -202,7 +202,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
             @Override
             public void run() {
                 roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.BOSS_ROOM));
-                worldController.loadRoom(new BossRoom(worldController));
+                worldController.loadRoom(new BossRoom(worldController, Rooms.BOSS_ROOM));
                 worldController.createPlayer(player);
                 worldController.getHud().updateHudValue();
                 stageController.setScene(worldController.getScene());

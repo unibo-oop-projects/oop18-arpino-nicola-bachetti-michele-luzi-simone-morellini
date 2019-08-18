@@ -2,6 +2,8 @@ package tmw.controller.world;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+
+import javafx.geometry.Dimension2D;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.BaseGameObject;
@@ -68,4 +70,5 @@ public interface WorldDispenser {
      * @return {@link Rooms} actual type
      */
     Rooms getRoomType();
+    
 }

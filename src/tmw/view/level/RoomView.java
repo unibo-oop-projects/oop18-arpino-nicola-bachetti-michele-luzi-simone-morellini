@@ -56,6 +56,7 @@ public class RoomView extends Observable implements GameLevelView {
         this.stack.getChildren().addAll(canvas);
         this.scene.setCamera(camera);
         listenUserInput();
+        this.mainView.getStage().centerOnScreen();
 
         view.getStage().maximizedProperty().addListener(e -> {
             if (view.getStage().isMaximized()) {

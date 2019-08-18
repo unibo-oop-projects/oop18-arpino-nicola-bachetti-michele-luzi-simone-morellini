@@ -122,4 +122,8 @@ public abstract class AbstractRoom implements WorldDispenser {
     public WorldController getWorldController() {
         return this.worldController;
     }
+
+    public Dimension2D getGameRes() {
+        return this.gameRes;
+    }
 }

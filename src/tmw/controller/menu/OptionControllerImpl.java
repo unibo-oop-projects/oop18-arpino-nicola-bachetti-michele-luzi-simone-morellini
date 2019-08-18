@@ -39,6 +39,8 @@ public class OptionControllerImpl implements OptionController {
     private final MainController mainController;
     private final GenericMenuView optionView;
     private OptionsSettings currentOptions;
+    private double currentWidth = Screen.getPrimary().getVisualBounds().getWidth();
+    private double currentHeight = Screen.getPrimary().getVisualBounds().getHeight();
     @FXML
     private BorderPane borderPane;
     @FXML
@@ -134,7 +136,9 @@ public class OptionControllerImpl implements OptionController {
         fullScreen();
         setResolution();
         this.currentOptions = new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(),
-                fullScreenCheckBox.isSelected(), volumeSlider.isDisable(), this.resolution.getValue());
+                fullScreenCheckBox.isSelected(), volumeSlider.isDisable(), currentWidth,
+                currentHeight);
+        this.mainController.getView().setGameResolution(currentWidth, currentHeight);
     }
 
     /**
@@ -171,11 +175,11 @@ public class OptionControllerImpl implements OptionController {
             resolution = new Dimension2D(screenRes.getWidth(), screenRes.getHeight());
         }
         if (resolution.getWidth() > screenRes.getWidth() || resolution.getHeight() > screenRes.getHeight()) {
-            this.mainController.getOptionsSettings()
-                    .setResolution(String.valueOf(screenRes.getWidth() + "x" + screenRes.getHeight()));
+            this.currentWidth = screenRes.getWidth();
+            this.currentHeight = screenRes.getHeight();
         } else {
-            this.mainController.getOptionsSettings()
-                    .setResolution(String.valueOf(resolution.getWidth() + "x" + resolution.getHeight()));
+            this.currentWidth = resolution.getWidth();
+            this.currentHeight = resolution.getHeight();
 
         }
     }

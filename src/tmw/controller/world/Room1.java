@@ -1,28 +1,20 @@
+
 package tmw.controller.world;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
-import tmw.controller.entities.EntityController;
-import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
-import tmw.model.BaseGameObject;
-import tmw.model.EscapeDoor;
 import tmw.model.Obstacle;
-import tmw.model.Trigger;
 import tmw.model.entities.AbbraccioEntityImpl;
-import tmw.model.entities.Enemy;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.Item;
+import tmw.model.item.consumable.HealingItem;
+import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
-import tmw.model.item.powerup.SugarCanePowerUp;
-import tmw.model.world.GameWorld;
+import tmw.model.item.powerup.WhiteSugarPowerUp;
+import utilities.ProportionalPos;
 import utilities.Rooms;
 
 /**
@@ -35,88 +27,105 @@ import utilities.Rooms;
  * @version 1.2
  *
  */
-public class Room1 implements WorldDispenser {
+public class Room1 extends AbstractRoom {
 
-    private final WorldController worldController;
-    private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<>();
-    private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final List<BaseGameObject> obstacles = new ArrayList<>();
-    private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
-    private final EscapeDoor door;
-    private final Dimension2D gameRes;
-    private final Rooms type = Rooms.ROOM1;
-
-    private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
-    private static final P2d ABBRACCIO = new P2d(350, 500);
+    private static final P2d ABBRACCIO1 = new P2d(750, 50);
+    private static final P2d ABBRACCIO2 = new P2d(300, 550);
+    private static final P2d COFFEE = new P2d(300, 100);
+    private static final P2d LACTOSE_FREE = new P2d(400, 550);
+    private static final P2d WHITE_SUGAR = new P2d(100, 400);
+    private static final P2d STELLA1 = new P2d(150, 150);
+    private static final P2d STELLA2 = new P2d(650, 200);
+    private static final P2d STELLA3 = new P2d(100, 550);
+    private static final P2d STELLA4 = new P2d(700, 450);
+    private static final P2d OBS1 = new P2d(150, 100);
+    private static final P2d OBS2 = new P2d(182, 100);
+    private static final P2d OBS3 = new P2d(214, 100);
+    private static final P2d OBS4 = new P2d(246, 100);
+    private static final P2d OBS5 = new P2d(50, 300);
+    private static final P2d OBS6 = new P2d(400, 50);
+    private static final P2d OBS7 = new P2d(340, 500);
+    private static final P2d OBS8 = new P2d(650, 364);
+    private static final P2d OBS9 = new P2d(650, 300);
+    private static final P2d OBS10 = new P2d(650, 332);
+    private static final P2d OBS11 = new P2d(400, 200);
+    private static final P2d OBS12 = new P2d(400, 230);
+    private static final P2d OBS13 = new P2d(400, 260);
 
     /**
      * Public constructor.
      * 
      * @param worldController {@link WorldController} world controller reference
+     * @param type            {@link Rooms} type of the room
      */
-    public Room1(final WorldController worldController) {
-        this.worldController = worldController;
-        this.gameRes = worldController.getView().getGameRes();
-        this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
+    public Room1(final WorldController worldController, final Rooms type) {
+        super(worldController, type);
     }
 
-    private void createEntities() {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void createEntities() {
 
-        this.items.add(
-                new ItemControllerImpl<Item>(new SugarCanePowerUp(new P2d(500, 300), this.gameRes), worldController));
-
-        this.entities.add(new EnemyController(this.worldController,
+        super.getEntities().add(new EnemyController(super.getWorldController(),
                 new AbbraccioEntityImpl(
-                        new P2d(ABBRACCIO.getX() * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(),
-                                ABBRACCIO.getY() * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight()),
-                        new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(worldController,
-                new StelleEntityImpl(new P2d(400, 400), new V2d(0, 0), this.gameRes)));
-        this.obstacles.add(new Obstacle(new P2d(250, 250), this.gameRes));
+                        ProportionalPos.propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY(), super.getGameRes()),
+                        new V2d(0, 0), super.getGameRes())));
+        super.getEntities().add(new EnemyController(super.getWorldController(),
+                new AbbraccioEntityImpl(
+                        ProportionalPos.propDimention(ABBRACCIO2.getX(), ABBRACCIO2.getY(), super.getGameRes()),
+                        new V2d(0, 0), super.getGameRes())));
+        super.getEntities().add(new EnemyController(super.getWorldController(),
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
+                        new V2d(0, 0), super.getGameRes())));
+        super.getEntities().add(new EnemyController(super.getWorldController(),
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
+                        new V2d(0, 0), super.getGameRes())));
+        super.getEntities().add(new EnemyController(super.getWorldController(),
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA3.getX(), STELLA3.getY(), super.getGameRes()),
+                        new V2d(0, 0), super.getGameRes())));
+        super.getEntities().add(new EnemyController(super.getWorldController(),
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA4.getX(), STELLA4.getY(), super.getGameRes()),
+                        new V2d(0, 0), super.getGameRes())));
 
-        this.items.add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.CHOCOLATE, new P2d(400, 450), this.gameRes), worldController));
-    }
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS2.getX(), OBS2.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS3.getX(), OBS3.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS4.getX(), OBS4.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS5.getX(), OBS5.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS6.getX(), OBS6.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS7.getX(), OBS7.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS8.getX(), OBS8.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPos.propDimention(OBS9.getX(), OBS9.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles().add(
+                new Obstacle(ProportionalPos.propDimention(OBS10.getX(), OBS10.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles().add(
+                new Obstacle(ProportionalPos.propDimention(OBS11.getX(), OBS11.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles().add(
+                new Obstacle(ProportionalPos.propDimention(OBS12.getX(), OBS12.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles().add(
+                new Obstacle(ProportionalPos.propDimention(OBS13.getX(), OBS13.getY(), super.getGameRes()), super.getGameRes()));
 
-    @Override
-    public final void populateWorld(final GameWorld world) {
-
-        this.createEntities();
-        world.populateWorld(entities, items);
-    }
-
-    @Override
-    public final CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
-        return this.entities;
-    }
-
-    @Override
-    public final CopyOnWriteArrayList<AbstractItemController> getItems() {
-        return this.items;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public List<BaseGameObject> getObstacles() {
-        return this.obstacles;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public CopyOnWriteArrayList<Trigger> getTriggers() {
-        return this.triggers;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public EscapeDoor getEscapeDoor() {
-        return this.door;
+        super.getItems().add(new ItemControllerImpl<Item>(new WhiteSugarPowerUp(
+                ProportionalPos.propDimention(WHITE_SUGAR.getX(), WHITE_SUGAR.getY(), super.getGameRes()), super.getGameRes()),
+                super.getWorldController()));
+        super.getItems().add(new ItemControllerImpl<Item>(
+                new Equipment(EquipmentType.COFFEE,
+                        ProportionalPos.propDimention(COFFEE.getX(), COFFEE.getY(), super.getGameRes()), super.getGameRes()),
+                super.getWorldController()));
+        super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.LACTOSE_FREE_MILK,
+                ProportionalPos.propDimention(LACTOSE_FREE.getX(), LACTOSE_FREE.getY(), super.getGameRes()), super.getGameRes()),
+                super.getWorldController()));
     }
 
 }

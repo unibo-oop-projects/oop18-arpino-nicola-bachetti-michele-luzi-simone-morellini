@@ -48,4 +48,11 @@ public interface MainController {
      */
     OptionsSettings getOptionsSettings();
 
+    /**
+     * Getter for the stageController.
+     * 
+     * @return the stage controller
+     */
+    StageController getStageController();
+
 }

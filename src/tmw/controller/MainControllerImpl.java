@@ -17,8 +17,6 @@ public class MainControllerImpl implements MainController {
     private final AudioController audioController;
     private final StageController stageController;
     private OptionsSettings optionsSettings;
-    private final String gameRes = String.valueOf(
-            (int) Screen.getPrimary().getVisualBounds().getWidth() + "x" + (int) Screen.getPrimary().getVisualBounds().getHeight());
 
     /**
      * Public constructor.
@@ -30,7 +28,7 @@ public class MainControllerImpl implements MainController {
         this.audioController = new AudioControllerImpl();
         this.stageController = new StageControllerImpl(this.mainView.getStage());
         this.optionsSettings = new OptionsSettings(this.audioController.getDefaultVolume(), false, false, false,
-                this.gameRes);
+                Screen.getPrimary().getVisualBounds().getWidth(), Screen.getPrimary().getVisualBounds().getHeight());
 
     }
 
@@ -82,6 +80,14 @@ public class MainControllerImpl implements MainController {
     @Override
     public OptionsSettings getOptionsSettings() {
         return this.optionsSettings;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public StageController getStageController() {
+        return this.stageController;
     }
 
 }
