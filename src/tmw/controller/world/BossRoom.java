@@ -40,14 +40,8 @@ public class BossRoom implements WorldDispenser {
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private final Dimension2D gameRes;
     private final EscapeDoor door;
-    private static final P2d BOSS_POS = new P2d(2, 200);
-    private static final P2d OBS1 = new P2d(400, 232);
-    private static final P2d OBS2 = new P2d(600, 500);
-    private static final P2d OBS3 = new P2d(50, 300);
-    private static final P2d OBS4 = new P2d(400, 50);
-    private static final P2d WHOLE = new P2d(350, 300);
-    private static final P2d SUGAR_CANE = new P2d(50, 250);
-    private static final P2d COFFEE = new P2d(200, 400);
+    private final P2d bossPosition;
+    // private static final P2d BOSS_POS = new P2d(2, 200);
 
     /**
      * Public constructor.
@@ -58,6 +52,8 @@ public class BossRoom implements WorldDispenser {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
         this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
+        this.bossPosition = new P2d(this.worldController.getGameWorld().getWorldArea().getWidth() / 2,
+                this.worldController.getGameWorld().getWorldArea().getHeight() / 2);
     }
 
     /**
@@ -105,28 +101,17 @@ public class BossRoom implements WorldDispenser {
     /**
      * {@inheritDoc}
      */
+    private void createEntities() {
+        this.entities.add(new BossController(worldController,
+                GameFactoryImpl.getInstance().createBoss(bossPosition, new V2d(0, 0), this.gameRes)));
+
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;
     }
-
-    private void createEntities() {
-        this.entities.add(new BossController(worldController,
-                GameFactoryImpl.getInstance().createBoss(BOSS_POS, new V2d(0, 0), this.gameRes)));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS1.getX(), OBS1.getY(), this.gameRes), this.gameRes));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS2.getX(), OBS2.getY(), this.gameRes), this.gameRes));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS3.getX(), OBS3.getY(), this.gameRes), this.gameRes));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS4.getX(), OBS4.getY(), this.gameRes), this.gameRes));
-        this.items.add(new ItemControllerImpl<Item>(
-                new HealingItem(HealingItemType.WHOLE_MILK, ProportionalPos.propDimention(WHOLE.getX(), WHOLE.getY(), this.gameRes), this.gameRes),
-                worldController));
-        this.items.add(new ItemControllerImpl<Item>(
-                new SugarCanePowerUp(ProportionalPos.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), this.gameRes), this.gameRes),
-                worldController));
-        this.items.add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.COFFEE, ProportionalPos.propDimention(COFFEE.getX(), COFFEE.getY(), this.gameRes), this.gameRes),
-                worldController));
-
-    }
-
 }

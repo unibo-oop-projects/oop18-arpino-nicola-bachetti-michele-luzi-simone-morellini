@@ -1,7 +1,6 @@
 package tmw.model;
 
 import java.util.Optional;
-
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -57,8 +56,11 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
                 this.getCurrentPos().getY() * newDimension.getWidth() / STANDARD_SIZE));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final GameEntityType getType() {
+    public GameEntityType getType() {
         return type;
     }
 
@@ -92,8 +94,11 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         return new V2d(this.vel.getX(), this.vel.getY());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void takeDamage(final int damage) {
+    public void takeDamage(final int damage) {
         if (this.hp - damage < 0) {
             this.hp = 0;
         } else {
@@ -121,9 +126,14 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    public abstract boolean readyToShoot();
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public abstract void shoot();
-
-    @Override
-    public abstract boolean readyToShoot();
 }
