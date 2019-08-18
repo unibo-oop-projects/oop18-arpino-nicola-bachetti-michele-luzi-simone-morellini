@@ -24,6 +24,11 @@ public class MilkControllerImpl implements MilkController {
 
     private static final int SECOND_IN_MILLIS = 1000;
 
+    private static final int GOING_DOWN = 0;
+    private static final int GOING_LEFT = 1;
+    private static final int GOING_UP = 2;
+    private static final int GOING_RIGHT = 3;
+
     private final WorldController worldController;
     private final MilkEntity milk;
     private final Inventory inventory;
@@ -78,7 +83,7 @@ public class MilkControllerImpl implements MilkController {
             }
 
             if (state.equals(CharacterStates.SHOOT)) {
-                if (this.readyToShoot()) {
+                if (this.getEntity().readyToShoot()) {
                     this.shoot(this.input.getVel());
                 }
             }
@@ -106,23 +111,23 @@ public class MilkControllerImpl implements MilkController {
     public void draw() {
         final double vx = this.milk.getCurrentVel().getX();
         final double vy = this.milk.getCurrentVel().getY();
-        int dir = 0;
+        int dir = GOING_DOWN;
 
         if (vx > 0) {
             if (vx >= Math.abs(vy)) {
-                dir = 3;
+                dir = GOING_RIGHT;
             } else if (vy > 0) {
-                dir = 0;
+                dir = GOING_DOWN;
             } else {
-                dir = 2;
+                dir = GOING_UP;
             }
         } else {
             if (Math.abs(vx) >= Math.abs(vy)) {
-                dir = 1;
+                dir = GOING_LEFT;
             } else if (vy > 0) {
-                dir = 0;
+                dir = GOING_DOWN;
             } else {
-                dir = 2;
+                dir = GOING_UP;
             }
         }
 
@@ -176,15 +181,6 @@ public class MilkControllerImpl implements MilkController {
     @Override
     public int getMaxHp() {
         return this.milk.getMaxHp();
-    }
-
-    /**
-     * Private method used to understand if the main character is ready to shoot.
-     * 
-     * @return true if the entity is ready to shoot, false otherwise
-     */
-    private boolean readyToShoot() {
-        return this.milk.readyToShoot();
     }
 
     /**

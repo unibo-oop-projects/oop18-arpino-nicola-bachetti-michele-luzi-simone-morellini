@@ -86,5 +86,4 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
     public final void setDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_BULLET, DIMENSION_PROPORTIONS_BULLET);
     }
-
 }
