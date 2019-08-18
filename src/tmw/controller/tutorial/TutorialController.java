@@ -15,6 +15,7 @@ import tmw.view.level.RoomView;
 public class TutorialController extends WorldControllerImpl {
 
     private final GameWorld world;
+    private RoomSwitcherPolicy switcher;
 
     /**
      * @param world     world reference
@@ -30,13 +31,7 @@ public class TutorialController extends WorldControllerImpl {
      */
     @Override
     public void updateEntities(final double dt) {
-        this.getPlayer().update(dt);
-        this.getBulletLoaded().forEach(e -> {
-            e.update(dt);
-        });
-        this.getEntitiesLoaded().forEach(a -> {
-            a.update(dt);
-        });
+        super.updateEntities(dt);
         this.getTriggers().forEach(t -> {
             t.intersect(world.getPlayer().get());
         });
@@ -49,7 +44,8 @@ public class TutorialController extends WorldControllerImpl {
      */
     @Override
     public void initializeRoomSwitcher(final Optional<RoomSwitcherPolicy> switcher) {
-        if (!switcher.isPresent()) {
+        if (this.allTriggered() && this.getEscapeDoor().isTriggered()
+                && this.getEscapeDoor().intersect(this.getPlayer().getEntity())) {
             final RoomSwitcherPolicy sw = () -> {
                 if (this.getTriggers().isEmpty() && this.getEscapeDoor().isTriggered()
                         && this.getEscapeDoor().intersect(this.getPlayer().getEntity())) {
@@ -57,10 +53,14 @@ public class TutorialController extends WorldControllerImpl {
                     this.notifyObservers(GameStatesList.TUTORIAL_DONE);
                 }
             };
-
             super.initializeRoomSwitcher(Optional.ofNullable(sw));
+            this.switcher = sw;
         } else {
             super.initializeRoomSwitcher(switcher);
         }
+    }
+
+    private boolean allTriggered() {
+        return this.getTriggers().stream().filter(e -> !e.isTriggered()).count() > 0 ? false : true;
     }
 }

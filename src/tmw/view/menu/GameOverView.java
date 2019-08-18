@@ -6,8 +6,7 @@ import tmw.view.FxmlFiles;
 /**
  * Class of the GameOver scene.
  * <p>
- * extension of {@link GenericMenuViewImpl}
- *
+ * Extension of {@link GenericMenuViewImpl}
  */
 public class GameOverView extends GenericMenuViewImpl {
 

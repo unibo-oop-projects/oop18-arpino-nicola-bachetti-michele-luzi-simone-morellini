@@ -28,9 +28,9 @@ import tmw.model.item.powerup.WhiteSugarPowerUp;
  */
 public class TestItem {
 
-    private static final MilkEntity MILK = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(0, 0));
+    private MilkEntity milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(1000, 1000));
     private static final P2d P = new P2d(0, 0);
-    private static final Dimension2D D = new Dimension2D(0, 0);
+    private static final Dimension2D D = new Dimension2D(1000, 1000);
 
     /**
      * method to test {@link HealingItemType} and {@link HealingItem}.
@@ -44,15 +44,17 @@ public class TestItem {
         assertEquals(HealingItemType.LACTOSE_FREE_MILK.getDescription(), free.getDescription());
         assertEquals(HealingItemType.LACTOSE_FREE_MILK.getName(), free.getName());
         assertNotEquals(HealingItemType.SKIMMED_MILK.getName(), free.getName());
-        MILK.takeDamage(MILK.getMaxHp() / 2);
-        free.useItem(MILK);
-        assertNotEquals(MILK.getMaxHp(), MILK.getCurrentHealth());
-        MILK.takeDamage(MILK.getMaxHp() / 2);
-        skimmed.useItem(MILK);
-        assertNotEquals(MILK.getMaxHp(), MILK.getCurrentHealth());
-        MILK.takeDamage(MILK.getMaxHp() / 2);
-        whole.useItem(MILK);
-        assertEquals(MILK.getMaxHp(), MILK.getCurrentHealth());
+        milk.takeDamage(milk.getMaxHp() / 2);
+        free.useItem(milk);
+        assertNotEquals(milk.getMaxHp(), milk.getCurrentHealth());
+        milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(1000, 1000));
+        milk.takeDamage(milk.getMaxHp() - 1);
+        skimmed.useItem(milk);
+        assertNotEquals(milk.getMaxHp(), milk.getCurrentHealth());
+        milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(1000, 1000));
+        milk.takeDamage(milk.getMaxHp() / 2);
+        whole.useItem(milk);
+        assertEquals(milk.getMaxHp(), milk.getCurrentHealth());
     }
 
     /**
@@ -65,10 +67,10 @@ public class TestItem {
 
         assertEquals(EquipmentType.CHOCOLATE.getName(), chocolate.getName());
         assertEquals(EquipmentType.CHOCOLATE.getDuration(), chocolate.getDuration());
-        chocolate.useItem(MILK);
-        assertNotEquals(MILK.getDefaultDamage(), MILK.getDamage());
-        coffee.useItem(MILK);
-        assertNotEquals(MILK.getDefaultDamage(), MILK.getDamage());
+        chocolate.useItem(milk);
+        assertNotEquals(milk.getDefaultDamage(), milk.getDamage());
+        coffee.useItem(milk);
+        assertNotEquals(milk.getDefaultDamage(), milk.getDamage());
     }
 
     /**
@@ -81,10 +83,10 @@ public class TestItem {
         final TemporaryItem white = new WhiteSugarPowerUp(P, D);
 
         assertEquals(PowerUpType.SUGAR_CANE.getName(), cane.getName());
-        cane.useItem(MILK);
-        assertNotEquals(MILK.getDefaultSpeed(), MILK.getSpeed());
-        white.useItem(MILK);
-        assertNotEquals(MILK.getDefaultTimeForReload(), MILK.getTimeForReload());
+        cane.useItem(milk);
+        assertNotEquals(milk.getDefaultSpeed(), milk.getSpeed());
+        white.useItem(milk);
+        assertNotEquals(milk.getDefaultTimeForReload(), milk.getTimeForReload());
     }
 
     /**
