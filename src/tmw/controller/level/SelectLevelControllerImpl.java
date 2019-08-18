@@ -54,7 +54,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final RoomView roomView;
     private int roomSwitched = 1;
 
-    private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1500, 500);
+    private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1800, 500);
 
     private Thread gameLoop;
     @FXML
