@@ -5,7 +5,6 @@ import javafx.scene.control.Button;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
 import tmw.controller.level.SelectLevelController;
-import tmw.controller.world.BossRoom;
 import tmw.controller.world.WorldController;
 import tmw.view.menu.EndLevelView;
 import tmw.view.menu.GenericMenuView;
@@ -79,7 +78,7 @@ public class EndLevelControllerImpl implements EndLevelController {
      */
     @Override
     public void next() {
-        if (worldController.getRoom().getClass().equals(new BossRoom(worldController, Rooms.BOSS_ROOM).getClass())) {
+        if (worldController.getRoom().getRoomType().equals(Rooms.BOSS_ROOM)) {
             new CreditControllerImpl(stageController, mainController).start();
         } else {
             this.selectLevel.toBossLevel();

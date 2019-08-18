@@ -244,6 +244,8 @@ public final class ImageUtils {
             return ROOM3;
         case BOSS_ROOM:
             return BOSS_ROOM;
+        case TUTORIAL:
+            return TUTORIAL;
         default:
             return TUTORIAL;
         }

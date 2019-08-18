@@ -1,7 +1,6 @@
 package tmw.controller.level;
 
 import java.util.Optional;
-
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Dimension2D;
@@ -50,7 +49,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final SelectLevelController selectLevel = this;
     private final GenericMenuView levelView;
     private final GenericMenuView gameOverView;
-    private Optional<GameController> gameController;
+    private Optional<GameController> gameController = Optional.empty();
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
     private int roomSwitched = 1;
@@ -115,7 +114,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         final TutorialController tutorialController = new TutorialController(
                 new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
 
-        tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
+        tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.TUTORIAL));
         tutorialController.init();
         tutorialController.getGameWorld().addObserver(tutorialController);
         tutorialController.getView().addObserver(tutorialController);
@@ -170,7 +169,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 @Override
                 public void run() {
 
-                    roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
+                    roomView.setBackground(utilities.ImageUtils.getRoomBackground(dispenser.getRoomType()));
                     worldController.loadRoom(dispenser);
                     worldController.createPlayer(Optional.ofNullable(playerController));
                     playerController.getEntity().setPos(PLAYER_POS);
