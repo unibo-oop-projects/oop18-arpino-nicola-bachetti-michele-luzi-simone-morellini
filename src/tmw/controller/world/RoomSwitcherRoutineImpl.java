@@ -35,7 +35,7 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
     public RoomSwitcherRoutineImpl(final WorldController worldController, final SelectLevelController levelController) {
         this.worldController = worldController;
         this.levelController = levelController;
-        
+
     }
 
     /**
@@ -64,7 +64,8 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
 
         this.worldController.resetEntities();
         final Rooms randomRoom = availableRooms.get(new Random().nextInt(availableRooms.size()));
-        final Optional<WorldDispenser> randomDispenser = utilities.AvailableRoomsUtils.getRoom(randomRoom, worldController);
+        final Optional<WorldDispenser> randomDispenser = utilities.AvailableRoomsUtils.getRoom(randomRoom,
+                worldController);
         if (randomDispenser.isPresent()) {
 
             this.levelController.changeRoom(playerController, randomDispenser.get(),

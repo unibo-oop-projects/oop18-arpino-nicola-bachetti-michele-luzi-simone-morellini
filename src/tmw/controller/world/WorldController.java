@@ -225,3 +225,4 @@ public interface WorldController extends Observer {
     EscapeDoor getEscapeDoor();
 
 }
+

@@ -25,3 +25,4 @@ public interface TemporaryItem extends Item {
      */
     int getDuration();
 }
+

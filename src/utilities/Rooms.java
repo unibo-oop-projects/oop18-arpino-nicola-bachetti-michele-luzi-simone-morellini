@@ -4,12 +4,12 @@ package utilities;
  * This is a container for all created rooms.
  */
 public enum Rooms {
-    
+
     /**
      * 
      */
     TUTORIAL,
-    
+
     /**
      * First room.
      */
@@ -24,7 +24,7 @@ public enum Rooms {
      * Third room.
      */
     ROOM3,
-    
+
     /**
      * Boos room.
      */

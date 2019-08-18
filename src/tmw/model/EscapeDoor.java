@@ -54,3 +54,4 @@ public class EscapeDoor extends Trigger {
     public void activateTrigger() {
     }
 }
+

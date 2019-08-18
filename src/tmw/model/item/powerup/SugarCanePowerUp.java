@@ -42,3 +42,4 @@ public class SugarCanePowerUp extends AbstractPowerUp {
         this.getMilk().setDefaultSpeed();
     }
 }
+

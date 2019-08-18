@@ -198,3 +198,4 @@ public class RoomView extends Observable implements GameLevelView {
         this.background = img;
     }
 }
+

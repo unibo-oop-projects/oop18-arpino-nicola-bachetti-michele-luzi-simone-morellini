@@ -76,6 +76,9 @@ public class P2d implements java.io.Serializable {
         return "P2d(" + x + "," + y + ")";
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -88,6 +91,9 @@ public class P2d implements java.io.Serializable {
         return result;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean equals(final Object obj) {
         if (this == obj) {
@@ -99,12 +105,8 @@ public class P2d implements java.io.Serializable {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        P2d other = (P2d) obj;
-        if (this.getX() != other.getX() || this.getY() != other.getY()) {
-            return false;
-        }
-
-        return true;
+        final P2d other = (P2d) obj;
+        return (!(this.getX() != other.getX() || this.getY() != other.getY()));
     }
 
 }
