@@ -12,8 +12,9 @@ import tmw.model.AbstractGameEntity;
  */
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
-    private static final int DEFAULT_HP_MILK = 10000;
+    private static final int DEFAULT_HP_MILK = 200;
     private static final int TIME_TO_SHOOT = 10;
+    private static final int INVULNERABILITY_TIME = 40;
     private static final double DIMENSION_PROPORTION_MILK = 0.04;
     private static final int STANDARD_SIZE = 800;
     private static final int DEFAULT_RELOAD_TIME = 2;
@@ -24,6 +25,8 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     private int reloadTime;
     private int damage;
     private double normalSpeed;
+    private boolean isInvulnerable;
+    private int invulnerabiltyTime;
 
     /**
      * Construct a new main character.
@@ -36,7 +39,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
      *                  dimension
      */
     public MilkEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK, 
+        super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK,
                 STANDARD_SPEED_MILK * fieldSize.getWidth() / STANDARD_SIZE,
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_MILK));
@@ -45,6 +48,8 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         this.reloadTime = DEFAULT_RELOAD_TIME;
         this.damage = DEFAULT_DAMAGE;
         this.normalSpeed = this.getSpeed();
+        this.isInvulnerable = false;
+        this.invulnerabiltyTime = INVULNERABILITY_TIME;
     }
 
     @Override
@@ -63,6 +68,14 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public final void update(final Optional<P2d> newPosition) {
         super.update(newPosition);
         this.timeToShoot -= this.reloadTime;
+
+        if (this.isInvulnerable) {
+            this.invulnerabiltyTime--;
+            if (this.invulnerabiltyTime <= 0) {
+                this.invulnerabiltyTime = INVULNERABILITY_TIME;
+                this.isInvulnerable = false;
+            }
+        }
     }
 
     @Override
@@ -77,6 +90,14 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     @Override
     public final boolean readyToShoot() {
         return this.timeToShoot < 0;
+    }
+
+    @Override
+    public final void takeDamage(final int damage) {
+        if (!this.isInvulnerable) {
+            this.isInvulnerable = true;
+            super.takeDamage(damage);
+        }
     }
 
     @Override

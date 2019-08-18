@@ -93,7 +93,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     }
 
     @Override
-    public final void takeDamage(final int damage) {
+    public void takeDamage(final int damage) {
         if (this.hp - damage < 0) {
             this.hp = 0;
         } else {

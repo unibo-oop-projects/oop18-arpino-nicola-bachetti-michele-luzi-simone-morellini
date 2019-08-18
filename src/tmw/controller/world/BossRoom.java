@@ -7,7 +7,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.controller.entities.EnemyController;
+import tmw.controller.entities.BossController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.BaseGameObject;
@@ -87,7 +87,7 @@ public class BossRoom implements WorldDispenser {
     }
 
     private void createEntities() {
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance().createBoss(BOSS_POS,
+        this.entities.add(new BossController(worldController, GameFactoryImpl.getInstance().createBoss(BOSS_POS,
                 new V2d(0, 0), this.gameRes)));
 
     }
