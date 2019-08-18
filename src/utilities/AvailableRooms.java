@@ -2,8 +2,8 @@ package utilities;
 
 import java.util.Optional;
 
-import tmw.controller.world.Room;
 import tmw.controller.world.Room1;
+import tmw.controller.world.Room2;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldDispenser;
 
@@ -30,10 +30,10 @@ public final class AvailableRooms {
 
         switch (room) {
         case ROOM:
-            return Optional.ofNullable(new Room(controller));
+            return Optional.ofNullable(new Room1(controller));
 
         case ROOM1:
-            return Optional.ofNullable(new Room1(controller));
+            return Optional.ofNullable(new Room2(controller));
 
         default:
             return Optional.empty();

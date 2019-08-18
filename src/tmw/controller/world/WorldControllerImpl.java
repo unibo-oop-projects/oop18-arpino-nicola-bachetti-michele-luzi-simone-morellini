@@ -141,7 +141,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public void createPlayer(final Optional<MilkController> playerController) {
         if (!playerController.isPresent()) {
-            this.playerController = new MilkControllerImpl(this, new P2d(100, 100),
+            this.playerController = new MilkControllerImpl(this, new P2d(180, 50),
                     new PlayerInputControllerImpl(getView()), new InventoryImpl());
         } else {
 

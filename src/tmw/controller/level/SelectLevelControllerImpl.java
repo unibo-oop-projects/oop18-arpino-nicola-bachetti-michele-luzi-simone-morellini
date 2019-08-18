@@ -21,7 +21,7 @@ import tmw.controller.menu.OptionsSettings;
 import tmw.controller.tutorial.TutorialController;
 import tmw.controller.tutorial.TutorialRoom;
 import tmw.controller.world.BossRoom;
-import tmw.controller.world.Room;
+import tmw.controller.world.Room1;
 import tmw.controller.world.RoomSwitcherPolicy;
 import tmw.controller.world.RoomSwitcherRoutineImpl;
 import tmw.controller.world.WorldControllerImpl;
@@ -136,12 +136,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public void toLevelOne() {
 
         this.initializeWorldProperties();
-//
-//        this.stageController.setDimention(mainController.getOptionsSettings().getWidth(),
-//                this.mainController.getOptionsSettings().getHeigth());
-//        this.stageController.getStage().centerOnScreen();
         this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
-        worldController.loadRoom(new Room(worldController));
+        worldController.loadRoom(new Room1(worldController));
         worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
 
@@ -173,7 +169,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                     stageController.getStage().centerOnScreen();
                     worldController.loadRoom(dispenser);
                     worldController.createPlayer(Optional.ofNullable(playerController));
-                    playerController.getEntity().setPos(new P2d(300, 300));
+                    playerController.getEntity().setPos(new P2d(180, 50));
                     worldController.getHud().updateHudValue();
                     worldController.initializeRoomSwitcher(Optional.empty());
                     stageController.setScene(worldController.getScene());

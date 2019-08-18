@@ -19,7 +19,7 @@ import tmw.model.world.GameWorld;
 
 /**
  * This Class implements {@link WorldDispenser}, represent the boss room of the
- * game. Check {@link Room} for better description.
+ * game. Check {@link Room1} for better description.
  *
  */
 public class BossRoom implements WorldDispenser {
@@ -32,6 +32,11 @@ public class BossRoom implements WorldDispenser {
     private final Dimension2D gameRes;
     private final EscapeDoor door;
     private static final P2d BOSS_POS = new P2d(2, 200);
+    private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
+    private static final P2d OBS1 = new P2d(400, 232);
+    private static final P2d OBS2 = new P2d(600, 500);
+    private static final P2d OBS3 = new P2d(50, 300);
+    private static final P2d OBS4 = new P2d(400, 50);
 
     /**
      * Public constructor.
@@ -86,15 +91,23 @@ public class BossRoom implements WorldDispenser {
         return this.obstacles;
     }
 
-    private void createEntities() {
-        this.entities.add(new EnemyController(worldController, GameFactoryImpl.getInstance().createBoss(BOSS_POS,
-                new V2d(0, 0), this.gameRes)));
-
-    }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;
     }
 
+    private void createEntities() {
+        this.entities.add(new EnemyController(worldController,
+                GameFactoryImpl.getInstance().createBoss(BOSS_POS, new V2d(0, 0), this.gameRes)));
+
+    }
+
+    private P2d propDimention(final double x, final double y) {
+        return new P2d(x * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(),
+                y * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight());
+
+    }
 }
