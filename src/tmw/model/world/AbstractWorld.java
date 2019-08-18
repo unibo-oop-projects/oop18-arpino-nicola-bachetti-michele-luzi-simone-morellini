@@ -17,8 +17,8 @@ import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
 
 /**
- * Game world abstract class which implements {@link GameWorld} interface. Should be
- * extended by each gameLevel.
+ * Game world abstract class which implements {@link GameWorld} interface.
+ * Should be extended by each gameLevel.
  * 
  * @version 1.3
  */
@@ -40,6 +40,30 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     public AbstractWorld(final Rectangle area) {
         super();
         this.worldArea = area;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void populateWorld(final List<? extends EntityController<?>> entities,
+            final List<AbstractItemController> items) {
+
+        items.forEach(i -> {
+
+            wolrdItems.add(i.getItem());
+        });
+
+        entities.forEach((c) -> {
+            if (c.getEntity() instanceof Enemy) {
+                this.insertEnemy((Enemy) c.getEntity());
+            }
+
+            if (c.getEntity() instanceof MilkEntity) {
+                this.insertPlayer((MilkEntity) c.getEntity());
+            }
+
+        });
     }
 
     @Override
@@ -165,44 +189,5 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     @Override
     public final List<GameObject> getObstacles() {
         return Collections.unmodifiableList(this.obstacles);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void populateWorld(final List<? extends EntityController<?>> entities, final List<AbstractItemController> items) {
-        entities.forEach((c) -> {
-            if (c.getEntity() instanceof Enemy) {
-                this.insertEnemy((Enemy) c.getEntity());
-            }
-
-            if (c.getEntity() instanceof MilkEntity) {
-                this.insertPlayer((MilkEntity) c.getEntity());
-            }
-
-        });
-
-        items.forEach(i -> {
-            this.insertItem(i.getItem());
-
-            //            if (i instanceof ConsumableItemController) {
-            //                this.insertItem(((ConsumableItemController) i).getItem());
-            //            }
-            //
-            //            if (i instanceof EquipmentItemController) {
-            //                this.insertItem(((EquipmentItemController) i).getItem());
-            //            }
-            //
-            //            if (i instanceof SugarCaneController) {
-            //                this.insertItem(((SugarCaneController) i).getItem());
-            //            }
-            //
-            //            if (i instanceof WhiteSugarController) {
-            //                this.insertItem((WhiteSugarPowerUp) (i).getItem());
-            //            }
-
-        });
-
     }
 }

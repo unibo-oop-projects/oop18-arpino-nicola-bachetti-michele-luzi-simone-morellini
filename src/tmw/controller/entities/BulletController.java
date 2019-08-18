@@ -6,7 +6,6 @@ import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
 import tmw.model.BaseGameObject;
-import tmw.model.Obstacle;
 import tmw.model.entities.BulletEntity;
 
 /**

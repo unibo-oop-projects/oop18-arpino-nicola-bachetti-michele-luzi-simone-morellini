@@ -27,7 +27,7 @@ import tmw.controller.world.RoomSwitcherRoutineImpl;
 import tmw.controller.world.WorldControllerImpl;
 import tmw.controller.world.WorldDispenser;
 import tmw.model.audio.AudioTracks;
-import tmw.model.world.LevelOne;
+import tmw.model.world.Level;
 import tmw.view.level.RoomView;
 import tmw.view.menu.GameOverView;
 import tmw.view.menu.GenericMenuView;
@@ -81,7 +81,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         final Rectangle dim = new Rectangle(this.mainController.getView().getDefaultGameResolution().getWidth(),
                 this.mainController.getView().getDefaultGameResolution().getHeight());
 
-        this.worldController = new WorldControllerImpl(new LevelOne(dim), roomView);
+        this.worldController = new WorldControllerImpl(new Level(dim), roomView);
         levelView = new SelectLevelView();
         levelView.getLoader().setController(this);
         levelView.init();
@@ -108,7 +108,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         final RoomView tutorialView = new RoomView(this.mainController.getView(), new Dimension2D(1500, 500));
 
-        final TutorialController tutorialController = new TutorialController(new LevelOne(new Rectangle(1500, 500)),
+        final TutorialController tutorialController = new TutorialController(new Level(new Rectangle(1500, 500)),
                 tutorialView);
 
         tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));

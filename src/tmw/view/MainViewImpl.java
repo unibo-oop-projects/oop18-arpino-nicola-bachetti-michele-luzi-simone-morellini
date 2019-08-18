@@ -6,7 +6,6 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
@@ -51,11 +50,11 @@ public class MainViewImpl implements MainView {
         this.canvas.widthProperty().bind(mainStage.widthProperty());
         this.canvas.heightProperty().bind(mainStage.heightProperty());
 
-        this.mainStage.setMaxHeight(Screen.getPrimary().getBounds().getMaxY());
-        this.mainStage.setMaxWidth(Screen.getPrimary().getBounds().getMaxY());
-
-        this.mainStage.setMinHeight(defaultGameResolution.getHeight());
-        this.mainStage.setMinWidth(defaultGameResolution.getWidth());
+//        this.mainStage.setMaxHeight(Screen.getPrimary().getBounds().getMaxY());
+//        this.mainStage.setMaxWidth(Screen.getPrimary().getBounds().getMaxY());
+//
+//        this.mainStage.setMinHeight(defaultGameResolution.getHeight());
+//        this.mainStage.setMinWidth(defaultGameResolution.getWidth());
         this.gc = canvas.getGraphicsContext2D();
         mainStage.show();
 
@@ -73,8 +72,6 @@ public class MainViewImpl implements MainView {
     @Override
     public void render(final Image objImage, final Rectangle2D box) {
         this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
-        // this.gc.fillRect(box.getMinX(), box.getMinY(), box.getWidth(),
-        // box.getHeight());
     }
 
     /**
@@ -96,11 +93,6 @@ public class MainViewImpl implements MainView {
         if (obj instanceof Obstacle) {
             this.render(utilities.ImageUtils.getObstacle(), obj.getBoundary());
         }
-    }
-
-    @Override
-    public final void exit() {
-        System.exit(0);
     }
 
     private int indexOfImage(final EntityDirection direction) {
@@ -145,21 +137,6 @@ public class MainViewImpl implements MainView {
             this.render(utilities.ImageUtils.getGoccioleImages().get(this.indexOfImage(direction)), boundary);
         }
 
-    }
-
-    @Override
-    public final Canvas getCanvas() {
-        return this.canvas;
-    }
-
-    @Override
-    public final Stage getStage() {
-        return this.mainStage;
-    }
-
-    @Override
-    public final Dimension2D getDefaultGameResolution() {
-        return this.defaultGameResolution;
     }
 
     @Override
@@ -241,5 +218,34 @@ public class MainViewImpl implements MainView {
     public void setCanvas(final Canvas canvas) {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Canvas getCanvas() {
+        return this.canvas;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Stage getStage() {
+        return this.mainStage;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Dimension2D getDefaultGameResolution() {
+        return this.defaultGameResolution;
+    }
+
+    @Override
+    public final void exit() {
+        System.exit(0);
     }
 }

@@ -5,7 +5,8 @@ import tmw.controller.entities.MilkController;
 
 /**
  * This class allows to change room. Room is a piece a level so when a room is "clear"/"completed"
- * game should change room. This class is responsible to do that. 
+ * game should change room. This class is responsible to do that. Furthermore it extends {@link Observer}
+ * so can listen to world events.
  */
 public interface RoomSwitcherRoutine extends Observer {
 
