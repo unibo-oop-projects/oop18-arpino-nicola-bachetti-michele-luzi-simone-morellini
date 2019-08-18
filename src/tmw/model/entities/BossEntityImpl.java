@@ -1,6 +1,5 @@
 package tmw.model.entities;
 
-import java.util.Optional;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -27,7 +26,6 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 
     private boolean charging;
     private double normalSpeed;
-    private boolean shootReady;
     private boolean chargeReady;
 
     /**
@@ -46,29 +44,9 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 
         this.normalSpeed = this.getSpeed();
         this.charging = false;
-        this.shootReady = false;
         this.chargeReady = false;
         this.startShooterTimer();
         this.startChargeTimer();
-    }
-
-    private synchronized void setReadyToShoot(final boolean ready) {
-        this.shootReady = ready;
-    }
-
-    private synchronized boolean isReadyToShoot() {
-        return this.shootReady;
-    }
-
-    private void startShooterTimer() {
-        new Timer(true).schedule(new TimerTask() {
-
-            @Override
-            public void run() {
-                setReadyToShoot(true);
-            }
-
-        }, TIME_TO_SHOOT);
     }
 
     private synchronized void setChargeReady(final boolean chargeReady) {
@@ -88,31 +66,6 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
             }
 
         }, TIME_TO_CHARGE);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void update(final Optional<P2d> newPosition) {
-        super.update(newPosition);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean readyToShoot() {
-        return this.isReadyToShoot();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void shoot() {
-        this.setReadyToShoot(false);
-        this.startShooterTimer();
     }
 
     /**
@@ -192,6 +145,14 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     private void setNormalSpeed() {
         this.setSpeed(this.normalSpeed);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected long getReloadTime() {
+        return TIME_TO_SHOOT;
     }
 
 }

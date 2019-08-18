@@ -28,9 +28,9 @@ import tmw.model.item.powerup.WhiteSugarPowerUp;
  */
 public class TestItem {
 
-    private static final MilkEntity MILK = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(0, 0));
+    private static final MilkEntity MILK = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(1000, 1000));
     private static final P2d P = new P2d(0, 0);
-    private static final Dimension2D D = new Dimension2D(0, 0);
+    private static final Dimension2D D = new Dimension2D(1000, 1000);
 
     /**
      * method to test {@link HealingItemType} and {@link HealingItem}.

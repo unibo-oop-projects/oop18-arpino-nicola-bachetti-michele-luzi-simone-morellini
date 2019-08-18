@@ -56,4 +56,12 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     public final int getContatcDamage() {
         return CONTACT_DAMAGE;
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected long getReloadTime() {
+        return 0;
+    }
 }

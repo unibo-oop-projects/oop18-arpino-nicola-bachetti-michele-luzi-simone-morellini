@@ -87,4 +87,12 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
         this.resizeUpdate(dimension, STANDARD_SPEED_BULLET, DIMENSION_PROPORTIONS_BULLET);
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected long getReloadTime() {
+        return 0;
+    }
+
 }

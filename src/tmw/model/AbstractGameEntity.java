@@ -1,6 +1,8 @@
 package tmw.model;
 
 import java.util.Optional;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
@@ -20,6 +22,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     private V2d vel;
     private double speed;
     private int hp;
+    private boolean shootReady;
 
     /**
      * Base Constructor for every entity.
@@ -38,6 +41,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         this.vel = vel;
         this.hp = hp;
         this.speed = speed;
+        this.shootReady = false;
     }
 
     /**
@@ -57,7 +61,34 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
                 this.getCurrentPos().getY() * newDimension.getWidth() / STANDARD_SIZE));
     }
 
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
 
+    /**
+     * This method start the timer for the reload.
+     */
+    protected void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, this.getReloadTime());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public synchronized boolean readyToShoot() {
+        return this.shootReady;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public GameEntityType getType() {
         return type;
@@ -93,6 +124,9 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         return new V2d(this.vel.getX(), this.vel.getY());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void takeDamage(final int damage) {
         if (this.hp - damage < 0) {
@@ -122,9 +156,20 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         }
     }
 
-    @Override
-    public abstract void shoot();
+    /**
+     * This method is used to get the amount of the time that the entity has to wait
+     * to shoot another bullet.
+     * 
+     * @return - the time that the entity take to reload
+     */
+    protected abstract long getReloadTime();
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public abstract boolean readyToShoot();
+    public void shoot() {
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
+    }
 }

@@ -26,7 +26,6 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     private int damage;
     private double normalSpeed;
     private boolean invulnerabilty;
-    private boolean shootReady;
 
     /**
      * Construct a new main character.
@@ -48,27 +47,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         this.damage = DEFAULT_DAMAGE;
         this.normalSpeed = this.getSpeed();
         this.invulnerabilty = false;
-        this.shootReady = false;
         this.startShooterTimer();
-    }
-
-    private synchronized void setReadyToShoot(final boolean ready) {
-        this.shootReady = ready;
-    }
-
-    private synchronized boolean isReadyToShoot() {
-        return this.shootReady;
-    }
-
-    private void startShooterTimer() {
-        new Timer(true).schedule(new TimerTask() {
-
-            @Override
-            public void run() {
-                setReadyToShoot(true);
-            }
-
-        }, reloadTime);
     }
 
     private synchronized void setInvulnerability(final boolean invulnerabilty) {
@@ -91,12 +70,6 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     }
 
     @Override
-    public final void shoot() {
-        this.setReadyToShoot(false);
-        this.startShooterTimer();
-    }
-
-    @Override
     public final boolean isThisTheEnd() {
         return !this.isAlive();
     }
@@ -113,11 +86,6 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         } else {
             this.setHp(this.getCurrentHealth() + amount);
         }
-    }
-
-    @Override
-    public final boolean readyToShoot() {
-        return isReadyToShoot();
     }
 
     @Override
@@ -188,5 +156,13 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public final void setDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_MILK, DIMENSION_PROPORTION_MILK);
         this.normalSpeed = this.getSpeed();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected long getReloadTime() {
+        return this.reloadTime;
     }
 }
