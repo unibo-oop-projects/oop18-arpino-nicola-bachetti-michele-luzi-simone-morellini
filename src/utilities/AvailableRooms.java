@@ -11,7 +11,7 @@ import tmw.controller.world.WorldDispenser;
  * Utilities class that contains all available rooms. Provides methods to get a
  * random room to load.
  *
- * @version 1.2
+ * @version 1.3
  */
 public final class AvailableRooms {
 
@@ -19,7 +19,8 @@ public final class AvailableRooms {
     }
 
     /**
-     * Static method usefully to get a specific roomDispenser based on a room parameter.
+     * Static method usefully to get a specific roomDispenser based on a room
+     * parameter.
      * 
      * @param room       {@link Rooms} room to load
      * @param controller {@link WorldController} world controller to which
@@ -29,10 +30,11 @@ public final class AvailableRooms {
     public static Optional<WorldDispenser> getRoom(final Rooms room, final WorldController controller) {
 
         switch (room) {
-        case ROOM:
-            return Optional.ofNullable(new Room1(controller));
 
         case ROOM1:
+            return Optional.ofNullable(new Room1(controller));
+
+        case ROOM2:
             return Optional.ofNullable(new Room2(controller));
 
         default:
@@ -40,3 +42,4 @@ public final class AvailableRooms {
         }
     }
 }
+

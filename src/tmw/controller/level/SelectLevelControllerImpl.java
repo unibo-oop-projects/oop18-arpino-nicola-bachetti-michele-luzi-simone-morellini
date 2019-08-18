@@ -55,6 +55,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final RoomView roomView;
     private int roomSwitched = 1;
 
+    private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1800, 500);
+
     private Thread gameLoop;
     @FXML
     private Button tutorialButton;
@@ -107,21 +109,21 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toTutorial() {
 
-        final RoomView tutorialView = new RoomView(this.mainController.getView(), new Dimension2D(1500, 500));
+        final RoomView tutorialView = new RoomView(this.mainController.getView(), TUTORIAL_DIMENSION);
 
-        final TutorialController tutorialController = new TutorialController(new Level(new Rectangle(1500, 500)),
-                tutorialView);
+        final TutorialController tutorialController = new TutorialController(
+                new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
 
-        tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
+        tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
         tutorialController.init();
         tutorialController.getGameWorld().addObserver(tutorialController);
         tutorialController.getView().addObserver(tutorialController);
         tutorialController.getGameWorld().addObserver(this.mainController.getAudioController());
-        tutorialController.initializeRoomSwitcher(Optional.empty());
         tutorialController.addObserver(new RoomSwitcherRoutineImpl(tutorialController, this));
-        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
+        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
         tutorialController.loadRoom(new TutorialRoom(tutorialController));
         tutorialController.createPlayer(Optional.empty());
+        tutorialController.initializeRoomSwitcher(Optional.empty());
         tutorialController.getHud().updateHudValue();
         this.stageController.setScene(tutorialController.getScene());
         this.gameController = new GameControllerImpl(tutorialController);
@@ -137,7 +139,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public void toLevelOne() {
 
         this.initializeWorldProperties();
-        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
+
+        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
         worldController.loadRoom(new Room1(worldController));
         worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
@@ -164,10 +167,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
                 @Override
                 public void run() {
-                    roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
-                    stageController.setDimention(mainController.getOptionsSettings().getWidth(),
-                            mainController.getOptionsSettings().getHeigth());
-                    stageController.getStage().centerOnScreen();
+
+                    roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
                     worldController.loadRoom(dispenser);
                     worldController.createPlayer(Optional.ofNullable(playerController));
                     playerController.getEntity().setPos(PLAYER_POS);
@@ -200,7 +201,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
             @Override
             public void run() {
-                roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
+                roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
                 worldController.loadRoom(new BossRoom(worldController));
                 worldController.createPlayer(player);
                 worldController.getHud().updateHudValue();

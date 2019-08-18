@@ -10,7 +10,7 @@ import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaPlayer.Status;
 
 /**
- * AudioMaster implementation class.
+ * AudioMaster implementation class. {@link AudioMaster}.
  * 
  * @version 1.3
  */

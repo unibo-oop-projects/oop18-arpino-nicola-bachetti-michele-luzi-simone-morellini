@@ -43,7 +43,6 @@ import utilities.ImageUtils;
  * It's goal is to check, by starting this view in the game,
  * if the camera follows an object moving.
  * 
- * @author Nicola Arpino
  * @version 1.1
  */
 public class TestViewCamera {

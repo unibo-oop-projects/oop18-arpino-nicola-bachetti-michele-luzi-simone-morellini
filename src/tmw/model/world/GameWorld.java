@@ -27,14 +27,15 @@ import tmw.model.item.Item;
  */
 public interface GameWorld {
 
-   /**
-    * This method check if entity it's placed in a valid position in world.
-    * 
-    * @param entity     {@link GameEntity} entity reference
-    * @return   boolean response
-    */
+    /**
+     * This method check if entity it's placed in a valid position in world.
+     * 
+     * @param entity {@link GameEntity} entity reference
+     * @return boolean response
+     */
     default boolean checkInBounds(GameObject entity) {
-        return (this.getWorldArea().contains(new Point2D(entity.getCurrentPos().getX(), entity.getCurrentPos().getY())));
+        return (this.getWorldArea()
+                .contains(new Point2D(entity.getCurrentPos().getX(), entity.getCurrentPos().getY())));
     }
 
     /**
@@ -43,6 +44,13 @@ public interface GameWorld {
      * @return area {@link Rectangle} represents world area
      */
     Rectangle getWorldArea();
+
+    /**
+     * Sets the new world area.
+     * 
+     * @param area {@link Rectangle} new area
+     */
+    void setWorldArea(Rectangle area);
 
     /**
      * Insert item in world. Items have fixed position and must be specified because
@@ -148,7 +156,7 @@ public interface GameWorld {
     /**
      * Getter for enemies in world.
      * 
-     * @return {@link List}  list of enemies
+     * @return {@link List} list of enemies
      */
     List<Enemy> getEnemies();
 
@@ -169,8 +177,9 @@ public interface GameWorld {
     /**
      * Allows to populate world with entities.
      * 
-     * @param entities {@link EntityController} entities with their positions encapsulated
-     * @param items items
+     * @param entities {@link EntityController} entities with their positions
+     *                 encapsulated
+     * @param items    items
      */
     void populateWorld(List<? extends EntityController<?>> entities, List<AbstractItemController> items);
 }
