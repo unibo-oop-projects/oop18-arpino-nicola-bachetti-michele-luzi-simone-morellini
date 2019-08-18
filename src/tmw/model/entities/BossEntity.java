@@ -13,7 +13,7 @@ public interface BossEntity extends Enemy {
      * @return true if the boss is ready to charge, false otherwise.
      */
     boolean readyToCharge();
-    
+
     /**
      * This method is called to know if the boss is charging the main character.
      * 

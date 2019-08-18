@@ -1,9 +1,6 @@
 package tmw.model;
 
 import java.util.Optional;
-import java.util.Timer;
-import java.util.TimerTask;
-
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -22,7 +19,6 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     private V2d vel;
     private double speed;
     private int hp;
-    private boolean shootReady;
 
     /**
      * Base Constructor for every entity.
@@ -41,7 +37,6 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         this.vel = vel;
         this.hp = hp;
         this.speed = speed;
-        this.shootReady = false;
     }
 
     /**
@@ -59,33 +54,6 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         this.setSpeed((speedMultiplier * newDimension.getWidth()) / STANDARD_SIZE);
         this.setPos(new P2d(this.getCurrentPos().getX() * newDimension.getWidth() / STANDARD_SIZE,
                 this.getCurrentPos().getY() * newDimension.getWidth() / STANDARD_SIZE));
-    }
-
-    private synchronized void setReadyToShoot(final boolean ready) {
-        this.shootReady = ready;
-    }
-
-    /**
-     * This method start the timer for the reload.
-     */
-    protected void startShooterTimer() {
-        if (this.getReloadTime().isPresent()) {
-            new Timer(true).schedule(new TimerTask() {
-
-                @Override
-                public void run() {
-                    setReadyToShoot(true);
-                }
-
-            }, this.getReloadTime().get());
-        }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public synchronized boolean readyToShoot() {
-        return this.shootReady;
     }
 
     /**
@@ -159,20 +127,13 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
     }
 
     /**
-     * This method is used to get the amount of the time that the entity has to wait
-     * to shoot another bullet.
-     * 
-     * @return - an Optional that represents the time that the entity take to
-     *         reload, if it is empty it means that this entity doesn't shoot
+     * {@inheritDoc}
      */
-    protected abstract Optional<Integer> getReloadTime();
+    public abstract boolean readyToShoot();
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void shoot() {
-        this.setReadyToShoot(false);
-        this.startShooterTimer();
-    }
+    public abstract void shoot();
 }

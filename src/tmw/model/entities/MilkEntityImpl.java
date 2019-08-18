@@ -26,6 +26,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     private int damage;
     private double normalSpeed;
     private boolean invulnerabilty;
+    private boolean shootReady;
 
     /**
      * Construct a new main character.
@@ -47,7 +48,23 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         this.damage = DEFAULT_DAMAGE;
         this.normalSpeed = this.getSpeed();
         this.invulnerabilty = false;
+        this.shootReady = false;
         this.startShooterTimer();
+    }
+
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
+
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT);
     }
 
     private synchronized void setInvulnerability(final boolean invulnerabilty) {
@@ -158,11 +175,14 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         this.normalSpeed = this.getSpeed();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
-    protected Optional<Integer> getReloadTime() {
-        return Optional.of(this.reloadTime);
+    public final boolean readyToShoot() {
+        return this.shootReady;
+    }
+
+    @Override
+    public final void shoot() {
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 }

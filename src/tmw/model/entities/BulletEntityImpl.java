@@ -1,7 +1,5 @@
 package tmw.model.entities;
 
-import java.util.Optional;
-
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -88,13 +86,4 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
     public final void setDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_BULLET, DIMENSION_PROPORTIONS_BULLET);
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    protected Optional<Integer> getReloadTime() {
-        return Optional.empty();
-    }
-
 }

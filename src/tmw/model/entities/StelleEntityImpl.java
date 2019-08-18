@@ -1,6 +1,8 @@
 package tmw.model.entities;
 
 import java.util.Optional;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
@@ -21,6 +23,8 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
     private static final double STANDARD_SPEED_STELLE = 0;
     private static final int CONTACT_DAMAGE = 20;
 
+    private boolean shootReady;
+
     /**
      * Construct a new enemy Stelle.
      * 
@@ -35,7 +39,23 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE));
 
+        this.shootReady = false;
         this.startShooterTimer();
+    }
+
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
+
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT);
     }
 
     @Override
@@ -58,12 +78,15 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
         return CONTACT_DAMAGE;
     }
 
-    /**
-     *{@inheritDoc}
-     */
     @Override
-    protected Optional<Integer> getReloadTime() {
-        return Optional.of(TIME_TO_SHOOT);
+    public final boolean readyToShoot() {
+        return this.shootReady;
+    }
+
+    @Override
+    public final void shoot() {
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 
 }

@@ -1,6 +1,5 @@
 package tmw.model.entities;
 
-import java.util.Optional;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -28,6 +27,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     private boolean charging;
     private double normalSpeed;
     private boolean chargeReady;
+    private boolean shootReady;
 
     /**
      * Construct a new boss.
@@ -46,8 +46,27 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
         this.normalSpeed = this.getSpeed();
         this.charging = false;
         this.chargeReady = false;
+        this.shootReady = false;
         this.startShooterTimer();
         this.startChargeTimer();
+    }
+
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
+
+    /**
+     * This method start the timer for the reload.
+     */
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT);
     }
 
     private synchronized void setChargeReady(final boolean chargeReady) {
@@ -152,8 +171,17 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    protected Optional<Integer> getReloadTime() {
-        return Optional.of(TIME_TO_SHOOT);
+    public boolean readyToShoot() {
+        return this.shootReady;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void shoot() {
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 
 }
