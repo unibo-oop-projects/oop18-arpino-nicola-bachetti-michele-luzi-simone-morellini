@@ -109,7 +109,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.TUTORIAL_TRACK);
 
-        final RoomView tutorialView = new RoomView(this.mainController.getView(), TUTORIAL_DIMENSION);
+        final RoomView tutorialView = new RoomView(mainController.getView(), TUTORIAL_DIMENSION);
 
         final TutorialController tutorialController = new TutorialController(
                 new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
@@ -213,6 +213,10 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                     if (worldController.getEscapeDoor().isTriggered()
                             && worldController.getEscapeDoor().intersect(worldController.getPlayer().getEntity())) {
                         goToEndLevel();
+                    }
+
+                    if (!worldController.getGameWorld().getPlayer().isPresent()) {
+                        goToGamerOver();
                     }
                 };
                 worldController.initializeRoomSwitcher(Optional.ofNullable(sw));

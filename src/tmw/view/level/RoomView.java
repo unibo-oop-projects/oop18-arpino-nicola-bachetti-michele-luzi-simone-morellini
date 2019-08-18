@@ -183,10 +183,6 @@ public class RoomView extends Observable implements GameLevelView {
                 setChanged();
                 notifyObservers(LevelViewEvents.ZOOM);
                 break;
-            case ESCAPE:
-                setChanged();
-                notifyObservers(LevelViewEvents.WINDOWED);
-                break;
             default:
                 break;
             }
