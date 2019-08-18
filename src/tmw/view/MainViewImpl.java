@@ -32,7 +32,7 @@ public class MainViewImpl implements MainView {
     private final Stage mainStage;
     private Canvas canvas;
     private GraphicsContext gc;
-    private final Dimension2D defaultGameResolution;
+    private Dimension2D defaultGameResolution;
     private Dimension2D actualGameResolution;
 
     /**
@@ -49,12 +49,6 @@ public class MainViewImpl implements MainView {
         this.canvas = new Canvas(this.defaultGameResolution.getWidth(), this.defaultGameResolution.getHeight());
         this.canvas.widthProperty().bind(mainStage.widthProperty());
         this.canvas.heightProperty().bind(mainStage.heightProperty());
-
-//        this.mainStage.setMaxHeight(Screen.getPrimary().getBounds().getMaxY());
-//        this.mainStage.setMaxWidth(Screen.getPrimary().getBounds().getMaxY());
-//
-//        this.mainStage.setMinHeight(defaultGameResolution.getHeight());
-//        this.mainStage.setMinWidth(defaultGameResolution.getWidth());
         this.gc = canvas.getGraphicsContext2D();
         mainStage.show();
 
@@ -248,4 +242,14 @@ public class MainViewImpl implements MainView {
     public final void exit() {
         System.exit(0);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setGameResolution(final double width, final double height) {
+        this.defaultGameResolution = new Dimension2D(width, height);
+        this.actualGameResolution = this.defaultGameResolution;
+    }
 }
+
