@@ -43,6 +43,7 @@ import utilities.Rooms;
 public class SelectLevelControllerImpl implements SelectLevelController {
 
     private static final int LEVELS_NUM = 3;
+    private static final P2d PLAYER_POS = new P2d(180, 50);
 
     private final StageController stageController;
     private final MainController mainController;
@@ -169,7 +170,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                     stageController.getStage().centerOnScreen();
                     worldController.loadRoom(dispenser);
                     worldController.createPlayer(Optional.ofNullable(playerController));
-                    playerController.getEntity().setPos(new P2d(180, 50));
+                    playerController.getEntity().setPos(PLAYER_POS);
                     worldController.getHud().updateHudValue();
                     worldController.initializeRoomSwitcher(Optional.empty());
                     stageController.setScene(worldController.getScene());

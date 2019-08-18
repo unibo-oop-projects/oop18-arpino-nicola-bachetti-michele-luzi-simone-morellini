@@ -40,6 +40,8 @@ import tmw.view.level.LevelViewEvents;
  */
 public class WorldControllerImpl extends Observable implements WorldController {
 
+    private static final P2d PLAYER_POS = new P2d(180, 50);
+
     private int score;
     private final AbstractWorld world;
     private final RoomView levelView;
@@ -141,8 +143,8 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public void createPlayer(final Optional<MilkController> playerController) {
         if (!playerController.isPresent()) {
-            this.playerController = new MilkControllerImpl(this, new P2d(180, 50),
-                    new PlayerInputControllerImpl(getView()), new InventoryImpl());
+            this.playerController = new MilkControllerImpl(this, PLAYER_POS, new PlayerInputControllerImpl(getView()),
+                    new InventoryImpl());
         } else {
 
             this.playerController = playerController.get();

@@ -7,14 +7,22 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.controller.entities.EnemyController;
+import tmw.controller.entities.BossController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
+import tmw.controller.item.ItemControllerImpl;
 import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
+import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
+import tmw.model.item.Item;
+import tmw.model.item.consumable.HealingItem;
+import tmw.model.item.consumable.HealingItemType;
+import tmw.model.item.equipment.Equipment;
+import tmw.model.item.equipment.EquipmentType;
+import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.world.GameWorld;
 
 /**
@@ -37,6 +45,9 @@ public class BossRoom implements WorldDispenser {
     private static final P2d OBS2 = new P2d(600, 500);
     private static final P2d OBS3 = new P2d(50, 300);
     private static final P2d OBS4 = new P2d(400, 50);
+    private static final P2d WHOLE = new P2d(350, 300);
+    private static final P2d SUGAR_CANE = new P2d(50, 250);
+    private static final P2d COFFEE = new P2d(200, 400);
 
     /**
      * Public constructor.
@@ -100,8 +111,21 @@ public class BossRoom implements WorldDispenser {
     }
 
     private void createEntities() {
-        this.entities.add(new EnemyController(worldController,
+        this.entities.add(new BossController(worldController,
                 GameFactoryImpl.getInstance().createBoss(BOSS_POS, new V2d(0, 0), this.gameRes)));
+        this.obstacles.add(new Obstacle(propDimention(OBS1.getX(), OBS1.getY()), this.gameRes));
+        this.obstacles.add(new Obstacle(propDimention(OBS2.getX(), OBS2.getY()), this.gameRes));
+        this.obstacles.add(new Obstacle(propDimention(OBS3.getX(), OBS3.getY()), this.gameRes));
+        this.obstacles.add(new Obstacle(propDimention(OBS4.getX(), OBS4.getY()), this.gameRes));
+        this.items.add(new ItemControllerImpl<Item>(
+                new HealingItem(HealingItemType.WHOLE_MILK, propDimention(WHOLE.getX(), WHOLE.getY()), this.gameRes),
+                worldController));
+        this.items.add(new ItemControllerImpl<Item>(
+                new SugarCanePowerUp(propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY()), this.gameRes),
+                worldController));
+        this.items.add(new ItemControllerImpl<Item>(
+                new Equipment(EquipmentType.COFFEE, propDimention(COFFEE.getX(), COFFEE.getY()), this.gameRes),
+                worldController));
 
     }
 
