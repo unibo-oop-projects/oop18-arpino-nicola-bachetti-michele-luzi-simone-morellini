@@ -60,9 +60,10 @@ public class TutorialRoom extends AbstractRoom {
      */
     @Override
     protected void createEntities() {
-        super.getItems().add(new ItemControllerImpl<HealingItem>(new HealingItem(HealingItemType.SKIMMED_MILK,
-                ProportionalPosUtils.propDimention(SKIMMED_POSITION.getX(), SKIMMED_POSITION.getY(), super.getGameRes()),
-                super.getGameRes()), super.getWorldController()));
+        super.getItems().add(new ItemControllerImpl<HealingItem>(
+                new HealingItem(HealingItemType.SKIMMED_MILK, ProportionalPosUtils.propDimention(
+                        SKIMMED_POSITION.getX(), SKIMMED_POSITION.getY(), super.getGameRes()), super.getGameRes()),
+                super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(
                 new Equipment(EquipmentType.CHOCOLATE, ProportionalPosUtils.propDimention(CHOCOLATE_POSITION.getX(),
                         CHOCOLATE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
@@ -82,7 +83,9 @@ public class TutorialRoom extends AbstractRoom {
                         SUGAR_CANE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER4, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER4, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 getEntities()
@@ -94,55 +97,71 @@ public class TutorialRoom extends AbstractRoom {
             }
         });
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER2, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER2, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Press 1,2,3,4,5 to use the item");
             }
         });
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER1, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER1, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Interact with the items to collect them");
             }
         });
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER3, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER3, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Shoot with the arrow keys");
             }
         });
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER5, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER5, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Milk cartoons restore life");
             }
         });
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER6, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER6, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Sugar cane increase the speed");
             }
         });
-        super.getTriggers().add(new VerticalTrigger(TRIGGER7, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER7, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Chocolate and coffee increase the damage");
             }
         });
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER8, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER8, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Sugar increase the frequency of bullets");
             }
         });
 
-        super.getTriggers().add(new VerticalTrigger(TRIGGER9, super.getWorldController().getView().getGameRes()) {
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER9, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
                 writeOnHud("Enter the doors to continue");
