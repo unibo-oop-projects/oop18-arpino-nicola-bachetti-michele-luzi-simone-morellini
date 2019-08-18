@@ -16,7 +16,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
-import utilities.ProportionalPos;
+import utilities.ProportionalPosUtils;
 import utilities.Rooms;
 
 /**
@@ -61,24 +61,24 @@ public class TutorialRoom extends AbstractRoom {
     @Override
     protected void createEntities() {
         super.getItems().add(new ItemControllerImpl<HealingItem>(new HealingItem(HealingItemType.SKIMMED_MILK,
-                ProportionalPos.propDimention(SKIMMED_POSITION.getX(), SKIMMED_POSITION.getY(), super.getGameRes()),
+                ProportionalPosUtils.propDimention(SKIMMED_POSITION.getX(), SKIMMED_POSITION.getY(), super.getGameRes()),
                 super.getGameRes()), super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.CHOCOLATE, ProportionalPos.propDimention(CHOCOLATE_POSITION.getX(),
+                new Equipment(EquipmentType.CHOCOLATE, ProportionalPosUtils.propDimention(CHOCOLATE_POSITION.getX(),
                         CHOCOLATE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));
         super.getItems()
                 .add(new ItemControllerImpl<Item>(
-                        new Equipment(EquipmentType.COFFEE, ProportionalPos.propDimention(COFFEE_POSITION.getX(),
+                        new Equipment(EquipmentType.COFFEE, ProportionalPosUtils.propDimention(COFFEE_POSITION.getX(),
                                 COFFEE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
                         super.getWorldController()));
         super.getItems()
                 .add(new ItemControllerImpl<Item>(
-                        new WhiteSugarPowerUp(ProportionalPos.propDimention(SUGAR_POSITION.getX(),
+                        new WhiteSugarPowerUp(ProportionalPosUtils.propDimention(SUGAR_POSITION.getX(),
                                 SUGAR_POSITION.getY(), super.getGameRes()), super.getGameRes()),
                         super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(
-                new SugarCanePowerUp(ProportionalPos.propDimention(SUGAR_CANE_POSITION.getX(),
+                new SugarCanePowerUp(ProportionalPosUtils.propDimention(SUGAR_CANE_POSITION.getX(),
                         SUGAR_CANE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));
 
@@ -88,7 +88,7 @@ public class TutorialRoom extends AbstractRoom {
                 getEntities()
                         .add(new EnemyController(getWorldController(),
                                 GameFactoryImpl.getInstance().createAbbraccio(
-                                        ProportionalPos.propDimention(ABBRACCIO_POSITION.getX(),
+                                        ProportionalPosUtils.propDimention(ABBRACCIO_POSITION.getX(),
                                                 ABBRACCIO_POSITION.getY(), getGameRes()),
                                         new V2d(0, 0), getGameRes())));
             }

@@ -13,9 +13,9 @@ import tmw.controller.world.WorldDispenser;
  *
  * @version 1.3
  */
-public final class AvailableRooms {
+public final class AvailableRoomsUtils {
 
-    private AvailableRooms() {
+    private AvailableRoomsUtils() {
     }
 
     /**

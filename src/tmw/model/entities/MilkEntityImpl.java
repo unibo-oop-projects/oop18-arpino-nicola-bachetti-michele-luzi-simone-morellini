@@ -1,6 +1,8 @@
 package tmw.model.entities;
 
 import java.util.Optional;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
@@ -13,17 +15,18 @@ import tmw.model.AbstractGameEntity;
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     private static final int DEFAULT_HP_MILK = 200;
-    private static final int TIME_TO_SHOOT = 10;
+    private static final int TIME_TO_SHOOT = 200;
+    private static final int INVULNERABILITY_TIME = 500;
     private static final double DIMENSION_PROPORTION_MILK = 0.04;
     private static final int STANDARD_SIZE = 800;
-    private static final int DEFAULT_RELOAD_TIME = 2;
     private static final int DEFAULT_DAMAGE = 20;
     private static final double STANDARD_SPEED_MILK = 5;
 
-    private int timeToShoot;
     private int reloadTime;
     private int damage;
     private double normalSpeed;
+    private boolean invulnerabilty;
+    private boolean shootReady;
 
     /**
      * Construct a new main character.
@@ -36,22 +39,51 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
      *                  dimension
      */
     public MilkEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK, 
+        super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK,
                 STANDARD_SPEED_MILK * fieldSize.getWidth() / STANDARD_SIZE,
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_MILK));
 
-        this.timeToShoot = TIME_TO_SHOOT;
-        this.reloadTime = DEFAULT_RELOAD_TIME;
+        this.reloadTime = TIME_TO_SHOOT;
         this.damage = DEFAULT_DAMAGE;
         this.normalSpeed = this.getSpeed();
+        this.invulnerabilty = false;
+        this.shootReady = false;
+        this.startShooterTimer();
     }
 
-    @Override
-    public final void shoot() {
-        if (this.readyToShoot()) {
-            this.timeToShoot = TIME_TO_SHOOT;
-        }
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
+
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT);
+    }
+
+    private synchronized void setInvulnerability(final boolean invulnerabilty) {
+        this.invulnerabilty = invulnerabilty;
+    }
+
+    private synchronized boolean isInvulnerable() {
+        return this.invulnerabilty;
+    }
+
+    private void startInvulnerabilityTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setInvulnerability(false);
+            }
+
+        }, INVULNERABILITY_TIME);
     }
 
     @Override
@@ -62,7 +94,6 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     @Override
     public final void update(final Optional<P2d> newPosition) {
         super.update(newPosition);
-        this.timeToShoot -= this.reloadTime;
     }
 
     @Override
@@ -75,8 +106,12 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     }
 
     @Override
-    public final boolean readyToShoot() {
-        return this.timeToShoot < 0;
+    public final void takeDamage(final int damage) {
+        if (!this.isInvulnerable()) {
+            this.setInvulnerability(true);
+            this.startInvulnerabilityTimer();
+            super.takeDamage(damage);
+        }
     }
 
     @Override
@@ -86,7 +121,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final void setDefaultTimeForReload() {
-        this.reloadTime = DEFAULT_RELOAD_TIME;
+        this.reloadTime = TIME_TO_SHOOT;
     }
 
     @Override
@@ -126,7 +161,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final int getDefaultTimeForReload() {
-        return DEFAULT_RELOAD_TIME;
+        return TIME_TO_SHOOT;
     }
 
     @Override
@@ -138,5 +173,16 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     public final void setDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_MILK, DIMENSION_PROPORTION_MILK);
         this.normalSpeed = this.getSpeed();
+    }
+
+    @Override
+    public final boolean readyToShoot() {
+        return this.shootReady;
+    }
+
+    @Override
+    public final void shoot() {
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 }

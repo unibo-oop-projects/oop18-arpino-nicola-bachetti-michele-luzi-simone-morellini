@@ -13,7 +13,7 @@ import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
-import utilities.ProportionalPos;
+import utilities.ProportionalPosUtils;
 import utilities.Rooms;
 
 /**
@@ -60,51 +60,58 @@ public class Room3 extends AbstractRoom {
 
         super.getEntities().add(new EnemyController(super.getWorldController(),
                 new AbbraccioEntityImpl(
-                        ProportionalPos.propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY(), super.getGameRes()),
+                        ProportionalPosUtils.propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new StelleEntityImpl(ProportionalPos.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
+                new StelleEntityImpl(
+                        ProportionalPosUtils.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new StelleEntityImpl(ProportionalPos.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
+                new StelleEntityImpl(
+                        ProportionalPosUtils.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new StelleEntityImpl(ProportionalPos.propDimention(STELLA3.getX(), STELLA3.getY(), super.getGameRes()),
+                new StelleEntityImpl(
+                        ProportionalPosUtils.propDimention(STELLA3.getX(), STELLA3.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new StelleEntityImpl(ProportionalPos.propDimention(STELLA4.getX(), STELLA4.getY(), super.getGameRes()),
+                new StelleEntityImpl(
+                        ProportionalPosUtils.propDimention(STELLA4.getX(), STELLA4.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
 
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS2.getX(), OBS2.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS2.getX(), OBS2.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS3.getX(), OBS3.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS3.getX(), OBS3.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS4.getX(), OBS4.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS4.getX(), OBS4.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS5.getX(), OBS5.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS5.getX(), OBS5.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS6.getX(), OBS6.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS6.getX(), OBS6.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS7.getX(), OBS7.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS7.getX(), OBS7.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS8.getX(), OBS8.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS8.getX(), OBS8.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS9.getX(), OBS9.getY(), super.getGameRes()), super.getGameRes()));
-        super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS10.getX(), OBS10.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS9.getX(), OBS9.getY(), super.getGameRes()), super.getGameRes()));
+        super.getObstacles()
+                .add(new Obstacle(ProportionalPosUtils.propDimention(OBS10.getX(), OBS10.getY(), super.getGameRes()),
+                        super.getGameRes()));
 
         super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.WHOLE_MILK,
-                ProportionalPos.propDimention(WHOLE.getX(), WHOLE.getY(), super.getGameRes()), super.getGameRes()),
+                ProportionalPosUtils.propDimention(WHOLE.getX(), WHOLE.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(new WhiteSugarPowerUp(
-                ProportionalPos.propDimention(WHITE_SUGAR.getX(), WHITE_SUGAR.getY(), super.getGameRes()),
+                ProportionalPosUtils.propDimention(WHITE_SUGAR.getX(), WHITE_SUGAR.getY(), super.getGameRes()),
                 super.getGameRes()), super.getWorldController()));
-        super.getItems().add(new ItemControllerImpl<Item>(new Equipment(EquipmentType.CHOCOLATE,
-                ProportionalPos.propDimention(CHOCOLATE.getX(), CHOCOLATE.getY(), super.getGameRes()),
-                super.getGameRes()), super.getWorldController()));
+        super.getItems()
+                .add(new ItemControllerImpl<Item>(
+                        new Equipment(EquipmentType.CHOCOLATE, ProportionalPosUtils.propDimention(CHOCOLATE.getX(),
+                                CHOCOLATE.getY(), super.getGameRes()), super.getGameRes()),
+                        super.getWorldController()));
     }
 
 }

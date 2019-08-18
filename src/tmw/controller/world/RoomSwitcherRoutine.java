@@ -13,7 +13,7 @@ public interface RoomSwitcherRoutine extends Observer {
     /**
      * This method loads a new room passing as parameter the same player reference.
      * Each room should have the same player instance. Note that room loaded is selected
-     * in a random way. To check available rooms see {@link AvailableRooms}
+     * in a random way. To check available rooms see {@link AvailableRoomsUtils}
      * 
      * @param playerController {@link MilkController} player controller reference
      */

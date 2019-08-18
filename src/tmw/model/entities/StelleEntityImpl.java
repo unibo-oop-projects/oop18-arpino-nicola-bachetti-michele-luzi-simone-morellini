@@ -1,6 +1,8 @@
 package tmw.model.entities;
 
 import java.util.Optional;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
@@ -14,14 +16,14 @@ import tmw.model.AbstractGameEntity;
 public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 
     private static final int DEFAULT_HP_STELLE = 40;
-    private static final int TIME_TO_SHOOT = 150;
+    private static final int TIME_TO_SHOOT = 2000;
     private static final double DIMENSION_PROPORTION_STELLE = 0.04;
     private static final int STANDARD_SIZE = 800;
     private static final int SCORE = 100;
     private static final double STANDARD_SPEED_STELLE = 0;
     private static final int CONTACT_DAMAGE = 20;
 
-    private int timeToShoot = TIME_TO_SHOOT;
+    private boolean shootReady;
 
     /**
      * Construct a new enemy Stelle.
@@ -32,26 +34,33 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
      *                  dimension
      */
     public StelleEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        super(GameEntityType.STELLA, pos, vel, DEFAULT_HP_STELLE, 
+        super(GameEntityType.STELLA, pos, vel, DEFAULT_HP_STELLE,
                 STANDARD_SPEED_STELLE * fieldSize.getWidth() / STANDARD_SIZE,
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE));
+
+        this.shootReady = false;
+        this.startShooterTimer();
+    }
+
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
+
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT);
     }
 
     @Override
     public final void update(final Optional<P2d> newPosition) {
         super.update(newPosition);
-        this.timeToShoot--;
-    }
-
-    @Override
-    public final void shoot() {
-        this.timeToShoot = TIME_TO_SHOOT;
-    }
-
-    @Override
-    public final boolean readyToShoot() {
-        return this.timeToShoot < 0;
     }
 
     @Override
@@ -67,6 +76,17 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
     @Override
     public final int getContatcDamage() {
         return CONTACT_DAMAGE;
+    }
+
+    @Override
+    public final boolean readyToShoot() {
+        return this.shootReady;
+    }
+
+    @Override
+    public final void shoot() {
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 
 }

@@ -100,7 +100,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public void start() {
         this.stageController.setScene(levelView.getScene());
         this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
-        setAudioSettings(mainController.getOptionsSettings(), AudioTracks.SELECT_LEVEL_TRACK);
     }
 
     /**
@@ -108,6 +107,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
      */
     @Override
     public void toTutorial() {
+
+        this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.TUTORIAL_TRACK);
 
         final RoomView tutorialView = new RoomView(this.mainController.getView(), TUTORIAL_DIMENSION);
 
@@ -138,6 +139,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toLevelOne() {
 
+
+        this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.LEVELS_TRACK);
         this.initializeWorldProperties();
 
         this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
@@ -190,6 +193,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toBossLevel() {
 
+
+        this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.BOSS_TRACK);
         Optional<MilkController> player = Optional.ofNullable(worldController.getPlayer());
 
         if (!player.isPresent()) {
@@ -229,23 +234,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void goBack() {
         new MenuControllerImpl(stageController, mainController).start();
-        setAudioSettings(mainController.getOptionsSettings(), AudioTracks.MAINMENU_TRACK);
 
-    }
-
-    /**
-     * Setter for audio settings.
-     * 
-     * @param settings {@link OptionsSettings}
-     * @param track    {@link AudioTracks}
-     */
-    private void setAudioSettings(final OptionsSettings settings, final AudioTracks track) {
-        final AudioController audio = this.mainController.getAudioController();
-        audio.setBackgroudMusic(track);
-        audio.setVolume(settings.getVolume());
-        if (settings.isMute()) {
-            audio.muteVolume(true);
-        }
     }
 
     /**
@@ -287,6 +276,21 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
             }
         });
+    }
+
+    /**
+     * Setter for audio settings.
+     * 
+     * @param settings {@link OptionsSettings}
+     * @param track    {@link AudioTracks}
+     */
+    private void setAudioSettings(final OptionsSettings settings, final AudioTracks track) {
+        final AudioController audio = this.mainController.getAudioController();
+        audio.setBackgroudMusic(track);
+        audio.setVolume(settings.getVolume());
+        if (settings.isMute()) {
+            audio.muteVolume(true);
+        }
     }
 
 }

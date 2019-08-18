@@ -13,7 +13,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import utilities.Rooms;
-import utilities.ProportionalPos;
+import utilities.ProportionalPosUtils;
 
 /**
  * This Class implements {@link WorldDispenser}, represent the boss room of the
@@ -49,22 +49,22 @@ public class BossRoom extends AbstractRoom {
         super.getEntities().add(new BossController(super.getWorldController(),
                 GameFactoryImpl.getInstance().createBoss(BOSS_POS, new V2d(0, 0), super.getGameRes())));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS2.getX(), OBS2.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS2.getX(), OBS2.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS3.getX(), OBS3.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS3.getX(), OBS3.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
-                ProportionalPos.propDimention(OBS4.getX(), OBS4.getY(), super.getGameRes()), super.getGameRes()));
+                ProportionalPosUtils.propDimention(OBS4.getX(), OBS4.getY(), super.getGameRes()), super.getGameRes()));
         super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.WHOLE_MILK,
-                ProportionalPos.propDimention(WHOLE.getX(), WHOLE.getY(), super.getGameRes()), super.getGameRes()),
+                ProportionalPosUtils.propDimention(WHOLE.getX(), WHOLE.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(new SugarCanePowerUp(
-                ProportionalPos.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), super.getGameRes()),
+                ProportionalPosUtils.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), super.getGameRes()),
                 super.getGameRes()), super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(new Equipment(EquipmentType.COFFEE,
-                ProportionalPos.propDimention(COFFEE.getX(), COFFEE.getY(), super.getGameRes()), super.getGameRes()),
-                super.getWorldController()));
-    }
+                ProportionalPosUtils.propDimention(COFFEE.getX(), COFFEE.getY(), super.getGameRes()),
+                super.getGameRes()), super.getWorldController()));
 
+    }
 }
