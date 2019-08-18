@@ -1,10 +1,6 @@
 package tmw.model.audio;
 
-import java.io.File;
 import java.net.URL;
-import java.util.Scanner;
-
-import sun.nio.cs.StandardCharsets;
 
 /**
  * In there are stored game audio tracks.
@@ -17,13 +13,25 @@ public enum AudioTracks {
      */
     MAINMENU_TRACK("menu.mp3"),
 
-    TUTORIAL_TRACK("Old Town Road.mp3"),
+    /**
+     * Tutorial track.
+     */
+    TUTORIAL_TRACK("tutorial.mp3"),
 
-    SELECT_LEVEL_TRACK("shark.mp3"),
+    /**
+     * Select level menu track.
+     */
+    SELECT_LEVEL_TRACK("menu.mp3"),
 
-    LEVELS_TRACK("Old Town Road.mp3"),
+    /**
+     * Track to be reproduced in any level.
+     */
+    LEVELS_TRACK("level.mp3"),
 
-    BOSS_TRACK("Old Town Road.mp3");
+    /**
+     * Boss level track.
+     */
+    BOSS_TRACK("boss.mp3");
 
     private final String name;
 
@@ -37,9 +45,7 @@ public enum AudioTracks {
      * @return path in string form
      */
     public String getPath() {
-//        return this.getClass().getClassLoader().getResource("audio" + File.separator + name).toString();
-        URL url = getClass().getClassLoader().getResource("audio/" + name);
+        final URL url = getClass().getClassLoader().getResource("audio/" + name);
         return url.toString();
-
     }
 }

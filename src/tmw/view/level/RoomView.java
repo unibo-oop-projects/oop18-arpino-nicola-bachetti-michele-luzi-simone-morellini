@@ -14,7 +14,6 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
@@ -26,7 +25,7 @@ import tmw.view.MainView;
  * classes. This class provides methods common to all levels. It should be
  * extended to create different view component for each level.
  * 
- * @version 1.2
+ * @version 1.3
  */
 public class RoomView extends Observable implements GameLevelView {
 
@@ -57,6 +56,7 @@ public class RoomView extends Observable implements GameLevelView {
         this.stack.getChildren().addAll(canvas);
         this.scene.setCamera(camera);
         listenUserInput();
+        this.mainView.getStage().centerOnScreen();
 
         view.getStage().maximizedProperty().addListener(e -> {
             if (view.getStage().isMaximized()) {
@@ -194,7 +194,7 @@ public class RoomView extends Observable implements GameLevelView {
     }
 
     @Override
-    public void setBackground(Image img) {
+    public final void setBackground(final Image img) {
         this.background = img;
     }
 }

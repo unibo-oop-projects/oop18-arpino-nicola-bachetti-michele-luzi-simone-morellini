@@ -11,12 +11,12 @@ import tmw.common.V2d;
 import tmw.model.GameFactoryImpl;
 import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
-import tmw.model.world.LevelOne;
+import tmw.model.world.Level;
 
 /**
  * This class is the test class for the gameWorld.
  * 
- * @version 1.0
+ * @version 1.2
  */
 
 public class TestWorld {
@@ -27,7 +27,7 @@ public class TestWorld {
      * @return
      */
     private GameWorld init() {
-        return new LevelOne(new Rectangle(800, 600));
+        return new Level(new Rectangle(800, 600));
     }
 
     /**

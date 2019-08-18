@@ -9,11 +9,25 @@ import tmw.common.P2d;
 public abstract class VerticalTrigger extends Trigger {
 
     /**
+     * This value consider that height of this vertical trigger
+     * will be multiplied by 0.08. So 12.5 is value that allows to 
+     * get correct height such as fieldsize height.
+     */
+    private static final double VERTICAL = 12.5;
+
+    /**
      * @param x         The coordinate of the x axis where the trigger is positioned
      * @param fieldSize The dimension of the field
      */
     public VerticalTrigger(final int x, final Dimension2D fieldSize) {
-        super(new P2d(x,0), fieldSize);
+        super(new P2d(x, 0), new Dimension2D(fieldSize.getWidth(), fieldSize.getHeight() * VERTICAL));
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setDimension(final Dimension2D dimension) {
+        super.setDimension(new Dimension2D(dimension.getWidth() * VERTICAL, dimension.getHeight() * VERTICAL));
+    }
 }

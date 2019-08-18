@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import javafx.application.Platform;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -16,13 +17,10 @@ import tmw.controller.world.WorldDispenser;
 import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
-import tmw.model.GameObject;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.VerticalTrigger;
 import tmw.model.item.Item;
 import tmw.model.entities.Enemy;
-import tmw.model.entities.MilkEntity;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
@@ -44,21 +42,26 @@ public class TutorialRoom implements WorldDispenser {
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
-    private EscapeDoor door;
+    private final EscapeDoor door;
     private final Dimension2D gameRes;
 
-    private static final P2d STELLE_POSITION_1 = new P2d(200, 100);
-    private static final P2d STELLE_POSITION_2 = new P2d(100, 400);
-    private static final P2d ABBRACCIO_POSITION_1 = new P2d(200, 400);
-    private static final P2d ABBRACCIO_POSITION_2 = new P2d(500, 300);
-    private static final P2d LACTOSE_FREE_POSITION = new P2d(600, 400);
+    private static final P2d ABBRACCIO_POSITION = new P2d(1700, 300);
     private static final P2d SKIMMED_POSITION = new P2d(300, 200);
-    private static final P2d WHOLE_POSITION = new P2d(400, 200);
-    private static final P2d CHOCOLATE_POSITION = new P2d(150, 200);
-    private static final P2d COFFEE_POSITION = new P2d(350, 100);
-    private static final P2d SUGAR_POSITION = new P2d(350, 500);
-    private static final P2d SUGAR_CANE_POSITION = new P2d(150, 300);
-    private static final int TRIGGER1 = 300;
+    private static final P2d CHOCOLATE_POSITION = new P2d(500, 400);
+    private static final P2d COFFEE_POSITION = new P2d(550, 350);
+    private static final P2d SUGAR_POSITION = new P2d(700, 150);
+    private static final P2d SUGAR_CANE_POSITION = new P2d(400, 300);
+    private static final P2d DOOR_POSSITION = new P2d(1700, 240);
+    private static final int TRIGGER1 = 150;
+    private static final int TRIGGER2 = 900;
+    private static final int TRIGGER3 = 1100;
+    private static final int TRIGGER4 = 1200;
+    private static final int TRIGGER5 = 300;
+    private static final int TRIGGER6 = 400;
+    private static final int TRIGGER7 = 500;
+    private static final int TRIGGER8 = 700;
+    private static final int TRIGGER9 = 1400;
+    private static final int DURATION = 10000;
 
     /**
      * @param worldController The controller of the world
@@ -66,25 +69,13 @@ public class TutorialRoom implements WorldDispenser {
     public TutorialRoom(final WorldController worldController) {
         this.worldController = worldController;
         this.gameRes = worldController.getView().getGameRes();
-        this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
+        this.door = new EscapeDoor(DOOR_POSSITION, this.gameRes);
+        this.writeOnHud("Move with WASD");
     }
 
     private void createEntities() {
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_1, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_2, new V2d(0, 0), this.gameRes)));
         this.items.add(new ItemControllerImpl<HealingItem>(
                 new HealingItem(HealingItemType.SKIMMED_MILK, SKIMMED_POSITION, this.gameRes), worldController));
-        this.items.add(new ItemControllerImpl<Item>(
-                new HealingItem(HealingItemType.LACTOSE_FREE_MILK, LACTOSE_FREE_POSITION, this.gameRes),
-                worldController));
-        this.items.add(new ItemControllerImpl<Item>(
-                new HealingItem(HealingItemType.WHOLE_MILK, WHOLE_POSITION, this.gameRes), worldController));
         this.items.add(new ItemControllerImpl<Item>(
                 new Equipment(EquipmentType.CHOCOLATE, CHOCOLATE_POSITION, this.gameRes), worldController));
         this.items.add(new ItemControllerImpl<Item>(new Equipment(EquipmentType.COFFEE, COFFEE_POSITION, this.gameRes),
@@ -94,11 +85,66 @@ public class TutorialRoom implements WorldDispenser {
         this.items.add(
                 new ItemControllerImpl<Item>(new SugarCanePowerUp(SUGAR_CANE_POSITION, this.gameRes), worldController));
 
-        this.triggers.add(new VerticalTrigger(TRIGGER1, this.worldController.getView().getGameRes()) {
-
+        this.triggers.add(new VerticalTrigger(TRIGGER4, this.worldController.getView().getGameRes()) {
             @Override
             public void activateTrigger() {
-                System.out.println("TRIGGER!");
+                entities.add(new EnemyController(worldController,
+                        GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION, new V2d(0, 0), gameRes)));
+            }
+        });
+
+        this.triggers.add(new VerticalTrigger(TRIGGER2, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Press 1,2,3,4,5 to use the item");
+            }
+        });
+
+        this.triggers.add(new VerticalTrigger(TRIGGER1, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Interact with the items to collect them");
+            }
+        });
+
+        this.triggers.add(new VerticalTrigger(TRIGGER3, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Shoot with the arrow keys");
+            }
+        });
+
+        this.triggers.add(new VerticalTrigger(TRIGGER5, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Milk cartoons restore life");
+            }
+        });
+
+        this.triggers.add(new VerticalTrigger(TRIGGER6, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Sugar cane increase the speed");
+            }
+        });
+        this.triggers.add(new VerticalTrigger(TRIGGER7, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Chocolate and coffee increase the damage");
+            }
+        });
+
+        this.triggers.add(new VerticalTrigger(TRIGGER8, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Sugar increase the frequency of bullets");
+            }
+        });
+
+        this.triggers.add(new VerticalTrigger(TRIGGER9, this.worldController.getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Enter the doors to continue");
             }
         });
     }
@@ -144,9 +190,40 @@ public class TutorialRoom implements WorldDispenser {
         return this.triggers;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;
     }
 
+    private void writeOnHud(final String string) {
+        Platform.runLater(new Runnable() {
+
+            @Override
+            public void run() {
+                worldController.getHud().setInfoLabel(string);
+                new Thread() {
+                    @Override
+                    public void run() {
+                        try {
+                            sleep(DURATION);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        Platform.runLater(new Runnable() {
+
+                            @Override
+                            public void run() {
+                                if (worldController.getHud().getInfoLabel().equals(string)) {
+                                    worldController.getHud().setInfoLabel("");
+                                }
+                            }
+                        });
+                    }
+                }.start();
+            }
+        });
+    }
 }

@@ -23,7 +23,7 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
      */
     public Trigger(final P2d position, final Dimension2D fieldSize) {
         super(position, new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_TRIGGER,
-                fieldSize.getWidth() * DIMENSION_PROPORTION_TRIGGER));
+                fieldSize.getHeight() * DIMENSION_PROPORTION_TRIGGER));
     }
 
     /**
@@ -57,11 +57,21 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
         return false;
     }
 
+    /**
+     * Check trigger status.
+     * 
+     * @return true if triggered
+     */
     public boolean isTriggered() {
         return this.triggered;
     }
 
-    public void setTriggered(boolean triggered) {
+    /**
+     * Sets trigger status.
+     * 
+     * @param triggered boolean value
+     */
+    public void setTriggered(final boolean triggered) {
         this.triggered = triggered;
     }
 }

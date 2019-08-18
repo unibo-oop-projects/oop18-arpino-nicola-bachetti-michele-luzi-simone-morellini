@@ -45,4 +45,12 @@ public interface StageController {
      */
     void setFullScreen(boolean bool);
 
+    /**
+     * Setter for the dimension.
+     * 
+     * @param width  stage width
+     * @param height stage height
+     */
+    void setDimention(double width, double height);
+
 }
