@@ -6,6 +6,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
@@ -32,7 +33,7 @@ public class MainViewImpl implements MainView {
     private final Stage mainStage;
     private Canvas canvas;
     private GraphicsContext gc;
-    private Dimension2D defaultGameResolution;
+    private final Dimension2D defaultGameResolution;
     private Dimension2D actualGameResolution;
 
     /**
@@ -49,6 +50,12 @@ public class MainViewImpl implements MainView {
         this.canvas = new Canvas(this.defaultGameResolution.getWidth(), this.defaultGameResolution.getHeight());
         this.canvas.widthProperty().bind(mainStage.widthProperty());
         this.canvas.heightProperty().bind(mainStage.heightProperty());
+
+        this.mainStage.setMaxHeight(Screen.getPrimary().getBounds().getMaxY());
+        this.mainStage.setMaxWidth(Screen.getPrimary().getBounds().getMaxY());
+
+        this.mainStage.setMinHeight(defaultGameResolution.getHeight());
+        this.mainStage.setMinWidth(defaultGameResolution.getWidth());
         this.gc = canvas.getGraphicsContext2D();
         mainStage.show();
 
@@ -66,7 +73,8 @@ public class MainViewImpl implements MainView {
     @Override
     public void render(final Image objImage, final Rectangle2D box) {
         this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
-        //this.gc.fillRect(box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
+        // this.gc.fillRect(box.getMinX(), box.getMinY(), box.getWidth(),
+        // box.getHeight());
     }
 
     /**
@@ -210,7 +218,7 @@ public class MainViewImpl implements MainView {
     @Override
     public final void updateGameResolution() {
         if (this.mainStage.isFullScreen()) {
-            this.actualGameResolution = new Dimension2D(this.mainStage.getWidth(), this.mainStage.getHeight());
+            this.actualGameResolution = new Dimension2D(this.mainStage.getMaxWidth(), this.mainStage.getMaxHeight());
         } else {
             this.actualGameResolution = defaultGameResolution;
         }
@@ -218,13 +226,19 @@ public class MainViewImpl implements MainView {
         System.out.println(this.actualGameResolution);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Dimension2D getActualGameResolution() {
         return this.actualGameResolution;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void setCanvas(Canvas canvas) {
+    public void setCanvas(final Canvas canvas) {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
     }

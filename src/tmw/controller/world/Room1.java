@@ -15,7 +15,6 @@ import tmw.controller.item.ItemControllerImpl;
 import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.item.Item;
