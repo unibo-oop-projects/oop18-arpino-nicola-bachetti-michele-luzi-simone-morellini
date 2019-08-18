@@ -25,6 +25,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
 import tmw.model.world.GameWorld;
+import utilities.ProportionalPos;
 
 /**
  * This class implements {@link WorldDispenser} so it's a specific strategy
@@ -46,7 +47,6 @@ public class Room1 implements WorldDispenser {
     private final EscapeDoor door;
     private final Dimension2D gameRes;
 
-    private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
     private static final P2d ABBRACCIO1 = new P2d(750, 50);
     private static final P2d ABBRACCIO2 = new P2d(300, 550);
     private static final P2d COFFEE = new P2d(300, 100);
@@ -124,49 +124,64 @@ public class Room1 implements WorldDispenser {
 
     private void createEntities() {
 
-        this.entities.add(new EnemyController(this.worldController, new AbbraccioEntityImpl(
-                propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY()), new V2d(0, 0), this.gameRes)));
-        this.entities.add(new EnemyController(this.worldController, new AbbraccioEntityImpl(
-                propDimention(ABBRACCIO2.getX(), ABBRACCIO2.getY()), new V2d(0, 0), this.gameRes)));
         this.entities.add(new EnemyController(this.worldController,
-                new StelleEntityImpl(propDimention(STELLA1.getX(), STELLA1.getY()), new V2d(0, 0), this.gameRes)));
+                new AbbraccioEntityImpl(
+                        ProportionalPos.propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY(), this.gameRes),
+                        new V2d(0, 0), this.gameRes)));
         this.entities.add(new EnemyController(this.worldController,
-                new StelleEntityImpl(propDimention(STELLA2.getX(), STELLA2.getY()), new V2d(0, 0), this.gameRes)));
+                new AbbraccioEntityImpl(
+                        ProportionalPos.propDimention(ABBRACCIO2.getX(), ABBRACCIO2.getY(), this.gameRes),
+                        new V2d(0, 0), this.gameRes)));
         this.entities.add(new EnemyController(this.worldController,
-                new StelleEntityImpl(propDimention(STELLA3.getX(), STELLA3.getY()), new V2d(0, 0), this.gameRes)));
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA1.getX(), STELLA1.getY(), this.gameRes),
+                        new V2d(0, 0), this.gameRes)));
         this.entities.add(new EnemyController(this.worldController,
-                new StelleEntityImpl(propDimention(STELLA4.getX(), STELLA4.getY()), new V2d(0, 0), this.gameRes)));
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA2.getX(), STELLA2.getY(), this.gameRes),
+                        new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(this.worldController,
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA3.getX(), STELLA3.getY(), this.gameRes),
+                        new V2d(0, 0), this.gameRes)));
+        this.entities.add(new EnemyController(this.worldController,
+                new StelleEntityImpl(ProportionalPos.propDimention(STELLA4.getX(), STELLA4.getY(), this.gameRes),
+                        new V2d(0, 0), this.gameRes)));
 
-        this.obstacles.add(new Obstacle(propDimention(OBS1.getX(), OBS1.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS2.getX(), OBS2.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS3.getX(), OBS3.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS4.getX(), OBS4.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS5.getX(), OBS5.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS6.getX(), OBS6.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS7.getX(), OBS7.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS8.getX(), OBS8.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS9.getX(), OBS9.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS10.getX(), OBS10.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS11.getX(), OBS11.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS12.getX(), OBS12.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS13.getX(), OBS13.getY()), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS1.getX(), OBS1.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS2.getX(), OBS2.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS3.getX(), OBS3.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS4.getX(), OBS4.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS5.getX(), OBS5.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS6.getX(), OBS6.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS7.getX(), OBS7.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS8.getX(), OBS8.getY(), this.gameRes), this.gameRes));
+        this.obstacles
+                .add(new Obstacle(ProportionalPos.propDimention(OBS9.getX(), OBS9.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(
+                new Obstacle(ProportionalPos.propDimention(OBS10.getX(), OBS10.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(
+                new Obstacle(ProportionalPos.propDimention(OBS11.getX(), OBS11.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(
+                new Obstacle(ProportionalPos.propDimention(OBS12.getX(), OBS12.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(
+                new Obstacle(ProportionalPos.propDimention(OBS13.getX(), OBS13.getY(), this.gameRes), this.gameRes));
 
-        this.items.add(new ItemControllerImpl<Item>(
-                new WhiteSugarPowerUp(propDimention(WHITE_SUGAR.getX(), WHITE_SUGAR.getY()), this.gameRes),
+        this.items.add(new ItemControllerImpl<Item>(new WhiteSugarPowerUp(
+                ProportionalPos.propDimention(WHITE_SUGAR.getX(), WHITE_SUGAR.getY(), this.gameRes), this.gameRes),
                 worldController));
         this.items.add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.COFFEE, propDimention(COFFEE.getX(), COFFEE.getY()), this.gameRes),
+                new Equipment(EquipmentType.COFFEE,
+                        ProportionalPos.propDimention(COFFEE.getX(), COFFEE.getY(), this.gameRes), this.gameRes),
                 worldController));
         this.items.add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.LACTOSE_FREE_MILK,
-                propDimention(LACTOSE_FREE.getX(), LACTOSE_FREE.getY()), this.gameRes), worldController));
-    }
-
-    private P2d propDimention(final double x, final double y) {
-        return new P2d(x * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(),
-                y * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight());
-
+                ProportionalPos.propDimention(LACTOSE_FREE.getX(), LACTOSE_FREE.getY(), this.gameRes), this.gameRes),
+                worldController));
     }
 
 }
-
-

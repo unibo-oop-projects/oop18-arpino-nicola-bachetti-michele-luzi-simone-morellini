@@ -24,6 +24,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.world.GameWorld;
+import utilities.ProportionalPos;
 
 /**
  * This Class implements {@link WorldDispenser}, represent the boss room of the
@@ -40,7 +41,6 @@ public class BossRoom implements WorldDispenser {
     private final Dimension2D gameRes;
     private final EscapeDoor door;
     private static final P2d BOSS_POS = new P2d(2, 200);
-    private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
     private static final P2d OBS1 = new P2d(400, 232);
     private static final P2d OBS2 = new P2d(600, 500);
     private static final P2d OBS3 = new P2d(50, 300);
@@ -113,25 +113,20 @@ public class BossRoom implements WorldDispenser {
     private void createEntities() {
         this.entities.add(new BossController(worldController,
                 GameFactoryImpl.getInstance().createBoss(BOSS_POS, new V2d(0, 0), this.gameRes)));
-        this.obstacles.add(new Obstacle(propDimention(OBS1.getX(), OBS1.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS2.getX(), OBS2.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS3.getX(), OBS3.getY()), this.gameRes));
-        this.obstacles.add(new Obstacle(propDimention(OBS4.getX(), OBS4.getY()), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS1.getX(), OBS1.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS2.getX(), OBS2.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS3.getX(), OBS3.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS4.getX(), OBS4.getY(), this.gameRes), this.gameRes));
         this.items.add(new ItemControllerImpl<Item>(
-                new HealingItem(HealingItemType.WHOLE_MILK, propDimention(WHOLE.getX(), WHOLE.getY()), this.gameRes),
+                new HealingItem(HealingItemType.WHOLE_MILK, ProportionalPos.propDimention(WHOLE.getX(), WHOLE.getY(), this.gameRes), this.gameRes),
                 worldController));
         this.items.add(new ItemControllerImpl<Item>(
-                new SugarCanePowerUp(propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY()), this.gameRes),
+                new SugarCanePowerUp(ProportionalPos.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), this.gameRes), this.gameRes),
                 worldController));
         this.items.add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.COFFEE, propDimention(COFFEE.getX(), COFFEE.getY()), this.gameRes),
+                new Equipment(EquipmentType.COFFEE, ProportionalPos.propDimention(COFFEE.getX(), COFFEE.getY(), this.gameRes), this.gameRes),
                 worldController));
 
     }
 
-    private P2d propDimention(final double x, final double y) {
-        return new P2d(x * this.gameRes.getWidth() / MAPPROPORTIONS.getWidth(),
-                y * this.gameRes.getHeight() / MAPPROPORTIONS.getHeight());
-
-    }
 }
