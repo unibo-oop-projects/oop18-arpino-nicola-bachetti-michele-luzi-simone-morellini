@@ -16,7 +16,7 @@ import tmw.model.world.Level;
 /**
  * This class is the test class for the gameWorld.
  * 
- * @version 1.0
+ * @version 1.2
  */
 
 public class TestWorld {

@@ -51,7 +51,8 @@ public class TutorialController extends WorldControllerImpl {
     public void initializeRoomSwitcher(final Optional<RoomSwitcherPolicy> switcher) {
         if (!switcher.isPresent()) {
             final RoomSwitcherPolicy sw = () -> {
-                if (this.getTriggers().isEmpty() && this.getEntitiesLoaded().isEmpty()) {
+                if (this.getTriggers().isEmpty() && this.getEscapeDoor().isTriggered()
+                        && this.getEscapeDoor().intersect(this.getPlayer().getEntity())) {
                     this.setChanged();
                     this.notifyObservers(GameStatesList.TUTORIAL_DONE);
                 }
