@@ -54,6 +54,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final RoomView roomView;
     private int roomSwitched = 1;
 
+    private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1500, 500);
+
     private Thread gameLoop;
     @FXML
     private Button tutorialButton;
@@ -106,21 +108,21 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toTutorial() {
 
-        final RoomView tutorialView = new RoomView(this.mainController.getView(), new Dimension2D(1500, 500));
+        final RoomView tutorialView = new RoomView(this.mainController.getView(), TUTORIAL_DIMENSION);
 
-        final TutorialController tutorialController = new TutorialController(new Level(new Rectangle(1500, 500)),
-                tutorialView);
+        final TutorialController tutorialController = new TutorialController(
+                new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
 
         tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
         tutorialController.init();
         tutorialController.getGameWorld().addObserver(tutorialController);
         tutorialController.getView().addObserver(tutorialController);
         tutorialController.getGameWorld().addObserver(this.mainController.getAudioController());
-        tutorialController.initializeRoomSwitcher(Optional.empty());
         tutorialController.addObserver(new RoomSwitcherRoutineImpl(tutorialController, this));
         this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
         tutorialController.loadRoom(new TutorialRoom(tutorialController));
         tutorialController.createPlayer(Optional.empty());
+        tutorialController.initializeRoomSwitcher(Optional.empty());
         tutorialController.getHud().updateHudValue();
         this.stageController.setScene(tutorialController.getScene());
         this.gameController = new GameControllerImpl(tutorialController);

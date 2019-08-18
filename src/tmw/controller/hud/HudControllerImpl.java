@@ -30,6 +30,7 @@ public class HudControllerImpl implements HudController {
     private List<Optional<Item>> inventoryList = new ArrayList<>();
     private double lifeValue;
     private int score = MIN_SCORE;
+    private String label;
     private final List<ImageView> imagelist = new ArrayList<ImageView>();
     @FXML
     private ProgressBar life;
@@ -158,7 +159,15 @@ public class HudControllerImpl implements HudController {
      */
     @Override
     public void setInfoLabel(final String log) {
+        this.label = log;
         this.dialogLabel.setText(log);
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getInfoLabel() {
+        return label;
     }
 }
