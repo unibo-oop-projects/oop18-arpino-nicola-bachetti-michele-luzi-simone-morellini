@@ -24,7 +24,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.world.GameWorld;
-import utilities.ProportionalPos;
+import utilities.ProportionalPosUtils;
 
 /**
  * This Class implements {@link WorldDispenser}, represent the boss room of the
@@ -113,18 +113,18 @@ public class BossRoom implements WorldDispenser {
     private void createEntities() {
         this.entities.add(new BossController(worldController,
                 GameFactoryImpl.getInstance().createBoss(BOSS_POS, new V2d(0, 0), this.gameRes)));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS1.getX(), OBS1.getY(), this.gameRes), this.gameRes));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS2.getX(), OBS2.getY(), this.gameRes), this.gameRes));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS3.getX(), OBS3.getY(), this.gameRes), this.gameRes));
-        this.obstacles.add(new Obstacle(ProportionalPos.propDimention(OBS4.getX(), OBS4.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPosUtils.propDimention(OBS1.getX(), OBS1.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPosUtils.propDimention(OBS2.getX(), OBS2.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPosUtils.propDimention(OBS3.getX(), OBS3.getY(), this.gameRes), this.gameRes));
+        this.obstacles.add(new Obstacle(ProportionalPosUtils.propDimention(OBS4.getX(), OBS4.getY(), this.gameRes), this.gameRes));
         this.items.add(new ItemControllerImpl<Item>(
-                new HealingItem(HealingItemType.WHOLE_MILK, ProportionalPos.propDimention(WHOLE.getX(), WHOLE.getY(), this.gameRes), this.gameRes),
+                new HealingItem(HealingItemType.WHOLE_MILK, ProportionalPosUtils.propDimention(WHOLE.getX(), WHOLE.getY(), this.gameRes), this.gameRes),
                 worldController));
         this.items.add(new ItemControllerImpl<Item>(
-                new SugarCanePowerUp(ProportionalPos.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), this.gameRes), this.gameRes),
+                new SugarCanePowerUp(ProportionalPosUtils.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), this.gameRes), this.gameRes),
                 worldController));
         this.items.add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.COFFEE, ProportionalPos.propDimention(COFFEE.getX(), COFFEE.getY(), this.gameRes), this.gameRes),
+                new Equipment(EquipmentType.COFFEE, ProportionalPosUtils.propDimention(COFFEE.getX(), COFFEE.getY(), this.gameRes), this.gameRes),
                 worldController));
 
     }

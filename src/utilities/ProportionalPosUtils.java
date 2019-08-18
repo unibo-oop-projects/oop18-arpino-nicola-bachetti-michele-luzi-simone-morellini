@@ -8,12 +8,12 @@ import tmw.common.P2d;
  * proportion between an entities and the world.
  *
  */
-public final class ProportionalPos {
-
-    private ProportionalPos() {
-    }
+public final class ProportionalPosUtils {
 
     private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
+
+    private ProportionalPosUtils() {
+    }
 
     /**
      * return the proportioned position.
