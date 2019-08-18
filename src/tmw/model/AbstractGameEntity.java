@@ -57,8 +57,9 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
                 this.getCurrentPos().getY() * newDimension.getWidth() / STANDARD_SIZE));
     }
 
+
     @Override
-    public final GameEntityType getType() {
+    public GameEntityType getType() {
         return type;
     }
 

@@ -129,7 +129,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         bullets.forEach(b -> {
             b.resizeEntity(dim);
         });
-        
+
         obstacles.forEach(o -> {
             o.setDimension(dim);
         });
