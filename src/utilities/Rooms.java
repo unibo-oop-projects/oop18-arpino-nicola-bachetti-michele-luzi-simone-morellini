@@ -30,3 +30,4 @@ public enum Rooms {
      */
     BOSS_ROOM;
 }
+

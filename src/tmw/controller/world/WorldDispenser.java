@@ -69,6 +69,5 @@ public interface WorldDispenser {
      * @return {@link Rooms} actual type
      */
     Rooms getRoomType();
-    
-}
 
+}
