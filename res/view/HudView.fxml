@@ -117,7 +117,7 @@
             </ImageView>
          </children>
       </HBox>
-      <Label fx:id="dialogLabel" alignment="CENTER" lineSpacing="1.0" text="Move to move to shoot and win aaaaaa" textAlignment="CENTER" GridPane.columnSpan="5" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+      <Label fx:id="dialogLabel" alignment="CENTER" lineSpacing="1.0" textAlignment="CENTER" GridPane.columnSpan="5" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
          <font>
             <Font name="Algerian" size="48.0" />
          </font></Label>
