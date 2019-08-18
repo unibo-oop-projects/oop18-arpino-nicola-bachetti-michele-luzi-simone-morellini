@@ -53,6 +53,7 @@ public class GameControllerImpl implements GameController, Runnable {
             this.worldController.toString();
             worldController.updateEntities(elapsedTime);
             worldController.renderEntites();
+            
             waitForNextFrame(currentMillisTime);
             lastMilisTime = currentMillisTime;
         }

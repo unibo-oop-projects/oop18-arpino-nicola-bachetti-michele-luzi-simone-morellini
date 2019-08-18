@@ -83,9 +83,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         this.worldController = new WorldControllerImpl(new LevelOne(dim), roomView);
         levelView = new SelectLevelView();
+        gameOverView = new GameOverView();
         levelView.getLoader().setController(this);
         levelView.init();
-        gameOverView = new GameOverView();
         gameOverView.getLoader().setController(this);
         gameOverView.init();
     }
@@ -136,7 +136,10 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public void toLevelOne() {
 
         this.initializeWorldProperties();
-
+//
+//        this.stageController.setDimention(mainController.getOptionsSettings().getWidth(),
+//                this.mainController.getOptionsSettings().getHeigth());
+//        this.stageController.getStage().centerOnScreen();
         this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
         worldController.loadRoom(new Room(worldController));
         worldController.createPlayer(Optional.empty());
@@ -165,6 +168,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 @Override
                 public void run() {
                     roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM));
+                    stageController.setDimention(mainController.getOptionsSettings().getWidth(),
+                            mainController.getOptionsSettings().getHeigth());
+                    stageController.getStage().centerOnScreen();
                     worldController.loadRoom(dispenser);
                     worldController.createPlayer(Optional.ofNullable(playerController));
                     playerController.getEntity().setPos(new P2d(300, 300));

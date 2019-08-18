@@ -133,8 +133,10 @@ public class OptionControllerImpl implements OptionController {
         setVolume();
         fullScreen();
         setResolution();
+        final String[] res = resolution.getValue().split("x");
         this.currentOptions = new OptionsSettings(volumeSlider.getValue(), muteCheckBox.isSelected(),
-                fullScreenCheckBox.isSelected(), volumeSlider.isDisable(), this.resolution.getValue());
+                fullScreenCheckBox.isSelected(), volumeSlider.isDisable(), Double.valueOf(res[0]),
+                Double.valueOf(res[1]));
     }
 
     /**
@@ -171,11 +173,9 @@ public class OptionControllerImpl implements OptionController {
             resolution = new Dimension2D(screenRes.getWidth(), screenRes.getHeight());
         }
         if (resolution.getWidth() > screenRes.getWidth() || resolution.getHeight() > screenRes.getHeight()) {
-            this.mainController.getOptionsSettings()
-                    .setResolution(String.valueOf(screenRes.getWidth() + "x" + screenRes.getHeight()));
+            this.mainController.getOptionsSettings().setResolution(screenRes.getWidth(), screenRes.getHeight());
         } else {
-            this.mainController.getOptionsSettings()
-                    .setResolution(String.valueOf(resolution.getWidth() + "x" + resolution.getHeight()));
+            this.mainController.getOptionsSettings().setResolution(resolution.getWidth(), resolution.getHeight());
 
         }
     }
