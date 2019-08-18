@@ -19,7 +19,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
     private V2d newDirection;
     private int timerForDirection;
     private int chargingTime;
-    private boolean isCharging;
+    //private boolean isCharging;
 
     /**
      * Construct a new boss controller.
@@ -36,7 +36,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         this.changeDirection();
         this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
         this.chargingTime = CHARGING_TIME;
-        this.isCharging = false;
+        //this.isCharging = this.getEntity().isCharging();
     }
 
     /**
@@ -47,11 +47,11 @@ public class BossController extends AbstractEnemyController<BossEntity> {
     public void update(final double dt) {
         timerForDirection--;
 
-        if (this.isCharging) {
+        if (this.getEntity().isCharging()) {
             this.chargingTime--;
             if (this.chargingTime < 0) {
                 this.getEntity().stopCharge();
-                this.isCharging = false;
+                //this.isCharging = false;
             }
         }
         super.update(dt);
@@ -64,7 +64,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected V2d getNewMovementDirection() {
-        if (this.isCharging) {
+        if (this.getEntity().isCharging()) {
             return this.directionToMilk();
         }
 
@@ -85,11 +85,11 @@ public class BossController extends AbstractEnemyController<BossEntity> {
     @Override
     protected boolean readyToAttack() {
         if (this.getEntity().readyToCharge()) {
-            this.isCharging = true;
+            //this.isCharging = true;
             this.chargingTime = CHARGING_TIME;
             this.getEntity().charge();
         }
-        return this.isCharging || this.getEntity().readyToShoot();
+        return this.getEntity().isCharging() || this.getEntity().readyToShoot();
     }
 
     /**
@@ -97,7 +97,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected void attack() {
-        if (!isCharging) {
+        if (!this.getEntity().isCharging()) {
             this.getEntity().shoot();
             this.getWorldController().addBullet(new EnemyBulletController(getWorldController(),
                     this.getEntity().getCentralPosition(), this.directionToMilk()));

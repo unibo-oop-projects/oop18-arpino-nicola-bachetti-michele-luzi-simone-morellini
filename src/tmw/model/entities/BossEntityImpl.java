@@ -134,6 +134,14 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     }
 
     /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isCharging() {
+        return this.isCharging;
+    }
+
+    /**
      * Set the speed for the charge of the boss.
      */
     private void setChargeSpeed() {
