@@ -42,11 +42,11 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
         this.readyToShoot = false;
         this.startShooterTimer();
     }
-    
+
     private synchronized void setReadyToShoot(final boolean ready) {
         this.readyToShoot = ready;
     }
-    
+
     private synchronized boolean isReadyToShoot() {
         return this.readyToShoot;
     }
