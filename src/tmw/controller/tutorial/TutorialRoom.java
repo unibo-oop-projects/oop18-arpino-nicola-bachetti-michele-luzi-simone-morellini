@@ -6,8 +6,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
-import tmw.common.V2d;
-import tmw.controller.entities.EnemyController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
@@ -15,14 +13,10 @@ import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldDispenser;
 import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
-import tmw.model.GameFactoryImpl;
-import tmw.model.GameObject;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.VerticalTrigger;
 import tmw.model.item.Item;
 import tmw.model.entities.Enemy;
-import tmw.model.entities.MilkEntity;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
@@ -44,13 +38,9 @@ public class TutorialRoom implements WorldDispenser {
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
-    private EscapeDoor door;
+    private final EscapeDoor door;
     private final Dimension2D gameRes;
 
-    private static final P2d STELLE_POSITION_1 = new P2d(200, 100);
-    private static final P2d STELLE_POSITION_2 = new P2d(100, 400);
-    private static final P2d ABBRACCIO_POSITION_1 = new P2d(200, 400);
-    private static final P2d ABBRACCIO_POSITION_2 = new P2d(500, 300);
     private static final P2d LACTOSE_FREE_POSITION = new P2d(600, 400);
     private static final P2d SKIMMED_POSITION = new P2d(300, 200);
     private static final P2d WHOLE_POSITION = new P2d(400, 200);

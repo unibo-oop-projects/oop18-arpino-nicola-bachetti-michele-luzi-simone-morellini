@@ -14,7 +14,7 @@ import tmw.model.world.GameWorld;
  * This class represents a tool to populate a gameWorld in order to build
  * different levels/gameRooms. It's also the strategy pattern interface.
  * 
- * @version 1.1
+ * @version 1.2
  */
 
 public interface WorldDispenser {
@@ -60,5 +60,4 @@ public interface WorldDispenser {
      * @return {@link EscapeDoor} escape door.
      */
     EscapeDoor getEscapeDoor();
-
 }

@@ -3,7 +3,6 @@ package tmw.controller;
 import javafx.stage.Screen;
 import tmw.controller.audio.AudioController;
 import tmw.controller.audio.AudioControllerImpl;
-import tmw.controller.menu.MenuController;
 import tmw.controller.menu.MenuControllerImpl;
 import tmw.controller.menu.OptionsSettings;
 import tmw.view.MainView;

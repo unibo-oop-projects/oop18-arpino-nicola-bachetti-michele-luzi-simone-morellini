@@ -34,7 +34,7 @@ import tmw.model.GameFactory;
 
 import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
-import tmw.model.world.LevelOne;
+import tmw.model.world.Level;
 import utilities.ImageUtils;
 
 

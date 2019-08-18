@@ -49,7 +49,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private RoomSwitcherPolicy switcher;
     private MilkController playerController;
     private WorldDispenser room;
-    private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
@@ -97,11 +96,11 @@ public class WorldControllerImpl extends Observable implements WorldController {
             this.getView().getMainView().updateGameResolution();
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
+
             return;
         }
 
         if (arg.equals(LevelViewEvents.WINDOWED)) {
-            this.getView().getMainView().getStage().sizeToScene();
             this.getView().getMainView().getStage().centerOnScreen();
             this.getView().getMainView().updateGameResolution();
 
@@ -129,7 +128,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         bullets.forEach(b -> {
             b.resizeEntity(dim);
         });
-        
+
         obstacles.forEach(o -> {
             o.setDimension(dim);
         });
@@ -160,13 +159,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
     public final void loadRoom(final WorldDispenser room) {
 
         this.room = room;
-        this.initializer = Optional.ofNullable(new WorldInitializer(room));
+        final WorldInitializer initializer = new WorldInitializer(room);
         this.entitiesLoaded = room.getEntities();
         this.items = room.getItems();
         this.triggers = room.getTriggers();
         this.obstacles = room.getObstacles();
         this.door = room.getEscapeDoor();
-        this.initializer.get().execute(getGameWorld());
+        initializer.execute(getGameWorld());
     }
 
     /**
@@ -374,6 +373,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
         return this.room;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;
