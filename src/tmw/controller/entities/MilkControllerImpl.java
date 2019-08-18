@@ -23,7 +23,7 @@ import tmw.model.item.powerup.PowerUpType;
 public class MilkControllerImpl implements MilkController {
 
     private static final int SECOND_IN_MILLIS = 1000;
-    
+
     private static final int GOING_DOWN = 0;
     private static final int GOING_LEFT = 1;
     private static final int GOING_UP = 2;

@@ -1,5 +1,7 @@
 package tmw.model.entities;
 
+import java.util.Optional;
+
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -61,7 +63,7 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
      * {@inheritDoc}
      */
     @Override
-    protected long getReloadTime() {
-        return 0;
+    protected Optional<Integer> getReloadTime() {
+        return Optional.empty();
     }
 }

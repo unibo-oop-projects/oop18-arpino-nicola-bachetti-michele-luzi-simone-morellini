@@ -1,5 +1,6 @@
 package tmw.model.entities;
 
+import java.util.Optional;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -151,8 +152,8 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    protected long getReloadTime() {
-        return TIME_TO_SHOOT;
+    protected Optional<Integer> getReloadTime() {
+        return Optional.of(TIME_TO_SHOOT);
     }
 
 }

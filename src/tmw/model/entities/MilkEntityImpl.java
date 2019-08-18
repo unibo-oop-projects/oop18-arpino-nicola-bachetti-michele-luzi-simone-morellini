@@ -162,7 +162,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
      * {@inheritDoc}
      */
     @Override
-    protected long getReloadTime() {
-        return this.reloadTime;
+    protected Optional<Integer> getReloadTime() {
+        return Optional.of(this.reloadTime);
     }
 }

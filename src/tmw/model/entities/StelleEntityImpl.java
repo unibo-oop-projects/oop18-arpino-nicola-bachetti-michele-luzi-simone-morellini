@@ -14,7 +14,7 @@ import tmw.model.AbstractGameEntity;
 public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 
     private static final int DEFAULT_HP_STELLE = 40;
-    private static final long TIME_TO_SHOOT = 2000;
+    private static final int TIME_TO_SHOOT = 2000;
     private static final double DIMENSION_PROPORTION_STELLE = 0.04;
     private static final int STANDARD_SIZE = 800;
     private static final int SCORE = 100;
@@ -62,8 +62,8 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
      *{@inheritDoc}
      */
     @Override
-    protected long getReloadTime() {
-        return TIME_TO_SHOOT;
+    protected Optional<Integer> getReloadTime() {
+        return Optional.of(TIME_TO_SHOOT);
     }
 
 }

@@ -69,14 +69,16 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * This method start the timer for the reload.
      */
     protected void startShooterTimer() {
-        new Timer(true).schedule(new TimerTask() {
+        if (this.getReloadTime().isPresent()) {
+            new Timer(true).schedule(new TimerTask() {
 
-            @Override
-            public void run() {
-                setReadyToShoot(true);
-            }
+                @Override
+                public void run() {
+                    setReadyToShoot(true);
+                }
 
-        }, this.getReloadTime());
+            }, this.getReloadTime().get());
+        }
     }
 
     /**
@@ -160,9 +162,10 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * This method is used to get the amount of the time that the entity has to wait
      * to shoot another bullet.
      * 
-     * @return - the time that the entity take to reload
+     * @return - an Optional that represents the time that the entity take to
+     *         reload, if it is empty it means that this entity doesn't shoot
      */
-    protected abstract long getReloadTime();
+    protected abstract Optional<Integer> getReloadTime();
 
     /**
      * {@inheritDoc}
