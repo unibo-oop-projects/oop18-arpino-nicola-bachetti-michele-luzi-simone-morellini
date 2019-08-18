@@ -41,7 +41,7 @@ public class Room implements WorldDispenser {
     private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
-    private EscapeDoor door;
+    private final EscapeDoor door;
     private final Dimension2D gameRes;
 
     private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);

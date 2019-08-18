@@ -14,7 +14,6 @@ import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.RoomView;
 import tmw.model.BaseGameObject;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.world.AbstractWorld;

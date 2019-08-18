@@ -1,7 +1,5 @@
 package tmw.controller.level;
 
-import java.util.Optional;
-
 import javafx.scene.image.Image;
 import tmw.controller.entities.MilkController;
 import tmw.controller.world.WorldDispenser;
@@ -62,7 +60,6 @@ public interface SelectLevelController {
 
     /**
      * set the boss level view and start the game with the boss and last level.
-     * @param player optional of player
      */
     void toBossLevel();
 

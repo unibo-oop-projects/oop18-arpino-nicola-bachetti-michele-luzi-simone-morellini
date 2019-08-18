@@ -11,11 +11,15 @@ import tmw.controller.world.WorldDispenser;
  * Utilities class that contains all available rooms. Provides methods to get a
  * random room to load.
  *
- * @version 1.1
+ * @version 1.2
  */
 public final class AvailableRooms {
 
+    private AvailableRooms() {
+    }
+
     /**
+     * Static method usefully to get a specific roomDispenser based on a room parameter.
      * 
      * @param room       {@link Rooms} room to load
      * @param controller {@link WorldController} world controller to which
