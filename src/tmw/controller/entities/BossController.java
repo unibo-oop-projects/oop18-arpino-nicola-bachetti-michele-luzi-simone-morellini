@@ -12,7 +12,7 @@ import tmw.model.entities.BossEntity;
 public class BossController extends AbstractEnemyController<BossEntity> {
 
     private static final int TIME_TO_CHANGE_DIRECTION = 50;
-    private static final int CHARGING_TIME = 100;
+    private static final int CHARGING_TIME = 10;
 
     private final Random velXGenerator;
     private final Random velYGenerator;

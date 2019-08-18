@@ -1,6 +1,8 @@
 package tmw.model.entities;
 
 import java.util.Optional;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
@@ -15,18 +17,18 @@ import tmw.model.AbstractGameEntity;
 public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
 
     private static final int DEFAULT_HP_BOSS = 200;
-    private static final int TIME_TO_SHOOT = 200;
-    private static final int TIME_TO_CHARGE = 800;
+    private static final int TIME_TO_SHOOT = 2000;
+    private static final int TIME_TO_CHARGE = 8000;
     private static final double DIMENSION_PROPORTION_BOSS = 0.08;
     private static final int STANDARD_SIZE = 800;
     private static final double STANDARD_SPEED_BOSS = 2;
     private static final int SCORE = 1000;
     private static final int CONTACT_DAMAGE = 5;
 
-    private int timeToShoot;
-    private int timeTocharge;
-    private boolean isCharging;
+    private boolean charging;
     private double normalSpeed;
+    private boolean shootReady;
+    private boolean chargeReady;
 
     /**
      * Construct a new boss.
@@ -42,10 +44,50 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
 
-        this.timeToShoot = TIME_TO_SHOOT;
-        this.timeTocharge = TIME_TO_CHARGE;
         this.normalSpeed = this.getSpeed();
-        this.isCharging = false;
+        this.charging = false;
+        this.shootReady = false;
+        this.chargeReady = false;
+        this.startShooterTimer();
+        this.startChargeTimer();
+    }
+
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
+
+    private synchronized boolean isReadyToShoot() {
+        return this.shootReady;
+    }
+
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT);
+    }
+
+    private synchronized void setChargeReady(final boolean chargeReady) {
+        this.chargeReady = chargeReady;
+    }
+
+    private synchronized boolean isChargeReady() {
+        return this.chargeReady;
+    }
+
+    private void startChargeTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setChargeReady(true);
+            }
+
+        }, TIME_TO_CHARGE);
     }
 
     /**
@@ -54,11 +96,6 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     @Override
     public void update(final Optional<P2d> newPosition) {
         super.update(newPosition);
-        this.timeToShoot--;
-
-        if (!this.isCharging) {
-            this.timeTocharge--;
-        }
     }
 
     /**
@@ -66,7 +103,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public boolean readyToShoot() {
-        return this.timeToShoot < 0;
+        return this.isReadyToShoot();
     }
 
     /**
@@ -74,7 +111,8 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public void shoot() {
-        this.timeToShoot = TIME_TO_SHOOT;
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 
     /**
@@ -93,7 +131,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
         this.resizeUpdate(dimension, STANDARD_SPEED_BOSS, DIMENSION_PROPORTION_BOSS);
         this.normalSpeed = this.getSpeed();
 
-        if (this.isCharging) {
+        if (this.charging) {
             this.setSpeed(normalSpeed * 2);
         }
     }
@@ -111,7 +149,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public boolean readyToCharge() {
-        return this.timeTocharge < 0;
+        return this.isChargeReady();
     }
 
     /**
@@ -119,8 +157,8 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public void charge() {
-        this.timeTocharge = TIME_TO_CHARGE;
-        this.isCharging = true;
+        this.setChargeReady(false);
+        this.charging = true;
         this.setChargeSpeed();
     }
 
@@ -129,7 +167,8 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public void stopCharge() {
-        this.isCharging = false;
+        this.startChargeTimer();
+        this.charging = false;
         this.setNormalSpeed();
     }
 
@@ -138,7 +177,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      */
     @Override
     public boolean isCharging() {
-        return this.isCharging;
+        return this.charging;
     }
 
     /**

@@ -1,6 +1,8 @@
 package tmw.model.entities;
 
 import java.util.Optional;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
@@ -13,20 +15,19 @@ import tmw.model.AbstractGameEntity;
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     private static final int DEFAULT_HP_MILK = 200;
-    private static final int TIME_TO_SHOOT = 10;
-    private static final int INVULNERABILITY_TIME = 40;
+    private static final int TIME_TO_SHOOT = 200;
+    private static final int INVULNERABILITY_TIME = 500;
     private static final double DIMENSION_PROPORTION_MILK = 0.04;
     private static final int STANDARD_SIZE = 800;
-    private static final int DEFAULT_RELOAD_TIME = 2;
+    private static final int DEFAULT_RELOAD_TIME = 1;
     private static final int DEFAULT_DAMAGE = 20;
     private static final double STANDARD_SPEED_MILK = 5;
 
-    private int timeToShoot;
     private int reloadTime;
     private int damage;
     private double normalSpeed;
     private boolean isInvulnerable;
-    private int invulnerabiltyTime;
+    private boolean shootReady;
 
     /**
      * Construct a new main character.
@@ -44,19 +45,56 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_MILK));
 
-        this.timeToShoot = TIME_TO_SHOOT;
         this.reloadTime = DEFAULT_RELOAD_TIME;
         this.damage = DEFAULT_DAMAGE;
         this.normalSpeed = this.getSpeed();
         this.isInvulnerable = false;
-        this.invulnerabiltyTime = INVULNERABILITY_TIME;
+        this.shootReady = false;
+        this.startShooterTimer();
+    }
+
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.shootReady = ready;
+    }
+
+    private synchronized boolean isReadyToShoot() {
+        return this.shootReady;
+    }
+
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT / reloadTime);
+    }
+
+    private synchronized void setInvulnerability(final boolean invulnerabilty) {
+        this.isInvulnerable = invulnerabilty;
+    }
+
+    private synchronized boolean isInvulnerable() {
+        return this.isInvulnerable;
+    }
+
+    private void startInvulnerabilityTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setInvulnerability(false);
+            }
+
+        }, INVULNERABILITY_TIME);
     }
 
     @Override
     public final void shoot() {
-        if (this.readyToShoot()) {
-            this.timeToShoot = TIME_TO_SHOOT;
-        }
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 
     @Override
@@ -67,15 +105,6 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     @Override
     public final void update(final Optional<P2d> newPosition) {
         super.update(newPosition);
-        this.timeToShoot -= this.reloadTime;
-
-        if (this.isInvulnerable) {
-            this.invulnerabiltyTime--;
-            if (this.invulnerabiltyTime <= 0) {
-                this.invulnerabiltyTime = INVULNERABILITY_TIME;
-                this.isInvulnerable = false;
-            }
-        }
     }
 
     @Override
@@ -89,13 +118,14 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
     @Override
     public final boolean readyToShoot() {
-        return this.timeToShoot < 0;
+        return isReadyToShoot();
     }
 
     @Override
     public final void takeDamage(final int damage) {
-        if (!this.isInvulnerable) {
-            this.isInvulnerable = true;
+        if (!this.isInvulnerable()) {
+            this.setInvulnerability(true);
+            this.startInvulnerabilityTimer();
             super.takeDamage(damage);
         }
     }

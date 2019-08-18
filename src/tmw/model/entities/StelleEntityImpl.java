@@ -16,15 +16,14 @@ import tmw.model.AbstractGameEntity;
 public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 
     private static final int DEFAULT_HP_STELLE = 40;
-    private static final int TIME_TO_SHOOT = 2000;
+    private static final long TIME_TO_SHOOT = 2000;
     private static final double DIMENSION_PROPORTION_STELLE = 0.04;
     private static final int STANDARD_SIZE = 800;
     private static final int SCORE = 100;
     private static final double STANDARD_SPEED_STELLE = 0;
     private static final int CONTACT_DAMAGE = 20;
 
-    private int timeToShoot;
-    private boolean ready;
+    private boolean readyToShoot;
 
     /**
      * Construct a new enemy Stelle.
@@ -40,9 +39,27 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE));
 
-        this.timeToShoot = TIME_TO_SHOOT;
-        this.ready = false;
+        this.readyToShoot = false;
         this.startShooterTimer();
+    }
+    
+    private synchronized void setReadyToShoot(final boolean ready) {
+        this.readyToShoot = ready;
+    }
+    
+    private synchronized boolean isReadyToShoot() {
+        return this.readyToShoot;
+    }
+
+    private void startShooterTimer() {
+        new Timer(true).schedule(new TimerTask() {
+
+            @Override
+            public void run() {
+                setReadyToShoot(true);
+            }
+
+        }, TIME_TO_SHOOT);
     }
 
     @Override
@@ -58,7 +75,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
 
     @Override
     public final boolean readyToShoot() {
-        return ready;
+        return isReadyToShoot();
     }
 
     @Override
@@ -74,21 +91,6 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
     @Override
     public final int getContatcDamage() {
         return CONTACT_DAMAGE;
-    }
-
-    private synchronized void setReadyToShoot(final boolean ready) {
-        this.ready = ready;
-    }
-
-    private void startShooterTimer() {
-        new Timer(true).schedule(new TimerTask() {
-
-            @Override
-            public void run() {
-                setReadyToShoot(true);
-            }
-
-        }, timeToShoot);
     }
 
 }

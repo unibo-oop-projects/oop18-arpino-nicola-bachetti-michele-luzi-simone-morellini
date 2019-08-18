@@ -78,7 +78,7 @@ public class MilkControllerImpl implements MilkController {
             }
 
             if (state.equals(CharacterStates.SHOOT)) {
-                if (this.readyToShoot()) {
+                if (this.getEntity().readyToShoot()) {
                     this.shoot(this.input.getVel());
                 }
             }
@@ -178,14 +178,14 @@ public class MilkControllerImpl implements MilkController {
         return this.milk.getMaxHp();
     }
 
-    /**
-     * Private method used to understand if the main character is ready to shoot.
-     * 
-     * @return true if the entity is ready to shoot, false otherwise
-     */
-    private boolean readyToShoot() {
-        return this.milk.readyToShoot();
-    }
+//    /**
+//     * Private method used to understand if the main character is ready to shoot.
+//     * 
+//     * @return true if the entity is ready to shoot, false otherwise
+//     */
+//    private boolean readyToShoot() {
+//        return this.milk.readyToShoot();
+//    }
 
     /**
      * This method perform the shoot action of the entity.
