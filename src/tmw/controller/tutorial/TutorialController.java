@@ -44,17 +44,16 @@ public class TutorialController extends WorldControllerImpl {
      */
     @Override
     public void initializeRoomSwitcher(final Optional<RoomSwitcherPolicy> switcher) {
-        if (this.allTriggered() && this.getEscapeDoor().isTriggered()
-                && this.getEscapeDoor().intersect(this.getPlayer().getEntity())) {
+        if (!switcher.isPresent()) {
             final RoomSwitcherPolicy sw = () -> {
-                if (this.getTriggers().isEmpty() && this.getEscapeDoor().isTriggered()
+                if (this.allTriggered() && this.getEscapeDoor().isTriggered()
                         && this.getEscapeDoor().intersect(this.getPlayer().getEntity())) {
                     this.setChanged();
                     this.notifyObservers(GameStatesList.TUTORIAL_DONE);
                 }
             };
-            super.initializeRoomSwitcher(Optional.ofNullable(sw));
             this.switcher = sw;
+            super.initializeRoomSwitcher(Optional.ofNullable(this.switcher));
         } else {
             super.initializeRoomSwitcher(switcher);
         }
@@ -64,3 +63,4 @@ public class TutorialController extends WorldControllerImpl {
         return this.getTriggers().stream().filter(e -> !e.isTriggered()).count() > 0 ? false : true;
     }
 }
+

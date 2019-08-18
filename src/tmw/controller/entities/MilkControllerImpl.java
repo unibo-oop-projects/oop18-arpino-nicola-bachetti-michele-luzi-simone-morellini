@@ -29,9 +29,9 @@ public class MilkControllerImpl implements MilkController {
     private final Inventory inventory;
     private final PlayerInputController input;
     private final IntersectChecker checker;
-    private boolean isEquipmentUsed = false;
-    private boolean isSugarCaneUsed = false;
-    private boolean isWhiteSugarUsed = false;
+    private boolean isEquipmentUsed;
+    private boolean isSugarCaneUsed;
+    private boolean isWhiteSugarUsed;
 
     /**
      * Construct a new controller for the main character.
@@ -225,7 +225,7 @@ public class MilkControllerImpl implements MilkController {
     private boolean isItemUsed(final Item item) {
         if (item.getName().equals(EquipmentType.CHOCOLATE.getName())
                 || item.getName().equals(EquipmentType.COFFEE.getName())) {
-            if (!isEquipmentUsed) {
+            if (!this.isEquipmentUsed) {
                 this.isEquipmentUsed = true;
                 new Thread() {
                     @Override

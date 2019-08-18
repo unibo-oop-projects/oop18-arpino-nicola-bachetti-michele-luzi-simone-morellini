@@ -44,3 +44,4 @@ public class HealingItem extends AbstractItem {
                 type.getProportion() * dimension.getWidth());
     }
 }
+

@@ -20,3 +20,4 @@ public class OptionView extends GenericMenuViewImpl {
         this.setLoader(new FXMLLoader(getClass().getResource(OPTION_VIEW)));
     }
 }
+

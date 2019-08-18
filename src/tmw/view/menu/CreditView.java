@@ -20,3 +20,4 @@ public class CreditView extends GenericMenuViewImpl {
         this.setLoader(new FXMLLoader(getClass().getResource(CREDIT_VIEW)));
     }
 }
+

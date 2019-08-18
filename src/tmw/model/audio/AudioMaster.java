@@ -1,7 +1,5 @@
 package tmw.model.audio;
 
-import javafx.scene.media.AudioClip;
-import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 /**
@@ -82,3 +80,4 @@ public interface AudioMaster extends Runnable {
      */
     MediaPlayer getPlayer();
 }
+

@@ -54,3 +54,4 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
     @Override
     public abstract void cancelEffect();
 }
+

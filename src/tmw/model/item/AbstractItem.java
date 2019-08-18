@@ -72,3 +72,4 @@ public abstract class AbstractItem extends BaseGameObject implements Item {
     @Override
     public abstract void useSpecificItem();
 }
+

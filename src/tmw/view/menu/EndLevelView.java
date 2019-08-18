@@ -20,3 +20,4 @@ public class EndLevelView extends GenericMenuViewImpl {
         this.setLoader(new FXMLLoader(getClass().getResource(END_LEVEL_VIEW)));
     }
 }
+

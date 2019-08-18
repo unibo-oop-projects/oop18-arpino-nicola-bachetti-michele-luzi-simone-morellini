@@ -33,3 +33,4 @@ public class HudView {
         return this.loader;
     }
 }
+

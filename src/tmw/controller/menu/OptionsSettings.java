@@ -32,7 +32,6 @@ public class OptionsSettings {
         this.width = stageWidth;
         this.height = stageHeight;
 
-
     }
 
     /**
@@ -115,7 +114,7 @@ public class OptionsSettings {
     public double getWidth() {
         return this.width;
     }
-    
+
     /**
      * Getter for the height.
      * 
@@ -128,7 +127,8 @@ public class OptionsSettings {
     /**
      * Setter for the resolution.
      * 
-     * @param res current resolution
+     * @param width  stage width
+     * @param height stage height
      */
     public void setResolution(final double width, final double height) {
         this.width = width;

@@ -14,3 +14,4 @@ public class Tutorial extends AbstractWorld {
         super(area);
     }
 }
+

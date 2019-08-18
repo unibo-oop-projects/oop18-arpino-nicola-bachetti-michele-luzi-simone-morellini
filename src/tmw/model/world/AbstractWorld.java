@@ -202,3 +202,4 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
         return Collections.unmodifiableList(this.obstacles);
     }
 }
+

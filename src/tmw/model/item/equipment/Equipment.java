@@ -52,3 +52,4 @@ public class Equipment extends AbstractTemporaryItem {
                 type.getProportion() * dimension.getWidth());
     }
 }
+

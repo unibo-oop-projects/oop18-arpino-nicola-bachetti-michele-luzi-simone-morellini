@@ -50,7 +50,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final SelectLevelController selectLevel = this;
     private final GenericMenuView levelView;
     private final GenericMenuView gameOverView;
-    private GameController gameController;
+    private Optional<GameController> gameController;
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
     private int roomSwitched = 1;
@@ -127,9 +127,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         tutorialController.initializeRoomSwitcher(Optional.empty());
         tutorialController.getHud().updateHudValue();
         this.stageController.setScene(tutorialController.getScene());
-        this.gameController = new GameControllerImpl(tutorialController);
+        this.gameController = Optional.ofNullable(new GameControllerImpl(tutorialController));
 
-        this.gameLoop = new Thread(gameController);
+        this.gameLoop = new Thread(gameController.get());
         gameLoop.start();
     }
 
@@ -138,7 +138,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
      */
     @Override
     public void toLevelOne() {
-
 
         this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.LEVELS_TRACK);
         this.initializeWorldProperties();
@@ -149,9 +148,9 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         worldController.getHud().updateHudValue();
 
         this.stageController.setScene(worldController.getScene());
-        this.gameController = new GameControllerImpl(worldController);
+        this.gameController = Optional.ofNullable(new GameControllerImpl(worldController));
 
-        this.gameLoop = new Thread(gameController);
+        this.gameLoop = new Thread(gameController.get());
         mainController.getAudioController().getAudio().stopPlaying();
         gameLoop.start();
 
@@ -161,7 +160,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     public final void changeRoom(final MilkController playerController, final WorldDispenser dispenser,
             final Image levelBackground) {
 
-        this.gameController.stop();
+        this.gameController.get().stop();
         if (roomSwitched == LEVELS_NUM) {
             this.goToEndLevel();
         } else {
@@ -178,8 +177,8 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                     worldController.getHud().updateHudValue();
                     worldController.initializeRoomSwitcher(Optional.empty());
                     stageController.setScene(worldController.getScene());
-                    gameController = new GameControllerImpl(worldController);
-                    gameLoop = new Thread(gameController);
+                    gameController = Optional.ofNullable(new GameControllerImpl(worldController));
+                    gameLoop = new Thread(gameController.get());
                     gameLoop.start();
                 }
             });
@@ -193,14 +192,13 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @Override
     public void toBossLevel() {
 
-
         this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.BOSS_TRACK);
-        Optional<MilkController> player = Optional.ofNullable(worldController.getPlayer());
+        final Optional<MilkController> player = Optional.ofNullable(worldController.getPlayer());
 
         if (!player.isPresent()) {
             this.initializeWorldProperties();
         } else {
-            this.gameController.stop();
+            this.gameController.get().stop();
         }
         Platform.runLater(new Runnable() {
 
@@ -211,7 +209,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 worldController.createPlayer(player);
                 worldController.getHud().updateHudValue();
                 stageController.setScene(worldController.getScene());
-                gameController = new GameControllerImpl(worldController);
+                gameController = Optional.ofNullable(new GameControllerImpl(worldController));
                 final RoomSwitcherPolicy sw = () -> {
                     if (worldController.getEscapeDoor().isTriggered()
                             && worldController.getEscapeDoor().intersect(worldController.getPlayer().getEntity())) {
@@ -220,7 +218,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                 };
                 worldController.initializeRoomSwitcher(Optional.ofNullable(sw));
 
-                gameLoop = new Thread(gameController);
+                gameLoop = new Thread(gameController.get());
                 mainController.getAudioController().getAudio().stopPlaying();
                 gameLoop.start();
 
@@ -233,7 +231,17 @@ public class SelectLevelControllerImpl implements SelectLevelController {
      */
     @Override
     public void goBack() {
-        new MenuControllerImpl(stageController, mainController).start();
+        Platform.runLater(new Runnable() {
+
+            @Override
+            public void run() {
+                if (gameController.isPresent()) {
+                    gameController.get().stop();
+                }
+                new MenuControllerImpl(stageController, mainController).start();
+
+            }
+        });
 
     }
 
@@ -256,7 +264,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
      */
     @Override
     public void goToGamerOver() {
-        this.gameController.stop();
+        this.gameController.get().stop();
         Platform.runLater(new Runnable() {
 
             @Override
@@ -267,7 +275,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     }
 
     private void goToEndLevel() {
-        this.gameController.stop();
         Platform.runLater(new Runnable() {
 
             @Override

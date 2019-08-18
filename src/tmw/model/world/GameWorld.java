@@ -8,7 +8,6 @@ import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.GameEntity;
 import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
@@ -183,3 +182,4 @@ public interface GameWorld {
      */
     void populateWorld(List<? extends EntityController<?>> entities, List<AbstractItemController> items);
 }
+

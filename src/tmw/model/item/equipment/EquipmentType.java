@@ -82,3 +82,4 @@ public enum EquipmentType {
         return this.proportion;
     }
 }
+

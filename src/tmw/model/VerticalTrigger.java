@@ -31,3 +31,4 @@ public abstract class VerticalTrigger extends Trigger {
         super.setDimension(new Dimension2D(dimension.getWidth() * VERTICAL, dimension.getHeight() * VERTICAL));
     }
 }
+
