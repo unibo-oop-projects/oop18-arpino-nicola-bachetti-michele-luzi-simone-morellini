@@ -68,4 +68,9 @@ public interface SelectLevelController {
      */
     void goBack();
 
+    /**
+     * Allows to go to end level view.
+     */
+    void goToEndLevel();
+
 }

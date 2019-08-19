@@ -17,16 +17,6 @@ public interface OptionController {
     void muteVolume();
 
     /**
-     * Modified the volume based on the player preference.
-     */
-    void setVolume();
-
-    /**
-     * Set all the possible resolution.
-     */
-    void setResolution();
-
-    /**
      * Return to the main menu.
      */
     void goBack();
@@ -35,6 +25,16 @@ public interface OptionController {
      * Save the personalize options chose by the player.
      */
     void save();
+
+    /**
+     * Modified the volume based on the player preference.
+     */
+    void setVolume();
+
+    /**
+     * Set all the possible resolution.
+     */
+    void setResolution();
 
     /**
      * Set the option settings inherited from the previous scene.

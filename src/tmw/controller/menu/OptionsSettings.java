@@ -59,6 +59,24 @@ public class OptionsSettings {
     }
 
     /**
+     * Getter for the resolution.
+     * 
+     * @return resolution in the format "width + x + height"
+     */
+    public double getWidth() {
+        return this.width;
+    }
+
+    /**
+     * Getter for the height.
+     * 
+     * @return height
+     */
+    public double getHeigth() {
+        return this.height;
+    }
+
+    /**
      * Setter for game volume.
      * 
      * @param volume the volume
@@ -83,24 +101,6 @@ public class OptionsSettings {
      */
     public void setDisable(final boolean value) {
         this.isDisabled = value;
-    }
-
-    /**
-     * Getter for the resolution.
-     * 
-     * @return resolution in the format "width + x + height"
-     */
-    public double getWidth() {
-        return this.width;
-    }
-
-    /**
-     * Getter for the height.
-     * 
-     * @return height
-     */
-    public double getHeigth() {
-        return this.height;
     }
 
     /**
