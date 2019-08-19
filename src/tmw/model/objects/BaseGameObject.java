@@ -34,6 +34,14 @@ public abstract class BaseGameObject implements GameObject {
      * {@inheritDoc}
      */
     @Override
+    public P2d getCurrentPos() {
+        return new P2d(pos.getX(), pos.getY());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void setPos(final P2d position) {
         this.pos = new P2d(position.getX(), position.getY());
     }
@@ -44,14 +52,6 @@ public abstract class BaseGameObject implements GameObject {
     @Override
     public Rectangle2D getBoundary() {
         return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getHeight());
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public P2d getCurrentPos() {
-        return new P2d(pos.getX(), pos.getY());
     }
 
     /**
@@ -77,6 +77,14 @@ public abstract class BaseGameObject implements GameObject {
      * {@inheritDoc}
      */
     @Override
+    public void setDimension(final Dimension2D dimension) {
+        this.dimension = dimension;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public boolean intersect(final GameObject object) {
         return this.getBoundary().intersects(object.getBoundary());
     }
@@ -84,11 +92,6 @@ public abstract class BaseGameObject implements GameObject {
     /**
      * {@inheritDoc}
      */
-    @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = dimension;
-    }
-
     @Override
     public abstract void resetDefaultDimension(Dimension2D dimension);
 
