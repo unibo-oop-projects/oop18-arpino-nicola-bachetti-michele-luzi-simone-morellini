@@ -15,7 +15,7 @@ import tmw.common.GameStatesList;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
-import tmw.controller.entities.BulletController;
+import tmw.controller.entities.AbstarctBulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.entities.MilkControllerImpl;
@@ -53,7 +53,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private WorldDispenser room;
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
+    private final CopyOnWriteArrayList<AbstarctBulletController> bullets = new CopyOnWriteArrayList<AbstarctBulletController>();
     private List<BaseGameObject> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
 
@@ -257,13 +257,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
     }
 
     @Override
-    public final void addBullet(final BulletController blt) {
+    public final void addBullet(final AbstarctBulletController blt) {
         this.bullets.add(blt);
         this.getGameWorld().insertBullet((BulletEntity) blt.getEntity());
     }
 
     @Override
-    public final void removeBullet(final BulletController blt) {
+    public final void removeBullet(final AbstarctBulletController blt) {
         if (this.bullets.contains(blt)) {
             this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
             this.bullets.remove(blt);
@@ -347,7 +347,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public CopyOnWriteArrayList<BulletController> getBulletLoaded() {
+    public CopyOnWriteArrayList<AbstarctBulletController> getBulletLoaded() {
         return this.bullets;
     }
 

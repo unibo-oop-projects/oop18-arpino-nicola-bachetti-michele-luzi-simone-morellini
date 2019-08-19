@@ -8,7 +8,7 @@ import tmw.model.entities.BulletEntityImpl;
 /**
  * This Class represents the controller for a bullet shot by the main character.
  */
-public class CharacterBulletController extends BulletController {
+public class CharacterBulletController extends AbstarctBulletController {
 
     /**
      * Construct a new controller for a bullet shot by the main character.
@@ -28,7 +28,7 @@ public class CharacterBulletController extends BulletController {
      * {@inheritDoc}
      */
     @Override
-    protected boolean checkCollision(final P2d newPosition) {
+    protected boolean checkCollisions(final P2d newPosition) {
 
         for (final EntityController<?> e : this.getWorldController().getEntitiesLoaded()) {
             if (e.getEntity().intersect(this.getEntity())) {

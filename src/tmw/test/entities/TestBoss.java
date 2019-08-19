@@ -36,7 +36,7 @@ public class TestBoss {
         BossEntity boss = new BossEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         assertTrue(boss.isAlive());
         assertFalse(boss.readyToShoot());
-        assertFalse(boss.readyForSpecilAttack());
+        assertFalse(boss.readyForSpecialAttack());
         assertTrue(boss.intersect(new MilkEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE)));
         assertFalse(boss.intersect(new MilkEntityImpl(new P2d(100, 100), INITIAL_VELOCITY, SIZE)));
         boss.destroy();
@@ -65,25 +65,25 @@ public class TestBoss {
     public void attackTest() {
         BossEntity boss = new BossEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         assertFalse(boss.readyToShoot());
-        assertFalse(boss.readyForSpecilAttack());
+        assertFalse(boss.readyForSpecialAttack());
         for (int i = 0; i < UPDATES; i++) {
             boss.update(Optional.empty());
         }
         assertTrue(boss.readyToShoot());
-        assertFalse(boss.readyForSpecilAttack());
+        assertFalse(boss.readyForSpecialAttack());
         boss.shoot();
         assertFalse(boss.readyToShoot());
         for (int i = 0; i < UPDATES * 2; i++) {
             boss.update(Optional.empty());
         }
         assertTrue(boss.readyToShoot());
-        assertTrue(boss.readyForSpecilAttack());
+        assertTrue(boss.readyForSpecialAttack());
         double normalSpeed = boss.getSpeed();
         boss.startSpecialAttack();
         assertEquals(normalSpeed * 2, boss.getSpeed(), 0);
         boss.stopSpecialAttack();
         assertTrue(normalSpeed == boss.getSpeed());
-        assertFalse(boss.readyForSpecilAttack());
+        assertFalse(boss.readyForSpecialAttack());
     }
 
     /**

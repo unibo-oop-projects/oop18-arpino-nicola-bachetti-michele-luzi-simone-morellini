@@ -120,7 +120,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public boolean readyForSpecilAttack() {
+    public boolean readyForSpecialAttack() {
         return this.isChargeReady();
     }
 

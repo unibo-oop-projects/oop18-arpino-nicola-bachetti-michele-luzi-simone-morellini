@@ -81,7 +81,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected boolean readyToAttack() {
-        if (this.getEntity().readyForSpecilAttack()) {
+        if (this.getEntity().readyForSpecialAttack()) {
             this.getEntity().startSpecialAttack();
             this.chargeDirection = directionToMilk();
             this.startChargingTimer();

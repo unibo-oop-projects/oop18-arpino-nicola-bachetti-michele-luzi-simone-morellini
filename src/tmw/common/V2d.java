@@ -59,7 +59,7 @@ public class V2d implements java.io.Serializable {
      * @return this V2d normalized
      */
     public V2d getNormalized() {
-        final double module = (double) Math.sqrt(x * x + y * y);
+        final double module = this.module();
         return new V2d(x / module, y / module);
     }
 
