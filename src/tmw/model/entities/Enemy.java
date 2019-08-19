@@ -21,5 +21,5 @@ public interface Enemy extends GameEntity {
      * 
      * @return the contact damage of this enemy
      */
-    int getContatcDamage();
+    int getContactDamage();
 }

@@ -35,7 +35,7 @@ public abstract class BulletController implements EntityController<BulletEntity>
      * {@inheritDoc}
      */
     @Override
-    public void update(final double dt) {
+    public void update() {
         final P2d newPosition = this.bullet.getCurrentPos()
                 .sum(this.bullet.getCurrentVel().getNormalized().mul(this.bullet.getSpeed()));
 
