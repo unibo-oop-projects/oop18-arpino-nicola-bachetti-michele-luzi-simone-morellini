@@ -113,7 +113,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public int getContatcDamage() {
+    public int getContactDamage() {
         return CONTACT_DAMAGE;
     }
 

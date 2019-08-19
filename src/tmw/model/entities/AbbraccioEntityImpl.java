@@ -53,7 +53,7 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
     }
 
     @Override
-    public final int getContatcDamage() {
+    public final int getContactDamage() {
         return CONTACT_DAMAGE;
     }
 }
