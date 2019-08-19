@@ -29,3 +29,4 @@ public interface GenericMenuView {
      */
     Dimension2D getMinSize();
 }
+

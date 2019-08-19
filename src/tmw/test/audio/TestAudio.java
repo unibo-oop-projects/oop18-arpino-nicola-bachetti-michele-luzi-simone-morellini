@@ -21,7 +21,7 @@ public class TestAudio {
     @Test
     public void testAudioCommands() {
 
-        AudioMaster audio = new AudioMasterImpl();
+        final AudioMaster audio = new AudioMasterImpl();
 
         assertFalse(audio.isPlaying());
         audio.stopPlaying();
@@ -33,3 +33,4 @@ public class TestAudio {
         assertTrue(audio.getPlayer().isMute());
     }
 }
+

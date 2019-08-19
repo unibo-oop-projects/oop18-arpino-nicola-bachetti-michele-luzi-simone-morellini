@@ -32,3 +32,4 @@ public enum GameStatesList {
     TUTORIAL_DONE;
 
 }
+

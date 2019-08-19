@@ -4,11 +4,9 @@ import java.util.Optional;
 
 import tmw.common.GameStatesList;
 import tmw.controller.world.RoomSwitcherPolicy;
-import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
 import tmw.model.world.AbstractWorld;
 import tmw.model.world.GameWorld;
-import tmw.view.level.LevelViewEvents;
 import tmw.view.level.RoomView;
 
 /**
@@ -17,6 +15,7 @@ import tmw.view.level.RoomView;
 public class TutorialController extends WorldControllerImpl {
 
     private final GameWorld world;
+    private RoomSwitcherPolicy switcher;
 
     /**
      * @param world     world reference
@@ -32,13 +31,7 @@ public class TutorialController extends WorldControllerImpl {
      */
     @Override
     public void updateEntities(final double dt) {
-        this.getPlayer().update(dt);
-        this.getBulletLoaded().forEach(e -> {
-            e.update(dt);
-        });
-        this.getEntitiesLoaded().forEach(a -> {
-            a.update(dt);
-        });
+        super.updateEntities(dt);
         this.getTriggers().forEach(t -> {
             t.intersect(world.getPlayer().get());
         });
@@ -53,15 +46,21 @@ public class TutorialController extends WorldControllerImpl {
     public void initializeRoomSwitcher(final Optional<RoomSwitcherPolicy> switcher) {
         if (!switcher.isPresent()) {
             final RoomSwitcherPolicy sw = () -> {
-                if (this.getTriggers().isEmpty() && this.getEntitiesLoaded().isEmpty()) {
+                if (this.allTriggered() && this.getEscapeDoor().isTriggered()
+                        && this.getEscapeDoor().intersect(this.getPlayer().getEntity())) {
                     this.setChanged();
                     this.notifyObservers(GameStatesList.TUTORIAL_DONE);
                 }
             };
-
-            super.initializeRoomSwitcher(Optional.ofNullable(sw));
+            this.switcher = sw;
+            super.initializeRoomSwitcher(Optional.ofNullable(this.switcher));
         } else {
             super.initializeRoomSwitcher(switcher);
         }
     }
+
+    private boolean allTriggered() {
+        return this.getTriggers().stream().filter(e -> !e.isTriggered()).count() > 0 ? false : true;
+    }
 }
+

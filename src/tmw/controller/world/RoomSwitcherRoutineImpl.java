@@ -35,8 +35,12 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
     public RoomSwitcherRoutineImpl(final WorldController worldController, final SelectLevelController levelController) {
         this.worldController = worldController;
         this.levelController = levelController;
+
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void update(final Observable o, final Object arg) {
         if (arg.equals(GameStatesList.SWITCH_ROOM)) {
@@ -46,18 +50,22 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
         if (arg.equals(WorldEvents.PLAYER_DEATH)) {
             this.levelController.goToGamerOver();
         }
-        
-        if(arg.equals(GameStatesList.TUTORIAL_DONE)) {
+
+        if (arg.equals(GameStatesList.TUTORIAL_DONE)) {
             this.levelController.goBack();
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void loadNextRoom(final MilkController playerController) {
 
         this.worldController.resetEntities();
         final Rooms randomRoom = availableRooms.get(new Random().nextInt(availableRooms.size()));
-        final Optional<WorldDispenser> randomDispenser = utilities.AvailableRooms.getRoom(randomRoom, worldController);
+        final Optional<WorldDispenser> randomDispenser = utilities.AvailableRoomsUtils.getRoom(randomRoom,
+                worldController);
         if (randomDispenser.isPresent()) {
 
             this.levelController.changeRoom(playerController, randomDispenser.get(),

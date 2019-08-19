@@ -1,3 +1,4 @@
+
 package tmw.controller.world;
 
 import java.util.ArrayList;
@@ -9,6 +10,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.application.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
+import javafx.scene.shape.Rectangle;
 import tmw.common.GameStatesList;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
@@ -49,7 +51,6 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private RoomSwitcherPolicy switcher;
     private MilkController playerController;
     private WorldDispenser room;
-    private Optional<WorldInitializer> initializer = Optional.empty();
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
     private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
@@ -95,15 +96,18 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
         if (arg.equals(LevelViewEvents.FULLSCREEN)) {
             this.getView().getMainView().updateGameResolution();
+            this.world.setWorldArea(new Rectangle(this.getView().getMainView().getStage().getScene().getWidth(),
+                    this.getView().getMainView().getStage().getScene().getHeight()));
             this.cameraController.setResolution(this.getView().getGameRes());
             updateEntitiesHitBox(this.getView().getGameRes());
+
             return;
         }
 
         if (arg.equals(LevelViewEvents.WINDOWED)) {
-            this.getView().getMainView().getStage().sizeToScene();
-            this.getView().getMainView().getStage().centerOnScreen();
             this.getView().getMainView().updateGameResolution();
+            this.world.setWorldArea(new Rectangle(this.getView().getMainView().getStage().getScene().getWidth(),
+                    this.getView().getMainView().getStage().getScene().getHeight()));
 
             this.cameraController.setResolution(this.getView().getMainView().getDefaultGameResolution());
             updateEntitiesHitBox(this.getView().getMainView().getDefaultGameResolution());
@@ -123,7 +127,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         });
 
         this.items.forEach(i -> {
-            i.getItem().setDimension(dim);
+            i.getItem().resetDefaultDimension(dim);
         });
 
         bullets.forEach(b -> {
@@ -131,9 +135,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
         });
 
         obstacles.forEach(o -> {
-            o.setDimension(dim);
+            o.resetDefaultDimension(dim);
         });
-        door.setDimension(dim);
+        door.resetDefaultDimension(dim);
     }
 
     /**
@@ -160,13 +164,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
     public final void loadRoom(final WorldDispenser room) {
 
         this.room = room;
-        this.initializer = Optional.ofNullable(new WorldInitializer(room));
+        final WorldInitializer initializer = new WorldInitializer(room);
         this.entitiesLoaded = room.getEntities();
         this.items = room.getItems();
         this.triggers = room.getTriggers();
         this.obstacles = room.getObstacles();
         this.door = room.getEscapeDoor();
-        this.initializer.get().execute(getGameWorld());
+        initializer.execute(getGameWorld());
     }
 
     /**
@@ -374,8 +378,12 @@ public class WorldControllerImpl extends Observable implements WorldController {
         return this.room;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public EscapeDoor getEscapeDoor() {
         return this.door;
     }
 }
+

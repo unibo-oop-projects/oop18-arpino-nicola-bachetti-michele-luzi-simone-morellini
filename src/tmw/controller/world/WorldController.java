@@ -15,7 +15,6 @@ import tmw.controller.item.AbstractItemController;
 import tmw.view.level.RoomView;
 import tmw.model.BaseGameObject;
 import tmw.model.EscapeDoor;
-import tmw.model.Obstacle;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.world.AbstractWorld;
@@ -217,11 +216,13 @@ public interface WorldController extends Observer {
      * @return current room
      */
     WorldDispenser getRoom();
-    
+
     /**
      * Getter for the escape door.
+     * 
      * @return the ecsape door
      */
     EscapeDoor getEscapeDoor();
 
 }
+

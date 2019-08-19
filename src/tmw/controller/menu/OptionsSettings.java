@@ -8,26 +8,26 @@ public class OptionsSettings {
 
     private double volume;
     private boolean isMuted;
-    private boolean isFullScreened;
     private boolean isDisabled;
-    private String resolution;
+    private double width;
+    private double height;
 
     /**
      * Public constructor.
      * 
-     * @param volume       volume
-     * @param isMute       true if is mute, false otherwise
-     * @param isFullScreen true if is in fullScreen, false otherwise
-     * @param isDisable    true if volume slider is disable, false otherwise
-     * @param resolution   screen resolution
+     * @param volume      volume
+     * @param isMute      true if is mute, false otherwise
+     * @param isDisable   true if volume slider is disable, false otherwise
+     * @param stageWidth  stage width
+     * @param stageHeight stage height
      */
-    public OptionsSettings(final double volume, final boolean isMute, final boolean isFullScreen,
-            final boolean isDisable, final String resolution) {
+    public OptionsSettings(final double volume, final boolean isMute, final boolean isDisable, final double stageWidth,
+            final double stageHeight) {
         this.volume = volume;
         this.isMuted = isMute;
-        this.isFullScreened = isFullScreen;
         this.isDisabled = isDisable;
-        this.resolution = resolution;
+        this.width = stageWidth;
+        this.height = stageHeight;
 
     }
 
@@ -47,15 +47,6 @@ public class OptionsSettings {
      */
     public boolean isMute() {
         return this.isMuted;
-    }
-
-    /**
-     * Getter for fullScreen state.
-     * 
-     * @return true if full screen
-     */
-    public boolean isFullScreen() {
-        return this.isFullScreened;
     }
 
     /**
@@ -86,15 +77,6 @@ public class OptionsSettings {
     }
 
     /**
-     * Setter for full screen option.
-     * 
-     * @param value value true if is fullScreen, false otherwise
-     */
-    public void setFullScreen(final boolean value) {
-        this.isFullScreened = value;
-    }
-
-    /**
      * Setter for disable the slider.
      * 
      * @param value true if is disable, false otherwise
@@ -108,16 +90,27 @@ public class OptionsSettings {
      * 
      * @return resolution in the format "width + x + height"
      */
-    public String getResolution() {
-        return this.resolution;
+    public double getWidth() {
+        return this.width;
+    }
+
+    /**
+     * Getter for the height.
+     * 
+     * @return height
+     */
+    public double getHeigth() {
+        return this.height;
     }
 
     /**
      * Setter for the resolution.
      * 
-     * @param res current resolution
+     * @param width  stage width
+     * @param height stage height
      */
-    public void setResolution(final String res) {
-        this.resolution = res;
+    public void setResolution(final double width, final double height) {
+        this.width = width;
+        this.height = height;
     }
 }

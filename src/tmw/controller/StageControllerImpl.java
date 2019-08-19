@@ -66,8 +66,9 @@ public class StageControllerImpl implements StageController {
      * {@inheritDoc}
      */
     @Override
-    public void setFullScreen(final boolean bool) {
-        this.stage.setFullScreen(bool);
+    public void setDimention(final double width, final double height) {
+        this.stage.setWidth(width);
+        this.stage.setHeight(height);
     }
 
 }

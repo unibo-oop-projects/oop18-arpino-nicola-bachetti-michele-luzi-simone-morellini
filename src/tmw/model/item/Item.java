@@ -37,3 +37,4 @@ public interface Item extends GameObject {
      */
     void useSpecificItem();
 }
+

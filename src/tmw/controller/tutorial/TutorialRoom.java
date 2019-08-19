@@ -1,35 +1,23 @@
 package tmw.controller.tutorial;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-import javafx.geometry.Dimension2D;
+import javafx.application.Platform;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
-import tmw.controller.entities.EntityController;
-import tmw.controller.item.AbstractItemController;
 import tmw.controller.item.ItemControllerImpl;
+import tmw.controller.world.AbstractRoom;
 import tmw.controller.world.WorldController;
-import tmw.controller.world.WorldDispenser;
-import tmw.model.BaseGameObject;
-import tmw.model.EscapeDoor;
 import tmw.model.GameFactoryImpl;
-import tmw.model.GameObject;
-import tmw.model.Obstacle;
-import tmw.model.Trigger;
 import tmw.model.VerticalTrigger;
 import tmw.model.item.Item;
-import tmw.model.entities.Enemy;
-import tmw.model.entities.MilkEntity;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
-import tmw.model.world.GameWorld;
+import utilities.ProportionalPosUtils;
+import utilities.Rooms;
 
 /**
  * Class to represent the room of the tutorial, where the entities that populate
@@ -37,116 +25,180 @@ import tmw.model.world.GameWorld;
  * <p>
  * Implementation of {@link WorldDispenser}
  */
-public class TutorialRoom implements WorldDispenser {
+public class TutorialRoom extends AbstractRoom {
 
-    private final WorldController worldController;
-    private final CopyOnWriteArrayList<EntityController<? extends Enemy>> entities = new CopyOnWriteArrayList<EntityController<? extends Enemy>>();
-    private final CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final List<BaseGameObject> obstacles = new ArrayList<>();
-    private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
-    private EscapeDoor door;
-    private final Dimension2D gameRes;
-
-    private static final P2d STELLE_POSITION_1 = new P2d(200, 100);
-    private static final P2d STELLE_POSITION_2 = new P2d(100, 400);
-    private static final P2d ABBRACCIO_POSITION_1 = new P2d(200, 400);
-    private static final P2d ABBRACCIO_POSITION_2 = new P2d(500, 300);
-    private static final P2d LACTOSE_FREE_POSITION = new P2d(600, 400);
+    private static final P2d ABBRACCIO_POSITION = new P2d(1700, 300);
     private static final P2d SKIMMED_POSITION = new P2d(300, 200);
-    private static final P2d WHOLE_POSITION = new P2d(400, 200);
-    private static final P2d CHOCOLATE_POSITION = new P2d(150, 200);
-    private static final P2d COFFEE_POSITION = new P2d(350, 100);
-    private static final P2d SUGAR_POSITION = new P2d(350, 500);
-    private static final P2d SUGAR_CANE_POSITION = new P2d(150, 300);
-    private static final int TRIGGER1 = 300;
+    private static final P2d CHOCOLATE_POSITION = new P2d(500, 400);
+    private static final P2d COFFEE_POSITION = new P2d(550, 350);
+    private static final P2d SUGAR_POSITION = new P2d(700, 150);
+    private static final P2d SUGAR_CANE_POSITION = new P2d(400, 300);
+    private static final P2d DOOR_POSSITION = new P2d(1700, 240);
+    private static final int TRIGGER1 = 150;
+    private static final int TRIGGER2 = 900;
+    private static final int TRIGGER3 = 1100;
+    private static final int TRIGGER4 = 1200;
+    private static final int TRIGGER5 = 300;
+    private static final int TRIGGER6 = 400;
+    private static final int TRIGGER7 = 500;
+    private static final int TRIGGER8 = 700;
+    private static final int TRIGGER9 = 1400;
+    private static final int DURATION = 10000;
 
     /**
-     * @param worldController The controller of the world
+     * @param worldController {@link WorldController}The controller of the world
+     * @param type            {@link Rooms} type of the room
      */
-    public TutorialRoom(final WorldController worldController) {
-        this.worldController = worldController;
-        this.gameRes = worldController.getView().getGameRes();
-        this.door = new EscapeDoor(new P2d(10, 10), this.gameRes);
+    public TutorialRoom(final WorldController worldController, final Rooms type) {
+        super(worldController, type);
+        super.getEscapeDoor().setPos(DOOR_POSSITION);
+        this.writeOnHud("Move with WASD");
     }
 
-    private void createEntities() {
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_1, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createAbbraccio(ABBRACCIO_POSITION_2, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_1, new V2d(0, 0), this.gameRes)));
-//        this.entities.add(new EnemyController(worldController,
-//                GameFactoryImpl.getInstance().createStelle(STELLE_POSITION_2, new V2d(0, 0), this.gameRes)));
-        this.items.add(new ItemControllerImpl<HealingItem>(
-                new HealingItem(HealingItemType.SKIMMED_MILK, SKIMMED_POSITION, this.gameRes), worldController));
-        this.items.add(new ItemControllerImpl<Item>(
-                new HealingItem(HealingItemType.LACTOSE_FREE_MILK, LACTOSE_FREE_POSITION, this.gameRes),
-                worldController));
-        this.items.add(new ItemControllerImpl<Item>(
-                new HealingItem(HealingItemType.WHOLE_MILK, WHOLE_POSITION, this.gameRes), worldController));
-        this.items.add(new ItemControllerImpl<Item>(
-                new Equipment(EquipmentType.CHOCOLATE, CHOCOLATE_POSITION, this.gameRes), worldController));
-        this.items.add(new ItemControllerImpl<Item>(new Equipment(EquipmentType.COFFEE, COFFEE_POSITION, this.gameRes),
-                worldController));
-        this.items.add(
-                new ItemControllerImpl<Item>(new WhiteSugarPowerUp(SUGAR_POSITION, this.gameRes), worldController));
-        this.items.add(
-                new ItemControllerImpl<Item>(new SugarCanePowerUp(SUGAR_CANE_POSITION, this.gameRes), worldController));
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void createEntities() {
+        super.getItems().add(new ItemControllerImpl<HealingItem>(
+                new HealingItem(HealingItemType.SKIMMED_MILK, ProportionalPosUtils.propDimention(
+                        SKIMMED_POSITION.getX(), SKIMMED_POSITION.getY(), super.getGameRes()), super.getGameRes()),
+                super.getWorldController()));
+        super.getItems().add(new ItemControllerImpl<Item>(
+                new Equipment(EquipmentType.CHOCOLATE, ProportionalPosUtils.propDimention(CHOCOLATE_POSITION.getX(),
+                        CHOCOLATE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
+                super.getWorldController()));
+        super.getItems()
+                .add(new ItemControllerImpl<Item>(
+                        new Equipment(EquipmentType.COFFEE, ProportionalPosUtils.propDimention(COFFEE_POSITION.getX(),
+                                COFFEE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
+                        super.getWorldController()));
+        super.getItems()
+                .add(new ItemControllerImpl<Item>(
+                        new WhiteSugarPowerUp(ProportionalPosUtils.propDimention(SUGAR_POSITION.getX(),
+                                SUGAR_POSITION.getY(), super.getGameRes()), super.getGameRes()),
+                        super.getWorldController()));
+        super.getItems().add(new ItemControllerImpl<Item>(
+                new SugarCanePowerUp(ProportionalPosUtils.propDimention(SUGAR_CANE_POSITION.getX(),
+                        SUGAR_CANE_POSITION.getY(), super.getGameRes()), super.getGameRes()),
+                super.getWorldController()));
 
-        this.triggers.add(new VerticalTrigger(TRIGGER1, this.worldController.getView().getGameRes()) {
-
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER4, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
-                System.out.println("TRIGGER!");
+                getEntities()
+                        .add(new EnemyController(getWorldController(),
+                                GameFactoryImpl.getInstance().createAbbraccio(
+                                        ProportionalPosUtils.propDimention(ABBRACCIO_POSITION.getX(),
+                                                ABBRACCIO_POSITION.getY(), getGameRes()),
+                                        new V2d(0, 0), getGameRes())));
+            }
+        });
+
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER2, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Press 1,2,3,4,5 to use the item");
+            }
+        });
+
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER1, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Interact with the items to collect them");
+            }
+        });
+
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER3, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Shoot with the arrow keys");
+            }
+        });
+
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER5, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Milk cartoons restore life");
+            }
+        });
+
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER6, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Sugar cane increase the speed");
+            }
+        });
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER7, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Chocolate and coffee increase the damage");
+            }
+        });
+
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER8, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Sugar increase the frequency of bullets");
+            }
+        });
+
+        super.getTriggers().add(new VerticalTrigger(
+                ProportionalPosUtils.propTrigger(TRIGGER9, super.getWorldController().getView().getGameRes()),
+                super.getWorldController().getView().getGameRes()) {
+            @Override
+            public void activateTrigger() {
+                writeOnHud("Enter the doors to continue");
             }
         });
     }
 
     /**
-     * {@inheritDoc}
+     * 
+     * @param string
      */
-    @Override
-    public void populateWorld(final GameWorld world) {
-        this.createEntities();
-        world.populateWorld(entities, items);
-    }
+    private void writeOnHud(final String string) {
+        Platform.runLater(new Runnable() {
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public CopyOnWriteArrayList<EntityController<? extends Enemy>> getEntities() {
-        return this.entities;
-    }
+            @Override
+            public void run() {
+                getWorldController().getHud().setInfoLabel(string);
+                new Thread() {
+                    @Override
+                    public void run() {
+                        try {
+                            sleep(DURATION);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        Platform.runLater(new Runnable() {
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public CopyOnWriteArrayList<AbstractItemController> getItems() {
-        return this.items;
+                            @Override
+                            public void run() {
+                                if (getWorldController().getHud().getInfoLabel().equals(string)) {
+                                    getWorldController().getHud().setInfoLabel("");
+                                }
+                            }
+                        });
+                    }
+                }.start();
+            }
+        });
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public List<BaseGameObject> getObstacles() {
-        return this.obstacles;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public CopyOnWriteArrayList<Trigger> getTriggers() {
-        return this.triggers;
-    }
-
-    @Override
-    public EscapeDoor getEscapeDoor() {
-        return this.door;
-    }
-
 }

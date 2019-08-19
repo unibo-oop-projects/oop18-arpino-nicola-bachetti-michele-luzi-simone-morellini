@@ -82,3 +82,4 @@ public enum PowerUpType {
         return this.proportion;
     }
 }
+

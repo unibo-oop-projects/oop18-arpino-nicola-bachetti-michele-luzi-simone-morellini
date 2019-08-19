@@ -41,3 +41,4 @@ public class WhiteSugarPowerUp extends AbstractPowerUp {
         this.getMilk().setDefaultTimeForReload();
     }
 }
+

@@ -105,4 +105,13 @@ public interface MainView {
      * Closes the game.
      */
     void exit();
+
+    /**
+     * Setter for the game resolution.
+     * 
+     * @param width  stage weight
+     * @param height stage height
+     */
+    void setGameResolution(double width, double height);
 }
+

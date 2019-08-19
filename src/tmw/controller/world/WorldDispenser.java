@@ -2,6 +2,7 @@ package tmw.controller.world;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.BaseGameObject;
@@ -9,12 +10,13 @@ import tmw.model.EscapeDoor;
 import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
 import tmw.model.world.GameWorld;
+import utilities.Rooms;
 
 /**
  * This class represents a tool to populate a gameWorld in order to build
  * different levels/gameRooms. It's also the strategy pattern interface.
  * 
- * @version 1.1
+ * @version 1.2
  */
 
 public interface WorldDispenser {
@@ -60,5 +62,12 @@ public interface WorldDispenser {
      * @return {@link EscapeDoor} escape door.
      */
     EscapeDoor getEscapeDoor();
+
+    /**
+     * Getter for room type.
+     * 
+     * @return {@link Rooms} actual type
+     */
+    Rooms getRoomType();
 
 }

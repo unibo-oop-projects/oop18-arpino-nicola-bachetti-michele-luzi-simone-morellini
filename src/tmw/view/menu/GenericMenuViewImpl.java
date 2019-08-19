@@ -62,3 +62,4 @@ public class GenericMenuViewImpl implements GenericMenuView {
         return new Dimension2D(MIN_WIDHT, MIN_HEIGHT);
     }
 }
+

@@ -20,3 +20,4 @@ public class SelectLevelView extends GenericMenuViewImpl {
         this.setLoader(new FXMLLoader(getClass().getResource(SELECT_LEVEL_VIEW)));
     }
 }
+

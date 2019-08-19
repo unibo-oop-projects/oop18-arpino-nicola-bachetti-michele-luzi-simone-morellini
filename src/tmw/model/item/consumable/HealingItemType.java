@@ -77,3 +77,4 @@ public enum HealingItemType {
         return this.proportion;
     }
 }
+

@@ -20,16 +20,16 @@ public class EscapeDoor extends Trigger {
      * @param fieldSize {@link Dimension2D} game resolution
      */
     public EscapeDoor(final P2d position, final Dimension2D fieldSize) {
-        super(position, fieldSize);
+        super(position, new Dimension2D(fieldSize.getWidth(), fieldSize.getWidth()));
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(PROPORTION_DOOR * dimension.getWidth(),
-                PROPORTION_DOOR * dimension.getWidth());
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        setDimension(new Dimension2D(PROPORTION_DOOR * dimension.getWidth(),
+                PROPORTION_DOOR * dimension.getWidth()));
     }
 
     /**
@@ -52,6 +52,6 @@ public class EscapeDoor extends Trigger {
      */
     @Override
     public void activateTrigger() {
-        return;
     }
 }
+

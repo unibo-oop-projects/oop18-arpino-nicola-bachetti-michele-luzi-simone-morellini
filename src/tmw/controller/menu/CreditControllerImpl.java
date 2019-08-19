@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
+import tmw.model.audio.AudioTracks;
 import tmw.view.menu.CreditView;
 import tmw.view.menu.GenericMenuView;
 
@@ -39,7 +40,6 @@ public class CreditControllerImpl implements CreditController {
     @Override
     public void start() {
         this.stageController.setScene(creditView.getScene());
-        this.stageController.setFullScreen(mainController.getOptionsSettings().isFullScreen());
     }
 
     /**
@@ -48,6 +48,8 @@ public class CreditControllerImpl implements CreditController {
     @Override
     public void goBack() {
         new MenuControllerImpl(stageController, mainController).start();
+        mainController.getAudioController().setBackgroudMusic(AudioTracks.MAINMENU_TRACK);
+        mainController.getAudioController().setVolume(mainController.getOptionsSettings().getVolume());
     }
 
 }

@@ -17,14 +17,14 @@ import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
 
 /**
- * Game world abstract class which implements {@link GameWorld} interface. Should be
- * extended by each gameLevel.
+ * Game world abstract class which implements {@link GameWorld} interface.
+ * Should be extended by each gameLevel.
  * 
  * @version 1.3
  */
 public abstract class AbstractWorld extends Observable implements GameWorld {
 
-    private final Rectangle worldArea;
+    private Rectangle worldArea;
     private final List<Item> wolrdItems = new ArrayList<Item>();
     private final List<Enemy> enemies = new ArrayList<Enemy>();
     private final List<BulletEntity> bullets = new ArrayList<BulletEntity>();
@@ -42,9 +42,44 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
         this.worldArea = area;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final Rectangle getWorldArea() {
+    public void populateWorld(final List<? extends EntityController<?>> entities,
+            final List<AbstractItemController> items) {
+
+        items.forEach(i -> {
+
+            wolrdItems.add(i.getItem());
+        });
+
+        entities.forEach((c) -> {
+            if (c.getEntity() instanceof Enemy) {
+                this.insertEnemy((Enemy) c.getEntity());
+            }
+
+            if (c.getEntity() instanceof MilkEntity) {
+                this.insertPlayer((MilkEntity) c.getEntity());
+            }
+
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Rectangle getWorldArea() {
         return this.worldArea;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setWorldArea(final Rectangle area) {
+        this.worldArea = area;
     }
 
     @Override
@@ -166,43 +201,5 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     public final List<GameObject> getObstacles() {
         return Collections.unmodifiableList(this.obstacles);
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void populateWorld(final List<? extends EntityController<?>> entities, final List<AbstractItemController> items) {
-        entities.forEach((c) -> {
-            if (c.getEntity() instanceof Enemy) {
-                this.insertEnemy((Enemy) c.getEntity());
-            }
-
-            if (c.getEntity() instanceof MilkEntity) {
-                this.insertPlayer((MilkEntity) c.getEntity());
-            }
-
-        });
-
-        items.forEach(i -> {
-            this.insertItem(i.getItem());
-
-            //            if (i instanceof ConsumableItemController) {
-            //                this.insertItem(((ConsumableItemController) i).getItem());
-            //            }
-            //
-            //            if (i instanceof EquipmentItemController) {
-            //                this.insertItem(((EquipmentItemController) i).getItem());
-            //            }
-            //
-            //            if (i instanceof SugarCaneController) {
-            //                this.insertItem(((SugarCaneController) i).getItem());
-            //            }
-            //
-            //            if (i instanceof WhiteSugarController) {
-            //                this.insertItem((WhiteSugarPowerUp) (i).getItem());
-            //            }
-
-        });
-
-    }
 }
+

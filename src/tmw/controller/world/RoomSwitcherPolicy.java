@@ -13,7 +13,8 @@ package tmw.controller.world;
 public interface RoomSwitcherPolicy {
 
     /**
-     * 
+     * Just execute programmed behavior.
      */
     void executeSwitch();
 }
+

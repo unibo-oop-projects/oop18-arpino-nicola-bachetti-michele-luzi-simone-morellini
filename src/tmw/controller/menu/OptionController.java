@@ -22,11 +22,6 @@ public interface OptionController {
     void setVolume();
 
     /**
-     * Set the full screen.
-     */
-    void fullScreen();
-
-    /**
      * Set all the possible resolution.
      */
     void setResolution();
