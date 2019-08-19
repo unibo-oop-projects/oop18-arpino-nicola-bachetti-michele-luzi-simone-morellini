@@ -133,8 +133,8 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
      */
     @Override
     public void resizeEntity(final Dimension2D dimension) {
-        this.getEntity().setDimension(dimension);
-        this.checker.setDimension(this.getEntity().getDimension());
+        this.getEntity().resetDefaultDimension(dimension);
+        this.checker.resetDefaultDimension(this.getEntity().getDimension());
     }
 
     /**

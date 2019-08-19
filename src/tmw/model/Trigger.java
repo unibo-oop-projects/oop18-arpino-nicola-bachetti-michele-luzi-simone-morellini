@@ -31,9 +31,9 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(DIMENSION_PROPORTION_TRIGGER * dimension.getWidth(),
-                dimension.getWidth() * DIMENSION_PROPORTION_TRIGGER);
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        setDimension(new Dimension2D(DIMENSION_PROPORTION_TRIGGER * dimension.getWidth(),
+                dimension.getWidth() * DIMENSION_PROPORTION_TRIGGER));
     }
 
     /**

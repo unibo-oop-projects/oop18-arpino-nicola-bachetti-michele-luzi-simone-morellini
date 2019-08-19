@@ -29,8 +29,8 @@ public class Obstacle extends BaseGameObject {
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth(),
-                DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth());
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        setDimension(new Dimension2D(DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth(),
+                DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth()));
     }
 }

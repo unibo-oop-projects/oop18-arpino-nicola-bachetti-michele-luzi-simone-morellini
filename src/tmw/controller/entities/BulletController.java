@@ -75,7 +75,7 @@ public abstract class BulletController implements EntityController<BulletEntity>
      */
     @Override
     public void resizeEntity(final Dimension2D dimension) {
-        this.getEntity().setDimension(dimension);
+        this.getEntity().resetDefaultDimension(dimension);
     }
 
     /**
