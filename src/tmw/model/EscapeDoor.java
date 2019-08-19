@@ -27,9 +27,9 @@ public class EscapeDoor extends Trigger {
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(PROPORTION_DOOR * dimension.getWidth(),
-                PROPORTION_DOOR * dimension.getWidth());
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        setDimension(new Dimension2D(PROPORTION_DOOR * dimension.getWidth(),
+                PROPORTION_DOOR * dimension.getWidth()));
     }
 
     /**

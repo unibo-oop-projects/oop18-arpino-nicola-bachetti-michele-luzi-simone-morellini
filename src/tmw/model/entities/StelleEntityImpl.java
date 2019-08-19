@@ -69,7 +69,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
     }
 
     @Override
-    public final void setDimension(final Dimension2D dimension) {
+    public final void resetDefaultDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_STELLE, DIMENSION_PROPORTION_STELLE);
     }
 

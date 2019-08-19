@@ -1,3 +1,4 @@
+
 package tmw.controller.world;
 
 import java.util.ArrayList;
@@ -126,7 +127,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         });
 
         this.items.forEach(i -> {
-            i.getItem().setDimension(dim);
+            i.getItem().resetDefaultDimension(dim);
         });
 
         bullets.forEach(b -> {
@@ -134,9 +135,9 @@ public class WorldControllerImpl extends Observable implements WorldController {
         });
 
         obstacles.forEach(o -> {
-            o.setDimension(dim);
+            o.resetDefaultDimension(dim);
         });
-        door.setDimension(dim);
+        door.resetDefaultDimension(dim);
     }
 
     /**
@@ -385,5 +386,4 @@ public class WorldControllerImpl extends Observable implements WorldController {
         return this.door;
     }
 }
-
 

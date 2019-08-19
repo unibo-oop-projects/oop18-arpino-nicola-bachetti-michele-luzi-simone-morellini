@@ -170,7 +170,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     }
 
     @Override
-    public final void setDimension(final Dimension2D dimension) {
+    public final void resetDefaultDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_MILK, DIMENSION_PROPORTION_MILK);
         this.normalSpeed = this.getSpeed();
     }

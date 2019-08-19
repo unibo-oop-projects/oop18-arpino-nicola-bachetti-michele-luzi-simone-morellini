@@ -26,8 +26,8 @@ public class IntersectChecker extends BaseGameObject {
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(dimension.getWidth(), dimension.getHeight());
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        setDimension(new Dimension2D(dimension.getWidth(), dimension.getHeight()));
     }
 
     /**
