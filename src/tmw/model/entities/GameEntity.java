@@ -1,9 +1,10 @@
-package tmw.model;
+package tmw.model.entities;
 
 import java.util.Optional;
 
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.model.objects.GameObject;
 
 /**
  * This interface represents the base for every object in the game that needs to

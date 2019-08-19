@@ -3,7 +3,6 @@ package tmw.model.entities;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.AbstractGameEntity;
 
 /**
  * This Class represents a bullet in the game.

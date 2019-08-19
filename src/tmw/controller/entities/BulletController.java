@@ -5,8 +5,8 @@ import java.util.Optional;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
-import tmw.model.BaseGameObject;
 import tmw.model.entities.BulletEntity;
+import tmw.model.objects.BaseGameObject;
 
 /**
  * This abstract Class represents a controller for the bullets. It's abstract

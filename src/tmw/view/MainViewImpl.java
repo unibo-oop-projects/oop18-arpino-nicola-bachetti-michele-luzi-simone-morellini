@@ -10,14 +10,14 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.BaseGameObject;
-import tmw.model.EscapeDoor;
-import tmw.model.GameEntity;
-import tmw.model.Obstacle;
-import tmw.model.GameEntity.GameEntityType;
+import tmw.model.entities.GameEntity;
+import tmw.model.entities.GameEntity.GameEntityType;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.PowerUpType;
+import tmw.model.objects.BaseGameObject;
+import tmw.model.objects.EscapeDoor;
+import tmw.model.objects.Obstacle;
 
 /**
  * This is the main view of the game. Manages game rendering; for each content

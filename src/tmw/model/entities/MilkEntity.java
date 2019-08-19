@@ -1,7 +1,5 @@
 package tmw.model.entities;
 
-import tmw.model.GameEntity;
-
 /**
  * This interface represents the main character of the game. This interface
  * shows methods to recover the default value of the entity which are used by

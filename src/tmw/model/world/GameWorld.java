@@ -8,11 +8,11 @@ import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.GameObject;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
+import tmw.model.objects.GameObject;
 
 /**
  * This class represents a gameWorld concept. World contains enemies, player,

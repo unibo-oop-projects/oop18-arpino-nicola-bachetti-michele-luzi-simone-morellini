@@ -4,13 +4,13 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.item.ItemControllerImpl;
-import tmw.model.Obstacle;
 import tmw.model.entities.AbbraccioEntityImpl;
 import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.powerup.SugarCanePowerUp;
+import tmw.model.objects.Obstacle;
 import utilities.ProportionalPosUtils;
 import utilities.Rooms;
 

@@ -1,7 +1,7 @@
 package tmw.controller.entities;
 
 import javafx.geometry.Dimension2D;
-import tmw.model.GameEntity;
+import tmw.model.entities.GameEntity;
 
 /**
  * This interface represents the base for any entity controller.

@@ -8,7 +8,6 @@ import tmw.controller.item.ItemControllerImpl;
 import tmw.controller.world.AbstractRoom;
 import tmw.controller.world.WorldController;
 import tmw.model.GameFactoryImpl;
-import tmw.model.VerticalTrigger;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
@@ -16,6 +15,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
+import tmw.model.objects.VerticalTrigger;
 import utilities.ProportionalPosUtils;
 import utilities.Rooms;
 

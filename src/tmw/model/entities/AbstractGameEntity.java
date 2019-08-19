@@ -1,9 +1,11 @@
-package tmw.model;
+package tmw.model.entities;
 
 import java.util.Optional;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.model.entities.GameEntity.GameEntityType;
+import tmw.model.objects.BaseGameObject;
 
 /**
  * This Class represents a skeletal for every implementation of an entity and

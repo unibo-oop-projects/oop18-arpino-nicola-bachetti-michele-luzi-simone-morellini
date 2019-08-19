@@ -5,13 +5,13 @@ import tmw.common.V2d;
 import tmw.controller.entities.BossController;
 import tmw.controller.item.ItemControllerImpl;
 import tmw.model.GameFactoryImpl;
-import tmw.model.Obstacle;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
+import tmw.model.objects.Obstacle;
 import utilities.Rooms;
 import utilities.ProportionalPosUtils;
 

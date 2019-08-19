@@ -1,5 +1,5 @@
 
-package tmw.model;
+package tmw.model.objects;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;

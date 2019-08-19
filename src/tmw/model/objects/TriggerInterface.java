@@ -1,4 +1,4 @@
-package tmw.model;
+package tmw.model.objects;
 
 /**
  * Interface that provides an activateTrigger method.

@@ -5,7 +5,7 @@ import javafx.geometry.Dimension2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import tmw.common.P2d;
-import tmw.model.GameEntity;
+import tmw.model.entities.GameEntity;
 
 /**
  * Simple controller for a camera. Camera is intended to be the javaFx Camera.

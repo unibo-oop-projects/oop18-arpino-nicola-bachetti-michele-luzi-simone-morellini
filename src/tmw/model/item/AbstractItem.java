@@ -2,8 +2,8 @@ package tmw.model.item;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
-import tmw.model.BaseGameObject;
 import tmw.model.entities.MilkEntity;
+import tmw.model.objects.BaseGameObject;
 
 /**
  * Abstract class to implements the features and methods common to all types of

@@ -7,7 +7,6 @@ import java.util.TimerTask;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.AbstractGameEntity;
 
 /**
  * This Class is the implementation of the MilkEntity interface.
