@@ -121,7 +121,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public boolean readyToCharge() {
+    public boolean readyForSpecilAttack() {
         return this.isChargeReady();
     }
 
@@ -129,7 +129,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public void charge() {
+    public void startSpecialAttack() {
         this.setChargeReady(false);
         this.charging = true;
         this.setChargeSpeed();
@@ -139,7 +139,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public void stopCharge() {
+    public void stopSpecialAttack() {
         this.startChargeTimer();
         this.charging = false;
         this.setNormalSpeed();
@@ -149,7 +149,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public boolean isCharging() {
+    public boolean isUsingTheSpecialAttack() {
         return this.charging;
     }
 

@@ -14,7 +14,7 @@ import tmw.model.entities.BossEntity;
 public class BossController extends AbstractEnemyController<BossEntity> {
 
     private static final int TIME_TO_CHANGE_DIRECTION = 2000;
-    private static final int CHARGING_TIME = 1500;
+    private static final int SPECIAL_ATTACK_TIME = 1500;
 
     private final Random velXGenerator;
     private final Random velYGenerator;
@@ -54,9 +54,9 @@ public class BossController extends AbstractEnemyController<BossEntity> {
 
             @Override
             public void run() {
-                getEntity().stopCharge();
+                getEntity().stopSpecialAttack();
             }
-        }, CHARGING_TIME);
+        }, SPECIAL_ATTACK_TIME);
     }
 
     /**
@@ -66,7 +66,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected V2d getNewMovementDirection() {
-        if (this.getEntity().isCharging()) {
+        if (this.getEntity().isUsingTheSpecialAttack()) {
             return this.chargeDirection;
         }
         return this.newDirection;
@@ -81,12 +81,12 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected boolean readyToAttack() {
-        if (this.getEntity().readyToCharge()) {
-            this.getEntity().charge();
+        if (this.getEntity().readyForSpecilAttack()) {
+            this.getEntity().startSpecialAttack();
             this.chargeDirection = directionToMilk();
             this.startChargingTimer();
         }
-        return this.getEntity().isCharging() || this.getEntity().readyToShoot();
+        return this.getEntity().isUsingTheSpecialAttack() || this.getEntity().readyToShoot();
     }
 
     /**
@@ -94,7 +94,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected void attack() {
-        if (!this.getEntity().isCharging()) {
+        if (!this.getEntity().isUsingTheSpecialAttack()) {
             this.getEntity().shoot();
             this.getWorldController().addBullet(new EnemyBulletController(getWorldController(),
                     this.getEntity().getCentralPosition(), this.directionToMilk()));
