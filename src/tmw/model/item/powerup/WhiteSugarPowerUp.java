@@ -30,7 +30,7 @@ public class WhiteSugarPowerUp extends AbstractPowerUp {
     @Override
     public void activeEffect() {
         this.getMilk().setTimeForReload(
-                (int) Math.round(this.getMilk().getDefaultTimeForReload() * PowerUpType.WHITE_SUGAR.getMultiplier()));
+                (int) Math.round(this.getMilk().getDefaultTimeForReload() / PowerUpType.WHITE_SUGAR.getMultiplier()));
     }
 
     /**

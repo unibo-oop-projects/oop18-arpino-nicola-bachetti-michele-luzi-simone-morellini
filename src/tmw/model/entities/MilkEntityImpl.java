@@ -64,7 +64,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
                 setReadyToShoot(true);
             }
 
-        }, TIME_TO_SHOOT);
+        }, this.reloadTime);
     }
 
     private synchronized void setInvulnerability(final boolean invulnerabilty) {
