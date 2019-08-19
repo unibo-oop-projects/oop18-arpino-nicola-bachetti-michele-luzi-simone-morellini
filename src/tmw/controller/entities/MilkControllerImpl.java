@@ -35,8 +35,8 @@ public class MilkControllerImpl implements MilkController {
     private final PlayerInputController input;
     private final IntersectChecker checker;
     private boolean isEquipmentUsed;
-    private boolean isSugarCaneUsed;
-    private boolean isWhiteSugarUsed;
+    private boolean isSpeedPowerUpUsed;
+    private boolean isShootPowerUpUsed;
 
     /**
      * Construct a new controller for the main character.
@@ -241,14 +241,14 @@ public class MilkControllerImpl implements MilkController {
             }
         }
         if (item.getName().equals(PowerUpType.SUGAR_CANE.getName())) {
-            if (!isSugarCaneUsed) {
-                this.isSugarCaneUsed = true;
+            if (!isSpeedPowerUpUsed) {
+                this.isSpeedPowerUpUsed = true;
                 new Thread() {
                     @Override
                     public void run() {
                         try {
                             sleep(PowerUpType.SUGAR_CANE.getDuration() * SECOND_IN_MILLIS);
-                            isSugarCaneUsed = false;
+                            isSpeedPowerUpUsed = false;
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
@@ -260,8 +260,8 @@ public class MilkControllerImpl implements MilkController {
             }
         }
         if (item.getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
-            if (!isWhiteSugarUsed) {
-                this.isWhiteSugarUsed = true;
+            if (!isShootPowerUpUsed) {
+                this.isShootPowerUpUsed = true;
                 new Thread() {
                     @Override
                     public void run() {
@@ -270,7 +270,7 @@ public class MilkControllerImpl implements MilkController {
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
-                        isWhiteSugarUsed = false;
+                        isShootPowerUpUsed = false;
                     }
                 }.start();
                 return false;
