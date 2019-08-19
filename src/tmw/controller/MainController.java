@@ -35,13 +35,6 @@ public interface MainController {
     MainView getView();
 
     /**
-     * Setter for the option settings.
-     * 
-     * @param settings OptionSettings
-     */
-    void setOptionsSettings(OptionsSettings settings);
-
-    /**
      * Getter for the option settings.
      * 
      * @return the current option settings
@@ -54,5 +47,12 @@ public interface MainController {
      * @return the stage controller
      */
     StageController getStageController();
+
+    /**
+     * Setter for the option settings.
+     * 
+     * @param settings OptionSettings
+     */
+    void setOptionsSettings(OptionsSettings settings);
 
 }

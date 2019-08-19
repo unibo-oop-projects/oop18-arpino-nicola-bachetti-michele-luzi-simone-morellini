@@ -1,5 +1,6 @@
 package tmw.controller.world;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Observable;
@@ -22,7 +23,7 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
     private final WorldController worldController;
     private final SelectLevelController levelController;
 
-    private final List<Rooms> availableRooms = Arrays.asList(Rooms.values());
+    private final List<Rooms> availableRooms = new ArrayList<Rooms>(Arrays.asList(Rooms.values()));
 
     /**
      * Public constructor.
@@ -35,6 +36,8 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
     public RoomSwitcherRoutineImpl(final WorldController worldController, final SelectLevelController levelController) {
         this.worldController = worldController;
         this.levelController = levelController;
+        this.availableRooms.remove(Rooms.BOSS_ROOM);
+        this.availableRooms.remove(Rooms.TUTORIAL);
 
     }
 
@@ -63,13 +66,19 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
     public void loadNextRoom(final MilkController playerController) {
 
         this.worldController.resetEntities();
-        final Rooms randomRoom = availableRooms.get(new Random().nextInt(availableRooms.size()));
-        final Optional<WorldDispenser> randomDispenser = utilities.AvailableRoomsUtils.getRoom(randomRoom,
-                worldController);
-        if (randomDispenser.isPresent()) {
+        if (!availableRooms.isEmpty()) {
+            final int nextInt = new Random().nextInt(availableRooms.size());
+            final Rooms randomRoom = availableRooms.get(nextInt);
+            final Optional<WorldDispenser> randomDispenser = utilities.AvailableRoomsUtils.getRoom(randomRoom,
+                    worldController);
+            availableRooms.remove(nextInt);
+            if (randomDispenser.isPresent()) {
 
-            this.levelController.changeRoom(playerController, randomDispenser.get(),
-                    utilities.ImageUtils.getRoomBackground(randomRoom));
+                this.levelController.changeRoom(playerController, randomDispenser.get(),
+                        utilities.ImageUtils.getRoomBackground(randomRoom));
+            }
+        } else {
+            this.levelController.goToEndLevel();
         }
     }
 

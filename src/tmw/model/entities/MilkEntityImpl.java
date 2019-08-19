@@ -14,7 +14,7 @@ import tmw.model.AbstractGameEntity;
  */
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
-    private static final int DEFAULT_HP_MILK = 200;
+    private static final int DEFAULT_HP_MILK = 10000;
     private static final int TIME_TO_SHOOT = 200;
     private static final int INVULNERABILITY_TIME = 500;
     private static final double DIMENSION_PROPORTION_MILK = 0.04;
