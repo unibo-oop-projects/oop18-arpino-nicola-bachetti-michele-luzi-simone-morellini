@@ -49,8 +49,8 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      */
     protected void resizeUpdate(final Dimension2D newDimension, final double speedMultiplier,
             final double dimensionMultiplier) {
-        this.dimension = new Dimension2D(dimensionMultiplier * newDimension.getWidth(),
-                dimensionMultiplier * newDimension.getWidth());
+        setDimension(new Dimension2D(dimensionMultiplier * newDimension.getWidth(),
+                dimensionMultiplier * newDimension.getWidth()));
         this.setSpeed((speedMultiplier * newDimension.getWidth()) / STANDARD_SIZE);
         this.setPos(new P2d(this.getCurrentPos().getX() * newDimension.getWidth() / STANDARD_SIZE,
                 this.getCurrentPos().getY() * newDimension.getWidth() / STANDARD_SIZE));

@@ -36,9 +36,9 @@ public abstract class AbstractPowerUp extends AbstractTemporaryItem {
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = new Dimension2D(type.getProportion() * dimension.getWidth(),
-                type.getProportion() * dimension.getWidth());
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        setDimension(new Dimension2D(type.getProportion() * dimension.getWidth(),
+                type.getProportion() * dimension.getWidth()));
     }
 
     @Override

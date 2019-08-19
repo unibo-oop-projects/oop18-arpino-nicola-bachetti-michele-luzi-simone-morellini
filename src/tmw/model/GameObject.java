@@ -58,7 +58,7 @@ public interface GameObject {
      * @param dimension a {@link Dimension2D} which represents the dimension of the
      *                  object
      */
-    void setDimension(Dimension2D dimension);
+    void resetDefaultDimension(Dimension2D dimension);
 
     /**
      * This method is used to check if the object intersects the one passed as
@@ -68,4 +68,11 @@ public interface GameObject {
      * @return true if the two object intersect each other, false otherwise
      */
     boolean intersect(GameObject object);
+
+    /**
+     * Set new dimension of base game object.
+     * 
+     * @param dimension the new dimension
+     */
+    void setDimension(Dimension2D dimension);
 }

@@ -108,7 +108,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.TUTORIAL_TRACK);
 
-        final RoomView tutorialView = new RoomView(this.mainController.getView(), TUTORIAL_DIMENSION);
+        final RoomView tutorialView = new RoomView(mainController.getView(), TUTORIAL_DIMENSION);
 
         final TutorialController tutorialController = new TutorialController(
                 new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
@@ -196,6 +196,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         if (!player.isPresent()) {
             this.initializeWorldProperties();
         } else {
+
             this.gameController.get().stop();
             this.gameController = Optional.empty();
         }
@@ -218,6 +219,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
                         }
                         goToEndLevel();
                     }
+
                     if (!worldController.getGameWorld().getPlayer().isPresent()) {
                         goToGamerOver();
                     }

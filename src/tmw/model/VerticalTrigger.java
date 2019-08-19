@@ -27,8 +27,8 @@ public abstract class VerticalTrigger extends Trigger {
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
-        super.setDimension(new Dimension2D(dimension.getWidth() * VERTICAL, dimension.getHeight() * VERTICAL));
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        super.resetDefaultDimension(new Dimension2D(dimension.getWidth() * VERTICAL, dimension.getHeight() * VERTICAL));
     }
 }
 

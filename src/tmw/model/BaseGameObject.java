@@ -1,7 +1,5 @@
 package tmw.model;
 
-import java.util.Observable;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
 import tmw.common.P2d;
@@ -13,10 +11,10 @@ import tmw.common.P2d;
  * it's used to make easier the implementation of the other objects.
  * 
  */
-public abstract class BaseGameObject extends Observable implements GameObject {
+public abstract class BaseGameObject implements GameObject {
 
     private P2d pos;
-    protected Dimension2D dimension;
+    private Dimension2D dimension;
 
     /**
      * Construct the base for an object from the two base informations of an object,
@@ -68,7 +66,15 @@ public abstract class BaseGameObject extends Observable implements GameObject {
         return this.getBoundary().intersects(object.getBoundary());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public abstract void setDimension(Dimension2D dimension);
+    public void setDimension(final Dimension2D dimension) {
+        this.dimension = dimension;
+    }
+
+    @Override
+    public abstract void resetDefaultDimension(Dimension2D dimension);
 
 }

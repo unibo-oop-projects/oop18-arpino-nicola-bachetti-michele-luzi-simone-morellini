@@ -22,7 +22,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     private static final int STANDARD_SIZE = 800;
     private static final double STANDARD_SPEED_BOSS = 2;
     private static final int SCORE = 1000;
-    private static final int CONTACT_DAMAGE = 5;
+    private static final int CONTACT_DAMAGE = 10;
 
     private boolean charging;
     private double normalSpeed;
@@ -100,7 +100,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_BOSS, DIMENSION_PROPORTION_BOSS);
         this.normalSpeed = this.getSpeed();
 
