@@ -61,7 +61,7 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
             this.enemy.update(updatePosition);
 
             if (this.enemy.intersect(this.getWorldController().getPlayer().getEntity())) {
-                this.getWorldController().getPlayer().getEntity().takeDamage(this.enemy.getContatcDamage());
+                this.getWorldController().getPlayer().getEntity().takeDamage(this.enemy.getContactDamage());
             }
 
             if (this.readyToAttack()) {

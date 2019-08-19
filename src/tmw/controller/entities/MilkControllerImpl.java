@@ -34,9 +34,9 @@ public class MilkControllerImpl implements MilkController {
     private final Inventory inventory;
     private final PlayerInputController input;
     private final IntersectChecker checker;
-    private boolean isEquipmentUsed = false;
-    private boolean isSugarCaneUsed = false;
-    private boolean isWhiteSugarUsed = false;
+    private boolean isEquipmentUsed;
+    private boolean isSugarCaneUsed;
+    private boolean isWhiteSugarUsed;
 
     /**
      * Construct a new controller for the main character.
@@ -57,6 +57,10 @@ public class MilkControllerImpl implements MilkController {
         this.inventory = inventory;
         this.input = input;
         this.worldController = worldController;
+        this.isEquipmentUsed = false;
+        this.isSugarCaneUsed = false;
+        this.isWhiteSugarUsed = false;
+
         this.checker = new IntersectChecker(pos, milk.getDimension());
     }
 
