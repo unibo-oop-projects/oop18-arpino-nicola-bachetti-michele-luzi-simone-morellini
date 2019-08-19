@@ -22,7 +22,6 @@ import utilities.ProportionalPosUtils;
  */
 public class BossRoom extends AbstractRoom {
 
-    // private static final P2d BOSS_POS = new P2d(2, 200);
     private static final P2d OBS1 = new P2d(400, 232);
     private static final P2d OBS2 = new P2d(600, 500);
     private static final P2d OBS3 = new P2d(50, 300);
