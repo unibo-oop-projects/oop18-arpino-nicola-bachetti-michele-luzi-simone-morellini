@@ -182,13 +182,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
         if (this.entitiesLoaded.isEmpty()) {
             this.door.setTriggered(true);
         }
-        this.playerController.update(dt);
+        this.playerController.update();
         this.bullets.forEach(b -> {
-            b.update(dt);
+            b.update();
         });
 
         entitiesLoaded.forEach(e -> {
-            e.update(dt);
+            e.update();
         });
     }
 
