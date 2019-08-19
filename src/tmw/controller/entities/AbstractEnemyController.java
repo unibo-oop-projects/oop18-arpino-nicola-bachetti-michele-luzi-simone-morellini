@@ -48,7 +48,7 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
      * {@inheritDoc}
      */
     @Override
-    public void update(final double dt) {
+    public void update() {
         if (this.enemy.isAlive()) {
             this.movementDirection = this.getNewMovementDirection().getNormalized();
             this.enemy.setVel(this.movementDirection);

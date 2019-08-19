@@ -20,10 +20,6 @@ public class BossController extends AbstractEnemyController<BossEntity> {
     private final Random velYGenerator;
     private V2d newDirection;
     private V2d chargeDirection;
-//    private int timerForDirection;
-//    private int chargingTime;
-//    private boolean timeToChange;
-    // private boolean isCharging;
 
     /**
      * Construct a new boss controller.
@@ -39,9 +35,6 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         this.velYGenerator = new Random();
         this.changeDirection();
         this.startChangingDirectionTimer();
-//        this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
-//        this.chargingTime = CHARGING_TIME;
-        // this.isCharging = this.getEntity().isCharging();
     }
 
     private void startChangingDirectionTimer() {
@@ -66,24 +59,6 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         }, CHARGING_TIME);
     }
 
-//    /**
-//     * This class override the method update in {@link AbstractEnemyController}
-//     * because it needs to handle the charge phase of the boss.
-//     */
-//    @Override
-//    public void update(final double dt) {
-//        timerForDirection--;
-//
-//        if (this.getEntity().isCharging()) {
-//            this.chargingTime--;
-//            if (this.chargingTime < 0) {
-//                this.getEntity().stopCharge();
-//                // this.isCharging = false;
-//            }
-//        }
-//        super.update(dt);
-//    }
-
     /**
      * Returns the movement direction that the boss has to follow. If the boss is
      * charging the main character this returns the direction to reach it, otherwise
@@ -94,11 +69,6 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         if (this.getEntity().isCharging()) {
             return this.chargeDirection;
         }
-
-//        if (timerForDirection <= 0) {
-//            this.changeDirection();
-//            this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
-//        }
         return this.newDirection;
     }
 

@@ -68,7 +68,7 @@ public class MilkControllerImpl implements MilkController {
      * {@inheritDoc}
      */
     @Override
-    public void update(final double dt) {
+    public void update() {
         if (!this.getEntity().isThisTheEnd()) {
             final CharacterStates state = this.input.update();
 
