@@ -4,7 +4,7 @@ import javafx.geometry.Dimension2D;
 
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.entities.AbbraccioEntityImpl;
+import tmw.model.entities.EnemyAbbraccio;
 import tmw.model.entities.BossEntity;
 import tmw.model.entities.BossEntityImpl;
 import tmw.model.entities.BulletEntity;
@@ -12,7 +12,7 @@ import tmw.model.entities.BulletEntityImpl;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
-import tmw.model.entities.StelleEntityImpl;
+import tmw.model.entities.EnemyStelle;
 
 /**
  * Implementation of the GameFActory interface.
@@ -66,7 +66,7 @@ public class GameFactoryImpl implements GameFactory {
      */
     @Override
     public Enemy createAbbraccio(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        return new AbbraccioEntityImpl(pos, vel, fieldSize);
+        return new EnemyAbbraccio(pos, vel, fieldSize);
     }
 
     /**
@@ -74,7 +74,7 @@ public class GameFactoryImpl implements GameFactory {
      */
     @Override
     public Enemy createStelle(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
-        return new StelleEntityImpl(pos, vel, fieldSize);
+        return new EnemyStelle(pos, vel, fieldSize);
     }
 
     /**

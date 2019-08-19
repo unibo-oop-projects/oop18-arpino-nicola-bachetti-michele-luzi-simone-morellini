@@ -67,22 +67,34 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
         this(GameEntityType.PLAYER_BULLET, pos, vel, fieldSize, damage);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final int getDamage() {
+    public int getDamage() {
         return this.damage;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void shoot() {
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final boolean readyToShoot() {
+    public boolean readyToShoot() {
         return false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_BULLET, DIMENSION_PROPORTIONS_BULLET);
     }
 }

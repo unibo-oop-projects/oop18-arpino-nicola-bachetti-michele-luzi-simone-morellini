@@ -8,7 +8,7 @@ import tmw.common.V2d;
  * This Class represents the enemy Abbraccio; this particular entity run across
  * the map try to catch the main character.
  */
-public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
+public class EnemyAbbraccio extends AbstractGameEntity implements Enemy {
 
     private static final int DEFAULT_HP_ABBRACCIO = 60;
     private static final double DIMENSION_PROPORTION_ABBRACCIO = 0.04;
@@ -25,32 +25,47 @@ public class AbbraccioEntityImpl extends AbstractGameEntity implements Enemy {
      * @param fieldSize - the game resolution used to calculate the enemy's
      *                  dimension
      */
-    public AbbraccioEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public EnemyAbbraccio(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO,
                 ((STANDARD_SPEED_ABBRACCIO * fieldSize.getWidth()) / STANDARD_SIZE),
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final int getScore() {
+    public int getScore() {
         return SCORE;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void shoot() {
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final boolean readyToShoot() {
+    public boolean readyToShoot() {
         return false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_ABBRACCIO, DIMENSION_PROPORTION_ABBRACCIO);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final int getContactDamage() {
         return CONTACT_DAMAGE;

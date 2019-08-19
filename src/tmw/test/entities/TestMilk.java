@@ -11,7 +11,7 @@ import org.junit.Test;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.entities.AbbraccioEntityImpl;
+import tmw.model.entities.EnemyAbbraccio;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 
@@ -40,7 +40,7 @@ public class TestMilk {
         assertTrue(milk.isAlive());
         assertFalse(milk.isThisTheEnd());
         assertFalse(milk.readyToShoot());
-        assertTrue(new AbbraccioEntityImpl(ABBRACCIO_POSITION, INITIAL_VELOCITY, SIZE).intersect(milk));
+        assertTrue(new EnemyAbbraccio(ABBRACCIO_POSITION, INITIAL_VELOCITY, SIZE).intersect(milk));
         milk.destroy();
         assertFalse(milk.isAlive());
 

@@ -1,6 +1,5 @@
 package tmw.model.entities;
 
-import java.util.Optional;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -12,7 +11,7 @@ import tmw.common.V2d;
  * This Class represents the enemy Stelle; this particular entity doesn't move
  * and only thing he does is shooting against the main character.
  */
-public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
+public class EnemyStelle extends AbstractGameEntity implements Enemy {
 
     private static final int DEFAULT_HP_STELLE = 40;
     private static final int TIME_TO_SHOOT = 2000;
@@ -32,7 +31,7 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
      * @param fieldSize - the game resolution used to calculate the enemy's
      *                  dimension
      */
-    public StelleEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public EnemyStelle(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
         super(GameEntityType.STELLA, pos, vel, DEFAULT_HP_STELLE,
                 STANDARD_SPEED_STELLE * fieldSize.getWidth() / STANDARD_SIZE,
                 new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE,
@@ -57,31 +56,41 @@ public class StelleEntityImpl extends AbstractGameEntity implements Enemy {
         }, TIME_TO_SHOOT);
     }
 
-    @Override
-    public final void update(final Optional<P2d> newPosition) {
-        super.update(newPosition);
-    }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final int getScore() {
         return SCORE;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dimension2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_STELLE, DIMENSION_PROPORTION_STELLE);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final int getContactDamage() {
+    public int getContactDamage() {
         return CONTACT_DAMAGE;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final boolean readyToShoot() {
+    public boolean readyToShoot() {
         return this.shootReady;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void shoot() {
         this.setReadyToShoot(false);

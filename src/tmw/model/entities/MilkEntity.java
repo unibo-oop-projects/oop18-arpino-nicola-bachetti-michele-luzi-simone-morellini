@@ -17,6 +17,13 @@ public interface MilkEntity extends GameEntity {
     boolean isThisTheEnd();
 
     /**
+     * Returns the max value of hp.
+     * 
+     * @return the max value of hp
+     */
+    int getMaxHp();
+
+    /**
      * Heals the main character.
      * 
      * @param amount - the amount of hp that the main character recover
@@ -31,6 +38,11 @@ public interface MilkEntity extends GameEntity {
     int getDefaultTimeForReload();
 
     /**
+     * Set the default reload time.
+     */
+    void setDefaultTimeForReload();
+
+    /**
      * Returns the actually time for reloading.
      * 
      * @return the reload time at that moment
@@ -38,11 +50,11 @@ public interface MilkEntity extends GameEntity {
     int getTimeForReload();
 
     /**
-     * Returns the max value of hp.
+     * Set the time for reload a new bullet to shoot.
      * 
-     * @return the max value of hp
+     * @param timeForReload - the reload time to be set
      */
-    int getMaxHp();
+    void setTimeForReload(int timeForReload);
 
     /**
      * Returns the default damage of the bullet shot by the main character.
@@ -52,11 +64,9 @@ public interface MilkEntity extends GameEntity {
     int getDefaultDamage();
 
     /**
-     * Returns the default speed.
-     * 
-     * @return the default speed
+     * Set the default reload bullet's damage.
      */
-    double getDefaultSpeed();
+    void setDefaultDamage();
 
     /**
      * Returns the bullet's damage shot by the main character.
@@ -73,21 +83,11 @@ public interface MilkEntity extends GameEntity {
     void setDamage(int newDamage);
 
     /**
-     * Set the time for reload a new bullet to shoot.
+     * Returns the default speed.
      * 
-     * @param timeForReload - the reload time to be set
+     * @return the default speed
      */
-    void setTimeForReload(int timeForReload);
-
-    /**
-     * Set the default reload time.
-     */
-    void setDefaultTimeForReload();
-
-    /**
-     * Set the default reload bullet's damage.
-     */
-    void setDefaultDamage();
+    double getDefaultSpeed();
 
     /**
      * Set the default speed.

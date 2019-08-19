@@ -70,8 +70,24 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * {@inheritDoc}
      */
     @Override
+    public V2d getCurrentVel() {
+        return new V2d(this.vel.getX(), this.vel.getY());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void setVel(final V2d vel) {
         this.vel = new V2d(vel.getX(), vel.getY());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public double getSpeed() {
+        return this.speed;
     }
 
     /**
@@ -86,8 +102,8 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * {@inheritDoc}
      */
     @Override
-    public double getSpeed() {
-        return this.speed;
+    public boolean isAlive() {
+        return this.hp > 0;
     }
 
     /**
@@ -110,28 +126,12 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * {@inheritDoc}
      */
     @Override
-    public V2d getCurrentVel() {
-        return new V2d(this.vel.getX(), this.vel.getY());
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public void takeDamage(final int damage) {
         if (this.hp - damage < 0) {
             this.hp = 0;
         } else {
             this.hp -= damage;
         }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isAlive() {
-        return this.hp > 0;
     }
 
     /**
