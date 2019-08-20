@@ -4,6 +4,7 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.item.ItemControllerImpl;
+import tmw.model.GameFactoryImpl;
 import tmw.model.entities.EnemyAbbraccio;
 import tmw.model.entities.EnemyStelle;
 import tmw.model.item.Item;
@@ -54,22 +55,24 @@ public class Room2 extends AbstractRoom {
     protected void createEntities() {
 
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyAbbraccio(
+                GameFactoryImpl.getInstance().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyAbbraccio(
+                GameFactoryImpl.getInstance().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO2.getX(), ABBRACCIO2.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyAbbraccio(
+                GameFactoryImpl.getInstance().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO3.getX(), ABBRACCIO3.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyStelle(ProportionalPosUtils.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
+                GameFactoryImpl.getInstance().createStelle(
+                        ProportionalPosUtils.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyStelle(ProportionalPosUtils.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
+                GameFactoryImpl.getInstance().createStelle(
+                        ProportionalPosUtils.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
 
         super.getObstacles().add(new Obstacle(
@@ -86,14 +89,13 @@ public class Room2 extends AbstractRoom {
                 ProportionalPosUtils.propDimention(OBS6.getX(), OBS6.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
                 ProportionalPosUtils.propDimention(OBS7.getX(), OBS7.getY(), super.getGameRes()), super.getGameRes()));
-        super.getItems()
-                .add(new ItemControllerImpl<Item>(
-                        new HealingItem(HealingItemType.LACTOSE_FREE_MILK, ProportionalPosUtils.propDimention(
-                                LACTOSE_FREE.getX(), LACTOSE_FREE.getY(), super.getGameRes()), super.getGameRes()),
-                        super.getWorldController()));
-        super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.SKIMMED_MILK,
-                ProportionalPosUtils.propDimention(SKIMMED.getX(), SKIMMED.getY(), super.getGameRes()), super.getGameRes()),
+        super.getItems().add(new ItemControllerImpl<Item>(
+                new HealingItem(HealingItemType.LACTOSE_FREE_MILK, ProportionalPosUtils.propDimention(
+                        LACTOSE_FREE.getX(), LACTOSE_FREE.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));
+        super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.SKIMMED_MILK,
+                ProportionalPosUtils.propDimention(SKIMMED.getX(), SKIMMED.getY(), super.getGameRes()),
+                super.getGameRes()), super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(new SugarCanePowerUp(
                 ProportionalPosUtils.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), super.getGameRes()),
                 super.getGameRes()), super.getWorldController()));

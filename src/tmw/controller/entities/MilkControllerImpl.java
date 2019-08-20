@@ -10,8 +10,8 @@ import tmw.common.V2d;
 import tmw.controller.input.PlayerInputController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.world.WorldController;
+import tmw.model.GameFactoryImpl;
 import tmw.model.entities.MilkEntity;
-import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
 import tmw.model.item.Item;
 import tmw.model.item.equipment.EquipmentType;
@@ -53,7 +53,7 @@ public class MilkControllerImpl implements MilkController {
      */
     public MilkControllerImpl(final WorldController worldController, final P2d pos, final PlayerInputController input,
             final Inventory inventory) {
-        this.milk = new MilkEntityImpl(pos, new V2d(0, 0), worldController.getView().getGameRes());
+        this.milk = GameFactoryImpl.getInstance().createMilk(pos, new V2d(0, 0), worldController.getView().getGameRes());
         this.inventory = inventory;
         this.input = input;
         this.worldController = worldController;

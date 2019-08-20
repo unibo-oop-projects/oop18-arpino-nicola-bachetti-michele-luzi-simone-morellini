@@ -3,7 +3,7 @@ package tmw.controller.entities;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
-import tmw.model.entities.BulletEntityImpl;
+import tmw.model.GameFactoryImpl;
 
 /**
  * This Class represents the controller for a bullet shot by the main character.
@@ -21,7 +21,8 @@ public class CharacterBulletController extends AbstarctBulletController {
      */
     public CharacterBulletController(final WorldController worldController, final P2d pos, final V2d vel,
             final int damage) {
-        super(worldController, new BulletEntityImpl(pos, vel, worldController.getView().getGameRes(), damage));
+        super(worldController, GameFactoryImpl.getInstance().createCharacterBullet(pos, vel,
+                worldController.getView().getGameRes(), damage));
     }
 
     /**

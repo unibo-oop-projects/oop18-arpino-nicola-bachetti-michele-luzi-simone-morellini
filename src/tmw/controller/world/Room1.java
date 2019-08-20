@@ -4,6 +4,7 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.item.ItemControllerImpl;
+import tmw.model.GameFactoryImpl;
 import tmw.model.entities.EnemyAbbraccio;
 import tmw.model.entities.EnemyStelle;
 import tmw.model.item.Item;
@@ -68,27 +69,27 @@ public class Room1 extends AbstractRoom {
     protected void createEntities() {
 
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyAbbraccio(
+                GameFactoryImpl.getInstance().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyAbbraccio(
+                GameFactoryImpl.getInstance().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO2.getX(), ABBRACCIO2.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyStelle(
+                GameFactoryImpl.getInstance().createStelle(
                         ProportionalPosUtils.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyStelle(
+                GameFactoryImpl.getInstance().createStelle(
                         ProportionalPosUtils.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyStelle(
+                GameFactoryImpl.getInstance().createStelle(
                         ProportionalPosUtils.propDimention(STELLA3.getX(), STELLA3.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new EnemyStelle(
+                GameFactoryImpl.getInstance().createStelle(
                         ProportionalPosUtils.propDimention(STELLA4.getX(), STELLA4.getY(), super.getGameRes()),
                         new V2d(0, 0), super.getGameRes())));
 
