@@ -26,6 +26,38 @@ public class AudioControllerImpl implements AudioController {
      * {@inheritDoc}
      */
     @Override
+    public void update(final Observable o, final Object arg) {
+
+        if (arg.equals(WorldEvents.BULLET_HIT)) {
+            this.getAudio().playSFX(AudioSfx.BULLET_HIT);
+        }
+
+        if (arg.equals(WorldEvents.ITEMPICK)) {
+            this.getAudio().playSFX(AudioSfx.ITEMPICK);
+        }
+
+        if (arg.equals(WorldEvents.ENEMY_KILLED)) {
+            this.getAudio().playSFX(AudioSfx.ENEMY_KILLED);
+        }
+
+        if (arg.equals(WorldEvents.OBSTACLE_DESTROYED)) {
+            this.getAudio().playSFX(AudioSfx.OBSTACLE_DESTROYED);
+        }
+
+        if (arg.equals(WorldEvents.PLAYER_DEATH)) {
+            this.getAudio().playSFX(AudioSfx.PLAYER_DEATH);
+        }
+
+        if (arg.equals(WorldEvents.SHOOT)) {
+            this.getAudio().playSFX(AudioSfx.SHOOT);
+        }
+
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void muteVolume(final boolean bool) {
         if (bool) {
             AUDIO_MASTER.mutePlayer();
@@ -58,38 +90,6 @@ public class AudioControllerImpl implements AudioController {
     @Override
     public double getDefaultVolume() {
         return DEFAULT_VALUE;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void update(final Observable o, final Object arg) {
-
-        if (arg.equals(WorldEvents.BULLET_HIT)) {
-            this.getAudio().playSFX(AudioSfx.BULLET_HIT);
-        }
-
-        if (arg.equals(WorldEvents.ITEMPICK)) {
-            this.getAudio().playSFX(AudioSfx.ITEMPICK);
-        }
-
-        if (arg.equals(WorldEvents.ENEMY_KILLED)) {
-            this.getAudio().playSFX(AudioSfx.ENEMY_KILLED);
-        }
-
-        if (arg.equals(WorldEvents.OBSTACLE_DESTROYED)) {
-            this.getAudio().playSFX(AudioSfx.OBSTACLE_DESTROYED);
-        }
-
-        if (arg.equals(WorldEvents.PLAYER_DEATH)) {
-            this.getAudio().playSFX(AudioSfx.PLAYER_DEATH);
-        }
-
-        if (arg.equals(WorldEvents.SHOOT)) {
-            this.getAudio().playSFX(AudioSfx.SHOOT);
-        }
-
     }
 
 }

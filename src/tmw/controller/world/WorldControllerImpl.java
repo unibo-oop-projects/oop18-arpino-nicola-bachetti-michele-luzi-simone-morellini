@@ -397,3 +397,4 @@ public class WorldControllerImpl extends Observable implements WorldController {
         return this.factory;
     }
 }
+

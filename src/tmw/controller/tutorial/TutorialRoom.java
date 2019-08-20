@@ -101,7 +101,7 @@ public class TutorialRoom extends AbstractRoom {
                 super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
-                writeOnHud("Press 1,2,3,4,5 to use the item");
+                writeOnHud("Press 1,2,3,4,5 to use the items");
             }
         });
 
@@ -110,7 +110,7 @@ public class TutorialRoom extends AbstractRoom {
                 super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
-                writeOnHud("Interact with the items to collect them");
+                writeOnHud("Interact with items to collect them");
             }
         });
 
@@ -128,7 +128,7 @@ public class TutorialRoom extends AbstractRoom {
                 super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
-                writeOnHud("Milk cartoons restore life");
+                writeOnHud("Milk briks restore life");
             }
         });
 
@@ -137,7 +137,7 @@ public class TutorialRoom extends AbstractRoom {
                 super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
-                writeOnHud("Sugar cane increase the speed");
+                writeOnHud("Sugar cane increases the speed");
             }
         });
         super.getTriggers().add(new VerticalTrigger(
@@ -163,7 +163,7 @@ public class TutorialRoom extends AbstractRoom {
                 super.getWorldController().getView().getGameRes()) {
             @Override
             public void activateTrigger() {
-                writeOnHud("Enter the doors to continue");
+                writeOnHud("Enter the door to continue");
             }
         });
     }
