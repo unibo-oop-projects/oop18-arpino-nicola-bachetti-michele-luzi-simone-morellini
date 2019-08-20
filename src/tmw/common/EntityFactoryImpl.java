@@ -1,9 +1,6 @@
-package tmw.model;
+package tmw.common;
 
 import javafx.geometry.Dimension2D;
-
-import tmw.common.P2d;
-import tmw.common.V2d;
 import tmw.model.entities.EnemyAbbraccio;
 import tmw.model.entities.BossEntity;
 import tmw.model.entities.BossEntityImpl;
@@ -15,7 +12,7 @@ import tmw.model.entities.MilkEntityImpl;
 import tmw.model.entities.EnemyStelle;
 
 /**
- * Implementation of the GameFActory interface.
+ * Implementation of the EntityFactory interface.
  *
  */
 public class EntityFactoryImpl implements EntityFactory {

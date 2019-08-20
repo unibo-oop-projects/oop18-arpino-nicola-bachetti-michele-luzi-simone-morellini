@@ -9,8 +9,8 @@ import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.objects.Obstacle;
-import utilities.ProportionalPosUtils;
-import utilities.Rooms;
+import utils.ProportionalPosUtils;
+import utils.Rooms;
 
 /**
  * This class implements {@link WorldDispenser}, represents room n2 of the game.

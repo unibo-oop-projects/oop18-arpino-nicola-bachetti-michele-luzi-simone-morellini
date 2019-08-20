@@ -76,16 +76,16 @@ public class MainViewImpl implements MainView {
 
         if (obj instanceof EscapeDoor) {
             if (((EscapeDoor) obj).isTriggered()) {
-                this.render(utilities.ImageUtils.getDoorOpened(), obj.getBoundary());
+                this.render(utils.ImageUtils.getDoorOpened(), obj.getBoundary());
             } else {
-                this.render(utilities.ImageUtils.getDoorClosed(), obj.getBoundary());
+                this.render(utils.ImageUtils.getDoorClosed(), obj.getBoundary());
             }
 
             return;
         }
 
         if (obj instanceof Obstacle) {
-            this.render(utilities.ImageUtils.getObstacle(), obj.getBoundary());
+            this.render(utils.ImageUtils.getObstacle(), obj.getBoundary());
         }
     }
 
@@ -108,27 +108,27 @@ public class MainViewImpl implements MainView {
     public final void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
 
         if (entity.getType().equals(GameEntityType.MILK)) {
-            this.render(utilities.ImageUtils.getMilkImages().get(this.indexOfImage(direction)), boundary);
+            this.render(utils.ImageUtils.getMilkImages().get(this.indexOfImage(direction)), boundary);
         }
 
         if (entity.getType().equals(GameEntityType.ABBRACCIO)) {
-            this.render(utilities.ImageUtils.getAbbraccioImages().get(this.indexOfImage(direction)), boundary);
+            this.render(utils.ImageUtils.getAbbraccioImages().get(this.indexOfImage(direction)), boundary);
         }
 
         if (entity.getType().equals(GameEntityType.STELLA)) {
-            this.render(utilities.ImageUtils.getStelleImages().get(this.indexOfImage(direction)), boundary);
+            this.render(utils.ImageUtils.getStelleImages().get(this.indexOfImage(direction)), boundary);
         }
 
         if (entity.getType().equals(GameEntityType.BULLET)) {
-            this.render(utilities.ImageUtils.getEnemyBullet(), boundary);
+            this.render(utils.ImageUtils.getEnemyBullet(), boundary);
         }
 
         if (entity.getType().equals(GameEntityType.PLAYER_BULLET)) {
-            this.render(utilities.ImageUtils.getPlayerBullet(), boundary);
+            this.render(utils.ImageUtils.getPlayerBullet(), boundary);
         }
 
         if (entity.getType().equals(GameEntityType.BOSS)) {
-            this.render(utilities.ImageUtils.getGoccioleImages().get(this.indexOfImage(direction)), boundary);
+            this.render(utils.ImageUtils.getGoccioleImages().get(this.indexOfImage(direction)), boundary);
         }
 
     }
@@ -140,37 +140,37 @@ public class MainViewImpl implements MainView {
          * Checks all consumable items.
          */
         if (itemController.getItem().getName().equals(HealingItemType.LACTOSE_FREE_MILK.getName())) {
-            this.render(utilities.ImageUtils.getLactoseFreeMilk(), itemController.getItem().getBoundary());
+            this.render(utils.ImageUtils.getLactoseFreeMilk(), itemController.getItem().getBoundary());
         }
 
         if (itemController.getItem().getName().equals(HealingItemType.WHOLE_MILK.getName())) {
-            this.render(utilities.ImageUtils.getWholeMilk(), itemController.getItem().getBoundary());
+            this.render(utils.ImageUtils.getWholeMilk(), itemController.getItem().getBoundary());
         }
 
         if (itemController.getItem().getName().equals(HealingItemType.SKIMMED_MILK.getName())) {
-            this.render(utilities.ImageUtils.getSkimmedMilk(), itemController.getItem().getBoundary());
+            this.render(utils.ImageUtils.getSkimmedMilk(), itemController.getItem().getBoundary());
         }
 
         /**
          * Checks all equipments items.
          */
         if (itemController.getItem().getName().equals(EquipmentType.CHOCOLATE.getName())) {
-            this.render(utilities.ImageUtils.getChocolate(), itemController.getItem().getBoundary());
+            this.render(utils.ImageUtils.getChocolate(), itemController.getItem().getBoundary());
         }
 
         if (itemController.getItem().getName().equals(EquipmentType.COFFEE.getName())) {
-            this.render(utilities.ImageUtils.getCoffe(), itemController.getItem().getBoundary());
+            this.render(utils.ImageUtils.getCoffe(), itemController.getItem().getBoundary());
         }
 
         /**
          * Checks all powerUp items.
          */
         if (itemController.getItem().getName().equals(PowerUpType.SUGAR_CANE.getName())) {
-            this.render(utilities.ImageUtils.getSugarCane(), itemController.getItem().getBoundary());
+            this.render(utils.ImageUtils.getSugarCane(), itemController.getItem().getBoundary());
         }
 
         if (itemController.getItem().getName().equals(PowerUpType.WHITE_SUGAR.getName())) {
-            this.render(utilities.ImageUtils.getSugar(), itemController.getItem().getBoundary());
+            this.render(utils.ImageUtils.getSugar(), itemController.getItem().getBoundary());
         }
     }
 
@@ -178,11 +178,11 @@ public class MainViewImpl implements MainView {
     public final void render(final GameEntity entity, final Rectangle2D boundary) {
 
         if (entity.getType().equals(GameEntityType.BULLET)) {
-            this.render(utilities.ImageUtils.getEnemyBullet(), boundary);
+            this.render(utils.ImageUtils.getEnemyBullet(), boundary);
         }
 
         if (entity.getType().equals(GameEntityType.PLAYER_BULLET)) {
-            this.render(utilities.ImageUtils.getPlayerBullet(), boundary);
+            this.render(utils.ImageUtils.getPlayerBullet(), boundary);
         }
     }
 

@@ -1,15 +1,13 @@
-package tmw.model;
+package tmw.common;
 
 import javafx.geometry.Dimension2D;
-import tmw.common.P2d;
-import tmw.common.V2d;
 import tmw.model.entities.BossEntity;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 
 /**
- * Abstract Factory Class for the creation of the entity of game.
+ * for the creation of the entity of game.
  */
 public interface EntityFactory {
 
@@ -63,8 +61,8 @@ public interface EntityFactory {
      * the damage.
      * 
      * @param pos    - the initial position of the bullet as a {@link P2d}
-     * @param vel    - the velocity of the bullet as a {@link V2d
-     * @param damage - the value of damage of the bullet
+     * @param vel    - the velocity of the bullet as a {@link V2d}
+     * @param damage - the damage value of the bullet
      * @return a new instance of a bullet with a personalized damage
      */
     BulletEntity createCharacterBullet(P2d pos, V2d vel, int damage);

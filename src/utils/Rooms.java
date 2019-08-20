@@ -1,4 +1,4 @@
-package utilities;
+package utils;
 
 /**
  * This is a container for all created rooms.

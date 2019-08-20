@@ -11,8 +11,8 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
 import tmw.model.objects.Obstacle;
-import utilities.ProportionalPosUtils;
-import utilities.Rooms;
+import utils.ProportionalPosUtils;
+import utils.Rooms;
 
 /**
  * This class implements {@link WorldDispenser} so it's a specific strategy

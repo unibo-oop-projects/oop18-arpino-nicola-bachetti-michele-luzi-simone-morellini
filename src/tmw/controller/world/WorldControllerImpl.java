@@ -10,6 +10,8 @@ import javafx.application.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import javafx.scene.shape.Rectangle;
+import tmw.common.EntityFactory;
+import tmw.common.EntityFactoryImpl;
 import tmw.common.GameStatesList;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
@@ -22,8 +24,6 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.EntityFactory;
-import tmw.model.EntityFactoryImpl;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -57,7 +57,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private final CopyOnWriteArrayList<AbstarctBulletController> bullets = new CopyOnWriteArrayList<AbstarctBulletController>();
     private List<BaseGameObject> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
-    private EntityFactory factory;
+    private final EntityFactory factory;
 
     /**
      * Public constructor.

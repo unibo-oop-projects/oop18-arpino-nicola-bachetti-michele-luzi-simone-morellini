@@ -1,4 +1,4 @@
-package utilities;
+package utils;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;

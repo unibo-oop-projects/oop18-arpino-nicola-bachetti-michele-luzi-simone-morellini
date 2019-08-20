@@ -7,13 +7,13 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
+import tmw.common.EntityFactory;
 import tmw.controller.entities.AbstarctBulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.RoomView;
-import tmw.model.EntityFactory;
 import tmw.model.entities.Enemy;
 import tmw.model.objects.BaseGameObject;
 import tmw.model.objects.EscapeDoor;

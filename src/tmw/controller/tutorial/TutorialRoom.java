@@ -15,8 +15,8 @@ import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
 import tmw.model.objects.VerticalTrigger;
-import utilities.ProportionalPosUtils;
-import utilities.Rooms;
+import utils.ProportionalPosUtils;
+import utils.Rooms;
 
 /**
  * Class to represent the room of the tutorial, where the entities that populate

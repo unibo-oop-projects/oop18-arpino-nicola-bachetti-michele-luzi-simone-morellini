@@ -13,7 +13,7 @@ import tmw.model.objects.BaseGameObject;
 import tmw.model.objects.EscapeDoor;
 import tmw.model.objects.Trigger;
 import tmw.model.world.GameWorld;
-import utilities.Rooms;
+import utils.Rooms;
 
 /**
  *

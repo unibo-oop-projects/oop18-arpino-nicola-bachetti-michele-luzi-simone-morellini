@@ -11,8 +11,8 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.objects.Obstacle;
-import utilities.Rooms;
-import utilities.ProportionalPosUtils;
+import utils.ProportionalPosUtils;
+import utils.Rooms;
 
 /**
  * This Class implements {@link WorldDispenser}, represent the boss room of the
