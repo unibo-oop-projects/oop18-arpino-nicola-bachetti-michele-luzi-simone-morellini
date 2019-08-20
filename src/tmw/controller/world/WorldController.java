@@ -224,7 +224,7 @@ public interface WorldController extends Observer {
      * @return the escape door
      */
     EscapeDoor getEscapeDoor();
-    
+
     /**
      * Getter for the entity factory.
      * 
@@ -233,4 +233,3 @@ public interface WorldController extends Observer {
     EntityFactory getFactory();
 
 }
-

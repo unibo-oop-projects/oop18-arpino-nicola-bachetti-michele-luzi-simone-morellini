@@ -18,9 +18,8 @@ import tmw.model.objects.GameObject;
  * This class represents a gameWorld concept. World contains enemies, player,
  * items and bullets shoot by both enemies and player. All these entities are
  * closed in a gameWorldArea which represents the world size. There are multiple
- * methods which allows to interact with game entities. Note that this world is
- * "static", it's intended to be a static container. Allows also to be observed
- * by observers that'll be aware of changes.
+ * methods which allows to interact with game entities. Allows also to be
+ * observed by observers that'll be aware of changes.
  * 
  * @version 1.3
  */
@@ -38,18 +37,13 @@ public interface GameWorld {
     }
 
     /**
-     * Returns the worldArea.
+     * Allows to populate world with entities.
      * 
-     * @return area {@link Rectangle} represents world area
+     * @param entities {@link EntityController} entities with their positions
+     *                 encapsulated
+     * @param items    items
      */
-    Rectangle getWorldArea();
-
-    /**
-     * Sets the new world area.
-     * 
-     * @param area {@link Rectangle} new area
-     */
-    void setWorldArea(Rectangle area);
+    void populateWorld(List<? extends EntityController<?>> entities, List<AbstractItemController> items);
 
     /**
      * Insert item in world. Items have fixed position and must be specified because
@@ -174,12 +168,16 @@ public interface GameWorld {
     Optional<MilkEntity> getPlayer();
 
     /**
-     * Allows to populate world with entities.
+     * Returns the worldArea.
      * 
-     * @param entities {@link EntityController} entities with their positions
-     *                 encapsulated
-     * @param items    items
+     * @return area {@link Rectangle} represents world area
      */
-    void populateWorld(List<? extends EntityController<?>> entities, List<AbstractItemController> items);
-}
+    Rectangle getWorldArea();
 
+    /**
+     * Sets the new world area.
+     * 
+     * @param area {@link Rectangle} new area
+     */
+    void setWorldArea(Rectangle area);
+}

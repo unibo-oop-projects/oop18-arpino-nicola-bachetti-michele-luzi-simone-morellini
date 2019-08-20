@@ -10,7 +10,6 @@ import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
-import tmw.model.objects.Obstacle;
 import utils.ProportionalPosUtils;
 import utils.Rooms;
 
@@ -21,10 +20,6 @@ import utils.Rooms;
  */
 public class BossRoom extends AbstractRoom {
 
-    private static final P2d OBS1 = new P2d(400, 232);
-    private static final P2d OBS2 = new P2d(600, 500);
-    private static final P2d OBS3 = new P2d(50, 300);
-    private static final P2d OBS4 = new P2d(400, 50);
     private static final P2d WHOLE = new P2d(350, 300);
     private static final P2d SUGAR_CANE = new P2d(50, 250);
     private static final P2d COFFEE = new P2d(200, 400);
@@ -50,14 +45,6 @@ public class BossRoom extends AbstractRoom {
     protected void createEntities() {
         super.getEntities().add(new BossController(super.getWorldController(),
                 super.getWorldController().getFactory().createBoss(bossPos, new V2d(0, 0))));
-        super.getObstacles().add(new Obstacle(
-                ProportionalPosUtils.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
-        super.getObstacles().add(new Obstacle(
-                ProportionalPosUtils.propDimention(OBS2.getX(), OBS2.getY(), super.getGameRes()), super.getGameRes()));
-        super.getObstacles().add(new Obstacle(
-                ProportionalPosUtils.propDimention(OBS3.getX(), OBS3.getY(), super.getGameRes()), super.getGameRes()));
-        super.getObstacles().add(new Obstacle(
-                ProportionalPosUtils.propDimention(OBS4.getX(), OBS4.getY(), super.getGameRes()), super.getGameRes()));
         super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.WHOLE_MILK,
                 ProportionalPosUtils.propDimention(WHOLE.getX(), WHOLE.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));

@@ -11,12 +11,26 @@ import tmw.model.entities.GameEntity;
 import tmw.model.objects.BaseGameObject;
 
 /**
- * Main view interface. The mainView allows to render gameEntities
+ * Main view interface. The mainView allows to render gameEntities. It's the
+ * only one class which knows how to render gameObjects/gameEntites and knows
+ * about "textures". It should be the main view of the game
  * 
- * @version 1.2
+ * @version 1.4
  *
  */
 public interface MainView {
+
+    /**
+     * Closes the game.
+     */
+    void exit();
+
+    /**
+     * Updates automatically game actual resolution. This method should be called
+     * when game screen resolution changes. For example when user maximizes game
+     * window.
+     */
+    void updateGameResolution();
 
     /**
      * Renders an object in a box that has a dimension and a position.
@@ -52,24 +66,24 @@ public interface MainView {
      * Renders an object in the view that has a different image depending by
      * direction he's following.
      * 
-     * @param entity    - the entity to be rendered
-     * @param direction - the direction that the entity is following, used to
-     *                  understand which image use
-     * @param boundary  - the boundary of the entity
+     * @param entity    {@link GameEntity} the entity to be rendered
+     * @param direction {@link EntityDirection} the direction that the entity is
+     *                  following, used to understand which image use
+     * @param boundary  {@link Rectangle2D} the boundary of the entity
      */
     void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
 
     /**
      * Getter for stage.
      * 
-     * @return current stage
+     * @return current {@link Stage}
      */
     Stage getStage();
 
     /**
      * Getter for canvas.
      * 
-     * @return current canvas
+     * @return current {@link Canvas}
      */
     Canvas getCanvas();
 
@@ -83,7 +97,7 @@ public interface MainView {
     /**
      * Getter for default gameResolution.
      * 
-     * @return game-resolution
+     * @return {@link Dimension2D} game-resolution
      */
     Dimension2D getDefaultGameResolution();
 
@@ -95,18 +109,6 @@ public interface MainView {
     Dimension2D getActualGameResolution();
 
     /**
-     * Updates automatically game actual resolution. This method should be called
-     * when game screen resolution changes. For example when user maximizes game
-     * window.
-     */
-    void updateGameResolution();
-
-    /**
-     * Closes the game.
-     */
-    void exit();
-
-    /**
      * Setter for the game resolution.
      * 
      * @param width  stage weight
@@ -114,4 +116,3 @@ public interface MainView {
      */
     void setGameResolution(double width, double height);
 }
-
