@@ -20,7 +20,6 @@ import tmw.model.entities.MilkEntityImpl;
  */
 public class TestBoss {
 
-    private static final int UPDATES = 300;
     private static final Dimension2D SIZE = new Dimension2D(1000, 1000);
     private static final V2d INITIAL_VELOCITY = new V2d(1, 1);
     private static final P2d INITIAL_POSITION = new P2d(0, 0);
@@ -64,20 +63,6 @@ public class TestBoss {
     @Test
     public void attackTest() {
         BossEntity boss = new BossEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        assertFalse(boss.readyToShoot());
-        assertFalse(boss.readyForSpecialAttack());
-        for (int i = 0; i < UPDATES; i++) {
-            boss.update(Optional.empty());
-        }
-        assertTrue(boss.readyToShoot());
-        assertFalse(boss.readyForSpecialAttack());
-        boss.shoot();
-        assertFalse(boss.readyToShoot());
-        for (int i = 0; i < UPDATES * 2; i++) {
-            boss.update(Optional.empty());
-        }
-        assertTrue(boss.readyToShoot());
-        assertTrue(boss.readyForSpecialAttack());
         double normalSpeed = boss.getSpeed();
         boss.startSpecialAttack();
         assertEquals(normalSpeed * 2, boss.getSpeed(), 0);

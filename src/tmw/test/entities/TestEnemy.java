@@ -79,27 +79,6 @@ public class TestEnemy {
     }
 
     /**
-     * This method test if the enemies shoot correctly.
-     */
-    @Test
-    public void shootingTest() {
-        Enemy stelle = new EnemyStelle(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        Enemy abbraccio = new EnemyAbbraccio(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        assertFalse(stelle.readyToShoot());
-        assertFalse(abbraccio.readyToShoot());
-        for (int i = 0; i < 200; i++) {
-            stelle.update(Optional.empty());
-            abbraccio.update(Optional.empty());
-        }
-        assertTrue(stelle.readyToShoot());
-        assertFalse(abbraccio.readyToShoot());
-        stelle.shoot();
-        abbraccio.shoot();
-        assertFalse(stelle.readyToShoot());
-        assertFalse(abbraccio.readyToShoot());
-    }
-
-    /**
      * This method test if the enemies can take damage.
      */
     @Test
