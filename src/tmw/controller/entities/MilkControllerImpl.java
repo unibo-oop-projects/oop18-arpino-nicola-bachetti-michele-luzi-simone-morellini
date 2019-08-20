@@ -137,14 +137,6 @@ public class MilkControllerImpl implements MilkController {
      * {@inheritDoc}
      */
     @Override
-    public MilkEntity getEntity() {
-        return this.milk;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public void delete() {
         this.worldController.killPlayer();
     }
@@ -180,6 +172,14 @@ public class MilkControllerImpl implements MilkController {
     @Override
     public int getMaxHp() {
         return this.milk.getMaxHp();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public MilkEntity getEntity() {
+        return this.milk;
     }
 
     /**

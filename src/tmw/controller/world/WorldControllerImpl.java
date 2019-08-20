@@ -1,4 +1,3 @@
-
 package tmw.controller.world;
 
 import java.util.ArrayList;
@@ -386,4 +385,5 @@ public class WorldControllerImpl extends Observable implements WorldController {
         return this.door;
     }
 }
+
 

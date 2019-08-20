@@ -32,15 +32,6 @@ public class OptionsSettings {
     }
 
     /**
-     * Getter for the volume value.
-     * 
-     * @return volume
-     */
-    public double getVolume() {
-        return this.volume;
-    }
-
-    /**
      * Getter for mute state.
      * 
      * @return true if is mute
@@ -56,6 +47,15 @@ public class OptionsSettings {
      */
     public boolean isDisable() {
         return this.isDisabled;
+    }
+
+    /**
+     * Getter for the volume value.
+     * 
+     * @return volume
+     */
+    public double getVolume() {
+        return this.volume;
     }
 
     /**

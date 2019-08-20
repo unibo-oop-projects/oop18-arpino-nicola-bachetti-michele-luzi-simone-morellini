@@ -59,8 +59,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     @FXML
     private Button level1Button;
     @FXML
-    private Button level2Button;
-    @FXML
     private Button bossButton;
     @FXML
     private Button backButton;
