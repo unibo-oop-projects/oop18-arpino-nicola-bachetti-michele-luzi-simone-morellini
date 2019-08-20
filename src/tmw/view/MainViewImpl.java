@@ -24,7 +24,7 @@ import tmw.model.item.powerup.PowerUpType;
  * that asks to be rendered, this class knows how to do it. It's the only one
  * class which has access to game textures.
  * 
- * @version 1.3
+ * @version 1.4
  */
 
 public class MainViewImpl implements MainView {
@@ -38,8 +38,8 @@ public class MainViewImpl implements MainView {
     /**
      * Public constructor.
      * 
-     * @param anyStage    Stage in which main view should act
-     * @param gameViewRes Game resolution
+     * @param anyStage    {@link Stage} Stage in which main view should act
+     * @param gameViewRes {@link Dimension2D} Game resolution
      */
     public MainViewImpl(final Stage anyStage, final Dimension2D gameViewRes) {
 
@@ -58,6 +58,26 @@ public class MainViewImpl implements MainView {
                 exit();
             }
         });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final void exit() {
+        System.exit(0);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void updateGameResolution() {
+        if (this.mainStage.isFullScreen()) {
+            this.actualGameResolution = new Dimension2D(this.mainStage.getMaxWidth(), this.mainStage.getMaxHeight());
+        } else {
+            this.actualGameResolution = defaultGameResolution;
+        }
     }
 
     /**
@@ -89,23 +109,11 @@ public class MainViewImpl implements MainView {
         }
     }
 
-    private int indexOfImage(final EntityDirection direction) {
-        switch (direction) {
-        case GOING_DOWN:
-            return 0;
-        case GOING_LEFT:
-            return 1;
-        case GOING_UP:
-            return 2;
-        case GOING_RIGHT:
-            return 3;
-        default:
-            return 0;
-        }
-    }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
+    public void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
 
         if (entity.getType().equals(GameEntityType.MILK)) {
             this.render(utilities.ImageUtils.getMilkImages().get(this.indexOfImage(direction)), boundary);
@@ -133,8 +141,11 @@ public class MainViewImpl implements MainView {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void render(final AbstractItemController itemController) {
+    public void render(final AbstractItemController itemController) {
 
         /**
          * Checks all consumable items.
@@ -174,8 +185,11 @@ public class MainViewImpl implements MainView {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void render(final GameEntity entity, final Rectangle2D boundary) {
+    public void render(final GameEntity entity, final Rectangle2D boundary) {
 
         if (entity.getType().equals(GameEntityType.BULLET)) {
             this.render(utilities.ImageUtils.getEnemyBullet(), boundary);
@@ -184,17 +198,6 @@ public class MainViewImpl implements MainView {
         if (entity.getType().equals(GameEntityType.PLAYER_BULLET)) {
             this.render(utilities.ImageUtils.getPlayerBullet(), boundary);
         }
-    }
-
-    @Override
-    public final void updateGameResolution() {
-        if (this.mainStage.isFullScreen()) {
-            this.actualGameResolution = new Dimension2D(this.mainStage.getMaxWidth(), this.mainStage.getMaxHeight());
-        } else {
-            this.actualGameResolution = defaultGameResolution;
-        }
-
-        System.out.println(this.actualGameResolution);
     }
 
     /**
@@ -238,11 +241,6 @@ public class MainViewImpl implements MainView {
         return this.defaultGameResolution;
     }
 
-    @Override
-    public final void exit() {
-        System.exit(0);
-    }
-
     /**
      * {@inheritDoc}
      */
@@ -251,5 +249,25 @@ public class MainViewImpl implements MainView {
         this.defaultGameResolution = new Dimension2D(width, height);
         this.actualGameResolution = this.defaultGameResolution;
     }
-}
 
+    /**
+     * This private method gives the correct image related to a specific direction.
+     * 
+     * @param direction {@link EntityDirection} actual direction
+     * @return int value
+     */
+    private int indexOfImage(final EntityDirection direction) {
+        switch (direction) {
+        case GOING_DOWN:
+            return 0;
+        case GOING_LEFT:
+            return 1;
+        case GOING_UP:
+            return 2;
+        case GOING_RIGHT:
+            return 3;
+        default:
+            return 0;
+        }
+    }
+}

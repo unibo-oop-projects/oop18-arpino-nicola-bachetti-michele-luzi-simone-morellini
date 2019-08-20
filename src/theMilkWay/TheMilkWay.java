@@ -1,4 +1,4 @@
-package tmw.theMilkWay;
+package theMilkWay;
 
 import javafx.application.Application;
 import javafx.geometry.Dimension2D;

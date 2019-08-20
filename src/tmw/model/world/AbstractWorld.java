@@ -35,7 +35,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     /**
      * Public constructor.
      * 
-     * @param area dimension of game world area
+     * @param area {@link Rectangle} dimension of game world area
      */
     public AbstractWorld(final Rectangle area) {
         super();
@@ -64,22 +64,6 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
             }
 
         });
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Rectangle getWorldArea() {
-        return this.worldArea;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void setWorldArea(final Rectangle area) {
-        this.worldArea = area;
     }
 
     @Override
@@ -201,5 +185,20 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     public final List<GameObject> getObstacles() {
         return Collections.unmodifiableList(this.obstacles);
     }
-}
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Rectangle getWorldArea() {
+        return this.worldArea;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setWorldArea(final Rectangle area) {
+        this.worldArea = area;
+    }
+}

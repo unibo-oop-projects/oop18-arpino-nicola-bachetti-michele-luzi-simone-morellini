@@ -16,7 +16,7 @@ import tmw.model.world.GameWorld;
 import utilities.Rooms;
 
 /**
- *
+ * This class represents the basic room of the game. 
  */
 public abstract class AbstractRoom implements WorldDispenser {
 
@@ -123,6 +123,11 @@ public abstract class AbstractRoom implements WorldDispenser {
         return this.worldController;
     }
 
+    /**
+     * Getter for game resolution.
+     * 
+     * @return {@link Dimension2D} resolution
+     */
     public Dimension2D getGameRes() {
         return this.gameRes;
     }

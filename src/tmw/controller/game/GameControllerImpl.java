@@ -10,7 +10,7 @@ public class GameControllerImpl implements GameController, Runnable {
 
     private final WorldController worldController;
     private boolean isAlive = true;
-    private static final long PERIOD = 20;
+    private static final long PERIOD = 15;
     private static final long MILLIS_TO_SEC = 1000;
 
     /**

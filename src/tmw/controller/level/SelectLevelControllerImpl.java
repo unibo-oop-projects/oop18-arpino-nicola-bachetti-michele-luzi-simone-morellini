@@ -197,7 +197,6 @@ public class SelectLevelControllerImpl implements SelectLevelController {
             this.initializeWorldProperties();
         } else {
 
-            this.gameController.get().stop();
             this.gameController = Optional.empty();
         }
         Platform.runLater(new Runnable() {

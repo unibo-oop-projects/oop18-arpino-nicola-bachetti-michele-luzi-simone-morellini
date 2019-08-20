@@ -80,7 +80,6 @@ public class CameraControllerImpl implements CameraController {
     @Override
     public final void setResolution(final Dimension2D res) {
         this.resolution = res;
-        System.out.println("NEW RES" + res);
     }
 
     /**
