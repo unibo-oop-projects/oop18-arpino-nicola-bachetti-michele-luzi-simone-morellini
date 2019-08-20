@@ -7,8 +7,8 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.BaseGameObject;
-import tmw.model.GameEntity;
+import tmw.model.entities.GameEntity;
+import tmw.model.objects.BaseGameObject;
 
 /**
  * Main view interface. The mainView allows to render gameEntities. It's the

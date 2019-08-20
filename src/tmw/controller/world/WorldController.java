@@ -7,16 +7,17 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
-import tmw.controller.entities.BulletController;
+import tmw.controller.entities.AbstarctBulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.RoomView;
-import tmw.model.BaseGameObject;
-import tmw.model.EscapeDoor;
-import tmw.model.Trigger;
+import tmw.model.EntityFactory;
 import tmw.model.entities.Enemy;
+import tmw.model.objects.BaseGameObject;
+import tmw.model.objects.EscapeDoor;
+import tmw.model.objects.Trigger;
 import tmw.model.world.AbstractWorld;
 
 /**
@@ -96,17 +97,17 @@ public interface WorldController extends Observer {
     /**
      * Insert a bulletController in world in order to manage bullets.
      * 
-     * @param blt {@link BulletController} bullet controller to add
+     * @param blt {@link AbstarctBulletController} bullet controller to add
      */
-    void addBullet(BulletController blt);
+    void addBullet(AbstarctBulletController blt);
 
     /**
      * Destroys a bullet in world by removing first his controller and then his
      * model in world.
      * 
-     * @param blt {@link BulletController} controller to remove
+     * @param blt {@link AbstarctBulletController} controller to remove
      */
-    void removeBullet(BulletController blt);
+    void removeBullet(AbstarctBulletController blt);
 
     /**
      * Removes an item from world.
@@ -208,7 +209,7 @@ public interface WorldController extends Observer {
      * 
      * @return list of bullets
      */
-    CopyOnWriteArrayList<BulletController> getBulletLoaded();
+    CopyOnWriteArrayList<AbstarctBulletController> getBulletLoaded();
 
     /**
      * Getter for the current Room.
@@ -220,9 +221,16 @@ public interface WorldController extends Observer {
     /**
      * Getter for the escape door.
      * 
-     * @return the ecsape door
+     * @return the escape door
      */
     EscapeDoor getEscapeDoor();
+    
+    /**
+     * Getter for the entity factory.
+     * 
+     * @return the entity factory
+     */
+    EntityFactory getFactory();
 
 }
 

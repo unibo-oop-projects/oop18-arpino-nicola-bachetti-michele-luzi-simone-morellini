@@ -1,3 +1,4 @@
+
 package tmw.controller.world;
 
 import java.util.ArrayList;
@@ -8,10 +9,10 @@ import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.BaseGameObject;
-import tmw.model.EscapeDoor;
-import tmw.model.Trigger;
 import tmw.model.entities.Enemy;
+import tmw.model.objects.BaseGameObject;
+import tmw.model.objects.EscapeDoor;
+import tmw.model.objects.Trigger;
 import tmw.model.world.GameWorld;
 import utilities.Rooms;
 

@@ -2,7 +2,6 @@ package tmw.model.entities;
 
 /**
  * This interface is implemented by the boss of the game.
- *
  */
 public interface BossEntity extends Enemy {
 
@@ -12,22 +11,22 @@ public interface BossEntity extends Enemy {
      * 
      * @return true if the boss is ready to charge, false otherwise.
      */
-    boolean readyToCharge();
+    boolean readyForSpecialAttack();
 
     /**
      * This method is called to know if the boss is charging the main character.
      * 
      * @return true if the boss is charging, false otherwise
      */
-    boolean isCharging();
+    boolean isUsingTheSpecialAttack();
 
     /**
      * This method is called when the boss start charging.
      */
-    void charge();
+    void startSpecialAttack();
 
     /**
      * This method is called when the boss has to stop charging.
      */
-    void stopCharge();
+    void stopSpecialAttack();
 }

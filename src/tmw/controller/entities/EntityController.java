@@ -1,7 +1,7 @@
 package tmw.controller.entities;
 
 import javafx.geometry.Dimension2D;
-import tmw.model.GameEntity;
+import tmw.model.entities.GameEntity;
 
 /**
  * This interface represents the base for any entity controller.
@@ -12,10 +12,8 @@ public interface EntityController<T extends GameEntity> {
 
     /**
      * This method is called to update the entity controlled by the controller.
-     * 
-     * @param dt - The time passed from the last update
      */
-    void update(double dt);
+    void update();
 
     /**
      * This method is called when the entity has to be draw on the screen.

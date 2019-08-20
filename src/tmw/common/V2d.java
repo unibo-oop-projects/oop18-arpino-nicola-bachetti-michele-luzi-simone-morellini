@@ -35,7 +35,8 @@ public class V2d implements java.io.Serializable {
     }
 
     /**
-     * Returns a new V2d which is the sum of this V2d and the one passed as parameter.
+     * Returns a new V2d which is the sum of this V2d and the one passed as
+     * parameter.
      * 
      * @param v - the V2d to sum to this V2d
      * @return a new V2d that is the sum of the one passed and this one
@@ -59,7 +60,7 @@ public class V2d implements java.io.Serializable {
      * @return this V2d normalized
      */
     public V2d getNormalized() {
-        final double module = (double) Math.sqrt(x * x + y * y);
+        final double module = this.module();
         return new V2d(x / module, y / module);
     }
 
@@ -99,5 +100,38 @@ public class V2d implements java.io.Serializable {
      */
     public String toString() {
         return "V2d(" + x + "," + y + ")";
+    }
+
+    /**
+     * Return the Hash Code of this V2d.
+     */
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(x);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(y);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+    /**
+     * Check if this V2d and the one passed are the same vector.
+     */
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final V2d other = (V2d) obj;
+        return (!(this.getX() != other.getX() || this.getY() != other.getY()));
     }
 }

@@ -1,9 +1,11 @@
-package tmw.model;
+package tmw.model.entities;
 
 import java.util.Optional;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.model.entities.GameEntity.GameEntityType;
+import tmw.model.objects.BaseGameObject;
 
 /**
  * This Class represents a skeletal for every implementation of an entity and
@@ -49,7 +51,7 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      */
     protected void resizeUpdate(final Dimension2D newDimension, final double speedMultiplier,
             final double dimensionMultiplier) {
-        setDimension(new Dimension2D(dimensionMultiplier * newDimension.getWidth(),
+        this.setDimension(new Dimension2D(dimensionMultiplier * newDimension.getWidth(),
                 dimensionMultiplier * newDimension.getWidth()));
         this.setSpeed((speedMultiplier * newDimension.getWidth()) / STANDARD_SIZE);
         this.setPos(new P2d(this.getCurrentPos().getX() * newDimension.getWidth() / STANDARD_SIZE,
@@ -64,34 +66,60 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         return type;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void setVel(final V2d vel) {
+    public V2d getCurrentVel() {
+        return new V2d(this.vel.getX(), this.vel.getY());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setVel(final V2d vel) {
         this.vel = new V2d(vel.getX(), vel.getY());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void setSpeed(final double newSpeed) {
-        this.speed = newSpeed;
-    }
-
-    @Override
-    public final double getSpeed() {
+    public double getSpeed() {
         return this.speed;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final int getCurrentHealth() {
+    public void setSpeed(final double newSpeed) {
+        this.speed = newSpeed;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isAlive() {
+        return this.hp > 0;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getCurrentHealth() {
         return this.hp;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void setHp(final int hp) {
+    public void setHp(final int hp) {
         this.hp = hp;
-    }
-
-    @Override
-    public final V2d getCurrentVel() {
-        return new V2d(this.vel.getX(), this.vel.getY());
     }
 
     /**
@@ -106,13 +134,11 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final boolean isAlive() {
-        return this.hp > 0;
-    }
-
-    @Override
-    public final void destroy() {
+    public void destroy() {
         this.hp = 0;
     }
 

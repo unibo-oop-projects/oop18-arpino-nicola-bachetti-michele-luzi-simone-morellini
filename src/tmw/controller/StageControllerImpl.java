@@ -49,15 +49,6 @@ public class StageControllerImpl implements StageController {
      * {@inheritDoc}
      */
     @Override
-    public void setScene(final Scene scene) {
-        this.stage.setScene(scene);
-        this.stage.centerOnScreen();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public Stage getStage() {
         return this.stage;
     }
@@ -69,6 +60,15 @@ public class StageControllerImpl implements StageController {
     public void setDimention(final double width, final double height) {
         this.stage.setWidth(width);
         this.stage.setHeight(height);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setScene(final Scene scene) {
+        this.stage.setScene(scene);
+        this.stage.centerOnScreen();
     }
 
 }

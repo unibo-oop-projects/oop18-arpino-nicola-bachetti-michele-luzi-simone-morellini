@@ -3,7 +3,7 @@ package tmw.controller.entities;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
-import tmw.model.BaseGameObject;
+import tmw.model.objects.BaseGameObject;
 
 /**
  * This class represents an intersect checker. This object is used from the

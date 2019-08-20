@@ -1,7 +1,5 @@
 package tmw.model.entities;
 
-import tmw.model.GameEntity;
-
 /**
  * This interface represents a bullet in the game.
  */

@@ -1,4 +1,3 @@
-
 package tmw.controller.world;
 
 import java.util.ArrayList;
@@ -15,7 +14,7 @@ import tmw.common.GameStatesList;
 import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
-import tmw.controller.entities.BulletController;
+import tmw.controller.entities.AbstarctBulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.entities.MilkControllerImpl;
@@ -23,13 +22,15 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.BaseGameObject;
-import tmw.model.EscapeDoor;
-import tmw.model.Trigger;
+import tmw.model.EntityFactory;
+import tmw.model.EntityFactoryImpl;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
 import tmw.model.inventory.InventoryImpl;
+import tmw.model.objects.BaseGameObject;
+import tmw.model.objects.EscapeDoor;
+import tmw.model.objects.Trigger;
 import tmw.model.world.AbstractWorld;
 import tmw.model.world.WorldEvents;
 import tmw.view.level.RoomView;
@@ -53,9 +54,10 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private WorldDispenser room;
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final CopyOnWriteArrayList<BulletController> bullets = new CopyOnWriteArrayList<BulletController>();
+    private final CopyOnWriteArrayList<AbstarctBulletController> bullets = new CopyOnWriteArrayList<AbstarctBulletController>();
     private List<BaseGameObject> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
+    private EntityFactory factory;
 
     /**
      * Public constructor.
@@ -67,7 +69,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         super();
         this.world = world;
         this.levelView = levelView;
-
+        this.factory = new EntityFactoryImpl(this.levelView.getGameRes());
     }
 
     @Override
@@ -121,6 +123,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
     @Override
     public final void updateEntitiesHitBox(final Dimension2D dim) {
+        this.factory.setSize(dim);
         this.playerController.resizeEntity(dim);
         entitiesLoaded.forEach(e -> {
             e.resizeEntity(dim);
@@ -182,13 +185,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
         if (this.entitiesLoaded.isEmpty()) {
             this.door.setTriggered(true);
         }
-        this.playerController.update(dt);
+        this.playerController.update();
         this.bullets.forEach(b -> {
-            b.update(dt);
+            b.update();
         });
 
         entitiesLoaded.forEach(e -> {
-            e.update(dt);
+            e.update();
         });
     }
 
@@ -257,13 +260,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
     }
 
     @Override
-    public final void addBullet(final BulletController blt) {
+    public final void addBullet(final AbstarctBulletController blt) {
         this.bullets.add(blt);
         this.getGameWorld().insertBullet((BulletEntity) blt.getEntity());
     }
 
     @Override
-    public final void removeBullet(final BulletController blt) {
+    public final void removeBullet(final AbstarctBulletController blt) {
         if (this.bullets.contains(blt)) {
             this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
             this.bullets.remove(blt);
@@ -347,7 +350,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public CopyOnWriteArrayList<BulletController> getBulletLoaded() {
+    public CopyOnWriteArrayList<AbstarctBulletController> getBulletLoaded() {
         return this.bullets;
     }
 
@@ -385,5 +388,12 @@ public class WorldControllerImpl extends Observable implements WorldController {
     public EscapeDoor getEscapeDoor() {
         return this.door;
     }
-}
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public EntityFactory getFactory() {
+        return this.factory;
+    }
+}

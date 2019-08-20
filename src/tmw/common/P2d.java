@@ -77,7 +77,7 @@ public class P2d implements java.io.Serializable {
     }
 
     /**
-     * {@inheritDoc}
+     * Return the Hash Code of this P2d.
      */
     @Override
     public int hashCode() {
@@ -92,7 +92,7 @@ public class P2d implements java.io.Serializable {
     }
 
     /**
-     * {@inheritDoc}
+     * Check if this P2d and the one passed are the same point.
      */
     @Override
     public boolean equals(final Object obj) {

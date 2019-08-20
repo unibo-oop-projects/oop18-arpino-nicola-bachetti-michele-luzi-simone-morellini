@@ -2,7 +2,7 @@ package tmw.controller.camera;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
-import tmw.model.GameEntity;
+import tmw.model.entities.GameEntity;
 
 /**
  * Interface to manage camera. Camera can also control an hud.

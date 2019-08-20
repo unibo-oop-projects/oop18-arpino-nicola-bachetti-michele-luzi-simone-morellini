@@ -14,16 +14,12 @@ import tmw.model.entities.BossEntity;
 public class BossController extends AbstractEnemyController<BossEntity> {
 
     private static final int TIME_TO_CHANGE_DIRECTION = 2000;
-    private static final int CHARGING_TIME = 1500;
+    private static final int SPECIAL_ATTACK_TIME = 1500;
 
     private final Random velXGenerator;
     private final Random velYGenerator;
     private V2d newDirection;
     private V2d chargeDirection;
-//    private int timerForDirection;
-//    private int chargingTime;
-//    private boolean timeToChange;
-    // private boolean isCharging;
 
     /**
      * Construct a new boss controller.
@@ -39,9 +35,6 @@ public class BossController extends AbstractEnemyController<BossEntity> {
         this.velYGenerator = new Random();
         this.changeDirection();
         this.startChangingDirectionTimer();
-//        this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
-//        this.chargingTime = CHARGING_TIME;
-        // this.isCharging = this.getEntity().isCharging();
     }
 
     private void startChangingDirectionTimer() {
@@ -61,28 +54,10 @@ public class BossController extends AbstractEnemyController<BossEntity> {
 
             @Override
             public void run() {
-                getEntity().stopCharge();
+                getEntity().stopSpecialAttack();
             }
-        }, CHARGING_TIME);
+        }, SPECIAL_ATTACK_TIME);
     }
-
-//    /**
-//     * This class override the method update in {@link AbstractEnemyController}
-//     * because it needs to handle the charge phase of the boss.
-//     */
-//    @Override
-//    public void update(final double dt) {
-//        timerForDirection--;
-//
-//        if (this.getEntity().isCharging()) {
-//            this.chargingTime--;
-//            if (this.chargingTime < 0) {
-//                this.getEntity().stopCharge();
-//                // this.isCharging = false;
-//            }
-//        }
-//        super.update(dt);
-//    }
 
     /**
      * Returns the movement direction that the boss has to follow. If the boss is
@@ -91,14 +66,9 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected V2d getNewMovementDirection() {
-        if (this.getEntity().isCharging()) {
+        if (this.getEntity().isUsingTheSpecialAttack()) {
             return this.chargeDirection;
         }
-
-//        if (timerForDirection <= 0) {
-//            this.changeDirection();
-//            this.timerForDirection = TIME_TO_CHANGE_DIRECTION;
-//        }
         return this.newDirection;
     }
 
@@ -111,12 +81,12 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected boolean readyToAttack() {
-        if (this.getEntity().readyToCharge()) {
-            this.getEntity().charge();
+        if (this.getEntity().readyForSpecialAttack()) {
+            this.getEntity().startSpecialAttack();
             this.chargeDirection = directionToMilk();
             this.startChargingTimer();
         }
-        return this.getEntity().isCharging() || this.getEntity().readyToShoot();
+        return this.getEntity().isUsingTheSpecialAttack() || this.getEntity().readyToShoot();
     }
 
     /**
@@ -124,7 +94,7 @@ public class BossController extends AbstractEnemyController<BossEntity> {
      */
     @Override
     protected void attack() {
-        if (!this.getEntity().isCharging()) {
+        if (!this.getEntity().isUsingTheSpecialAttack()) {
             this.getEntity().shoot();
             this.getWorldController().addBullet(new EnemyBulletController(getWorldController(),
                     this.getEntity().getCentralPosition(), this.directionToMilk()));

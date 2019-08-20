@@ -4,14 +4,13 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.BossController;
 import tmw.controller.item.ItemControllerImpl;
-import tmw.model.GameFactoryImpl;
-import tmw.model.Obstacle;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
+import tmw.model.objects.Obstacle;
 import utilities.Rooms;
 import utilities.ProportionalPosUtils;
 
@@ -22,7 +21,6 @@ import utilities.ProportionalPosUtils;
  */
 public class BossRoom extends AbstractRoom {
 
-    private static final P2d BOSS_POS = new P2d(2, 200);
     private static final P2d OBS1 = new P2d(400, 232);
     private static final P2d OBS2 = new P2d(600, 500);
     private static final P2d OBS3 = new P2d(50, 300);
@@ -30,6 +28,8 @@ public class BossRoom extends AbstractRoom {
     private static final P2d WHOLE = new P2d(350, 300);
     private static final P2d SUGAR_CANE = new P2d(50, 250);
     private static final P2d COFFEE = new P2d(200, 400);
+
+    private final P2d bossPos;
 
     /**
      * Public constructor.
@@ -39,6 +39,8 @@ public class BossRoom extends AbstractRoom {
      */
     public BossRoom(final WorldController worldController, final Rooms type) {
         super(worldController, type);
+        this.bossPos = new P2d(worldController.getGameWorld().getWorldArea().getWidth() / 2,
+                worldController.getGameWorld().getWorldArea().getHeight() / 2);
     }
 
     /**
@@ -47,7 +49,7 @@ public class BossRoom extends AbstractRoom {
     @Override
     protected void createEntities() {
         super.getEntities().add(new BossController(super.getWorldController(),
-                GameFactoryImpl.getInstance().createBoss(BOSS_POS, new V2d(0, 0), super.getGameRes())));
+                super.getWorldController().getFactory().createBoss(bossPos, new V2d(0, 0))));
         super.getObstacles().add(new Obstacle(
                 ProportionalPosUtils.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(

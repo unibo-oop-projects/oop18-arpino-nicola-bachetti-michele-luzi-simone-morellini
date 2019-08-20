@@ -7,8 +7,6 @@ import tmw.controller.entities.EnemyController;
 import tmw.controller.item.ItemControllerImpl;
 import tmw.controller.world.AbstractRoom;
 import tmw.controller.world.WorldController;
-import tmw.model.GameFactoryImpl;
-import tmw.model.VerticalTrigger;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
@@ -16,6 +14,7 @@ import tmw.model.item.equipment.Equipment;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.SugarCanePowerUp;
 import tmw.model.item.powerup.WhiteSugarPowerUp;
+import tmw.model.objects.VerticalTrigger;
 import utilities.ProportionalPosUtils;
 import utilities.Rooms;
 
@@ -90,10 +89,10 @@ public class TutorialRoom extends AbstractRoom {
             public void activateTrigger() {
                 getEntities()
                         .add(new EnemyController(getWorldController(),
-                                GameFactoryImpl.getInstance().createAbbraccio(
+                                getWorldController().getFactory().createAbbraccio(
                                         ProportionalPosUtils.propDimention(ABBRACCIO_POSITION.getX(),
                                                 ABBRACCIO_POSITION.getY(), getGameRes()),
-                                        new V2d(0, 0), getGameRes())));
+                                        new V2d(0, 0))));
             }
         });
 

@@ -3,12 +3,11 @@ package tmw.controller.entities;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
-import tmw.model.entities.BulletEntityImpl;
 
 /**
  * This Class represents the controller for a bullet shot by the main character.
  */
-public class CharacterBulletController extends BulletController {
+public class CharacterBulletController extends AbstarctBulletController {
 
     /**
      * Construct a new controller for a bullet shot by the main character.
@@ -21,14 +20,14 @@ public class CharacterBulletController extends BulletController {
      */
     public CharacterBulletController(final WorldController worldController, final P2d pos, final V2d vel,
             final int damage) {
-        super(worldController, new BulletEntityImpl(pos, vel, worldController.getView().getGameRes(), damage));
+        super(worldController, worldController.getFactory().createCharacterBullet(pos, vel, damage));
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    protected boolean checkCollision(final P2d newPosition) {
+    protected boolean checkCollisions(final P2d newPosition) {
 
         for (final EntityController<?> e : this.getWorldController().getEntitiesLoaded()) {
             if (e.getEntity().intersect(this.getEntity())) {

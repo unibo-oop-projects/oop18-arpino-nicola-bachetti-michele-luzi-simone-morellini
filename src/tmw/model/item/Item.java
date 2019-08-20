@@ -1,7 +1,7 @@
 package tmw.model.item;
 
-import tmw.model.GameObject;
 import tmw.model.entities.MilkEntity;
+import tmw.model.objects.GameObject;
 
 /**
  * Interface to represent the items obtainable in the map. The different

@@ -11,7 +11,6 @@ import tmw.controller.input.PlayerInputController;
 import tmw.controller.item.AbstractItemController;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.MilkEntity;
-import tmw.model.entities.MilkEntityImpl;
 import tmw.model.inventory.Inventory;
 import tmw.model.item.Item;
 import tmw.model.item.equipment.EquipmentType;
@@ -53,10 +52,15 @@ public class MilkControllerImpl implements MilkController {
      */
     public MilkControllerImpl(final WorldController worldController, final P2d pos, final PlayerInputController input,
             final Inventory inventory) {
-        this.milk = new MilkEntityImpl(pos, new V2d(0, 0), worldController.getView().getGameRes());
+
+        this.worldController = worldController;
+        this.milk = this.worldController.getFactory().createMilk(pos, new V2d(0, 0));
         this.inventory = inventory;
         this.input = input;
-        this.worldController = worldController;
+        this.isEquipmentUsed = false;
+        this.isSpeedPowerUpUsed = false;
+        this.isShootPowerUpUsed = false;
+
         this.checker = new IntersectChecker(pos, milk.getDimension());
     }
 
@@ -64,7 +68,7 @@ public class MilkControllerImpl implements MilkController {
      * {@inheritDoc}
      */
     @Override
-    public void update(final double dt) {
+    public void update() {
         if (!this.getEntity().isThisTheEnd()) {
             final CharacterStates state = this.input.update();
 
@@ -82,19 +86,14 @@ public class MilkControllerImpl implements MilkController {
                 this.checkItem();
             }
 
-            if (state.equals(CharacterStates.SHOOT)) {
-                if (this.getEntity().readyToShoot()) {
-                    this.shoot(this.input.getVel());
-                }
+            if (state.equals(CharacterStates.SHOOT) && this.getEntity().readyToShoot()) {
+                this.shoot(this.input.getVel());
             }
 
-            if (state.equals(CharacterStates.INVENTORY)) {
-                if (this.inventory.getItem(input.getItemPos()).isPresent()) {
-                    if (!isItemUsed(this.inventory.getItem(input.getItemPos()).get())) {
-                        this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
-                        this.inventory.removeItem(input.getItemPos());
-                    }
-                }
+            if (state.equals(CharacterStates.INVENTORY) && this.inventory.getItem(input.getItemPos()).isPresent()
+                    && !isItemUsed(this.inventory.getItem(input.getItemPos()).get())) {
+                this.inventory.getItem(input.getItemPos()).ifPresent(x -> x.useItem(this.milk));
+                this.inventory.removeItem(input.getItemPos());
             }
 
             this.milk.update(updatePosition);
@@ -201,12 +200,10 @@ public class MilkControllerImpl implements MilkController {
      */
     private void checkItem() {
         for (final AbstractItemController item : this.worldController.getItemLoaded()) {
-            if (item.getItem().intersect(this.milk)) {
-                if (!this.inventory.isFull()) {
-                    this.inventory.addItem(item.getItem());
-                    this.worldController.removeItem(item);
-                    this.worldController.incrementScore(item.getItem().getPoints());
-                }
+            if (item.getItem().intersect(this.milk) && !this.inventory.isFull()) {
+                this.inventory.addItem(item.getItem());
+                this.worldController.removeItem(item);
+                this.worldController.incrementScore(item.getItem().getPoints());
             }
         }
     }

@@ -1,4 +1,4 @@
-package tmw.model;
+package tmw.model.objects;
 
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
@@ -30,32 +30,55 @@ public abstract class BaseGameObject implements GameObject {
         this.dimension = dimension;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void setPos(final P2d position) {
-        this.pos = new P2d(position.getX(), position.getY());
-    }
-
-    @Override
-    public final Rectangle2D getBoundary() {
-        return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getHeight());
-    }
-
-    @Override
-    public final P2d getCurrentPos() {
+    public P2d getCurrentPos() {
         return new P2d(pos.getX(), pos.getY());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final P2d getCentralPosition() {
+    public void setPos(final P2d position) {
+        this.pos = new P2d(position.getX(), position.getY());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Rectangle2D getBoundary() {
+        return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getHeight());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public P2d getCentralPosition() {
         final P2d upperLeftCorner = new P2d(this.getBoundary().getMinX(), this.getBoundary().getMinY());
         final P2d lowerRightCorner = new P2d(this.getBoundary().getMaxX(), this.getBoundary().getMaxY());
         return new P2d((upperLeftCorner.getX() + lowerRightCorner.getX()) / 2,
                 (upperLeftCorner.getY() + lowerRightCorner.getY()) / 2);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final Dimension2D getDimension() {
+    public Dimension2D getDimension() {
         return dimension;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setDimension(final Dimension2D dimension) {
+        this.dimension = dimension;
     }
 
     /**
@@ -69,11 +92,6 @@ public abstract class BaseGameObject implements GameObject {
     /**
      * {@inheritDoc}
      */
-    @Override
-    public void setDimension(final Dimension2D dimension) {
-        this.dimension = dimension;
-    }
-
     @Override
     public abstract void resetDefaultDimension(Dimension2D dimension);
 

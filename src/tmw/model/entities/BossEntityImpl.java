@@ -6,7 +6,6 @@ import java.util.TimerTask;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.AbstractGameEntity;
 
 /**
  * This class is the implementation of the BossEntity interface and represents
@@ -113,7 +112,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public int getContatcDamage() {
+    public int getContactDamage() {
         return CONTACT_DAMAGE;
     }
 
@@ -121,7 +120,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public boolean readyToCharge() {
+    public boolean readyForSpecialAttack() {
         return this.isChargeReady();
     }
 
@@ -129,7 +128,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public void charge() {
+    public void startSpecialAttack() {
         this.setChargeReady(false);
         this.charging = true;
         this.setChargeSpeed();
@@ -139,7 +138,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public void stopCharge() {
+    public void stopSpecialAttack() {
         this.startChargeTimer();
         this.charging = false;
         this.setNormalSpeed();
@@ -149,7 +148,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public boolean isCharging() {
+    public boolean isUsingTheSpecialAttack() {
         return this.charging;
     }
 

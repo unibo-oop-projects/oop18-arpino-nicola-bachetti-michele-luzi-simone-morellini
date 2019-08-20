@@ -1,4 +1,4 @@
-package tmw.model;
+package tmw.model.objects;
 
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Rectangle2D;
@@ -53,6 +53,13 @@ public interface GameObject {
     Dimension2D getDimension();
 
     /**
+     * Setter for the dimension.
+     * 
+     * @param dimension the new dimension
+     */
+    void setDimension(Dimension2D dimension);
+
+    /**
      * This method sets a new dimension of the object.
      * 
      * @param dimension a {@link Dimension2D} which represents the dimension of the
@@ -68,11 +75,4 @@ public interface GameObject {
      * @return true if the two object intersect each other, false otherwise
      */
     boolean intersect(GameObject object);
-
-    /**
-     * Set new dimension of base game object.
-     * 
-     * @param dimension the new dimension
-     */
-    void setDimension(Dimension2D dimension);
 }

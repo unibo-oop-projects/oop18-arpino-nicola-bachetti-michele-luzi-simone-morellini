@@ -4,13 +4,11 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.EnemyController;
 import tmw.controller.item.ItemControllerImpl;
-import tmw.model.Obstacle;
-import tmw.model.entities.AbbraccioEntityImpl;
-import tmw.model.entities.StelleEntityImpl;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.powerup.SugarCanePowerUp;
+import tmw.model.objects.Obstacle;
 import utilities.ProportionalPosUtils;
 import utilities.Rooms;
 
@@ -54,23 +52,25 @@ public class Room2 extends AbstractRoom {
     protected void createEntities() {
 
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new AbbraccioEntityImpl(
+                super.getWorldController().getFactory().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO1.getX(), ABBRACCIO1.getY(), super.getGameRes()),
-                        new V2d(0, 0), super.getGameRes())));
+                        new V2d(0, 0))));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new AbbraccioEntityImpl(
+                super.getWorldController().getFactory().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO2.getX(), ABBRACCIO2.getY(), super.getGameRes()),
-                        new V2d(0, 0), super.getGameRes())));
+                        new V2d(0, 0))));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new AbbraccioEntityImpl(
+                super.getWorldController().getFactory().createAbbraccio(
                         ProportionalPosUtils.propDimention(ABBRACCIO3.getX(), ABBRACCIO3.getY(), super.getGameRes()),
-                        new V2d(0, 0), super.getGameRes())));
+                        new V2d(0, 0))));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new StelleEntityImpl(ProportionalPosUtils.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
-                        new V2d(0, 0), super.getGameRes())));
+                super.getWorldController().getFactory().createStelle(
+                        ProportionalPosUtils.propDimention(STELLA1.getX(), STELLA1.getY(), super.getGameRes()),
+                        new V2d(0, 0))));
         super.getEntities().add(new EnemyController(super.getWorldController(),
-                new StelleEntityImpl(ProportionalPosUtils.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
-                        new V2d(0, 0), super.getGameRes())));
+                super.getWorldController().getFactory().createStelle(
+                        ProportionalPosUtils.propDimention(STELLA2.getX(), STELLA2.getY(), super.getGameRes()),
+                        new V2d(0, 0))));
 
         super.getObstacles().add(new Obstacle(
                 ProportionalPosUtils.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
@@ -86,14 +86,13 @@ public class Room2 extends AbstractRoom {
                 ProportionalPosUtils.propDimention(OBS6.getX(), OBS6.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(
                 ProportionalPosUtils.propDimention(OBS7.getX(), OBS7.getY(), super.getGameRes()), super.getGameRes()));
-        super.getItems()
-                .add(new ItemControllerImpl<Item>(
-                        new HealingItem(HealingItemType.LACTOSE_FREE_MILK, ProportionalPosUtils.propDimention(
-                                LACTOSE_FREE.getX(), LACTOSE_FREE.getY(), super.getGameRes()), super.getGameRes()),
-                        super.getWorldController()));
-        super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.SKIMMED_MILK,
-                ProportionalPosUtils.propDimention(SKIMMED.getX(), SKIMMED.getY(), super.getGameRes()), super.getGameRes()),
+        super.getItems().add(new ItemControllerImpl<Item>(
+                new HealingItem(HealingItemType.LACTOSE_FREE_MILK, ProportionalPosUtils.propDimention(
+                        LACTOSE_FREE.getX(), LACTOSE_FREE.getY(), super.getGameRes()), super.getGameRes()),
                 super.getWorldController()));
+        super.getItems().add(new ItemControllerImpl<Item>(new HealingItem(HealingItemType.SKIMMED_MILK,
+                ProportionalPosUtils.propDimention(SKIMMED.getX(), SKIMMED.getY(), super.getGameRes()),
+                super.getGameRes()), super.getWorldController()));
         super.getItems().add(new ItemControllerImpl<Item>(new SugarCanePowerUp(
                 ProportionalPosUtils.propDimention(SUGAR_CANE.getX(), SUGAR_CANE.getY(), super.getGameRes()),
                 super.getGameRes()), super.getWorldController()));

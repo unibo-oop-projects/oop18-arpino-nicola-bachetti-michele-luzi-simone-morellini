@@ -25,13 +25,6 @@ public interface StageController {
     Scene getScene();
 
     /**
-     * set the scene received as a parameter.
-     * 
-     * @param scene scene
-     */
-    void setScene(Scene scene);
-
-    /**
      * Getter for the stage.
      * 
      * @return stage
@@ -45,5 +38,12 @@ public interface StageController {
      * @param height stage height
      */
     void setDimention(double width, double height);
+
+    /**
+     * set the scene received as a parameter.
+     * 
+     * @param scene scene
+     */
+    void setScene(Scene scene);
 
 }

@@ -1,20 +1,18 @@
 package tmw.model.entities;
 
-import java.util.Optional;
 import java.util.Timer;
 import java.util.TimerTask;
 
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.AbstractGameEntity;
 
 /**
  * This Class is the implementation of the MilkEntity interface.
  */
 public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
 
-    private static final int DEFAULT_HP_MILK = 200;
+    private static final int DEFAULT_HP_MILK = 10000;
     private static final int TIME_TO_SHOOT = 200;
     private static final int INVULNERABILITY_TIME = 500;
     private static final double DIMENSION_PROPORTION_MILK = 0.04;
@@ -64,7 +62,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
                 setReadyToShoot(true);
             }
 
-        }, TIME_TO_SHOOT);
+        }, this.reloadTime);
     }
 
     private synchronized void setInvulnerability(final boolean invulnerabilty) {
@@ -86,27 +84,37 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         }, INVULNERABILITY_TIME);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final boolean isThisTheEnd() {
-        return !this.isAlive();
+    public void resetDefaultDimension(final Dimension2D dimension) {
+        this.resizeUpdate(dimension, STANDARD_SPEED_MILK, DIMENSION_PROPORTION_MILK);
+        this.normalSpeed = this.getSpeed();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void update(final Optional<P2d> newPosition) {
-        super.update(newPosition);
+    public boolean readyToShoot() {
+        return this.shootReady;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void heal(final int amount) {
-        if (this.getCurrentHealth() + amount > DEFAULT_HP_MILK) {
-            this.setHp(DEFAULT_HP_MILK);
-        } else {
-            this.setHp(this.getCurrentHealth() + amount);
-        }
+    public void shoot() {
+        this.setReadyToShoot(false);
+        this.startShooterTimer();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void takeDamage(final int damage) {
+    public void takeDamage(final int damage) {
         if (!this.isInvulnerable()) {
             this.setInvulnerability(true);
             this.startInvulnerabilityTimer();
@@ -114,75 +122,111 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void setTimeForReload(final int timeForReload) {
-        this.reloadTime = timeForReload;
+    public boolean isThisTheEnd() {
+        return !this.isAlive();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void setDefaultTimeForReload() {
-        this.reloadTime = TIME_TO_SHOOT;
-    }
-
-    @Override
-    public final int getTimeForReload() {
-        return this.reloadTime;
-    }
-
-    @Override
-    public final void setDefaultDamage() {
-        this.damage = DEFAULT_DAMAGE;
-    }
-
-    @Override
-    public final void setDamage(final int newDamage) {
-        this.damage = newDamage;
-    }
-
-    @Override
-    public final int getDefaultDamage() {
-        return DEFAULT_DAMAGE;
-    }
-
-    @Override
-    public final int getMaxHp() {
+    public int getMaxHp() {
         return DEFAULT_HP_MILK;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final double getDefaultSpeed() {
-        return this.normalSpeed;
+    public void heal(final int amount) {
+        if (this.getCurrentHealth() + amount > DEFAULT_HP_MILK) {
+            this.setHp(DEFAULT_HP_MILK);
+        } else {
+            this.setHp(this.getCurrentHealth() + amount);
+        }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final int getDamage() {
-        return this.damage;
-    }
-
-    @Override
-    public final int getDefaultTimeForReload() {
+    public int getDefaultTimeForReload() {
         return TIME_TO_SHOOT;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void setDefaultSpeed() {
+    public void setDefaultTimeForReload() {
+        this.reloadTime = TIME_TO_SHOOT;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getTimeForReload() {
+        return this.reloadTime;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setTimeForReload(final int timeForReload) {
+        this.reloadTime = timeForReload;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getDefaultDamage() {
+        return DEFAULT_DAMAGE;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setDefaultDamage() {
+        this.damage = DEFAULT_DAMAGE;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getDamage() {
+        return this.damage;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setDamage(final int newDamage) {
+        this.damage = newDamage;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public double getDefaultSpeed() {
+        return this.normalSpeed;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setDefaultSpeed() {
         this.setSpeed(this.normalSpeed);
-    }
-
-    @Override
-    public final void resetDefaultDimension(final Dimension2D dimension) {
-        this.resizeUpdate(dimension, STANDARD_SPEED_MILK, DIMENSION_PROPORTION_MILK);
-        this.normalSpeed = this.getSpeed();
-    }
-
-    @Override
-    public final boolean readyToShoot() {
-        return this.shootReady;
-    }
-
-    @Override
-    public final void shoot() {
-        this.setReadyToShoot(false);
-        this.startShooterTimer();
     }
 }

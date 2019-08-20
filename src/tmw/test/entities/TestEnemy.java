@@ -11,11 +11,11 @@ import org.junit.Test;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
-import tmw.model.entities.AbbraccioEntityImpl;
+import tmw.model.entities.EnemyAbbraccio;
 import tmw.model.entities.BossEntity;
 import tmw.model.entities.BossEntityImpl;
 import tmw.model.entities.Enemy;
-import tmw.model.entities.StelleEntityImpl;
+import tmw.model.entities.EnemyStelle;
 
 /**
  * JUnit test for the enemies.
@@ -35,8 +35,8 @@ public class TestEnemy {
      */
     @Test
     public void creationTest() {
-        Enemy stelle = new StelleEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        Enemy abbraccio = new AbbraccioEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy stelle = new EnemyStelle(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy abbraccio = new EnemyAbbraccio(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         assertTrue(stelle.isAlive());
         assertTrue(abbraccio.isAlive());
         assertFalse(stelle.readyToShoot());
@@ -58,8 +58,8 @@ public class TestEnemy {
      */
     @Test
     public void movementTest() {
-        Enemy stelle = new StelleEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        Enemy abbraccio = new AbbraccioEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy stelle = new EnemyStelle(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy abbraccio = new EnemyAbbraccio(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         BossEntity boss = new BossEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         for (int i = 0; i < 10; i++) {
             P2d stelleNewPosition = stelle.getCurrentPos().sum(stelle.getCurrentVel().mul(stelle.getSpeed()));
@@ -83,8 +83,8 @@ public class TestEnemy {
      */
     @Test
     public void shootingTest() {
-        Enemy stelle = new StelleEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        Enemy abbraccio = new AbbraccioEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy stelle = new EnemyStelle(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy abbraccio = new EnemyAbbraccio(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         assertFalse(stelle.readyToShoot());
         assertFalse(abbraccio.readyToShoot());
         for (int i = 0; i < 200; i++) {
@@ -104,8 +104,8 @@ public class TestEnemy {
      */
     @Test
     public void hpTest() {
-        Enemy stelle = new StelleEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        Enemy abbraccio = new AbbraccioEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy stelle = new EnemyStelle(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        Enemy abbraccio = new EnemyAbbraccio(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         int stelleHp = stelle.getCurrentHealth();
         int abbraccioHp = abbraccio.getCurrentHealth();
         stelle.takeDamage(DAMAGE);

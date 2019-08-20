@@ -1,7 +1,5 @@
 package tmw.model.entities;
 
-import tmw.model.GameEntity;
-
 /**
  * This interface represents an enemy in the game.
  *
@@ -21,5 +19,5 @@ public interface Enemy extends GameEntity {
      * 
      * @return the contact damage of this enemy
      */
-    int getContatcDamage();
+    int getContactDamage();
 }

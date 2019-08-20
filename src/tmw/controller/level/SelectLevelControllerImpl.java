@@ -41,18 +41,15 @@ import utilities.Rooms;
  */
 public class SelectLevelControllerImpl implements SelectLevelController {
 
-    private static final int LEVELS_NUM = 3;
     private static final P2d PLAYER_POS = new P2d(180, 50);
 
     private final StageController stageController;
     private final MainController mainController;
-    private final SelectLevelController selectLevel = this;
     private final GenericMenuView levelView;
     private final GenericMenuView gameOverView;
     private Optional<GameController> gameController = Optional.empty();
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
-    private int roomSwitched = 1;
 
     private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1800, 500);
 
@@ -159,29 +156,23 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
         this.gameController.get().stop();
         this.gameController = Optional.empty();
-        if (roomSwitched == LEVELS_NUM) {
-            this.goToEndLevel();
-        } else {
+        Platform.runLater(new Runnable() {
 
-            Platform.runLater(new Runnable() {
+            @Override
+            public void run() {
 
-                @Override
-                public void run() {
-
-                    roomView.setBackground(utilities.ImageUtils.getRoomBackground(dispenser.getRoomType()));
-                    worldController.loadRoom(dispenser);
-                    worldController.createPlayer(Optional.ofNullable(playerController));
-                    playerController.getEntity().setPos(PLAYER_POS);
-                    worldController.getHud().updateHudValue();
-                    worldController.initializeRoomSwitcher(Optional.empty());
-                    stageController.setScene(worldController.getScene());
-                    gameController = Optional.ofNullable(new GameControllerImpl(worldController));
-                    gameLoop = new Thread(gameController.get());
-                    gameLoop.start();
-                }
-            });
-        }
-        this.roomSwitched++;
+                roomView.setBackground(utilities.ImageUtils.getRoomBackground(dispenser.getRoomType()));
+                worldController.loadRoom(dispenser);
+                worldController.createPlayer(Optional.ofNullable(playerController));
+                playerController.getEntity().setPos(PLAYER_POS);
+                worldController.getHud().updateHudValue();
+                worldController.initializeRoomSwitcher(Optional.empty());
+                stageController.setScene(worldController.getScene());
+                gameController = Optional.ofNullable(new GameControllerImpl(worldController));
+                gameLoop = new Thread(gameController.get());
+                gameLoop.start();
+            }
+        });
     }
 
     /**
@@ -283,11 +274,19 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         });
     }
 
-    private void goToEndLevel() {
+    /**
+     * {@inheritDoc}
+     */
+    public void goToEndLevel() {
+        final SelectLevelController selectLevel = this;
         Platform.runLater(new Runnable() {
 
             @Override
             public void run() {
+                if (gameController.isPresent()) {
+                    gameController.get().stop();
+                    gameController = Optional.empty();
+                }
                 new EndLevelControllerImpl(stageController, worldController, mainController, selectLevel).start();
 
             }

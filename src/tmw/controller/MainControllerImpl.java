@@ -70,14 +70,6 @@ public class MainControllerImpl implements MainController {
      * {@inheritDoc}
      */
     @Override
-    public void setOptionsSettings(final OptionsSettings settings) {
-        this.optionsSettings = settings;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public OptionsSettings getOptionsSettings() {
         return this.optionsSettings;
     }
@@ -88,6 +80,14 @@ public class MainControllerImpl implements MainController {
     @Override
     public StageController getStageController() {
         return this.stageController;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setOptionsSettings(final OptionsSettings settings) {
+        this.optionsSettings = settings;
     }
 
 }

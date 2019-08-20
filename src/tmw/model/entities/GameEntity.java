@@ -1,9 +1,10 @@
-package tmw.model;
+package tmw.model.entities;
 
 import java.util.Optional;
 
 import tmw.common.P2d;
 import tmw.common.V2d;
+import tmw.model.objects.GameObject;
 
 /**
  * This interface represents the base for every object in the game that needs to
@@ -52,12 +53,26 @@ public interface GameEntity extends GameObject {
     GameEntityType getType();
 
     /**
+     * Returns the velocity of the entity.
+     * 
+     * @return a {@link V2d} vector that represents the velocity of the entity
+     */
+    V2d getCurrentVel();
+
+    /**
      * Set the vector which represents the velocity of the entity.
      * 
      * @param vel - The {@link V2d} vector which represents the velocity of the
      *            entity
      */
     void setVel(V2d vel);
+
+    /**
+     * Get the speed of the entity.
+     * 
+     * @return the speed of the entity
+     */
+    double getSpeed();
 
     /**
      * Set the speed of the entity.
@@ -67,11 +82,11 @@ public interface GameEntity extends GameObject {
     void setSpeed(double newSpeed);
 
     /**
-     * Get the speed of the entity.
+     * Returns true if the entity is alive.
      * 
-     * @return the speed of the entity
+     * @return true if the health of the entity is higher than zero, false otherwise
      */
-    double getSpeed();
+    boolean isAlive();
 
     /**
      * Get the health of the entity in that moment.
@@ -83,7 +98,7 @@ public interface GameEntity extends GameObject {
     /**
      * Set the health of the entity.
      * 
-     * @param hp - the amount to set in th entity
+     * @param hp - the amount to set in the entity
      */
     void setHp(int hp);
 
@@ -93,20 +108,6 @@ public interface GameEntity extends GameObject {
      * @param damage - the amount of damage taken by the entity
      */
     void takeDamage(int damage);
-
-    /**
-     * Returns true if the entity is alive.
-     * 
-     * @return true if the health of the entity is higher than zero, false otherwise
-     */
-    boolean isAlive();
-
-    /**
-     * Returns the velocity of the entity.
-     * 
-     * @return a {@link V2d} vector that represents the velocity of the entity
-     */
-    V2d getCurrentVel();
 
     /**
      * Calling this method kills the entity.

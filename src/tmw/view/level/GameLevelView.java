@@ -11,7 +11,7 @@ import javafx.scene.image.Image;
 import tmw.common.CharacterStates;
 import tmw.common.EntityDirection;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.GameEntity;
+import tmw.model.entities.GameEntity;
 import tmw.view.MainView;
 
 /**

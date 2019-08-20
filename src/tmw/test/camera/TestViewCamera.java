@@ -29,7 +29,7 @@ import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
-import tmw.model.GameFactory;
+import tmw.model.EntityFactory;
 
 import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;

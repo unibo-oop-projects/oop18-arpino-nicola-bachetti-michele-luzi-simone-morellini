@@ -5,8 +5,8 @@ import java.util.Optional;
 import javafx.geometry.Dimension2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
-import tmw.model.BaseGameObject;
 import tmw.model.entities.BulletEntity;
+import tmw.model.objects.BaseGameObject;
 
 /**
  * This abstract Class represents a controller for the bullets. It's abstract
@@ -14,7 +14,7 @@ import tmw.model.entities.BulletEntity;
  * by this controller, so has to be implemented by the those classes that extend
  * this one.
  */
-public abstract class BulletController implements EntityController<BulletEntity> {
+public abstract class AbstarctBulletController implements EntityController<BulletEntity> {
 
     private final WorldController worldController;
     private final BulletEntity bullet;
@@ -26,7 +26,7 @@ public abstract class BulletController implements EntityController<BulletEntity>
      *                        to communicate with the rest of the game
      * @param bullet          - The bullet that this controller has to handle
      */
-    public BulletController(final WorldController worldController, final BulletEntity bullet) {
+    public AbstarctBulletController(final WorldController worldController, final BulletEntity bullet) {
         this.worldController = worldController;
         this.bullet = bullet;
     }
@@ -35,7 +35,7 @@ public abstract class BulletController implements EntityController<BulletEntity>
      * {@inheritDoc}
      */
     @Override
-    public void update(final double dt) {
+    public void update() {
         final P2d newPosition = this.bullet.getCurrentPos()
                 .sum(this.bullet.getCurrentVel().getNormalized().mul(this.bullet.getSpeed()));
 
@@ -104,7 +104,7 @@ public abstract class BulletController implements EntityController<BulletEntity>
             }
         }
 
-        return !this.checkCollision(newPosition);
+        return !this.checkCollisions(newPosition);
     }
 
     /**
@@ -113,6 +113,6 @@ public abstract class BulletController implements EntityController<BulletEntity>
      * @param newPosition - the position where to check the collisions
      * @return true if the bullet is colliding, false otherwise
      */
-    protected abstract boolean checkCollision(P2d newPosition);
+    protected abstract boolean checkCollisions(P2d newPosition);
 
 }
