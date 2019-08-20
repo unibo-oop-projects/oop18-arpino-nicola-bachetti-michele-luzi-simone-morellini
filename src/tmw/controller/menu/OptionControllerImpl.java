@@ -26,9 +26,9 @@ public class OptionControllerImpl implements OptionController {
 
     private static final String FIRST_RES = 640 + "x" + 480;
     private static final String SECOND_RES = 800 + "x" + 600;
-    private static final String THIRD_RES = 1024 + "x" + 760;
+    private static final String THIRD_RES = 1024 + "x" + 700;
     private static final String FOURTH_RES = 1280 + "x" + 720;
-    private static final String FIFTH_RES = 1980 + "x" + 1080;
+    private static final String FIFTH_RES = 1920 + "x" + 1080;
     private static final String SIXTH_RES = 3840 + "x" + 2160;
     private static final String VISUAL_RES = String.valueOf((int) Screen.getPrimary().getVisualBounds().getWidth() + "x"
             + (int) Screen.getPrimary().getVisualBounds().getHeight());

@@ -1,4 +1,3 @@
-
 package tmw.controller.world;
 
 import java.util.ArrayList;
@@ -23,6 +22,8 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
+import tmw.model.EntityFactory;
+import tmw.model.EntityFactoryImpl;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -56,6 +57,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private final CopyOnWriteArrayList<AbstarctBulletController> bullets = new CopyOnWriteArrayList<AbstarctBulletController>();
     private List<BaseGameObject> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
+    private EntityFactory factory;
 
     /**
      * Public constructor.
@@ -67,7 +69,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
         super();
         this.world = world;
         this.levelView = levelView;
-
+        this.factory = new EntityFactoryImpl(this.levelView.getGameRes());
     }
 
     @Override
@@ -121,6 +123,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
 
     @Override
     public final void updateEntitiesHitBox(final Dimension2D dim) {
+        this.factory.setSize(dim);
         this.playerController.resizeEntity(dim);
         entitiesLoaded.forEach(e -> {
             e.resizeEntity(dim);
@@ -385,5 +388,12 @@ public class WorldControllerImpl extends Observable implements WorldController {
     public EscapeDoor getEscapeDoor() {
         return this.door;
     }
-}
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public EntityFactory getFactory() {
+        return this.factory;
+    }
+}

@@ -4,7 +4,6 @@ import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.BossController;
 import tmw.controller.item.ItemControllerImpl;
-import tmw.model.GameFactoryImpl;
 import tmw.model.item.Item;
 import tmw.model.item.consumable.HealingItem;
 import tmw.model.item.consumable.HealingItemType;
@@ -50,7 +49,7 @@ public class BossRoom extends AbstractRoom {
     @Override
     protected void createEntities() {
         super.getEntities().add(new BossController(super.getWorldController(),
-                GameFactoryImpl.getInstance().createBoss(bossPos, new V2d(0, 0), super.getGameRes())));
+                super.getWorldController().getFactory().createBoss(bossPos, new V2d(0, 0))));
         super.getObstacles().add(new Obstacle(
                 ProportionalPosUtils.propDimention(OBS1.getX(), OBS1.getY(), super.getGameRes()), super.getGameRes()));
         super.getObstacles().add(new Obstacle(

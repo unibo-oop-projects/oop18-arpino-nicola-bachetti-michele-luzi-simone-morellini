@@ -3,7 +3,6 @@ package tmw.controller.entities;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.world.WorldController;
-import tmw.model.GameFactoryImpl;
 
 /**
  * This Class represents the controller for a bullet shot by an enemy.
@@ -20,7 +19,7 @@ public class EnemyBulletController extends AbstarctBulletController {
      */
     public EnemyBulletController(final WorldController worldController, final P2d pos, final V2d vel) {
         super(worldController,
-                GameFactoryImpl.getInstance().createEnemyBullet(pos, vel, worldController.getView().getGameRes()));
+                worldController.getFactory().createEnemyBullet(pos, vel));
     }
 
     /**

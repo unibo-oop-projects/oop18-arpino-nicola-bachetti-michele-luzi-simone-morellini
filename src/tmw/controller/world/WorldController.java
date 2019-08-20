@@ -13,6 +13,7 @@ import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
 import tmw.controller.item.AbstractItemController;
 import tmw.view.level.RoomView;
+import tmw.model.EntityFactory;
 import tmw.model.entities.Enemy;
 import tmw.model.objects.BaseGameObject;
 import tmw.model.objects.EscapeDoor;
@@ -220,9 +221,16 @@ public interface WorldController extends Observer {
     /**
      * Getter for the escape door.
      * 
-     * @return the ecsape door
+     * @return the escape door
      */
     EscapeDoor getEscapeDoor();
+    
+    /**
+     * Getter for the entity factory.
+     * 
+     * @return the entity factory
+     */
+    EntityFactory getFactory();
 
 }
 
