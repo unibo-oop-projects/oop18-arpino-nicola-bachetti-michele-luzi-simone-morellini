@@ -91,10 +91,11 @@ public class WorldControllerImpl extends Observable implements WorldController {
         }
 
         if (arg.equals(LevelViewEvents.ZOOM)) {
-            if (!(this.cameraController.getCamera().getScaleX() <= cameraController.getZoomValue())) {
-                this.cameraController.zoomOnPlayer(cameraController.getZoomValue());
-            } else {
+            if (this.cameraController.getCamera().getScaleX() <= cameraController.getZoomValue()) {
                 this.cameraController.zoomOnPlayer(1);
+            } else {
+                this.cameraController.zoomOnPlayer(cameraController.getZoomValue());
+
             }
 
         }

@@ -3,6 +3,9 @@ package tmw.test.audio;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
+
+import javafx.application.Application;
+import javafx.embed.swing.JFXPanel;
 import javafx.scene.media.MediaPlayer.Status;
 import tmw.model.audio.AudioMaster;
 import tmw.model.audio.AudioMasterImpl;
@@ -21,6 +24,11 @@ public class TestAudio {
     @Test
     public void testAudioCommands() {
 
+        /**
+         * This is needed to ilitalize javaFx toolkit
+         */
+        final JFXPanel panel = new JFXPanel();
+
         final AudioMaster audio = new AudioMasterImpl();
 
         assertFalse(audio.isPlaying());
@@ -33,4 +41,3 @@ public class TestAudio {
         assertTrue(audio.getPlayer().isMute());
     }
 }
-
