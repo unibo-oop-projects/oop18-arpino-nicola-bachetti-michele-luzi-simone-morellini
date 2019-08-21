@@ -3,7 +3,9 @@ package tmw.launcher;
 import javafx.application.Application;
 import javafx.geometry.Dimension2D;
 import javafx.stage.Stage;
+import tmw.controller.MainController;
 import tmw.controller.MainControllerImpl;
+import tmw.view.MainView;
 import tmw.view.MainViewImpl;
 
 /**
@@ -28,8 +30,9 @@ public class TheMilkWay extends Application {
     @Override
     public void start(final Stage primaryStage) throws Exception {
 
-        final MainViewImpl view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
-        new MainControllerImpl(view).init();
+        final MainView view = new MainViewImpl(primaryStage, new Dimension2D(800, 600));
+        final MainController controller = new MainControllerImpl(view);
+        controller.init();
     }
 
 }

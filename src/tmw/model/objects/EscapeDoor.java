@@ -6,7 +6,7 @@ import tmw.model.entities.MilkEntity;
 
 /**
  * This class represents the game door which, on contact with player,allows to
- * go to next room {@link WorldDispenser}. It's an extension of {@link Trigger}.
+ * go to next room. It's an extension of {@link Trigger}.
  * 
  */
 public class EscapeDoor extends Trigger {
@@ -17,7 +17,7 @@ public class EscapeDoor extends Trigger {
      * Public constructor for an EscapeDoor.
      * 
      * @param position  {@link P2d} door position
-     * @param fieldSize {@link Dimension2D} game resolution
+     * @param fieldSize {@link Dim2D} game resolution
      */
     public EscapeDoor(final P2d position, final Dim2D fieldSize) {
         super(position, new Dim2D(fieldSize.getWidth(), fieldSize.getWidth()));

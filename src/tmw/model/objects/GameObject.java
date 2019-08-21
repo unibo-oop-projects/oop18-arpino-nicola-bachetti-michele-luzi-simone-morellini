@@ -32,23 +32,23 @@ public interface GameObject {
     void setPos(P2d position);
 
     /**
-     * This method returns the boundary of the object using a {@link Rectangle2D}.
+     * This method returns the boundary of the object using a {@link Rec2D}.
      * 
-     * @return a {@link Rectangle2D} which represents the boundary of the object
+     * @return a the boundary of the object
      */
     Rec2D getBoundary();
 
     /**
      * This method returns the central point of the boundary of the object.
      * 
-     * @return a {@link P2d} which represents the central position of the object
+     * @return a the central position of the object
      */
     P2d getCentralPosition();
 
     /**
      * This method returns the dimension of the object.
      * 
-     * @return a {@link Dimension2D} which represents the dimension of the object
+     * @return the dimension of the object
      */
     Dim2D getDimension();
 
@@ -62,7 +62,7 @@ public interface GameObject {
     /**
      * This method sets a new dimension of the object.
      * 
-     * @param dimension a {@link Dimension2D} which represents the dimension of the
+     * @param dimension the dimension of the
      *                  object
      */
     void resetDefaultDimension(Dim2D dimension);

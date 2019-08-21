@@ -25,7 +25,7 @@ public abstract class AbstractItem extends BaseGameObject implements Item {
      * @param points      Points that give the item
      * @param pos         A {@link P2d} which represents the position of the item in
      *                    the map
-     * @param dimension   A {@link Dimension2D} which represents the dimension of
+     * @param dimension   A {@link Dim2D} which represents the dimension of
      *                    the item
      */
     public AbstractItem(final String name, final String description, final int points, final P2d pos,

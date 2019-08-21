@@ -69,7 +69,7 @@ public interface MainView {
      * @param entity    {@link GameEntity} the entity to be rendered
      * @param direction {@link EntityDirection} the direction that the entity is
      *                  following, used to understand which image use
-     * @param boundary  {@link Rectangle2D} the boundary of the entity
+     * @param boundary  {@link Rec2D} the boundary of the entity
      */
     void render(GameEntity entity, EntityDirection direction, Rec2D boundary);
 
@@ -97,14 +97,14 @@ public interface MainView {
     /**
      * Getter for default gameResolution.
      * 
-     * @return {@link Dimension2D} game-resolution
+     * @return {@link Dim2D} game-resolution
      */
      Dim2D getDefaultGameResolution();
 
     /**
      * Getter for actual game resolution, note that this may change.
      * 
-     * @return {@link Dimension2D} actual game resolution
+     * @return {@link Dim2D} actual game resolution
      */
      Dim2D getActualGameResolution();
 

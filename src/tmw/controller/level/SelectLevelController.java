@@ -5,8 +5,7 @@ import tmw.controller.entities.MilkController;
 import tmw.controller.world.WorldDispenser;
 
 /**
- * Interface that controls action related to the fxml file
- * {@link SelectLevelView}.
+ * Interface that controls action related to the fxml file.
  *
  */
 public interface SelectLevelController {
@@ -31,10 +30,10 @@ public interface SelectLevelController {
      * This method is the core of game switching room feature. Allows to set a new
      * room to play.
      * <p>
-     * Its work is to change worldController {@link WorldController} references. In
-     * fact a playerController is passed as a parameter such as a worldDispenser.
-     * This happens because switch to another room means use the same player and
-     * load the right enemies, items etc. present in a specific room.
+     * Its work is to change worldController references. In fact a playerController
+     * is passed as a parameter such as a worldDispenser. This happens because
+     * switch to another room means use the same player and load the right enemies,
+     * items etc. present in a specific room.
      *
      * 
      *
@@ -52,9 +51,8 @@ public interface SelectLevelController {
     void goToGamerOver();
 
     /**
-     * This method sets up worldController {@link WorldController} in order to make
-     * it ready to manage any room. For example some listeners are added
-     * {@link Observer} to make worldController reactive.
+     * This method sets up worldController in order to make it ready to manage any
+     * room. For example some listeners are added to make worldController reactive.
      */
     void initializeWorldProperties();
 

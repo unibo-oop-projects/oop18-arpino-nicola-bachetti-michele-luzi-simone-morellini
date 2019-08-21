@@ -33,7 +33,7 @@ public interface GameLevelView {
     /**
      * Getter for hud in this level.
      * 
-     * @return {@link Optional<Parent>} represents hud
+     * @return Optional of {@link Parent} represents hud
      */
     Optional<Parent> getHud();
 
@@ -61,7 +61,7 @@ public interface GameLevelView {
     /**
      * Getter for main game resolution.
      * 
-     * @return {@link Dimension2D} game resolution
+     * @return {@link Dim2D} game resolution
      */
     Dim2D getGameRes();
 

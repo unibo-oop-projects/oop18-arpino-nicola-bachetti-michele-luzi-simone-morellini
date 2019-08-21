@@ -22,7 +22,7 @@ import utils.Rooms;
  * Class to represent the room of the tutorial, where the entities that populate
  * it are created.
  * <p>
- * Implementation of {@link WorldDispenser}
+ * Implementation of WorldDispenser.
  */
 public class TutorialRoom extends AbstractRoom {
 

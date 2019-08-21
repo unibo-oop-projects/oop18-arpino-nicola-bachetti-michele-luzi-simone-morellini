@@ -27,8 +27,6 @@ import tmw.model.world.AbstractWorld;
  * functionalities it has references of all entities/gameObjects present in a
  * specific world.
  * 
- * It allows to
- * 
  * @version 1.3
  */
 public interface WorldController extends Observer {
@@ -61,7 +59,8 @@ public interface WorldController extends Observer {
      * Allows to insert a playerController in world. If an empty playerController is
      * passed this method should create a new one.
      * 
-     * @param playerController milk controller reference.
+     * @param playerController {@link MilkController} milk controller
+     *                         reference.
      */
     void createPlayer(Optional<MilkController> playerController);
 
@@ -96,7 +95,7 @@ public interface WorldController extends Observer {
     /**
      * Insert a bulletController in world in order to manage bullets.
      * 
-     * @param blt {@link AbstarctBulletController} bullet controller to add
+     * @param blt {@link AbstractBulletController} bullet controller to add
      */
     void addBullet(AbstractBulletController blt);
 
@@ -104,7 +103,7 @@ public interface WorldController extends Observer {
      * Destroys a bullet in world by removing first his controller and then his
      * model in world.
      * 
-     * @param blt controller to remove
+     * @param blt {@link AbstractBulletController} controller to remove
      */
     void removeBullet(AbstractBulletController blt);
 

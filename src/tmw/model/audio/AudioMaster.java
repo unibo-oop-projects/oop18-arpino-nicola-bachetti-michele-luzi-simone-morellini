@@ -4,8 +4,7 @@ import javafx.scene.media.MediaPlayer;
 
 /**
  * This class is the audioEngine that allows to play music/tunes according to
- * situations. Is based on JavaFx media core, so uses both Media {@link Media}
- * and AudioClip {@link AudioClip}.
+ * situations. Is based on JavaFx media core, so uses both Media and AudioClip.
  * <p>
  * Basically it provides methods for play/stop both music/sounds in reaction to
  * user's commands and GameModel notifications.
@@ -80,4 +79,3 @@ public interface AudioMaster extends Runnable {
      */
     MediaPlayer getPlayer();
 }
-

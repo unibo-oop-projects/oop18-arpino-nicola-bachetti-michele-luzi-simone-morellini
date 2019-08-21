@@ -15,7 +15,7 @@ public class SugarCanePowerUp extends AbstractPowerUp {
     /**
      * @param pos       A {@link P2d} which represents the position of the item in
      *                  the map
-     * @param fieldSize A {@link Dimension2D} which represents the resolution of the
+     * @param fieldSize A {@link Dim2D} which represents the resolution of the
      *                  game
      */
     public SugarCanePowerUp(final P2d pos, final Dim2D fieldSize) {
