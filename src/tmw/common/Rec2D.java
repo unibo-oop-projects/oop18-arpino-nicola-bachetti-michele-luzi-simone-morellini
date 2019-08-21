@@ -147,12 +147,14 @@ public class Rec2D {
      */
     public boolean intersects(final Rec2D rectangle) {
 
-        return (this.isPointIn(rectangle.getUpperLeftPoint()) || this.isPointIn(rectangle.getUpperRightPoint())
-                || this.isPointIn(rectangle.getLowerRightPoint()) || this.isPointIn(rectangle.getLowerLeftPoint()));
+        return ((this.isPointIn(rectangle.getUpperLeftPoint()) || this.isPointIn(rectangle.getUpperRightPoint())
+                || this.isPointIn(rectangle.getLowerRightPoint()) || this.isPointIn(rectangle.getLowerLeftPoint()))
+                || (rectangle.isPointIn(this.upperLeftPoint) || rectangle.isPointIn(this.upperRightPoint)
+                        || rectangle.isPointIn(lowerRightPoint) || rectangle.isPointIn(lowerLeftPoint)));
     }
 
     /**
-     * Hash code for the rectangle. 
+     * Hash code for the rectangle.
      */
     @Override
     public int hashCode() {
