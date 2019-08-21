@@ -7,7 +7,7 @@ import tmw.controller.world.WorldController;
 /**
  * This Class represents the controller for a bullet shot by an enemy.
  */
-public class EnemyBulletController extends AbstarctBulletController {
+public class EnemyBulletController extends AbstractBulletController {
 
     /**
      * Construct a new controller for a bullet shot by an enemy.

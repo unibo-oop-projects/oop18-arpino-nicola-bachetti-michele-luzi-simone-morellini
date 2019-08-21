@@ -8,7 +8,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.scene.Scene;
 import tmw.common.Dim2D;
 import tmw.common.EntityFactory;
-import tmw.controller.entities.AbstarctBulletController;
+import tmw.controller.entities.AbstractBulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.hud.HudController;
@@ -99,7 +99,7 @@ public interface WorldController extends Observer {
      * 
      * @param blt {@link AbstarctBulletController} bullet controller to add
      */
-    void addBullet(AbstarctBulletController blt);
+    void addBullet(AbstractBulletController blt);
 
     /**
      * Destroys a bullet in world by removing first his controller and then his
@@ -107,7 +107,7 @@ public interface WorldController extends Observer {
      * 
      * @param blt {@link AbstarctBulletController} controller to remove
      */
-    void removeBullet(AbstarctBulletController blt);
+    void removeBullet(AbstractBulletController blt);
 
     /**
      * Removes an item from world.
@@ -209,7 +209,7 @@ public interface WorldController extends Observer {
      * 
      * @return list of bullets
      */
-    CopyOnWriteArrayList<AbstarctBulletController> getBulletLoaded();
+    CopyOnWriteArrayList<AbstractBulletController> getBulletLoaded();
 
     /**
      * Getter for the current Room.

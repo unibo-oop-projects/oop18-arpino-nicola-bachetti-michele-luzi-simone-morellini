@@ -14,7 +14,7 @@ import tmw.model.objects.BaseGameObject;
  * by this controller, so has to be implemented by the those classes that extend
  * this one.
  */
-public abstract class AbstarctBulletController implements EntityController<BulletEntity> {
+public abstract class AbstractBulletController implements EntityController<BulletEntity> {
 
     private final WorldController worldController;
     private final BulletEntity bullet;
@@ -26,7 +26,7 @@ public abstract class AbstarctBulletController implements EntityController<Bulle
      *                        to communicate with the rest of the game
      * @param bullet          - The bullet that this controller has to handle
      */
-    public AbstarctBulletController(final WorldController worldController, final BulletEntity bullet) {
+    public AbstractBulletController(final WorldController worldController, final BulletEntity bullet) {
         this.worldController = worldController;
         this.bullet = bullet;
     }
