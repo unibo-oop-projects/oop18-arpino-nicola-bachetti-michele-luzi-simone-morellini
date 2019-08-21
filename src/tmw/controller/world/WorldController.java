@@ -27,8 +27,6 @@ import tmw.model.world.AbstractWorld;
  * functionalities it has references of all entities/gameObjects present in a
  * specific world.
  * 
- * It allows to
- * 
  * @version 1.3
  */
 public interface WorldController extends Observer {
