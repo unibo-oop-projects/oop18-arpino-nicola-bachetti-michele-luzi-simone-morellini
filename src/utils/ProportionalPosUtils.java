@@ -1,6 +1,6 @@
 package utils;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 
 /**
@@ -10,8 +10,8 @@ import tmw.common.P2d;
  */
 public final class ProportionalPosUtils {
 
-    private static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
-    private static final Dimension2D TUTORIAL_PROPORTION = new Dimension2D(800, 600);
+    private static final Dim2D MAPPROPORTIONS = new Dim2D(800, 600);
+    private static final Dim2D TUTORIAL_PROPORTION = new Dim2D(800, 600);
 
     private ProportionalPosUtils() {
     }
@@ -24,7 +24,7 @@ public final class ProportionalPosUtils {
      * @param gameRes game resolution
      * @return new position
      */
-    public static P2d propDimention(final double x, final double y, final Dimension2D gameRes) {
+    public static P2d propDimention(final double x, final double y, final Dim2D gameRes) {
         return new P2d(x * gameRes.getWidth() / MAPPROPORTIONS.getWidth(),
                 y * gameRes.getHeight() / MAPPROPORTIONS.getHeight());
     }
@@ -36,7 +36,7 @@ public final class ProportionalPosUtils {
      * @param gameRes game resolution
      * @return new x value
      */
-    public static int propTrigger(final double x, final Dimension2D gameRes) {
+    public static int propTrigger(final double x, final Dim2D gameRes) {
         return  (int) (x * gameRes.getWidth() / TUTORIAL_PROPORTION.getWidth());
     }
 }

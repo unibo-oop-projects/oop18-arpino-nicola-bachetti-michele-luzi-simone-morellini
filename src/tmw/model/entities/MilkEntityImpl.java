@@ -3,7 +3,7 @@ package tmw.model.entities;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -36,10 +36,10 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
      * @param fieldSize - the game resolution used to calculate the main character's
      *                  dimension
      */
-    public MilkEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public MilkEntityImpl(final P2d pos, final V2d vel, final Dim2D fieldSize) {
         super(GameEntityType.MILK, pos, vel, DEFAULT_HP_MILK,
                 STANDARD_SPEED_MILK * fieldSize.getWidth() / STANDARD_SIZE,
-                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK,
+                new Dim2D(fieldSize.getWidth() * DIMENSION_PROPORTION_MILK,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_MILK));
 
         this.reloadTime = TIME_TO_SHOOT;
@@ -88,7 +88,7 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dim2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_MILK, DIMENSION_PROPORTION_MILK);
         this.normalSpeed = this.getSpeed();
     }

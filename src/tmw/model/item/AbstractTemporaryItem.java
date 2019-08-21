@@ -1,6 +1,6 @@
 package tmw.model.item;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 
 /**
@@ -24,7 +24,7 @@ public abstract class AbstractTemporaryItem extends AbstractItem implements Temp
      *                    the item
      */
     public AbstractTemporaryItem(final String name, final String description, final int points, final P2d pos,
-            final Dimension2D dimension) {
+            final Dim2D dimension) {
         super(name, description, points, pos, dimension);
     }
 

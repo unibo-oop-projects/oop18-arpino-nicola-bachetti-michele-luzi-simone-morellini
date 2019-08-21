@@ -1,7 +1,8 @@
 package tmw.model.entities;
 
 import java.util.Optional;
-import javafx.geometry.Dimension2D;
+
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.objects.BaseGameObject;
@@ -29,10 +30,10 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * @param vel       - The initial velocity of the entity as a {@link V2d}
      * @param hp        - The health of the entity
      * @param speed     - the speed of the entity
-     * @param dimension - the dimension of the entity as a {@link Dimension2D}
+     * @param dimension - the dimension of the entity as a {@link Dim2D}
      */
     public AbstractGameEntity(final GameEntityType type, final P2d pos, final V2d vel, final int hp, final double speed,
-            final Dimension2D dimension) {
+            final Dim2D dimension) {
         super(pos, dimension);
         this.type = type;
         this.vel = vel;
@@ -48,9 +49,9 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * @param speedMultiplier     - the multiplier for the speed
      * @param dimensionMultiplier - the multiplier for the dimension
      */
-    protected void resizeUpdate(final Dimension2D newDimension, final double speedMultiplier,
+    protected void resizeUpdate(final Dim2D newDimension, final double speedMultiplier,
             final double dimensionMultiplier) {
-        this.setDimension(new Dimension2D(dimensionMultiplier * newDimension.getWidth(),
+        this.setDimension(new Dim2D(dimensionMultiplier * newDimension.getWidth(),
                 dimensionMultiplier * newDimension.getWidth()));
         this.setSpeed((speedMultiplier * newDimension.getWidth()) / STANDARD_SIZE);
         this.setPos(new P2d(this.getCurrentPos().getX() * newDimension.getWidth() / STANDARD_SIZE,

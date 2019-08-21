@@ -1,6 +1,6 @@
 package tmw.model.item.powerup;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 
 /**
@@ -18,9 +18,9 @@ public class WhiteSugarPowerUp extends AbstractPowerUp {
      * @param fieldSize A {@link Dimension2D} which represents the resolution of the
      *                  game
      */
-    public WhiteSugarPowerUp(final P2d pos, final Dimension2D fieldSize) {
+    public WhiteSugarPowerUp(final P2d pos, final Dim2D fieldSize) {
         super(PowerUpType.WHITE_SUGAR, pos,
-                new Dimension2D(fieldSize.getWidth() * PowerUpType.WHITE_SUGAR.getProportion(),
+                new Dim2D(fieldSize.getWidth() * PowerUpType.WHITE_SUGAR.getProportion(),
                         fieldSize.getWidth() * PowerUpType.WHITE_SUGAR.getProportion()));
     }
 

@@ -7,9 +7,9 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.application.Platform;
-import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import javafx.scene.shape.Rectangle;
+import tmw.common.Dim2D;
 import tmw.common.EntityFactory;
 import tmw.common.EntityFactoryImpl;
 import tmw.common.GameStatesList;
@@ -122,7 +122,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     }
 
     @Override
-    public final void updateEntitiesHitBox(final Dimension2D dim) {
+    public final void updateEntitiesHitBox(final Dim2D dim) {
         this.factory.setSize(dim);
         this.playerController.resizeEntity(dim);
         entitiesLoaded.forEach(e -> {

@@ -1,6 +1,6 @@
 package tmw.model.objects;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 
 /**
@@ -20,8 +20,8 @@ public class Obstacle extends BaseGameObject {
      *                  obstacle is located
      * @param fieldSize - the size used to compute the dimension of the object
      */
-    public Obstacle(final P2d pos, final Dimension2D fieldSize) {
-        super(pos, new Dimension2D(DIMENSION_PROPORTION_OBSTACLE * fieldSize.getWidth(),
+    public Obstacle(final P2d pos, final Dim2D fieldSize) {
+        super(pos, new Dim2D(DIMENSION_PROPORTION_OBSTACLE * fieldSize.getWidth(),
                 DIMENSION_PROPORTION_OBSTACLE * fieldSize.getWidth()));
     }
 
@@ -29,8 +29,8 @@ public class Obstacle extends BaseGameObject {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
-        setDimension(new Dimension2D(DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth(),
+    public void resetDefaultDimension(final Dim2D dimension) {
+        setDimension(new Dim2D(DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth(),
                 DIMENSION_PROPORTION_OBSTACLE * dimension.getWidth()));
     }
 }

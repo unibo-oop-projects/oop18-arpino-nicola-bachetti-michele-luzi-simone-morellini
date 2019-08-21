@@ -1,6 +1,6 @@
 package tmw.controller.entities;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
 import tmw.model.objects.BaseGameObject;
@@ -18,7 +18,7 @@ public class IntersectChecker extends BaseGameObject {
      * @param pos       - the initial position of this object as a {@link P2d}
      * @param dimension - the dimension of this object as a {@link Dimension2D}
      */
-    protected IntersectChecker(final P2d pos, final Dimension2D dimension) {
+    protected IntersectChecker(final P2d pos, final Dim2D dimension) {
         super(pos, dimension);
     }
 
@@ -26,8 +26,8 @@ public class IntersectChecker extends BaseGameObject {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
-        setDimension(new Dimension2D(dimension.getWidth(), dimension.getHeight()));
+    public void resetDefaultDimension(final Dim2D dimension) {
+        setDimension(new Dim2D(dimension.getWidth(), dimension.getHeight()));
     }
 
     /**

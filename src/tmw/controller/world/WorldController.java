@@ -5,8 +5,8 @@ import java.util.Observer;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
+import tmw.common.Dim2D;
 import tmw.common.EntityFactory;
 import tmw.controller.entities.AbstarctBulletController;
 import tmw.controller.entities.EntityController;
@@ -82,9 +82,9 @@ public interface WorldController extends Observer {
      * This method should be called when game changes its resolution, because hitBox
      * is in proportion with game resolution has to be recalculated.
      * 
-     * @param dim {@link Dimension2D} new game resolution
+     * @param dim {@link Dim2D} new game resolution
      */
-    void updateEntitiesHitBox(Dimension2D dim);
+    void updateEntitiesHitBox(Dim2D dim);
 
     /**
      * This method can remove an entity in world by removing first his controller

@@ -1,6 +1,5 @@
 package tmw.common;
 
-import javafx.geometry.Dimension2D;
 import tmw.model.entities.EnemyAbbraccio;
 import tmw.model.entities.BossEntity;
 import tmw.model.entities.BossEntityImpl;
@@ -17,7 +16,7 @@ import tmw.model.entities.EnemyStelle;
  */
 public class EntityFactoryImpl implements EntityFactory {
 
-    private Dimension2D fieldSize;
+    private Dim2D fieldSize;
 
     /**
      * Construct a new instance of the game factory.
@@ -25,7 +24,7 @@ public class EntityFactoryImpl implements EntityFactory {
      * @param fieldSize - the game resolution that is used in the creation of the
      *                  entities
      */
-    public EntityFactoryImpl(final Dimension2D fieldSize) {
+    public EntityFactoryImpl(final Dim2D fieldSize) {
         this.fieldSize = fieldSize;
     }
 
@@ -33,7 +32,7 @@ public class EntityFactoryImpl implements EntityFactory {
      * {@inheritDoc}
      */
     @Override
-    public void setSize(final Dimension2D newFieldSize) {
+    public void setSize(final Dim2D newFieldSize) {
         this.fieldSize = newFieldSize;
     }
 

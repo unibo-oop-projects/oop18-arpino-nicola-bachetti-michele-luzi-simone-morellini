@@ -1,6 +1,6 @@
 package tmw.model.item.powerup;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.item.AbstractTemporaryItem;
 
@@ -22,7 +22,7 @@ public abstract class AbstractPowerUp extends AbstractTemporaryItem {
      * @param dimension A {@link Dimension2D} which represents the dimension of the
      *                  item
      */
-    public AbstractPowerUp(final PowerUpType type, final P2d pos, final Dimension2D dimension) {
+    public AbstractPowerUp(final PowerUpType type, final P2d pos, final Dim2D dimension) {
         super(type.getName(), type.getDescription(), type.getPoints(), pos, dimension);
         this.type = type;
     }
@@ -36,8 +36,8 @@ public abstract class AbstractPowerUp extends AbstractTemporaryItem {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
-        setDimension(new Dimension2D(type.getProportion() * dimension.getWidth(),
+    public void resetDefaultDimension(final Dim2D dimension) {
+        setDimension(new Dim2D(type.getProportion() * dimension.getWidth(),
                 type.getProportion() * dimension.getWidth()));
     }
 

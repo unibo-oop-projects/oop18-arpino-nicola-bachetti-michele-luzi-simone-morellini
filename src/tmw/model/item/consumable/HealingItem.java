@@ -1,6 +1,6 @@
 package tmw.model.item.consumable;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.item.AbstractItem;
 
@@ -21,8 +21,8 @@ public class HealingItem extends AbstractItem {
      * @param fieldSize A {@link Dimension2D} which represents the resolution of the
      *                  game
      */
-    public HealingItem(final HealingItemType type, final P2d pos, final Dimension2D fieldSize) {
-        super(type.getName(), type.getDescription(), type.getPoints(), pos, new Dimension2D(
+    public HealingItem(final HealingItemType type, final P2d pos, final Dim2D fieldSize) {
+        super(type.getName(), type.getDescription(), type.getPoints(), pos, new Dim2D(
                 fieldSize.getWidth() * type.getProportion(), fieldSize.getWidth() * type.getProportion()));
         this.type = type;
     }
@@ -39,8 +39,8 @@ public class HealingItem extends AbstractItem {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
-        setDimension(new Dimension2D(type.getProportion() * dimension.getWidth(),
+    public void resetDefaultDimension(final Dim2D dimension) {
+        setDimension(new Dim2D(type.getProportion() * dimension.getWidth(),
                 type.getProportion() * dimension.getWidth()));
     }
 }

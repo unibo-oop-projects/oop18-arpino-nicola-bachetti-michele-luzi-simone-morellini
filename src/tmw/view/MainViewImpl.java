@@ -2,13 +2,14 @@ package tmw.view;
 
 import javafx.event.EventHandler;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import tmw.common.Dim2D;
 import tmw.common.EntityDirection;
+import tmw.common.Rec2D;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.entities.GameEntity;
 import tmw.model.entities.GameEntity.GameEntityType;
@@ -84,8 +85,9 @@ public class MainViewImpl implements MainView {
      * {@inheritDoc}
      */
     @Override
-    public void render(final Image objImage, final Rectangle2D box) {
+    public void render(final Image objImage, final Rec2D box) {
         this.gc.drawImage(objImage, box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
+//        this.gc.fillRect(box.getMinX(), box.getMinY(), box.getWidth(), box.getHeight());
     }
 
     /**
@@ -113,7 +115,7 @@ public class MainViewImpl implements MainView {
      * {@inheritDoc}
      */
     @Override
-    public void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
+    public void render(final GameEntity entity, final EntityDirection direction, final Rec2D boundary) {
 
         if (entity.getType().equals(GameEntityType.MILK)) {
             this.render(utils.ImageUtils.getMilkImages().get(this.indexOfImage(direction)), boundary);
@@ -189,7 +191,7 @@ public class MainViewImpl implements MainView {
      * {@inheritDoc}
      */
     @Override
-    public void render(final GameEntity entity, final Rectangle2D boundary) {
+    public void render(final GameEntity entity, final Rec2D boundary) {
 
         if (entity.getType().equals(GameEntityType.BULLET)) {
             this.render(utils.ImageUtils.getEnemyBullet(), boundary);
@@ -204,8 +206,8 @@ public class MainViewImpl implements MainView {
      * {@inheritDoc}
      */
     @Override
-    public Dimension2D getActualGameResolution() {
-        return this.actualGameResolution;
+    public Dim2D getActualGameResolution() {
+        return new Dim2D(this.actualGameResolution.getWidth(), this.actualGameResolution.getHeight());
     }
 
     /**
@@ -237,8 +239,8 @@ public class MainViewImpl implements MainView {
      * {@inheritDoc}
      */
     @Override
-    public Dimension2D getDefaultGameResolution() {
-        return this.defaultGameResolution;
+    public Dim2D getDefaultGameResolution() {
+        return new Dim2D(this.defaultGameResolution.getWidth(), this.defaultGameResolution.getHeight());
     }
 
     /**

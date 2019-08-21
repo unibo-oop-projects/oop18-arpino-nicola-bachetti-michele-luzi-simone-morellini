@@ -17,6 +17,26 @@ public class Rec2D {
         this.lowerLeftPoint = new P2d(this.upperLeftPoint.getX(), this.lowerRightPoint.getY());
     }
 
+    public Rec2D(P2d upperLeftPoint, double width, double height) {
+        this(upperLeftPoint, new P2d(upperLeftPoint.getX() + width, upperLeftPoint.getY() + height));
+    }
+
+    public double getMinX() {
+        return this.upperLeftPoint.getX();
+    }
+
+    public double getMinY() {
+        return this.upperLeftPoint.getY();
+    }
+
+    public double getMaxX() {
+        return this.lowerRightPoint.getX();
+    }
+
+    public double getMaxY() {
+        return this.lowerRightPoint.getY();
+    }
+
     public P2d getUpperLeftPoint() {
         return upperLeftPoint;
     }
@@ -43,13 +63,13 @@ public class Rec2D {
 
     public boolean isIn(final P2d point) {
         if (point.getX() >= upperLeftPoint.getX() && point.getX() <= upperRightPoint.getX()
-                && point.getY() <= upperLeftPoint.getY() && point.getY() >= lowerLeftPoint.getY()) {
+                && point.getY() >= upperLeftPoint.getY() && point.getY() <= lowerLeftPoint.getY()) {
             return true;
         }
         return false;
     }
 
-    public boolean intersect(Rec2D rectangle) {
+    public boolean intersects(Rec2D rectangle) {
 
         if (this.isIn(rectangle.getUpperLeftPoint()) || this.isIn(rectangle.getUpperRightPoint())
                 || this.isIn(rectangle.getLowerRightPoint()) || this.isIn(rectangle.getLowerLeftPoint())) {
@@ -87,7 +107,16 @@ public class Rec2D {
             return false;
         }
         final Rec2D other = (Rec2D) obj;
-        return (this.getWidth() == other.getWidth() && this.getHeight() == other.getHeight());
+        return (this.upperLeftPoint.equals(other.upperLeftPoint) && this.upperRightPoint.equals(other.upperRightPoint)
+                && this.lowerLeftPoint.equals(other.lowerLeftPoint)
+                && this.lowerRightPoint.equals(other.lowerRightPoint));
+        // return (this.getWidth() == other.getWidth() && this.getHeight() ==
+        // other.getHeight());
+    }
+
+    public String toString() {
+        return "rec" + this.upperLeftPoint.toString() + this.upperRightPoint.toString()
+                + this.lowerRightPoint.toString() + this.lowerLeftPoint.toString();
     }
 
 }

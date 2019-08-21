@@ -3,7 +3,7 @@ package tmw.model.entities;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -31,10 +31,10 @@ public class EnemyStelle extends AbstractGameEntity implements Enemy {
      * @param fieldSize - the game resolution used to calculate the enemy's
      *                  dimension
      */
-    public EnemyStelle(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public EnemyStelle(final P2d pos, final V2d vel, final Dim2D fieldSize) {
         super(GameEntityType.STELLA, pos, vel, DEFAULT_HP_STELLE,
                 STANDARD_SPEED_STELLE * fieldSize.getWidth() / STANDARD_SIZE,
-                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE,
+                new Dim2D(fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_STELLE));
 
         this.shootReady = false;
@@ -68,7 +68,7 @@ public class EnemyStelle extends AbstractGameEntity implements Enemy {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dim2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_STELLE, DIMENSION_PROPORTION_STELLE);
     }
 

@@ -1,6 +1,5 @@
 package tmw.common;
 
-import javafx.geometry.Dimension2D;
 import tmw.model.entities.BossEntity;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
@@ -17,7 +16,7 @@ public interface EntityFactory {
      * 
      * @param newFieldSize - the new resolution of the game
      */
-    void setSize(Dimension2D newFieldSize);
+    void setSize(Dim2D newFieldSize);
 
     /**
      * Create and return a new instance of the main character.

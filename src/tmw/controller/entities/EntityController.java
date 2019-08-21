@@ -1,6 +1,6 @@
 package tmw.controller.entities;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.model.entities.GameEntity;
 
 /**
@@ -40,5 +40,5 @@ public interface EntityController<T extends GameEntity> {
      * @param newDimension - The new dimension of the window that is used to
      *                     calculate the new dimension for the entity
      */
-    void resizeEntity(Dimension2D newDimension);
+    void resizeEntity(Dim2D newDimension);
 }

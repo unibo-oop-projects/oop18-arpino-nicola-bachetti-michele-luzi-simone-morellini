@@ -3,10 +3,10 @@ package tmw.controller.level;
 import java.util.Optional;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.geometry.Dimension2D;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
@@ -51,7 +51,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
 
-    private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1800, 500);
+    private static final Dim2D TUTORIAL_DIMENSION = new Dim2D(1800, 500);
 
     private Thread gameLoop;
     @FXML

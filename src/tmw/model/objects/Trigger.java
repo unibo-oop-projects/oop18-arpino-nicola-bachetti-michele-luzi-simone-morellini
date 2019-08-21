@@ -1,7 +1,6 @@
-
 package tmw.model.objects;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.entities.MilkEntity;
 
@@ -22,8 +21,8 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
      * @param position  trigger position
      * @param fieldSize The dimension of the field
      */
-    public Trigger(final P2d position, final Dimension2D fieldSize) {
-        super(position, new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_TRIGGER,
+    public Trigger(final P2d position, final Dim2D fieldSize) {
+        super(position, new Dim2D(fieldSize.getWidth() * DIMENSION_PROPORTION_TRIGGER,
                 fieldSize.getHeight() * DIMENSION_PROPORTION_TRIGGER));
     }
 
@@ -31,8 +30,8 @@ public abstract class Trigger extends BaseGameObject implements TriggerInterface
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
-        setDimension(new Dimension2D(DIMENSION_PROPORTION_TRIGGER * dimension.getWidth(),
+    public void resetDefaultDimension(final Dim2D dimension) {
+        setDimension(new Dim2D(DIMENSION_PROPORTION_TRIGGER * dimension.getWidth(),
                 dimension.getWidth() * DIMENSION_PROPORTION_TRIGGER));
     }
 

@@ -1,8 +1,8 @@
 package tmw.model.objects;
 
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Rectangle2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
+import tmw.common.Rec2D;
 
 /**
  * This Class is the base for every object in the game and contains information
@@ -14,7 +14,7 @@ import tmw.common.P2d;
 public abstract class BaseGameObject implements GameObject {
 
     private P2d pos;
-    private Dimension2D dimension;
+    private Dim2D dimension;
 
     /**
      * Construct the base for an object from the two base informations of an object,
@@ -25,7 +25,7 @@ public abstract class BaseGameObject implements GameObject {
      * @param dimension - the {@link Dimension2D} which represents the dimensions of
      *                  the object
      */
-    protected BaseGameObject(final P2d pos, final Dimension2D dimension) {
+    protected BaseGameObject(final P2d pos, final Dim2D dimension) {
         this.pos = pos;
         this.dimension = dimension;
     }
@@ -50,8 +50,8 @@ public abstract class BaseGameObject implements GameObject {
      * {@inheritDoc}
      */
     @Override
-    public Rectangle2D getBoundary() {
-        return new Rectangle2D(this.pos.getX(), this.pos.getY(), this.dimension.getWidth(), this.dimension.getHeight());
+    public Rec2D getBoundary() {
+        return new Rec2D(this.pos, this.dimension.getWidth(), this.dimension.getHeight());
     }
 
     /**
@@ -69,7 +69,7 @@ public abstract class BaseGameObject implements GameObject {
      * {@inheritDoc}
      */
     @Override
-    public Dimension2D getDimension() {
+    public Dim2D getDimension() {
         return dimension;
     }
 
@@ -77,7 +77,7 @@ public abstract class BaseGameObject implements GameObject {
      * {@inheritDoc}
      */
     @Override
-    public void setDimension(final Dimension2D dimension) {
+    public void setDimension(final Dim2D dimension) {
         this.dimension = dimension;
     }
 
@@ -93,6 +93,6 @@ public abstract class BaseGameObject implements GameObject {
      * {@inheritDoc}
      */
     @Override
-    public abstract void resetDefaultDimension(Dimension2D dimension);
+    public abstract void resetDefaultDimension(Dim2D dimension);
 
 }

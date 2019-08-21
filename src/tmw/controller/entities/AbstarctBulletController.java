@@ -2,7 +2,7 @@ package tmw.controller.entities;
 
 import java.util.Optional;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.controller.world.WorldController;
 import tmw.model.entities.BulletEntity;
@@ -74,7 +74,7 @@ public abstract class AbstarctBulletController implements EntityController<Bulle
      * {@inheritDoc}
      */
     @Override
-    public void resizeEntity(final Dimension2D dimension) {
+    public void resizeEntity(final Dim2D dimension) {
         this.getEntity().resetDefaultDimension(dimension);
     }
 
