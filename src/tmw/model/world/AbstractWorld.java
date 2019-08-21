@@ -10,8 +10,8 @@ import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
+import tmw.model.entities.GameEntity;
 import tmw.model.entities.MilkEntity;
 import tmw.model.item.Item;
 import tmw.model.objects.GameObject;
@@ -26,10 +26,10 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
 
     private Rectangle worldArea;
     private final List<Item> wolrdItems = new ArrayList<Item>();
-    private final List<Enemy> enemies = new ArrayList<Enemy>();
-    private final List<BulletEntity> bullets = new ArrayList<BulletEntity>();
+    private final List<GameEntity> enemies = new ArrayList<>();
+    private final List<GameEntity> bullets = new ArrayList<>();
     private final List<GameObject> obstacles = new ArrayList<GameObject>();
-    private Optional<MilkEntity> player = Optional.empty();
+    private Optional<GameEntity> player = Optional.empty();
     private Optional<P2d> playerPosition = Optional.empty();
 
     /**
@@ -81,24 +81,24 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final void insertEnemy(final Enemy enemy) {
+    public final void insertEnemy(final GameEntity enemy) {
         if (this.checkInBounds(enemy)) {
             this.enemies.add(enemy);
         }
     }
 
     @Override
-    public final void removeEnemy(final Enemy enemy) {
+    public final void removeEnemy(final GameEntity enemy) {
         if (this.enemies.contains(enemy)) {
             this.enemies.remove(enemy);
             setChanged();
             notifyObservers(WorldEvents.ENEMY_KILLED);
-            notifyObservers(Integer.valueOf(enemy.getScore()));
+            notifyObservers(Integer.valueOf(((Enemy) enemy).getScore()));
         }
     }
 
     @Override
-    public final void insertBullet(final BulletEntity bullet) {
+    public final void insertBullet(final GameEntity bullet) {
         if (checkInBounds(bullet)) {
             this.bullets.add(bullet);
         }
@@ -107,7 +107,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final void removeBullet(final BulletEntity bullet) {
+    public final void removeBullet(final GameEntity bullet) {
         if (this.bullets.contains(bullet)) {
             this.bullets.remove(bullet);
         }
@@ -130,7 +130,7 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final void insertPlayer(final MilkEntity player) {
+    public final void insertPlayer(final GameEntity player) {
         if (this.checkInBounds(player)) {
             this.player = Optional.ofNullable(player);
             this.playerPosition = Optional.ofNullable(player.getCurrentPos());
@@ -138,14 +138,14 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final void killPlayer(final MilkEntity player) {
+    public final void killPlayer(final GameEntity player) {
         this.player = Optional.empty();
         setChanged();
         notifyObservers(WorldEvents.PLAYER_DEATH);
     }
 
     @Override
-    public final Optional<P2d> getEnemyPosition(final Enemy enemy) {
+    public final Optional<P2d> getEnemyPosition(final GameEntity enemy) {
         if (this.enemies.contains(enemy)) {
             return Optional.of(enemy.getCurrentPos());
         }
@@ -172,12 +172,12 @@ public abstract class AbstractWorld extends Observable implements GameWorld {
     }
 
     @Override
-    public final List<Enemy> getEnemies() {
+    public final List<GameEntity> getEnemies() {
         return Collections.unmodifiableList(this.enemies);
     }
 
     @Override
-    public final Optional<MilkEntity> getPlayer() {
+    public final Optional<GameEntity> getPlayer() {
         return this.player;
     }
 

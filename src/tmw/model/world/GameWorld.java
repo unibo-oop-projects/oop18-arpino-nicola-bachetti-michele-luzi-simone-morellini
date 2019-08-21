@@ -8,9 +8,7 @@ import javafx.scene.shape.Rectangle;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.entities.BulletEntity;
-import tmw.model.entities.Enemy;
-import tmw.model.entities.MilkEntity;
+import tmw.model.entities.GameEntity;
 import tmw.model.item.Item;
 import tmw.model.objects.GameObject;
 
@@ -49,58 +47,58 @@ public interface GameWorld {
      * Insert item in world. Items have fixed position and must be specified because
      * items does not have any position value inside their classes.
      * 
-     * @param obj {@link GameObject} item to insert
+     * @param obj item to insert
      */
     void insertItem(Item obj);
 
     /**
      * Removes item in world.
      * 
-     * @param obj {@link GameObject} item to remove
+     * @param obj item to remove
      */
     void removeItem(Item obj);
 
     /**
      * Insert enemy in world.
      * 
-     * @param enemy {@link Enemy} generic enemy
+     * @param enemy generic enemy
      */
-    void insertEnemy(Enemy enemy);
+    void insertEnemy(GameEntity enemy);
 
     /**
      * Removes enemy in world.
      * 
-     * @param enemy {@link Enemy} generic enemy
+     * @param enemy generic enemy
      */
-    void removeEnemy(Enemy enemy);
+    void removeEnemy(GameEntity enemy);
 
     /**
      * Insert a bullet in world.
      * 
      * @param bullet {@link BulletEntity} bullet entity
      */
-    void insertBullet(BulletEntity bullet);
+    void insertBullet(GameEntity bullet);
 
     /**
      * Removes bullet in world.
      * 
-     * @param bullet {@link BulletEntity} bullet entity
+     * @param bullet entity
      */
-    void removeBullet(BulletEntity bullet);
+    void removeBullet(GameEntity bullet);
 
     /**
      * Insert player in world.
      * 
      * @param player {@link MilkEntity} player entity
      */
-    void insertPlayer(MilkEntity player);
+    void insertPlayer(GameEntity player);
 
     /**
      * Removes the player. Represents player's death.
      * 
-     * @param player {@link MilkEntity} player entity
+     * @param  player entity
      */
-    void killPlayer(MilkEntity player);
+    void killPlayer(GameEntity player);
 
     /**
      * Insert an obstacle (such as a simple wall) in the world.
@@ -112,7 +110,7 @@ public interface GameWorld {
     /**
      * Removes an obstacle from the world.
      *
-     * @param obstacle {@link GameObject} obstacle to remove.
+     * @param obstacle to remove.
      */
     void removeObstacle(GameObject obstacle);
 
@@ -120,15 +118,15 @@ public interface GameWorld {
      * Gets enemy position.
      * 
      * @param enemy {@link Enemy} enemy reference
-     * @return {@link Optional<P2d>} position of that enemy
+     * @return position of that enemy
      */
-    Optional<P2d> getEnemyPosition(Enemy enemy);
+    Optional<P2d> getEnemyPosition(GameEntity enemy);
 
     /**
      * Gets item position in world.
      * 
      * @param item {@link GameObject} item reference
-     * @return {@link P2d} item position
+     * @return item position
      */
     Optional<P2d> getItemPosition(Item item);
 
@@ -151,7 +149,7 @@ public interface GameWorld {
      * 
      * @return {@link List} list of enemies
      */
-    List<Enemy> getEnemies();
+    List<GameEntity> getEnemies();
 
     /**
      * Getter for all obstacles in world.
@@ -165,7 +163,7 @@ public interface GameWorld {
      * 
      * @return {@link Optional<MilkEntity>} player
      */
-    Optional<MilkEntity> getPlayer();
+    Optional<GameEntity> getPlayer();
 
     /**
      * Returns the worldArea.

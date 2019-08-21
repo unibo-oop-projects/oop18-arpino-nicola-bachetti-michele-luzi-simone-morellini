@@ -2,7 +2,6 @@ package tmw.view.level;
 
 import java.util.List;
 import java.util.Optional;
-import javafx.geometry.Dimension2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;

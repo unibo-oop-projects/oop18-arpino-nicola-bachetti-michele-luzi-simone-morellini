@@ -1,6 +1,5 @@
 package tmw.view;
 
-import javafx.geometry.Dimension2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
