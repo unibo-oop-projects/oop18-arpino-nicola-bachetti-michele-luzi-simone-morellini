@@ -96,14 +96,14 @@ public interface GameWorld {
     /**
      * Removes the player. Represents player's death.
      * 
-     * @param  player entity
+     * @param player entity
      */
     void killPlayer(GameEntity player);
 
     /**
      * Insert an obstacle (such as a simple wall) in the world.
      * 
-     * @param obstacle {@link GameObject} obstacle entity to insert
+     * @param obstacle obstacle entity to insert
      */
     void insertObstacle(GameObject obstacle);
 
@@ -116,7 +116,7 @@ public interface GameWorld {
 
     /**
      * Gets enemy position.
-     * 
+     *
      * @param enemy enemy reference
      * @return position of that enemy
      */
@@ -140,42 +140,42 @@ public interface GameWorld {
     /**
      * Getter for world items.
      * 
-     * @return {@link List} list of items
+     * @return list of items
      */
     List<Item> getItems();
 
     /**
      * Getter for enemies in world.
      * 
-     * @return {@link List} list of enemies
+     * @return list of enemies
      */
     List<GameEntity> getEnemies();
 
     /**
      * Getter for all obstacles in world.
      * 
-     * @return {@link List} list of obstacles
+     * @return list of obstacles
      */
     List<GameObject> getObstacles();
 
     /**
      * Getter for current player in world.
      * 
-     * @return An Optional of the milk
+     * @return An Optional of the player
      */
     Optional<GameEntity> getPlayer();
 
     /**
      * Returns the worldArea.
      * 
-     * @return area {@link Rectangle} represents world area
+     * @return area represents world area
      */
     Rectangle getWorldArea();
 
     /**
      * Sets the new world area.
      * 
-     * @param area {@link Rectangle} new area
+     * @param area new area
      */
     void setWorldArea(Rectangle area);
 }

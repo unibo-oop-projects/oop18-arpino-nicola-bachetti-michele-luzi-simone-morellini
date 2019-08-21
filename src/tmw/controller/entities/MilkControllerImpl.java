@@ -199,7 +199,7 @@ public class MilkControllerImpl implements MilkController {
      */
     private void checkItem() {
         for (final AbstractItemController item : this.worldController.getItemLoaded()) {
-            if (item.getItem().intersect(this.milk) && !this.inventory.isFull()) {
+            if (this.getEntity().intersect(item.getItem()) && !this.inventory.isFull()) {
                 this.inventory.addItem(item.getItem());
                 this.worldController.removeItem(item);
                 this.worldController.incrementScore(item.getItem().getPoints());
