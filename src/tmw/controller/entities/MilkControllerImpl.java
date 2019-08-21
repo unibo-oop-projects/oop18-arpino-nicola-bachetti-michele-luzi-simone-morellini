@@ -42,8 +42,7 @@ public class MilkControllerImpl implements MilkController {
      * 
      * @param worldController - The WorldController that is used by the controller
      *                        to communicate with the rest of the game
-     * @param pos             - the initial position of the main character as a
-     *                        {@link P2d}
+     * @param pos             - the initial position of the main character
      * @param input           - the input class that is used to read the input of
      *                        the user to update the information of the main
      *                        controller

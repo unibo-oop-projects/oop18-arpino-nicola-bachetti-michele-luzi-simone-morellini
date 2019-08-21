@@ -14,7 +14,6 @@ public interface GameEntity extends GameObject {
 
     /**
      * This enumeration represents the type of GameEntity which are in this game.
-     *
      */
     enum GameEntityType {
         /**
@@ -55,14 +54,14 @@ public interface GameEntity extends GameObject {
     /**
      * Returns the velocity of the entity.
      * 
-     * @return a {@link V2d} vector that represents the velocity of the entity
+     * @return a vector that represents the velocity of the entity
      */
     V2d getCurrentVel();
 
     /**
      * Set the vector which represents the velocity of the entity.
      * 
-     * @param vel - The {@link V2d} vector which represents the velocity of the
+     * @param vel - The vector which represents the velocity of the
      *            entity
      */
     void setVel(V2d vel);

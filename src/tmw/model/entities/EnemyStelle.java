@@ -26,8 +26,8 @@ public class EnemyStelle extends AbstractGameEntity implements Enemy {
     /**
      * Construct a new enemy Stelle.
      * 
-     * @param pos       - the initial position of the enemy as a {@link P2d}
-     * @param vel       - the initial velocity of the enemy as a {@link V2d}
+     * @param pos       - the initial position of the enemy
+     * @param vel       - the initial velocity of the enemy
      * @param fieldSize - the game resolution used to calculate the enemy's
      *                  dimension
      */

@@ -45,6 +45,13 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
     }
 
     /**
+     * @return the worldController
+     */
+    protected WorldController getWorldController() {
+        return worldController;
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -55,7 +62,8 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
             final P2d newPosition = this.enemy.getCurrentPos()
                     .sum(this.enemy.getCurrentVel().mul(this.enemy.getSpeed()));
 
-            final Optional<P2d> updatePosition = this.checker.isPositionClear(newPosition, this.worldController) ? Optional.of(newPosition)
+            final Optional<P2d> updatePosition = this.checker.isPositionClear(newPosition, this.worldController)
+                    ? Optional.of(newPosition)
                     : Optional.empty();
 
             this.enemy.update(updatePosition);
@@ -110,13 +118,6 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
     @Override
     public T getEntity() {
         return this.enemy;
-    }
-
-    /**
-     * @return the worldController
-     */
-    public WorldController getWorldController() {
-        return worldController;
     }
 
     /**

@@ -31,8 +31,8 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     /**
      * Construct a new boss.
      * 
-     * @param pos       - the initial position of the boss as a {@link P2d}
-     * @param vel       - the initial velocity of the boss as a {@link V2d}
+     * @param pos       - the initial position of the boss
+     * @param vel       - the initial velocity of the boss
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  boss
      */

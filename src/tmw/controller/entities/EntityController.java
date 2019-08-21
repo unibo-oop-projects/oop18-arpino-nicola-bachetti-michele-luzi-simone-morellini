@@ -21,7 +21,7 @@ public interface EntityController<T extends GameEntity> {
     void draw();
 
     /**
-     * This method is called to get the {@link GameEntity} controlled by the
+     * This method is called to get the entity controlled by the
      * controller.
      * 
      * @return the entity controlled by the controller

@@ -15,8 +15,8 @@ public class IntersectChecker extends BaseGameObject {
     /**
      * Construct a new intersect checker.
      * 
-     * @param pos       - the initial position of this object as a {@link P2d}
-     * @param dimension - the dimension of this object as a {@link Dimension2D}
+     * @param pos       - the initial position of this object
+     * @param dimension - the dimension of this object
      */
     protected IntersectChecker(final P2d pos, final Dim2D dimension) {
         super(pos, dimension);

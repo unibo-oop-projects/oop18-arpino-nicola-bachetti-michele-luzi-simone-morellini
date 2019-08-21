@@ -29,10 +29,8 @@ public class MilkEntityImpl extends AbstractGameEntity implements MilkEntity {
     /**
      * Construct a new main character.
      * 
-     * @param pos       - the initial position of the main character as a
-     *                  {@link P2d}
-     * @param vel       - the initial velocity of the main character as a
-     *                  {@link V2d}
+     * @param pos       - the initial position of the main character
+     * @param vel       - the initial velocity of the main character 
      * @param fieldSize - the game resolution used to calculate the main character's
      *                  dimension
      */

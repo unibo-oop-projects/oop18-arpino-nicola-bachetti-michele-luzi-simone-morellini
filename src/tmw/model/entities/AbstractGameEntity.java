@@ -26,11 +26,11 @@ public abstract class AbstractGameEntity extends BaseGameObject implements GameE
      * Base Constructor for every entity.
      *
      * @param type      - The GameEntityType value that identify the entity
-     * @param pos       - The initial position of the entity as a {@link P2d}
-     * @param vel       - The initial velocity of the entity as a {@link V2d}
+     * @param pos       - The initial position of the entity
+     * @param vel       - The initial velocity of the entity
      * @param hp        - The health of the entity
      * @param speed     - the speed of the entity
-     * @param dimension - the dimension of the entity as a {@link Dim2D}
+     * @param dimension - the dimension of the entity
      */
     public AbstractGameEntity(final GameEntityType type, final P2d pos, final V2d vel, final int hp, final double speed,
             final Dim2D dimension) {

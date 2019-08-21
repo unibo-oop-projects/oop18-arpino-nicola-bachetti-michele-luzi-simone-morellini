@@ -23,8 +23,8 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      * other two public constructors.
      * 
      * @param type      - the type of bullet to construct
-     * @param pos       - the initial position of the bullet as a {@link P2d}
-     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param pos       - the initial position of the bullet
+     * @param vel       - the initial velocity of the bullet
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  bullet
      * @param damage    - the damage that this bullet does when hits an entity
@@ -44,8 +44,8 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      * Construct a new bullet with default damage. This type of bullet is used by
      * the enemy.
      * 
-     * @param pos       - the initial position of the bullet as a {@link P2d}
-     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param pos       - the initial position of the bullet
+     * @param vel       - the initial velocity of the bullet
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  bullet
      */
@@ -57,8 +57,8 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      * Construct a new bullet with a certain damage. This type of bullet is used by
      * the main character.
      * 
-     * @param pos       - the initial position of the bullet as a {@link P2d}
-     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param pos       - the initial position of the bullet
+     * @param vel       - the initial velocity of the bullet
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  bullet
      * @param damage    - the damage that this bullet does when hits an entity

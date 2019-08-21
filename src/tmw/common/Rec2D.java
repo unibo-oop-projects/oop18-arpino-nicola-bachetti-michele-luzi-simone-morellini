@@ -34,7 +34,7 @@ public class Rec2D {
      * @param width          - the width of the rectangle
      * @param height         - the height of the rectangle
      */
-    public Rec2D(P2d upperLeftPoint, double width, double height) {
+    public Rec2D(final P2d upperLeftPoint, final double width, final double height) {
         this(upperLeftPoint, new P2d(upperLeftPoint.getX() + width, upperLeftPoint.getY() + height));
     }
 
