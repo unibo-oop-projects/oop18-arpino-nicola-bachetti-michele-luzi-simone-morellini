@@ -38,6 +38,7 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
         this.levelController = levelController;
         this.availableRooms.remove(Rooms.BOSS_ROOM);
         this.availableRooms.remove(Rooms.TUTORIAL);
+        this.availableRooms.remove(Rooms.ROOM1);
 
     }
 

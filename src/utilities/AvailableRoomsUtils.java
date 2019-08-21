@@ -25,7 +25,7 @@ public final class AvailableRoomsUtils {
      * @param room       {@link Rooms} room to load
      * @param controller {@link WorldController} world controller to which
      *                   communicate changes
-     * @return {@link WorldDispenser} the specific dispenser for the room
+     * @return the specific dispenser for the room
      */
     public static Optional<WorldDispenser> getRoom(final Rooms room, final WorldController controller) {
 
@@ -37,9 +37,11 @@ public final class AvailableRoomsUtils {
         case ROOM2:
             return Optional.ofNullable(new Room2(controller, Rooms.ROOM2));
 
+        case ROOM3:
+            return Optional.ofNullable(new Room2(controller, Rooms.ROOM3));
+
         default:
             return Optional.empty();
         }
     }
 }
-
