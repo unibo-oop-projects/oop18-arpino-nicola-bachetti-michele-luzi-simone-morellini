@@ -8,7 +8,7 @@ import java.util.Optional;
 
 import org.junit.Test;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.entities.EnemyAbbraccio;
@@ -22,7 +22,7 @@ import tmw.model.entities.EnemyStelle;
  */
 public class TestEnemy {
 
-    private static final Dimension2D SIZE = new Dimension2D(800, 600);
+    private static final Dim2D SIZE = new Dim2D(800, 600);
     private static final V2d INITIAL_VELOCITY = new V2d(1, 1);
     private static final P2d INITIAL_POSITION = new P2d(0, 0);
     private static final P2d ABBRACCIO_FINAL_POSITION = new P2d(15, 15);

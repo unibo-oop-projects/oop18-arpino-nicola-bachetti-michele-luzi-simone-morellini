@@ -7,45 +7,53 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+/**
+ * This class test if rec2D works properly.
+ */
 public class TestRect2D {
 
-    Rec2D rec = new Rec2D(new P2d(100, 100), new P2d(200, 50));
-    Rec2D rec2 = new Rec2D(new P2d(300, 200), new P2d(400, 150));
-    Rec2D rec3 = new Rec2D(new P2d(0, 0), new P2d(500, 500));
-    Rec2D rec4 = new Rec2D(new P2d(100, 100), 100, 50);
-    
+    private final Rec2D rec = new Rec2D(new P2d(100, 50), new P2d(200, 100));
+    private final Rec2D rec2 = new Rec2D(new P2d(300, 200), new P2d(400, 150));
+    private final Rec2D rec3 = new Rec2D(new P2d(0, 0), new P2d(500, 500));
+    private final Rec2D rec4 = new Rec2D(new P2d(100, 100), 100, 50);
+    private final Rec2D rec5 = new Rec2D(new P2d(50, 75), new P2d(150, 150));
+    private final Rec2D rec6 = new Rec2D(new P2d(300, 100), new P2d(400, 50));
+
+    private final P2d point = new P2d(150, 75);
+    private final P2d point1 = new P2d(300, 100);
+    private final P2d point2 = new P2d(100, 100);
+    private final P2d point3 = new P2d(200, 20);
+
+    /**
+     * Test the isPointIn method.
+     */
     @Test
-    public void string() {
-        System.out.println(rec.toString());
-        System.out.println(rec4.toString());
-        System.out.println(rec2.toString());
-        System.out.println(rec3.toString());
+    public void testIsPointIn() {
+        assertTrue(rec.isPointIn(point));
+        assertFalse(rec.isPointIn(point1));
+        assertTrue(rec.isPointIn(point2));
+        assertFalse(rec.isPointIn(point3));
     }
 
-    @Test
-    public void testIsIn() {
-        Rec2D rec = new Rec2D(new P2d(100, 100), new P2d(200, 50));
-        P2d point = new P2d(150, 75);
-        assertTrue(rec.isIn(point));
-        assertFalse(rec.isIn(new P2d(300, 100)));
-        assertTrue(rec.isIn(new P2d(100, 100)));
-        assertFalse(rec.isIn(new P2d(200, 20)));
-    }
-
+    /**
+     * Test the intersect.
+     */
     @Test
     public void testIntersect() {
-        Rec2D rec = new Rec2D(new P2d(100, 100), new P2d(200, 50));
-        assertTrue(rec.intersects(new Rec2D(new P2d(50, 150), new P2d(150, 75))));
-        assertFalse(rec.intersects(new Rec2D(new P2d(300, 100), new P2d(400, 50))));
+        assertTrue(rec.intersects(rec5));
+        assertFalse(rec.intersects(rec6));
     }
 
+    /**
+     * Generic test to check if the rectangle is created in the right way.
+     */
     @Test
     public void testGeneric() {
         assertEquals(rec.getWidth(), rec2.getWidth(), 0);
         assertEquals(rec.getHeight(), rec2.getHeight(), 0);
         assertNotEquals(rec.getWidth(), rec3.getWidth(), 0);
         assertNotEquals(rec.getHeight(), rec3.getHeight(), 0);
-        assertEquals(rec, rec4);
+        assertNotEquals(rec, rec4);
     }
 
 }

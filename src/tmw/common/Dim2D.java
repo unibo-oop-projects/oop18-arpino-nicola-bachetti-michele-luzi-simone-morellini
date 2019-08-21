@@ -1,31 +1,63 @@
 package tmw.common;
 
+/**
+ * This class represents a generic 2D dimension.
+ */
 public class Dim2D {
 
     private double width;
     private double height;
 
-    public Dim2D(double width, double height) {
+    /**
+     * Construct a new dimension.
+     * 
+     * @param width  - the width of the dimension
+     * @param height - the height of the dimension
+     */
+    public Dim2D(final double width, final double height) {
         this.width = width;
         this.height = height;
     }
 
+    /**
+     * Getter for the width parameter.
+     * 
+     * @return the width of this dimension
+     */
     public double getWidth() {
         return width;
     }
 
-    public void setWidth(double width) {
+    /**
+     * Setter for the width parameter.
+     * 
+     * @param width the new width for the dimension
+     */
+    public void setWidth(final double width) {
         this.width = width;
     }
 
+    /**
+     * Getter for the height parameter.
+     * 
+     * @return the height of this dimension
+     */
     public double getHeight() {
         return height;
     }
 
-    public void setHeight(double height) {
+    /**
+     * Setter for the height parameter.
+     * 
+     * @param height the new height for the dimension
+     */
+    public void setHeight(final double height) {
         this.height = height;
     }
 
+    /**
+     * Return the hash code of this dimension.
+     */
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -38,6 +70,9 @@ public class Dim2D {
         return result;
     }
 
+    /**
+     * Check if this dimension and the Object passed are the same.
+     */
     @Override
     public boolean equals(final Object obj) {
         if (this == obj) {

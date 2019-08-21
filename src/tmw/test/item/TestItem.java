@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.Test;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.entities.MilkEntity;
@@ -28,9 +28,9 @@ import tmw.model.item.powerup.WhiteSugarPowerUp;
  */
 public class TestItem {
 
-    private MilkEntity milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(1000, 1000));
+    private MilkEntity milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dim2D(1000, 1000));
     private static final P2d P = new P2d(0, 0);
-    private static final Dimension2D D = new Dimension2D(1000, 1000);
+    private static final Dim2D D = new Dim2D(1000, 1000);
 
     /**
      * method to test {@link HealingItemType} and {@link HealingItem}.
@@ -47,11 +47,11 @@ public class TestItem {
         milk.takeDamage(milk.getMaxHp() / 2);
         free.useItem(milk);
         assertNotEquals(milk.getMaxHp(), milk.getCurrentHealth());
-        milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(1000, 1000));
+        milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dim2D(1000, 1000));
         milk.takeDamage(milk.getMaxHp() - 1);
         skimmed.useItem(milk);
         assertNotEquals(milk.getMaxHp(), milk.getCurrentHealth());
-        milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dimension2D(1000, 1000));
+        milk = new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0), new Dim2D(1000, 1000));
         milk.takeDamage(milk.getMaxHp() / 2);
         whole.useItem(milk);
         assertEquals(milk.getMaxHp(), milk.getCurrentHealth());
