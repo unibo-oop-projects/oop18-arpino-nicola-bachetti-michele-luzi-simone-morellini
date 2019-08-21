@@ -7,14 +7,15 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import javafx.application.Platform;
-import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import javafx.scene.shape.Rectangle;
+import tmw.common.Dim2D;
+import tmw.common.EntityFactory;
+import tmw.common.EntityFactoryImpl;
 import tmw.common.GameStatesList;
-import tmw.common.P2d;
 import tmw.controller.camera.CameraController;
 import tmw.controller.camera.CameraControllerImpl;
-import tmw.controller.entities.AbstarctBulletController;
+import tmw.controller.entities.AbstractBulletController;
 import tmw.controller.entities.EntityController;
 import tmw.controller.entities.MilkController;
 import tmw.controller.entities.MilkControllerImpl;
@@ -22,8 +23,6 @@ import tmw.controller.hud.HudController;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.input.PlayerInputControllerImpl;
 import tmw.controller.item.AbstractItemController;
-import tmw.model.EntityFactory;
-import tmw.model.EntityFactoryImpl;
 import tmw.model.entities.BulletEntity;
 import tmw.model.entities.Enemy;
 import tmw.model.entities.MilkEntity;
@@ -54,10 +53,10 @@ public class WorldControllerImpl extends Observable implements WorldController {
     private WorldDispenser room;
     private CopyOnWriteArrayList<EntityController<? extends Enemy>> entitiesLoaded = new CopyOnWriteArrayList<>();
     private CopyOnWriteArrayList<AbstractItemController> items = new CopyOnWriteArrayList<AbstractItemController>();
-    private final CopyOnWriteArrayList<AbstarctBulletController> bullets = new CopyOnWriteArrayList<AbstarctBulletController>();
+    private final CopyOnWriteArrayList<AbstractBulletController> bullets = new CopyOnWriteArrayList<AbstractBulletController>();
     private List<BaseGameObject> obstacles = new ArrayList<>();
     private CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<>();
-    private EntityFactory factory;
+    private final EntityFactory factory;
 
     /**
      * Public constructor.
@@ -122,7 +121,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     }
 
     @Override
-    public final void updateEntitiesHitBox(final Dimension2D dim) {
+    public final void updateEntitiesHitBox(final Dim2D dim) {
         this.factory.setSize(dim);
         this.playerController.resizeEntity(dim);
         entitiesLoaded.forEach(e -> {
@@ -149,7 +148,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public void createPlayer(final Optional<MilkController> playerController) {
         if (!playerController.isPresent()) {
-            this.playerController = new MilkControllerImpl(this, new P2d(100, 100),
+            this.playerController = new MilkControllerImpl(this, utils.ProportionalPosUtils.propDimention(100, 100, this.getView().getGameRes()),
                     new PlayerInputControllerImpl(getView()), new InventoryImpl());
         } else {
 
@@ -260,13 +259,13 @@ public class WorldControllerImpl extends Observable implements WorldController {
     }
 
     @Override
-    public final void addBullet(final AbstarctBulletController blt) {
+    public final void addBullet(final AbstractBulletController blt) {
         this.bullets.add(blt);
         this.getGameWorld().insertBullet((BulletEntity) blt.getEntity());
     }
 
     @Override
-    public final void removeBullet(final AbstarctBulletController blt) {
+    public final void removeBullet(final AbstractBulletController blt) {
         if (this.bullets.contains(blt)) {
             this.getGameWorld().removeBullet((BulletEntity) blt.getEntity());
             this.bullets.remove(blt);
@@ -350,7 +349,7 @@ public class WorldControllerImpl extends Observable implements WorldController {
      * {@inheritDoc}
      */
     @Override
-    public CopyOnWriteArrayList<AbstarctBulletController> getBulletLoaded() {
+    public CopyOnWriteArrayList<AbstractBulletController> getBulletLoaded() {
         return this.bullets;
     }
 
@@ -397,4 +396,3 @@ public class WorldControllerImpl extends Observable implements WorldController {
         return this.factory;
     }
 }
-

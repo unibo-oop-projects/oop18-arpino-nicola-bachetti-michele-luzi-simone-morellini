@@ -3,10 +3,10 @@ package tmw.controller.level;
 import java.util.Optional;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.geometry.Dimension2D;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.controller.MainController;
 import tmw.controller.StageController;
@@ -31,7 +31,7 @@ import tmw.view.level.RoomView;
 import tmw.view.menu.GameOverView;
 import tmw.view.menu.GenericMenuView;
 import tmw.view.menu.SelectLevelView;
-import utilities.Rooms;
+import utils.Rooms;
 
 /**
  * Class witch permit to chose between levels.
@@ -51,7 +51,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
     private final WorldControllerImpl worldController;
     private final RoomView roomView;
 
-    private static final Dimension2D TUTORIAL_DIMENSION = new Dimension2D(1800, 500);
+    private static final Dim2D TUTORIAL_DIMENSION = new Dim2D(1800, 500);
 
     private Thread gameLoop;
     @FXML
@@ -108,13 +108,13 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         final TutorialController tutorialController = new TutorialController(
                 new Level(new Rectangle(TUTORIAL_DIMENSION.getWidth(), TUTORIAL_DIMENSION.getHeight())), tutorialView);
 
-        tutorialView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.TUTORIAL));
+        tutorialView.setBackground(utils.ImageUtils.getRoomBackground(Rooms.TUTORIAL));
         tutorialController.init();
         tutorialController.getGameWorld().addObserver(tutorialController);
         tutorialController.getView().addObserver(tutorialController);
         tutorialController.getGameWorld().addObserver(this.mainController.getAudioController());
         tutorialController.addObserver(new RoomSwitcherRoutineImpl(tutorialController, this));
-        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
+        this.roomView.setBackground(utils.ImageUtils.getRoomBackground(Rooms.ROOM1));
         tutorialController.loadRoom(new TutorialRoom(tutorialController, Rooms.TUTORIAL));
         tutorialController.createPlayer(Optional.empty());
         tutorialController.initializeRoomSwitcher(Optional.empty());
@@ -135,7 +135,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
         this.setAudioSettings(this.mainController.getOptionsSettings(), AudioTracks.LEVELS_TRACK);
         this.initializeWorldProperties();
 
-        this.roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.ROOM1));
+        this.roomView.setBackground(utils.ImageUtils.getRoomBackground(Rooms.ROOM1));
         worldController.loadRoom(new Room1(worldController, Rooms.ROOM1));
         worldController.createPlayer(Optional.empty());
         worldController.getHud().updateHudValue();
@@ -159,7 +159,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
             @Override
             public void run() {
 
-                roomView.setBackground(utilities.ImageUtils.getRoomBackground(dispenser.getRoomType()));
+                roomView.setBackground(utils.ImageUtils.getRoomBackground(dispenser.getRoomType()));
                 worldController.loadRoom(dispenser);
                 worldController.createPlayer(Optional.ofNullable(playerController));
                 playerController.getEntity().setPos(PLAYER_POS);
@@ -192,7 +192,7 @@ public class SelectLevelControllerImpl implements SelectLevelController {
 
             @Override
             public void run() {
-                roomView.setBackground(utilities.ImageUtils.getRoomBackground(Rooms.BOSS_ROOM));
+                roomView.setBackground(utils.ImageUtils.getRoomBackground(Rooms.BOSS_ROOM));
                 worldController.loadRoom(new BossRoom(worldController, Rooms.BOSS_ROOM));
                 worldController.createPlayer(player);
                 worldController.getHud().updateHudValue();

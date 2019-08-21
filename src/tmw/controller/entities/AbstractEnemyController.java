@@ -2,7 +2,7 @@ package tmw.controller.entities;
 
 import java.util.Optional;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.EntityDirection;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -45,6 +45,13 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
     }
 
     /**
+     * @return the worldController
+     */
+    protected WorldController getWorldController() {
+        return worldController;
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -55,7 +62,8 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
             final P2d newPosition = this.enemy.getCurrentPos()
                     .sum(this.enemy.getCurrentVel().mul(this.enemy.getSpeed()));
 
-            final Optional<P2d> updatePosition = this.checker.isPositionClear(newPosition, this.worldController) ? Optional.of(newPosition)
+            final Optional<P2d> updatePosition = this.checker.isPositionClear(newPosition, this.worldController)
+                    ? Optional.of(newPosition)
                     : Optional.empty();
 
             this.enemy.update(updatePosition);
@@ -113,13 +121,6 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
     }
 
     /**
-     * @return the worldController
-     */
-    public WorldController getWorldController() {
-        return worldController;
-    }
-
-    /**
      * {@inheritDoc}
      */
     @Override
@@ -132,7 +133,7 @@ public abstract class AbstractEnemyController<T extends Enemy> implements Entity
      * {@inheritDoc}
      */
     @Override
-    public void resizeEntity(final Dimension2D dimension) {
+    public void resizeEntity(final Dim2D dimension) {
         this.getEntity().resetDefaultDimension(dimension);
         this.checker.resetDefaultDimension(this.getEntity().getDimension());
     }

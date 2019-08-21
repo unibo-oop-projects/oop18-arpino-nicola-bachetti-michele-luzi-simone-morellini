@@ -1,6 +1,6 @@
 package tmw.model.objects;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.entities.MilkEntity;
 
@@ -19,16 +19,16 @@ public class EscapeDoor extends Trigger {
      * @param position  {@link P2d} door position
      * @param fieldSize {@link Dimension2D} game resolution
      */
-    public EscapeDoor(final P2d position, final Dimension2D fieldSize) {
-        super(position, new Dimension2D(fieldSize.getWidth(), fieldSize.getWidth()));
+    public EscapeDoor(final P2d position, final Dim2D fieldSize) {
+        super(position, new Dim2D(fieldSize.getWidth(), fieldSize.getWidth()));
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
-        setDimension(new Dimension2D(PROPORTION_DOOR * dimension.getWidth(),
+    public void resetDefaultDimension(final Dim2D dimension) {
+        setDimension(new Dim2D(PROPORTION_DOOR * dimension.getWidth(),
                 PROPORTION_DOOR * dimension.getWidth()));
     }
 

@@ -1,6 +1,6 @@
 package tmw.model.item;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.entities.MilkEntity;
 import tmw.model.objects.BaseGameObject;
@@ -29,7 +29,7 @@ public abstract class AbstractItem extends BaseGameObject implements Item {
      *                    the item
      */
     public AbstractItem(final String name, final String description, final int points, final P2d pos,
-            final Dimension2D dimension) {
+            final Dim2D dimension) {
         super(pos, dimension);
         this.name = name;
         this.description = description;

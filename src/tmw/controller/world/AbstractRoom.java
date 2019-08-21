@@ -1,11 +1,10 @@
-
 package tmw.controller.world;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.controller.entities.EntityController;
 import tmw.controller.item.AbstractItemController;
@@ -14,7 +13,7 @@ import tmw.model.objects.BaseGameObject;
 import tmw.model.objects.EscapeDoor;
 import tmw.model.objects.Trigger;
 import tmw.model.world.GameWorld;
-import utilities.Rooms;
+import utils.Rooms;
 
 /**
  * This class represents the basic room of the game. 
@@ -27,14 +26,14 @@ public abstract class AbstractRoom implements WorldDispenser {
     private final List<BaseGameObject> obstacles = new ArrayList<>();
     private final CopyOnWriteArrayList<Trigger> triggers = new CopyOnWriteArrayList<Trigger>();
     private final EscapeDoor door;
-    private final Dimension2D gameRes;
+    private final Dim2D gameRes;
     private final Rooms type;
 
     /**
      * This represents the standard ideal map proportion. Should be used when
      * entities are located in world in a specific position.
      */
-    public static final Dimension2D MAPPROPORTIONS = new Dimension2D(800, 600);
+    public static final Dim2D MAPPROPORTIONS = new Dim2D(800, 600);
 
     /**
      * Public constructor.
@@ -129,7 +128,7 @@ public abstract class AbstractRoom implements WorldDispenser {
      * 
      * @return {@link Dimension2D} resolution
      */
-    public Dimension2D getGameRes() {
+    public Dim2D getGameRes() {
         return this.gameRes;
     }
 }

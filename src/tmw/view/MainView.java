@@ -2,10 +2,11 @@ package tmw.view;
 
 import javafx.geometry.Dimension2D;
 import javafx.scene.canvas.Canvas;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import tmw.common.Dim2D;
 import tmw.common.EntityDirection;
+import tmw.common.Rec2D;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.entities.GameEntity;
 import tmw.model.objects.BaseGameObject;
@@ -38,7 +39,7 @@ public interface MainView {
      * @param objImage image to render
      * @param box      box to render in
      */
-    void render(Image objImage, Rectangle2D box);
+    void render(Image objImage, Rec2D box);
 
     /**
      * Renders a baseGameObject.
@@ -60,7 +61,7 @@ public interface MainView {
      * @param entity   - the entity to render
      * @param boundary - the boundary of the entity
      */
-    void render(GameEntity entity, Rectangle2D boundary);
+    void render(GameEntity entity, Rec2D boundary);
 
     /**
      * Renders an object in the view that has a different image depending by
@@ -71,7 +72,7 @@ public interface MainView {
      *                  following, used to understand which image use
      * @param boundary  {@link Rectangle2D} the boundary of the entity
      */
-    void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
+    void render(GameEntity entity, EntityDirection direction, Rec2D boundary);
 
     /**
      * Getter for stage.
@@ -99,14 +100,14 @@ public interface MainView {
      * 
      * @return {@link Dimension2D} game-resolution
      */
-    Dimension2D getDefaultGameResolution();
+     Dim2D getDefaultGameResolution();
 
     /**
      * Getter for actual game resolution, note that this may change.
      * 
      * @return {@link Dimension2D} actual game resolution
      */
-    Dimension2D getActualGameResolution();
+     Dim2D getActualGameResolution();
 
     /**
      * Setter for the game resolution.

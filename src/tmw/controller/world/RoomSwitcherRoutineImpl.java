@@ -11,7 +11,7 @@ import tmw.common.GameStatesList;
 import tmw.controller.entities.MilkController;
 import tmw.controller.level.SelectLevelController;
 import tmw.model.world.WorldEvents;
-import utilities.Rooms;
+import utils.Rooms;
 
 /**
  * This class implements {@link RoomSwitcherRoutine}. Listens to "switch" event
@@ -70,13 +70,13 @@ public class RoomSwitcherRoutineImpl implements RoomSwitcherRoutine {
         if (!availableRooms.isEmpty()) {
             final int nextInt = new Random().nextInt(availableRooms.size());
             final Rooms randomRoom = availableRooms.get(nextInt);
-            final Optional<WorldDispenser> randomDispenser = utilities.AvailableRoomsUtils.getRoom(randomRoom,
+            final Optional<WorldDispenser> randomDispenser = utils.AvailableRoomsUtils.getRoom(randomRoom,
                     worldController);
             availableRooms.remove(nextInt);
             if (randomDispenser.isPresent()) {
 
                 this.levelController.changeRoom(playerController, randomDispenser.get(),
-                        utilities.ImageUtils.getRoomBackground(randomRoom));
+                        utils.ImageUtils.getRoomBackground(randomRoom));
             }
         } else {
             this.levelController.goToEndLevel();

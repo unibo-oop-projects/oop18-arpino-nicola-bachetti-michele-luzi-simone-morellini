@@ -1,6 +1,6 @@
 package tmw.model.objects;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 
 /**
@@ -19,16 +19,16 @@ public abstract class VerticalTrigger extends Trigger {
      * @param x         The coordinate of the x axis where the trigger is positioned
      * @param fieldSize The dimension of the field
      */
-    public VerticalTrigger(final int x, final Dimension2D fieldSize) {
-        super(new P2d(x, 0), new Dimension2D(fieldSize.getWidth(), fieldSize.getHeight() * VERTICAL));
+    public VerticalTrigger(final int x, final Dim2D fieldSize) {
+        super(new P2d(x, 0), new Dim2D(fieldSize.getWidth(), fieldSize.getHeight() * VERTICAL));
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
-        super.resetDefaultDimension(new Dimension2D(dimension.getWidth() * VERTICAL, dimension.getHeight() * VERTICAL));
+    public void resetDefaultDimension(final Dim2D dimension) {
+        super.resetDefaultDimension(new Dim2D(dimension.getWidth() * VERTICAL, dimension.getHeight() * VERTICAL));
     }
 }
 

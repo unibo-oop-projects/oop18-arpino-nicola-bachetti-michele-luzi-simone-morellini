@@ -8,7 +8,7 @@ import java.util.Optional;
 
 import org.junit.Test;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.entities.EnemyAbbraccio;
@@ -20,8 +20,7 @@ import tmw.model.entities.MilkEntityImpl;
  */
 public class TestMilk {
 
-    private static final int UPDATES = 200;
-    private static final Dimension2D SIZE = new Dimension2D(800, 600);
+    private static final Dim2D SIZE = new Dim2D(800, 600);
     private static final V2d INITIAL_VELOCITY = new V2d(1, 1);
     private static final P2d INITIAL_POSITION = new P2d(0, 0);
     private static final P2d ABBRACCIO_POSITION = new P2d(15, 15);
@@ -68,20 +67,13 @@ public class TestMilk {
     }
 
     /**
-     * This method test if the milk shoot correctly.
+     * This method test if the milk set values correctly.
      */
     @Test
     public void shootingTest() {
         final MilkEntity milk = new MilkEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        assertFalse(milk.readyToShoot());
         int bulletDamage = milk.getDefaultDamage();
         int reloadTime = milk.getDefaultTimeForReload();
-        for (int i = 0; i < UPDATES; i++) {
-            milk.update(Optional.empty());
-        }
-        assertTrue(milk.readyToShoot());
-        milk.shoot();
-        assertFalse(milk.readyToShoot());
 
         milk.setDamage(bulletDamage * 2);
         assertEquals(bulletDamage * 2, milk.getDamage());
@@ -100,7 +92,7 @@ public class TestMilk {
      */
     @Test
     public void hpTest() {
-        final MilkEntity milk = new MilkEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
+        MilkEntity milk = new MilkEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         final int maxHp = milk.getMaxHp();
         milk.takeDamage(DAMAGE);
         assertEquals(maxHp - DAMAGE, milk.getCurrentHealth());
@@ -109,6 +101,7 @@ public class TestMilk {
         assertEquals(milkHp + HEAL, milk.getCurrentHealth());
         milk.heal(HIGH_HEAL);
         assertEquals(maxHp, milk.getCurrentHealth());
+        milk = new MilkEntityImpl(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
         milk.takeDamage(HIGH_DAMAGE);
         assertEquals(0, milk.getCurrentHealth());
         assertFalse(milk.isAlive());

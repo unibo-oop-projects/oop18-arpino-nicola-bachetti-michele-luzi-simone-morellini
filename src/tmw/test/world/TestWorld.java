@@ -3,13 +3,13 @@ package tmw.test.world;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
-import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.shape.Rectangle;
+import tmw.common.Dim2D;
+import tmw.common.EntityFactoryImpl;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.entities.MilkControllerImpl;
-import tmw.model.EntityFactoryImpl;
 import tmw.model.entities.MilkEntity;
 import tmw.model.entities.MilkEntityImpl;
 import tmw.model.world.GameWorld;
@@ -53,7 +53,7 @@ public class TestWorld {
         final GameWorld w = init();
 
         w.insertPlayer((MilkEntity) new MilkEntityImpl(new P2d(0, 0), new V2d(0, 0),
-                new Dimension2D(800, 600)));
+                new Dim2D(800, 600)));
 
         assertTrue("player present", w.getPlayer().isPresent());
         assertTrue("pass", w.getPlayerPosition().isPresent());

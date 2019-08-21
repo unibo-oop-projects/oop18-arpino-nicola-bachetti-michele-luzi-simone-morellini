@@ -1,9 +1,9 @@
 package tmw.controller.camera;
 
 import java.util.Optional;
-import javafx.geometry.Dimension2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.entities.GameEntity;
 
@@ -21,7 +21,7 @@ public class CameraControllerImpl implements CameraController {
     private double posX;
     private double posY;
     private GameEntity entity;
-    private Dimension2D resolution;
+    private Dim2D resolution;
 
     /**
      * Public constructor.
@@ -30,7 +30,7 @@ public class CameraControllerImpl implements CameraController {
      * @param hud    parent which represents an hud
      * @param res    game resolution
      */
-    public CameraControllerImpl(final Camera camera, final Optional<Parent> hud, final Dimension2D res) {
+    public CameraControllerImpl(final Camera camera, final Optional<Parent> hud, final Dim2D res) {
         this.camera = camera;
         this.hud = hud;
         this.resolution = res;
@@ -78,7 +78,7 @@ public class CameraControllerImpl implements CameraController {
     }
 
     @Override
-    public final void setResolution(final Dimension2D res) {
+    public final void setResolution(final Dim2D res) {
         this.resolution = res;
     }
 

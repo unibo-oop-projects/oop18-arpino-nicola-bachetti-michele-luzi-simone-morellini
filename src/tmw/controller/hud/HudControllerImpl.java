@@ -15,7 +15,7 @@ import tmw.model.item.consumable.HealingItemType;
 import tmw.model.item.equipment.EquipmentType;
 import tmw.model.item.powerup.PowerUpType;
 import tmw.view.hud.HudView;
-import utilities.ImageUtils;
+import utils.ImageUtils;
 
 /**
  * Class that handle hud.

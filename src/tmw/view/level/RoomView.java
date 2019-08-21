@@ -5,8 +5,6 @@ import java.util.List;
 import java.util.Observable;
 import java.util.Optional;
 
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.ParallelCamera;
 import javafx.scene.Parent;
@@ -15,7 +13,9 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import tmw.common.CharacterStates;
+import tmw.common.Dim2D;
 import tmw.common.EntityDirection;
+import tmw.common.Rec2D;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.entities.GameEntity;
 import tmw.view.MainView;
@@ -45,7 +45,7 @@ public class RoomView extends Observable implements GameLevelView {
      * @param view      {@link MainView} main view reference
      * @param sceneSize {@link Dimension2D} world area dimension
      */
-    public RoomView(final MainView view, final Dimension2D sceneSize) {
+    public RoomView(final MainView view, final Dim2D sceneSize) {
         super();
         this.mainView = view;
         this.camera = new ParallelCamera();
@@ -93,7 +93,7 @@ public class RoomView extends Observable implements GameLevelView {
      * {@inheritDoc}
      */
     @Override
-    public void render(final GameEntity entity, final Rectangle2D boundary) {
+    public void render(final GameEntity entity, final Rec2D boundary) {
         this.mainView.render(entity, boundary);
     }
 
@@ -101,7 +101,7 @@ public class RoomView extends Observable implements GameLevelView {
      * {@inheritDoc}
      */
     @Override
-    public void render(final GameEntity entity, final EntityDirection direction, final Rectangle2D boundary) {
+    public void render(final GameEntity entity, final EntityDirection direction, final Rec2D boundary) {
         this.mainView.render(entity, direction, boundary);
     }
 
@@ -114,7 +114,7 @@ public class RoomView extends Observable implements GameLevelView {
     }
 
     @Override
-    public final Dimension2D getGameRes() {
+    public final Dim2D getGameRes() {
         return this.mainView.getActualGameResolution();
     }
 

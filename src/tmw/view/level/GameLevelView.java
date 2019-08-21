@@ -3,13 +3,14 @@ package tmw.view.level;
 import java.util.List;
 import java.util.Optional;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Camera;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import tmw.common.CharacterStates;
+import tmw.common.Dim2D;
 import tmw.common.EntityDirection;
+import tmw.common.Rec2D;
 import tmw.controller.item.AbstractItemController;
 import tmw.model.entities.GameEntity;
 import tmw.view.MainView;
@@ -63,7 +64,7 @@ public interface GameLevelView {
      * 
      * @return {@link Dimension2D} game resolution
      */
-    Dimension2D getGameRes();
+    Dim2D getGameRes();
 
     /**
      * Allows to render entities with one image on screen by calling.
@@ -71,7 +72,7 @@ public interface GameLevelView {
      * @param entity   - the entity to render
      * @param boundary - the entity's boundary
      */
-    void render(GameEntity entity, Rectangle2D boundary);
+    void render(GameEntity entity, Rec2D boundary);
 
     /**
      * Allows to render entities whom images depends on which direction is following
@@ -82,7 +83,7 @@ public interface GameLevelView {
      *                  understand which image use
      * @param boundary  - the entity's boundary
      */
-    void render(GameEntity entity, EntityDirection direction, Rectangle2D boundary);
+    void render(GameEntity entity, EntityDirection direction, Rec2D boundary);
 
     /**
      * Allows to render items.

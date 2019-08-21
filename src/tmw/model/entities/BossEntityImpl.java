@@ -3,7 +3,7 @@ package tmw.model.entities;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -31,15 +31,15 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     /**
      * Construct a new boss.
      * 
-     * @param pos       - the initial position of the boss as a {@link P2d}
-     * @param vel       - the initial velocity of the boss as a {@link V2d}
+     * @param pos       - the initial position of the boss
+     * @param vel       - the initial velocity of the boss
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  boss
      */
-    public BossEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public BossEntityImpl(final P2d pos, final V2d vel, final Dim2D fieldSize) {
         super(GameEntityType.BOSS, pos, vel, DEFAULT_HP_BOSS,
                 STANDARD_SPEED_BOSS * fieldSize.getWidth() / STANDARD_SIZE,
-                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS,
+                new Dim2D(fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_BOSS));
 
         this.normalSpeed = this.getSpeed();
@@ -99,7 +99,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dim2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_BOSS, DIMENSION_PROPORTION_BOSS);
         this.normalSpeed = this.getSpeed();
 

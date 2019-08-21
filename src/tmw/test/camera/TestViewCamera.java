@@ -23,18 +23,17 @@ import javafx.scene.shape.Rectangle;
 
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import tmw.common.EntityFactory;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.controller.camera.CameraControllerImpl;
 import tmw.controller.hud.HudControllerImpl;
 import tmw.controller.world.WorldController;
 import tmw.controller.world.WorldControllerImpl;
-import tmw.model.EntityFactory;
-
 import tmw.model.entities.MilkEntity;
 import tmw.model.world.GameWorld;
 import tmw.model.world.Level;
-import utilities.ImageUtils;
+import utils.ImageUtils;
 
 /**
  * This class is a simple view in which there is a camera. It's goal is to

@@ -1,6 +1,6 @@
 package tmw.model.entities;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -23,19 +23,19 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      * other two public constructors.
      * 
      * @param type      - the type of bullet to construct
-     * @param pos       - the initial position of the bullet as a {@link P2d}
-     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param pos       - the initial position of the bullet
+     * @param vel       - the initial velocity of the bullet
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  bullet
      * @param damage    - the damage that this bullet does when hits an entity
      */
-    public BulletEntityImpl(final GameEntityType type, final P2d pos, final V2d vel, final Dimension2D fieldSize,
+    public BulletEntityImpl(final GameEntityType type, final P2d pos, final V2d vel, final Dim2D fieldSize,
             final int damage) {
         super(type,
                 new P2d(pos.getX() - ((fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET) / 2),
                         pos.getY() - ((fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET) / 2)),
                 vel, DEFAULT_LIFE_BULLET, STANDARD_SPEED_BULLET * fieldSize.getWidth() / STANDARD_SIZE,
-                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET,
+                new Dim2D(fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET,
                         fieldSize.getWidth() * DIMENSION_PROPORTIONS_BULLET));
         this.damage = damage;
     }
@@ -44,12 +44,12 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      * Construct a new bullet with default damage. This type of bullet is used by
      * the enemy.
      * 
-     * @param pos       - the initial position of the bullet as a {@link P2d}
-     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param pos       - the initial position of the bullet
+     * @param vel       - the initial velocity of the bullet
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  bullet
      */
-    public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public BulletEntityImpl(final P2d pos, final V2d vel, final Dim2D fieldSize) {
         this(GameEntityType.BULLET, pos, vel, fieldSize, DEFAULT_DAMAGE);
     }
 
@@ -57,13 +57,13 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      * Construct a new bullet with a certain damage. This type of bullet is used by
      * the main character.
      * 
-     * @param pos       - the initial position of the bullet as a {@link P2d}
-     * @param vel       - the initial velocity of the bullet as a {@link V2d}
+     * @param pos       - the initial position of the bullet
+     * @param vel       - the initial velocity of the bullet
      * @param fieldSize - the game resolution used to calculate the dimension of the
      *                  bullet
      * @param damage    - the damage that this bullet does when hits an entity
      */
-    public BulletEntityImpl(final P2d pos, final V2d vel, final Dimension2D fieldSize, final int damage) {
+    public BulletEntityImpl(final P2d pos, final V2d vel, final Dim2D fieldSize, final int damage) {
         this(GameEntityType.PLAYER_BULLET, pos, vel, fieldSize, damage);
     }
 
@@ -94,7 +94,7 @@ public class BulletEntityImpl extends AbstractGameEntity implements BulletEntity
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dim2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_BULLET, DIMENSION_PROPORTIONS_BULLET);
     }
 }

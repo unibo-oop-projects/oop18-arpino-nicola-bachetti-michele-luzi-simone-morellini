@@ -1,6 +1,6 @@
 package tmw.model.entities;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 
@@ -20,15 +20,15 @@ public class EnemyAbbraccio extends AbstractGameEntity implements Enemy {
     /**
      * Construct a new enemy Abbraccio.
      * 
-     * @param pos       - the initial position of the enemy as a {@link P2d}
-     * @param vel       - the initial velocity of the enemy as a {@link V2d}
+     * @param pos       - the initial position of the enemy
+     * @param vel       - the initial velocity of the enemy
      * @param fieldSize - the game resolution used to calculate the enemy's
      *                  dimension
      */
-    public EnemyAbbraccio(final P2d pos, final V2d vel, final Dimension2D fieldSize) {
+    public EnemyAbbraccio(final P2d pos, final V2d vel, final Dim2D fieldSize) {
         super(GameEntityType.ABBRACCIO, pos, vel, DEFAULT_HP_ABBRACCIO,
                 ((STANDARD_SPEED_ABBRACCIO * fieldSize.getWidth()) / STANDARD_SIZE),
-                new Dimension2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO,
+                new Dim2D(fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO,
                         fieldSize.getWidth() * DIMENSION_PROPORTION_ABBRACCIO));
     }
 
@@ -59,7 +59,7 @@ public class EnemyAbbraccio extends AbstractGameEntity implements Enemy {
      * {@inheritDoc}
      */
     @Override
-    public void resetDefaultDimension(final Dimension2D dimension) {
+    public void resetDefaultDimension(final Dim2D dimension) {
         this.resizeUpdate(dimension, STANDARD_SPEED_ABBRACCIO, DIMENSION_PROPORTION_ABBRACCIO);
     }
 

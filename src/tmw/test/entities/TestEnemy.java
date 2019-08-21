@@ -8,7 +8,7 @@ import java.util.Optional;
 
 import org.junit.Test;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.common.V2d;
 import tmw.model.entities.EnemyAbbraccio;
@@ -22,7 +22,7 @@ import tmw.model.entities.EnemyStelle;
  */
 public class TestEnemy {
 
-    private static final Dimension2D SIZE = new Dimension2D(800, 600);
+    private static final Dim2D SIZE = new Dim2D(800, 600);
     private static final V2d INITIAL_VELOCITY = new V2d(1, 1);
     private static final P2d INITIAL_POSITION = new P2d(0, 0);
     private static final P2d ABBRACCIO_FINAL_POSITION = new P2d(15, 15);
@@ -76,27 +76,6 @@ public class TestEnemy {
         assertEquals(INITIAL_POSITION, stelle.getCurrentPos());
         assertEquals(ABBRACCIO_FINAL_POSITION, abbraccio.getCurrentPos());
         assertEquals(BOSS_FINAL_POSITION, boss.getCurrentPos());
-    }
-
-    /**
-     * This method test if the enemies shoot correctly.
-     */
-    @Test
-    public void shootingTest() {
-        Enemy stelle = new EnemyStelle(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        Enemy abbraccio = new EnemyAbbraccio(INITIAL_POSITION, INITIAL_VELOCITY, SIZE);
-        assertFalse(stelle.readyToShoot());
-        assertFalse(abbraccio.readyToShoot());
-        for (int i = 0; i < 200; i++) {
-            stelle.update(Optional.empty());
-            abbraccio.update(Optional.empty());
-        }
-        assertTrue(stelle.readyToShoot());
-        assertFalse(abbraccio.readyToShoot());
-        stelle.shoot();
-        abbraccio.shoot();
-        assertFalse(stelle.readyToShoot());
-        assertFalse(abbraccio.readyToShoot());
     }
 
     /**

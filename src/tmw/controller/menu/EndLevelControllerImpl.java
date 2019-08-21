@@ -9,7 +9,7 @@ import tmw.controller.world.WorldController;
 import tmw.model.audio.AudioTracks;
 import tmw.view.menu.EndLevelView;
 import tmw.view.menu.GenericMenuView;
-import utilities.Rooms;
+import utils.Rooms;
 
 /**
  * Class that manage end level.

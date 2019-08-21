@@ -2,8 +2,8 @@ package tmw.controller.entities;
 
 import java.util.Optional;
 
-import javafx.geometry.Dimension2D;
 import tmw.common.CharacterStates;
+import tmw.common.Dim2D;
 import tmw.common.EntityDirection;
 import tmw.common.P2d;
 import tmw.common.V2d;
@@ -42,8 +42,7 @@ public class MilkControllerImpl implements MilkController {
      * 
      * @param worldController - The WorldController that is used by the controller
      *                        to communicate with the rest of the game
-     * @param pos             - the initial position of the main character as a
-     *                        {@link P2d}
+     * @param pos             - the initial position of the main character
      * @param input           - the input class that is used to read the input of
      *                        the user to update the information of the main
      *                        controller
@@ -145,7 +144,7 @@ public class MilkControllerImpl implements MilkController {
      * {@inheritDoc}
      */
     @Override
-    public void resizeEntity(final Dimension2D dimension) {
+    public void resizeEntity(final Dim2D dimension) {
         this.getEntity().resetDefaultDimension(dimension);
         this.checker.resetDefaultDimension(this.getEntity().getDimension());
     }

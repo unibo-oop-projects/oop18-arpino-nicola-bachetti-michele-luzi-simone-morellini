@@ -1,6 +1,6 @@
 package tmw.controller.camera;
 
-import javafx.geometry.Dimension2D;
+import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.entities.GameEntity;
 
@@ -35,7 +35,7 @@ public interface CameraController {
      * 
      * @param res game resolution
      */
-    void setResolution(Dimension2D res);
+    void setResolution(Dim2D res);
 
     /**
      * Allows to zoom on the player position.

@@ -7,15 +7,15 @@ import tmw.controller.world.WorldController;
 /**
  * This Class represents the controller for a bullet shot by an enemy.
  */
-public class EnemyBulletController extends AbstarctBulletController {
+public class EnemyBulletController extends AbstractBulletController {
 
     /**
      * Construct a new controller for a bullet shot by an enemy.
      * 
      * @param worldController - The WorldController that is used by the controller
      *                        to communicate with the rest of the game
-     * @param pos             - the initial position of the bullet as a {@link P2d}
-     * @param vel             - the initial velocity of the bullet as a {@link V2d}
+     * @param pos             - the initial position of the bullet
+     * @param vel             - the velocity of the bullet
      */
     public EnemyBulletController(final WorldController worldController, final P2d pos, final V2d vel) {
         super(worldController,
