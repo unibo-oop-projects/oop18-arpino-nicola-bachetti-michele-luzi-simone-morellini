@@ -21,7 +21,7 @@ public class BossEntityImpl extends AbstractGameEntity implements BossEntity {
     private static final int STANDARD_SIZE = 800;
     private static final double STANDARD_SPEED_BOSS = 2;
     private static final int SCORE = 1000;
-    private static final int CONTACT_DAMAGE = 10;
+    private static final int CONTACT_DAMAGE = 30;
 
     private boolean charging;
     private double normalSpeed;

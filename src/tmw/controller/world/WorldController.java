@@ -61,8 +61,7 @@ public interface WorldController extends Observer {
      * Allows to insert a playerController in world. If an empty playerController is
      * passed this method should create a new one.
      * 
-     * @param playerController {@link Optional<MilkController>} milk controller
-     *                         reference.
+     * @param playerController milk controller reference.
      */
     void createPlayer(Optional<MilkController> playerController);
 
@@ -105,7 +104,7 @@ public interface WorldController extends Observer {
      * Destroys a bullet in world by removing first his controller and then his
      * model in world.
      * 
-     * @param blt {@link AbstarctBulletController} controller to remove
+     * @param blt controller to remove
      */
     void removeBullet(AbstractBulletController blt);
 
