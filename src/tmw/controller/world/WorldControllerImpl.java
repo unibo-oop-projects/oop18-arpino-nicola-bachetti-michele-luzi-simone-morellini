@@ -91,8 +91,12 @@ public class WorldControllerImpl extends Observable implements WorldController {
         }
 
         if (arg.equals(LevelViewEvents.ZOOM)) {
-            this.cameraController.zoomOnPlayer(0.5);
-            return;
+            if (!(this.cameraController.getCamera().getScaleX() <= cameraController.getZoomValue())) {
+                this.cameraController.zoomOnPlayer(cameraController.getZoomValue());
+            } else {
+                this.cameraController.zoomOnPlayer(1);
+            }
+
         }
 
         if (arg.equals(LevelViewEvents.FULLSCREEN)) {
@@ -148,7 +152,8 @@ public class WorldControllerImpl extends Observable implements WorldController {
     @Override
     public void createPlayer(final Optional<MilkController> playerController) {
         if (!playerController.isPresent()) {
-            this.playerController = new MilkControllerImpl(this, utils.ProportionalPosUtils.propDimention(100, 100, this.getView().getGameRes()),
+            this.playerController = new MilkControllerImpl(this,
+                    utils.ProportionalPosUtils.propDimention(100, 100, this.getView().getGameRes()),
                     new PlayerInputControllerImpl(getView()), new InventoryImpl());
         } else {
 

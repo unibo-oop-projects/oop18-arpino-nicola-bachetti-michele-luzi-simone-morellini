@@ -1,13 +1,13 @@
 package tmw.controller.camera;
 
+import javafx.scene.Camera;
 import tmw.common.Dim2D;
 import tmw.common.P2d;
 import tmw.model.entities.GameEntity;
 
 /**
- * Interface to manage camera. Camera can also control an hud.
- * Basically allows to reach a position and zoom there; it should be
- * used to follow player.
+ * Interface to manage camera. Camera can also control an hud. Basically allows
+ * to reach a position and zoom there; it should be used to follow player.
  *
  */
 public interface CameraController {
@@ -17,6 +17,7 @@ public interface CameraController {
      * this case moves automatically also an hud if present.
      */
     void followEntiy();
+
     /**
      * Allows to associate camera to a specific entity.
      * 
@@ -45,9 +46,30 @@ public interface CameraController {
     void zoomOnPlayer(double scaleFactor);
 
     /**
+     * Getter for current controlled camera.
+     * 
+     * @return camera
+     */
+    Camera getCamera();
+
+    /**
      * Getter for camera position.
      * 
      * @return position
      */
     P2d getCamPosition();
+
+    /**
+     * Getter for zoom value.
+     * 
+     * @return double value
+     */
+    double getZoomValue();
+
+    /**
+     * Setter for zoom value.
+     * 
+     * @param value double value to set
+     */
+    void setZoomValue(double value);
 }

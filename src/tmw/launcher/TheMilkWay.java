@@ -1,4 +1,4 @@
-package theMilkWay;
+package tmw.launcher;
 
 import javafx.application.Application;
 import javafx.geometry.Dimension2D;

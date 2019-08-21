@@ -16,9 +16,16 @@ import tmw.model.entities.GameEntity;
  */
 public class CameraControllerImpl implements CameraController {
 
+    /**
+     * This value is the default zoom to apply in case user wants to zoom on game
+     * area.
+     */
+    public static final double ZOOM_VALUE = 0.6;
+
     private final Camera camera;
     private final Optional<Parent> hud;
     private double posX;
+    private double zoomValue;
     private double posY;
     private GameEntity entity;
     private Dim2D resolution;
@@ -34,6 +41,7 @@ public class CameraControllerImpl implements CameraController {
         this.camera = camera;
         this.hud = hud;
         this.resolution = res;
+        this.zoomValue = ZOOM_VALUE;
     }
 
     @Override
@@ -88,6 +96,28 @@ public class CameraControllerImpl implements CameraController {
     @Override
     public void associtateToEntity(final GameEntity entity) {
         this.entity = entity;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Camera getCamera() {
+        return this.camera;
+    }
+
+   /**
+    * {@inheritDoc}
+    */
+    public double getZoomValue() {
+        return this.zoomValue;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void setZoomValue(final double value) {
+        this.zoomValue = value;
     }
 
 }
