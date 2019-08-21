@@ -75,7 +75,7 @@ public interface GameWorld {
     /**
      * Insert a bullet in world.
      * 
-     * @param bullet {@link BulletEntity} bullet entity
+     * @param bullet bullet entity
      */
     void insertBullet(GameEntity bullet);
 
@@ -89,7 +89,7 @@ public interface GameWorld {
     /**
      * Insert player in world.
      * 
-     * @param player {@link MilkEntity} player entity
+     * @param player player entity
      */
     void insertPlayer(GameEntity player);
 
@@ -117,7 +117,7 @@ public interface GameWorld {
     /**
      * Gets enemy position.
      * 
-     * @param enemy {@link Enemy} enemy reference
+     * @param enemy enemy reference
      * @return position of that enemy
      */
     Optional<P2d> getEnemyPosition(GameEntity enemy);
@@ -133,7 +133,7 @@ public interface GameWorld {
     /**
      * Gets player position in world.
      * 
-     * @return {@link Optional<P2d>} player position
+     * @return An Optional of {@link P2d} that is the player position
      */
     Optional<P2d> getPlayerPosition();
 
@@ -161,7 +161,7 @@ public interface GameWorld {
     /**
      * Getter for current player in world.
      * 
-     * @return {@link Optional<MilkEntity>} player
+     * @return An Optional of the milk
      */
     Optional<GameEntity> getPlayer();
 

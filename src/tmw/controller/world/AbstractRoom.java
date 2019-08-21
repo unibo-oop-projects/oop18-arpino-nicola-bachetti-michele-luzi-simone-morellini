@@ -126,7 +126,7 @@ public abstract class AbstractRoom implements WorldDispenser {
     /**
      * Getter for game resolution.
      * 
-     * @return {@link Dimension2D} resolution
+     * @return {@link Dim2D} resolution
      */
     public Dim2D getGameRes() {
         return this.gameRes;

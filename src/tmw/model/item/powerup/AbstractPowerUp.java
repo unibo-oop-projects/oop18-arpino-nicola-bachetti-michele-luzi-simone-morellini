@@ -19,8 +19,7 @@ public abstract class AbstractPowerUp extends AbstractTemporaryItem {
      *                  contained
      * @param pos       A {@link P2d} which represents the position of the item in
      *                  the map
-     * @param dimension A {@link Dimension2D} which represents the dimension of the
-     *                  item
+     * @param dimension the dimension of the item
      */
     public AbstractPowerUp(final PowerUpType type, final P2d pos, final Dim2D dimension) {
         super(type.getName(), type.getDescription(), type.getPoints(), pos, dimension);
@@ -37,8 +36,8 @@ public abstract class AbstractPowerUp extends AbstractTemporaryItem {
      */
     @Override
     public void resetDefaultDimension(final Dim2D dimension) {
-        setDimension(new Dim2D(type.getProportion() * dimension.getWidth(),
-                type.getProportion() * dimension.getWidth()));
+        setDimension(
+                new Dim2D(type.getProportion() * dimension.getWidth(), type.getProportion() * dimension.getWidth()));
     }
 
     @Override

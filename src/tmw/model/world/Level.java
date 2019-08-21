@@ -4,7 +4,7 @@ import javafx.scene.shape.Rectangle;
 
 /**
  * This class represents the first Level of the game. Level is made of multiple GameRooms
- * that basically are classes which implements {@link WorldDispenser}. 
+ * that basically are classes which implements WorldDispenser. 
  * 
  * @version 1.1
  *

@@ -43,7 +43,7 @@ public class RoomView extends Observable implements GameLevelView {
      * Public constructor.
      * 
      * @param view      {@link MainView} main view reference
-     * @param sceneSize {@link Dimension2D} world area dimension
+     * @param sceneSize {@link Dim2D} world area dimension
      */
     public RoomView(final MainView view, final Dim2D sceneSize) {
         super();

@@ -1,7 +1,7 @@
 package tmw.controller.menu;
 
 /**
- * Interface that controls action related to the fxml file {@link OptionView}.
+ * Interface that controls action related to the fxml file.
  * 
  */
 public interface OptionController {
@@ -39,7 +39,7 @@ public interface OptionController {
     /**
      * Set the option settings inherited from the previous scene.
      * 
-     * @param settings {@link OptionSettings}
+     * @param settings {@link OptionsSettings}
      */
     void resetSettings(OptionsSettings settings);
 
